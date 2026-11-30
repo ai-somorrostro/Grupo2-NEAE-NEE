@@ -1,0 +1,730 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "CIL",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 17749670978171476510,
+    "filename": "CIL.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/pictures/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 168.59849446006243,
+            "t": 597.6218749203181,
+            "r": 497.7445531938845,
+            "b": 568.8367542047387,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "CIL-COEFICIENTE",
+      "text": "CIL-COEFICIENTE",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 135.17506870295523,
+            "t": 543.9332587013439,
+            "r": 531.1770366428178,
+            "b": 515.1481379857644,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            18
+          ]
+        }
+      ],
+      "orig": "INTELECTUAL L\u00cdMITE",
+      "text": "INTELECTUAL L\u00cdMITE",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 118.39147246702177,
+            "t": 419.1296970862622,
+            "r": 691.5848111839648,
+            "b": 270.758724677288,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            148
+          ]
+        }
+      ],
+      "orig": "SON PERSONAS CUYO COEFICIENTE INTELECTUAL EST\u00c1 SITUADO UN POCO POR DEBAJO DE LA MEDIA SIN PRESENTAR DIVERISDAD FUNCIONAL QUE EXPLIQUE ESTA SITUACI\u00d3N",
+      "text": "SON PERSONAS CUYO COEFICIENTE INTELECTUAL EST\u00c1 SITUADO UN POCO POR DEBAJO DE LA MEDIA SIN PRESENTAR DIVERISDAD FUNCIONAL QUE EXPLIQUE ESTA SITUACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 101.8828082548828,
+            "t": 691.4350048931572,
+            "r": 249.54947127415488,
+            "b": 575.2781245480888,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            45
+          ]
+        }
+      ],
+      "orig": "Falta de estrategias para resolver conflictos",
+      "text": "Falta de estrategias para resolver conflictos"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.68333878819412,
+            "t": 446.42129510206223,
+            "r": 202.2182756856381,
+            "b": 361.014413475744,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            37
+          ]
+        }
+      ],
+      "orig": "Dificultades generales de comprensi\u00f3n",
+      "text": "Dificultades generales de comprensi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 107.16796428466796,
+            "t": 232.62522401023216,
+            "r": 244.26294390767686,
+            "b": 116.46834366516396,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            39
+          ]
+        },
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 332.86917488045043,
+            "t": 711.210288389187,
+            "r": 477.09688718236214,
+            "b": 656.5534054816187,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            40,
+            62
+          ]
+        }
+      ],
+      "orig": "Les cuesta relacionarse con sus iguales Parecen algo inmaduros",
+      "text": "Les cuesta relacionarse con sus iguales Parecen algo inmaduros"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 252.59014337041023,
+            "t": 492.9437996594434,
+            "r": 564.8992810776845,
+            "b": 339.672027290125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "CARACTER\u00cdSTICAS DE UN ADOLESCENTE CON CIL",
+      "text": "CARACTER\u00cdSTICAS DE UN ADOLESCENTE CON CIL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 337.7793309258606,
+            "t": 166.6322587599393,
+            "r": 472.1836951142785,
+            "b": 81.22537713362101,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        },
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 568.2383538234009,
+            "t": 675.967346337643,
+            "r": 700.2565011619945,
+            "b": 590.5604647113247,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            32,
+            61
+          ]
+        }
+      ],
+      "orig": "Les cuesta mantener la atenci\u00f3n Dificultades con lo abstracto",
+      "text": "Les cuesta mantener la atenci\u00f3n Dificultades con lo abstracto"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 608.7738113844234,
+            "t": 446.42129510206223,
+            "r": 752.2399225419686,
+            "b": 361.014413475744,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            29
+          ]
+        }
+      ],
+      "orig": "Baja autoestima e inseguridad",
+      "text": "Baja autoestima e inseguridad"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 566.4336663985962,
+            "t": 232.62522401023216,
+            "r": 698.4032661487627,
+            "b": 116.46834366516396,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            44
+          ]
+        }
+      ],
+      "orig": "Parecen distra\u00eddos y les cuesta planificarse",
+      "text": "Parecen distra\u00eddos y les cuesta planificarse"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 87.25780886425781,
+            "t": 750.294791187716,
+            "r": 722.7228601205462,
+            "b": 640.0005386381807,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "Estrategias y pautas para alumnado con CIL",
+      "text": "Estrategias y pautas para alumnado con CIL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 356.7688333346313,
+            "t": 551.0092421912809,
+            "r": 519.7515956436825,
+            "b": 519.0445119128068,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "UBICACI\u00d3N CERCA DEL PROFESOR",
+      "text": "UBICACI\u00d3N CERCA DEL PROFESOR"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 64.47259486364177,
+            "t": 509.6540831144126,
+            "r": 276.97390583442007,
+            "b": 458.1893536484385,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            69
+          ]
+        }
+      ],
+      "orig": "PAUTAS CLARAS Y MINIMIZAR CONTENIDOS, EXAMENES FLEXIBLES (M\u00c1S TIEMPO)",
+      "text": "PAUTAS CLARAS Y MINIMIZAR CONTENIDOS, EXAMENES FLEXIBLES (M\u00c1S TIEMPO)"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 540.8661772139084,
+            "t": 459.0176300242649,
+            "r": 731.1336855610953,
+            "b": 407.5529005582908,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            59
+          ]
+        }
+      ],
+      "orig": "INTRODUCIR CONTENIDOS CON PALABRAS CLAVES, IDEAS O ESQUEMAS",
+      "text": "INTRODUCIR CONTENIDOS CON PALABRAS CLAVES, IDEAS O ESQUEMAS"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 96.06192169741976,
+            "t": 332.06604491391454,
+            "r": 242.89814437924355,
+            "b": 319.60131382294037,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "REFUERZO POSITIVO",
+      "text": "REFUERZO POSITIVO"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 558.3153952368575,
+            "t": 332.34427690232155,
+            "r": 768.1859455672509,
+            "b": 280.87954743634737,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            74
+          ]
+        }
+      ],
+      "orig": "LENGUAJE SENCILLO, CLARO. ACOMPA\u00d1AR EXPLICACIONES DE HERRAMIENTAS VISUALES",
+      "text": "LENGUAJE SENCILLO, CLARO. ACOMPA\u00d1AR EXPLICACIONES DE HERRAMIENTAS VISUALES"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 140.38452555064453,
+            "t": 173.10267553738845,
+            "r": 380.4922582961552,
+            "b": 102.13794688391431,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            90
+          ]
+        }
+      ],
+      "orig": "AYUDARLE EN SU ORGANIZACI\u00d3N, UTILIZAR AGENDAS, RECORDARLE FECHAS Y CONCEPTOS IMPORTANTE...",
+      "text": "AYUDARLE EN SU ORGANIZACI\u00d3N, UTILIZAR AGENDAS, RECORDARLE FECHAS Y CONCEPTOS IMPORTANTE..."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 450.5811794757834,
+            "t": 183.60829109965448,
+            "r": 695.1523895853159,
+            "b": 151.64356082118036,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "REGULAR Y MARCAR LOS TIEMPOS DE CADA TAREA",
+      "text": "REGULAR Y MARCAR LOS TIEMPOS DE CADA TAREA"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 350.7987154133862,
+            "t": 390.5899224511795,
+            "r": 468.7102820373283,
+            "b": 295.4951296157876,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        }
+      ],
+      "orig": "PAUTAS A LAS QUE TIENEN DERECHO",
+      "text": "PAUTAS A LAS QUE TIENEN DERECHO"
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 84.38814544677734,
+            "t": 634.5140631200607,
+            "r": 707.3975830078125,
+            "b": 296.52374011323036,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 51.809303283691406,
+            "t": 575.4761760570225,
+            "r": 783.1905517578125,
+            "b": 73.57495053604214,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 3
+    },
+    "4": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 4
+    }
+  }
+}

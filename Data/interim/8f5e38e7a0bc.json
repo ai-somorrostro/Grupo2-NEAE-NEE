@@ -1,0 +1,1630 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "PROBLEMAS DE AUTORREGULACION",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 3002375117704915472,
+    "filename": "PROBLEMAS DE AUTORREGULACION.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/texts/27"
+      },
+      {
+        "$ref": "#/texts/28"
+      },
+      {
+        "$ref": "#/texts/29"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/pictures/6"
+      },
+      {
+        "$ref": "#/pictures/7"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/texts/34"
+      },
+      {
+        "$ref": "#/texts/35"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/texts/37"
+      },
+      {
+        "$ref": "#/texts/38"
+      },
+      {
+        "$ref": "#/texts/39"
+      },
+      {
+        "$ref": "#/texts/40"
+      },
+      {
+        "$ref": "#/texts/41"
+      },
+      {
+        "$ref": "#/texts/42"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 463.4237460181765,
+            "t": 154.78271925372985,
+            "r": 585.9614527832106,
+            "b": 55.688651093887074,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            53
+          ]
+        }
+      ],
+      "orig": "INMADUREZ Y DIFICULTAD PARA MANEJAR LA PRESI\u00d3N SOCIAL",
+      "text": "INMADUREZ Y DIFICULTAD PARA MANEJAR LA PRESI\u00d3N SOCIAL"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 53.610309316237014,
+            "t": 332.9903853254002,
+            "r": 186.31985163667252,
+            "b": 246.78388891733778,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            89
+          ]
+        }
+      ],
+      "orig": "PRIORIZAN LO INMEDIATO A LAS CONSUCUENCIAS A CORTO PLAZO (PROBLEMAS EN H\u00c1BITOS SALUDABLES",
+      "text": "PRIORIZAN LO INMEDIATO A LAS CONSUCUENCIAS A CORTO PLAZO (PROBLEMAS EN H\u00c1BITOS SALUDABLES"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 468.0177434992599,
+            "t": 508.4033127245279,
+            "r": 596.5324100807319,
+            "b": 387.7454183669403,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            81
+          ]
+        }
+      ],
+      "orig": "IMPULSIVIDAD Y BAJA CAPACIDAD PARA PLANIFICAR Y RECIBIR RECOMPENSAS A LARGO PLAZO",
+      "text": "IMPULSIVIDAD Y BAJA CAPACIDAD PARA PLANIFICAR Y RECIBIR RECOMPENSAS A LARGO PLAZO"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 605.668609478807,
+            "t": 326.5128784983063,
+            "r": 702.8736836444776,
+            "b": 254.95725831102823,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            40
+          ]
+        }
+      ],
+      "orig": "DIFICULTADES DE ATENCI\u00d3N Y CONCENTRACI\u00d3N",
+      "text": "DIFICULTADES DE ATENCI\u00d3N Y CONCENTRACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 155.68525482061412,
+            "t": 166.03271878497992,
+            "r": 284.9130705425062,
+            "b": 39.40020265257249,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            72
+          ]
+        }
+      ],
+      "orig": "REACCIONES EXAGERADAS ANTE EL ESTR\u00c9S Y ESCASA TOLERANCIA A LA FRUSTACI\u00d3N",
+      "text": "REACCIONES EXAGERADAS ANTE EL ESTR\u00c9S Y ESCASA TOLERANCIA A LA FRUSTACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 294.1570503670807,
+            "t": 326.3112234560449,
+            "r": 467.7769167192828,
+            "b": 255.80651811030828,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "PROBLEMAS DE AUTORREGULACI\u00d3N",
+      "text": "PROBLEMAS DE AUTORREGULACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 155.4696605720972,
+            "t": 501.20155480860114,
+            "r": 289.4240576009138,
+            "b": 401.47570834884493,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            77
+          ]
+        }
+      ],
+      "orig": "DIFICULTADES EN EL MANEJO DE EMOCIONES, EMOCIONES INTENSAS Y CAMBIOS DE HUMOR",
+      "text": "DIFICULTADES EN EL MANEJO DE EMOCIONES, EMOCIONES INTENSAS Y CAMBIOS DE HUMOR"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 199.1674288013568,
+            "t": 517.5706720345547,
+            "r": 560.7148675868794,
+            "b": 482.97692347596086,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 90.13887884421322,
+            "t": 384.67200046399944,
+            "r": 228.6728596792138,
+            "b": 312.69615284799323,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            58
+          ]
+        }
+      ],
+      "orig": "ESTABLECER L\u00cdMITES CLAROS Y CONSCIENTES. RECORDAR LA NORMA",
+      "text": "ESTABLECER L\u00cdMITES CLAROS Y CONSCIENTES. RECORDAR LA NORMA"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/pictures/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 95.87473945921901,
+            "t": 148.02181458309076,
+            "r": 223.3136946107618,
+            "b": 107.90850555214564,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "FOMENTAR AUTOESTIMA Y AUTOEFICACIA",
+      "text": "FOMENTAR AUTOESTIMA Y AUTOEFICACIA"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 346.1749156192946,
+            "t": 411.41352120843584,
+            "r": 453.42772410826456,
+            "b": 320.9611317469525,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            60
+          ]
+        }
+      ],
+      "orig": "AYUDARLE A TOMAR DECISIONES DEJANDO TIEMPO FUERA ANTE CRISIS",
+      "text": "AYUDARLE A TOMAR DECISIONES DEJANDO TIEMPO FUERA ANTE CRISIS"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 337.97993440900217,
+            "t": 154.05471833171976,
+            "r": 461.6294850797849,
+            "b": 88.7718690855055,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            48
+          ]
+        }
+      ],
+      "orig": "FIGURAS DE REFERENCIA Y PAUTAR EN CASO DE CRISIS",
+      "text": "FIGURAS DE REFERENCIA Y PAUTAR EN CASO DE CRISIS"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 581.1103037130696,
+            "t": 411.0749924066938,
+            "r": 714.34990161618,
+            "b": 286.2666135785194,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            94
+          ]
+        }
+      ],
+      "orig": "EJEMPLIFICAR Y HABLAR DE SITUACIONES HIPOT\u00c9TICAS PARA FAVORECER LA COMPRENSI\u00d3N DE LA SITUACI\u00d3N",
+      "text": "EJEMPLIFICAR Y HABLAR DE SITUACIONES HIPOT\u00c9TICAS PARA FAVORECER LA COMPRENSI\u00d3N DE LA SITUACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 572.1177176967608,
+            "t": 149.84454250714373,
+            "r": 691.6496287577164,
+            "b": 59.39215304566039,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            65
+          ]
+        }
+      ],
+      "orig": "FOMENTAR EL DI\u00c1LOGO FUERA DE LA CRISIS Y ESTRUCTURAR UN PROTOCOLO",
+      "text": "FOMENTAR EL DI\u00c1LOGO FUERA DE LA CRISIS Y ESTRUCTURAR UN PROTOCOLO"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 492.9017253704274,
+            "r": 215.11802432849862,
+            "b": 477.95722660811487,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            30
+          ]
+        }
+      ],
+      "orig": "MANTENER LA CALMA Y EL CONTROL",
+      "text": "MANTENER LA CALMA Y EL CONTROL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 467.40172643292743,
+            "r": 757.9243551803171,
+            "b": 426.95722873311485,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            239
+          ]
+        }
+      ],
+      "orig": "No reaccionar emocionalmente: Durante una crisis, los adolescentes pueden estar muy alterados, y es fundamental que t\u00fa mantengas la calma. Si el adulto (profesor, orientador, tutor, etc.) tambi\u00e9n se altera, esto puede agravar la situaci\u00f3n.",
+      "text": "No reaccionar emocionalmente: Durante una crisis, los adolescentes pueden estar muy alterados, y es fundamental que t\u00fa mantengas la calma. Si el adulto (profesor, orientador, tutor, etc.) tambi\u00e9n se altera, esto puede agravar la situaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 416.4017285579274,
+            "r": 751.0504386959809,
+            "b": 375.9572308581149,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            196
+          ]
+        }
+      ],
+      "orig": "Modular el tono de voz: Hablar de manera tranquila y serena puede ayudar a reducir la intensidad emocional de la situaci\u00f3n. Un tono de voz suave y firme transmite seguridad y calma al adolescente.",
+      "text": "Modular el tono de voz: Hablar de manera tranquila y serena puede ayudar a reducir la intensidad emocional de la situaci\u00f3n. Un tono de voz suave y firme transmite seguridad y calma al adolescente."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 339.9017317454274,
+            "r": 217.61479049046667,
+            "b": 324.9572329831149,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        }
+      ],
+      "orig": "DAR ESPACIO PARA LA DESESCALADA",
+      "text": "DAR ESPACIO PARA LA DESESCALADA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 314.40173280792743,
+            "r": 767.2800214989982,
+            "b": 248.45723617061492,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            274
+          ]
+        }
+      ],
+      "orig": "Evitar la confrontaci\u00f3n directa: Si el adolescente est\u00e1 muy alterado, lo peor que puedes hacer es confrontarlo o tratar de razonar cuando est\u00e1 en pleno pico emocional. A menudo, lo mejor es permitirle un espacio para calmarse antes de intentar hablar o resolver el problema.",
+      "text": "Evitar la confrontaci\u00f3n directa: Si el adolescente est\u00e1 muy alterado, lo peor que puedes hacer es confrontarlo o tratar de razonar cuando est\u00e1 en pleno pico emocional. A menudo, lo mejor es permitirle un espacio para calmarse antes de intentar hablar o resolver el problema."
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 237.90173599542743,
+            "r": 738.7094512309383,
+            "b": 197.45723829561496,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            201
+          ]
+        }
+      ],
+      "orig": "Proveer un espacio seguro: Si es posible, permitir al adolescente retirarse a un lugar tranquilo donde pueda estar a solas por unos minutos puede ser \u00fatil para que recupere el control de sus emociones.",
+      "text": "Proveer un espacio seguro: Si es posible, permitir al adolescente retirarse a un lugar tranquilo donde pueda estar a solas por unos minutos puede ser \u00fatil para que recupere el control de sus emociones."
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 161.40173918292749,
+            "r": 251.47206060474707,
+            "b": 146.45724042061488,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            37
+          ]
+        }
+      ],
+      "orig": "VALIDAR LAS EMOCIONES DEL ADOLESCENTE",
+      "text": "VALIDAR LAS EMOCIONES DEL ADOLESCENTE",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 135.9017402454275,
+            "r": 756.4381642677422,
+            "b": 69.95724360811488,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            323
+          ]
+        }
+      ],
+      "orig": "Escuchar activamente: A veces, lo m\u00e1s importante es que el adolescente se sienta escuchado. Puedes utilizar frases como \"Veo que est\u00e1s muy frustrado\" o \"Entiendo que esto te hace sentir muy molesto\". La validaci\u00f3n emocional ayuda a que el adolescente se sienta comprendido, lo cual puede reducir la intensidad de su crisis.",
+      "text": "Escuchar activamente: A veces, lo m\u00e1s importante es que el adolescente se sienta escuchado. Puedes utilizar frases como \"Veo que est\u00e1s muy frustrado\" o \"Entiendo que esto te hace sentir muy molesto\". La validaci\u00f3n emocional ayuda a que el adolescente se sienta comprendido, lo cual puede reducir la intensidad de su crisis."
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 23.361131266619488,
+            "t": 59.40174343292745,
+            "r": 736.2328423096303,
+            "b": 18.957245733114974,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            237
+          ]
+        }
+      ],
+      "orig": "Evitar minimizar sus emociones: Evitar frases como \"No tienes por qu\u00e9 ponerte as\u00ed\" o \"No es para tanto\". Aunque tu intenci\u00f3n sea calmarlo, minimizar sus sentimientos puede hacer que el adolescente se sienta incomprendido y m\u00e1s frustrado.",
+      "text": "Evitar minimizar sus emociones: Evitar frases como \"No tienes por qu\u00e9 ponerte as\u00ed\" o \"No es para tanto\". Aunque tu intenci\u00f3n sea calmarlo, minimizar sus sentimientos puede hacer que el adolescente se sienta incomprendido y m\u00e1s frustrado."
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 220.39811156674494,
+            "t": 544.1372345276145,
+            "r": 509.2379898817496,
+            "b": 494.78348658402064,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "ANTE UNA CRISIS",
+      "text": "ANTE UNA CRISIS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 558.5986933530536,
+            "r": 370.9477013503452,
+            "b": 543.6541945907411,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            62
+          ]
+        }
+      ],
+      "orig": "UTILIZAR ESTRATEGIAS DE RESPIRACI\u00d3N Y RELAJACI\u00d3N SI SE CONOCEN",
+      "text": "UTILIZAR ESTRATEGIAS DE RESPIRACI\u00d3N Y RELAJACI\u00d3N SI SE CONOCEN",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 533.0986944155536,
+            "r": 738.8990669272874,
+            "b": 467.1541977782411,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            304
+          ]
+        }
+      ],
+      "orig": "Fomentar la respiraci\u00f3n profunda: Ense\u00f1ar al adolescente t\u00e9cnicas de respiraci\u00f3n profunda puede ser muy \u00fatil. Proponer actividades relajantes: Si el adolescente se muestra receptivo, puedes sugerir actividades que lo ayuden a relajarse, como escuchar m\u00fasica tranquila, escribir/dibujar o incluso caminar.",
+      "text": "Fomentar la respiraci\u00f3n profunda: Ense\u00f1ar al adolescente t\u00e9cnicas de respiraci\u00f3n profunda puede ser muy \u00fatil. Proponer actividades relajantes: Si el adolescente se muestra receptivo, puedes sugerir actividades que lo ayuden a relajarse, como escuchar m\u00fasica tranquila, escribir/dibujar o incluso caminar."
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 431.0986986655536,
+            "r": 231.0347814800503,
+            "b": 416.1541999032411,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            37
+          ]
+        }
+      ],
+      "orig": "PROPONER UNA ACTIVIDAD DE DISTRACCI\u00d3N",
+      "text": "PROPONER UNA ACTIVIDAD DE DISTRACCI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 405.5986997280536,
+            "r": 729.0792881906953,
+            "b": 365.15420202824106,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            163
+          ]
+        }
+      ],
+      "orig": "Ofrecer una distracci\u00f3n: A veces, cambiar el enfoque de la atenci\u00f3n es una forma eficaz de reducir la tensi\u00f3n emocional. Incluso el cambio de entorno puede ayudar.",
+      "text": "Ofrecer una distracci\u00f3n: A veces, cambiar el enfoque de la atenci\u00f3n es una forma eficaz de reducir la tensi\u00f3n emocional. Incluso el cambio de entorno puede ayudar."
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 354.59870185305357,
+            "r": 744.4654273453561,
+            "b": 314.1542041532411,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            189
+          ]
+        }
+      ],
+      "orig": "Evitar sobrecargarlo con consejos: Es importante no inundarlo con recomendaciones durante la crisis. A veces, lo mejor es darle algo sencillo que lo ayude a despejar su mente temporalmente.",
+      "text": "Evitar sobrecargarlo con consejos: Es importante no inundarlo con recomendaciones durante la crisis. A veces, lo mejor es darle algo sencillo que lo ayude a despejar su mente temporalmente."
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 278.0987050405536,
+            "r": 287.9075679616009,
+            "b": 263.1542062782411,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            46
+          ]
+        }
+      ],
+      "orig": "INTERVENIR CON EMPAT\u00cdA Y COMUNICACI\u00d3N ASERTIVA",
+      "text": "INTERVENIR CON EMPAT\u00cdA Y COMUNICACI\u00d3N ASERTIVA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 252.5987061030536,
+            "r": 721.956165554492,
+            "b": 186.65420946574113,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            340
+          ]
+        }
+      ],
+      "orig": "Comunicaci\u00f3n asertiva: Cuando el adolescente est\u00e9 m\u00e1s calmado, la conversaci\u00f3n debe ser asertiva, no acusatoria ni evasiva. Usa declaraciones en primera persona (\"Yo siento que...\") para evitar hacerle sentir que se le est\u00e1 juzgando o culpabilizando. De esta manera, puedes comenzar a hablar sobre lo que ocurri\u00f3 sin ponerlo a la defensiva.",
+      "text": "Comunicaci\u00f3n asertiva: Cuando el adolescente est\u00e9 m\u00e1s calmado, la conversaci\u00f3n debe ser asertiva, no acusatoria ni evasiva. Usa declaraciones en primera persona (\"Yo siento que...\") para evitar hacerle sentir que se le est\u00e1 juzgando o culpabilizando. De esta manera, puedes comenzar a hablar sobre lo que ocurri\u00f3 sin ponerlo a la defensiva."
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 9.62960503876644,
+            "t": 176.09870929055364,
+            "r": 723.8910148776234,
+            "b": 110.15421265324107,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            279
+          ]
+        }
+      ],
+      "orig": "Plantear preguntas abiertas: Haz preguntas que ayuden al adolescente a reflexionar sobre lo sucedido. Por ejemplo: \"\u00bfQu\u00e9 te hizo sentir tan molesto?\" o \"\u00bfC\u00f3mo podr\u00edamos haber manejado esta situaci\u00f3n de otra manera?\". Esto fomenta la autorreflexi\u00f3n y el aprendizaje a largo plazo.",
+      "text": "Plantear preguntas abiertas: Haz preguntas que ayuden al adolescente a reflexionar sobre lo sucedido. Por ejemplo: \"\u00bfQu\u00e9 te hizo sentir tan molesto?\" o \"\u00bfC\u00f3mo podr\u00edamos haber manejado esta situaci\u00f3n de otra manera?\". Esto fomenta la autorreflexi\u00f3n y el aprendizaje a largo plazo."
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 549.7055806036,
+            "r": 344.49800929216576,
+            "b": 534.7610818412875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            53
+          ]
+        }
+      ],
+      "orig": "ENSE\u00d1AR ESTRATEGIAS DE AUTORREGULACI\u00d3N PARA EL FUTURO",
+      "text": "ENSE\u00d1AR ESTRATEGIAS DE AUTORREGULACI\u00d3N PARA EL FUTURO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 524.2055816661,
+            "r": 712.3432115500318,
+            "b": 483.76108396628746,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            186
+          ]
+        }
+      ],
+      "orig": "Proponer herramientas de autorregulaci\u00f3n: Despu\u00e9s de la crisis, y cuando el adolescente est\u00e9 m\u00e1s tranquilo, puedes ayudarlo a aprender estrategias de autorregulaci\u00f3n a largo plazo, como:",
+      "text": "Proponer herramientas de autorregulaci\u00f3n: Despu\u00e9s de la crisis, y cuando el adolescente est\u00e9 m\u00e1s tranquilo, puedes ayudarlo a aprender estrategias de autorregulaci\u00f3n a largo plazo, como:"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 473.20558379109997,
+            "r": 765.8661241949106,
+            "b": 432.76108609128744,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            164
+          ]
+        }
+      ],
+      "orig": "Establecer l\u00edmites para evitar situaciones estresantes. Fomentar la expresi\u00f3n emocional saludable, como hablar con alguien de confianza o escribir sus sentimientos.",
+      "text": "Establecer l\u00edmites para evitar situaciones estresantes. Fomentar la expresi\u00f3n emocional saludable, como hablar con alguien de confianza o escribir sus sentimientos."
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 422.2055859161,
+            "r": 744.778104749578,
+            "b": 381.7610882162874,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            200
+          ]
+        }
+      ],
+      "orig": "Reforzar la importancia del autocuidado: Hablar sobre la importancia de cuidar su salud mental y emocional, como dormir bien, hacer ejercicio o evitar situaciones o personas que incrementen su estr\u00e9s.",
+      "text": "Reforzar la importancia del autocuidado: Hablar sobre la importancia de cuidar su salud mental y emocional, como dormir bien, hacer ejercicio o evitar situaciones o personas que incrementen su estr\u00e9s."
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 345.70558910359995,
+            "r": 264.0998610538387,
+            "b": 330.76109034128746,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "ESTABLECER L\u00cdMITES Y CONSECUENCIAS CLARAS",
+      "text": "ESTABLECER L\u00cdMITES Y CONSECUENCIAS CLARAS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 320.20559016609997,
+            "r": 763.5812132188651,
+            "b": 254.26109352878746,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            380
+          ]
+        }
+      ],
+      "orig": "Explicar consecuencias de los comportamientos: Una vez que la crisis ha pasado, es importante hablar sobre el comportamiento de una manera respetuosa. Explicar c\u00f3mo ciertas reacciones o comportamientos no son aceptables y qu\u00e9 consecuencias podr\u00edan tener. Esto no debe ser un castigo inmediato, sino una oportunidad para que el adolescente entienda el impacto de su comportamiento.",
+      "text": "Explicar consecuencias de los comportamientos: Una vez que la crisis ha pasado, es importante hablar sobre el comportamiento de una manera respetuosa. Explicar c\u00f3mo ciertas reacciones o comportamientos no son aceptables y qu\u00e9 consecuencias podr\u00edan tener. Esto no debe ser un castigo inmediato, sino una oportunidad para que el adolescente entienda el impacto de su comportamiento."
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 243.70559335359997,
+            "r": 743.5409761576248,
+            "b": 203.2610956537875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            183
+          ]
+        }
+      ],
+      "orig": "Establecer expectativas claras para el futuro: Hablar sobre qu\u00e9 se espera en t\u00e9rminos de comportamiento en situaciones similares y c\u00f3mo puede manejar mejor sus emociones en el futuro.",
+      "text": "Establecer expectativas claras para el futuro: Hablar sobre qu\u00e9 se espera en t\u00e9rminos de comportamiento en situaciones similares y c\u00f3mo puede manejar mejor sus emociones en el futuro."
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 167.20559654110002,
+            "r": 364.615715053928,
+            "b": 152.26109777878753,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            57
+          ]
+        }
+      ],
+      "orig": "ASEGURARSE DE QUE EL ADOLESCENTE RECIBE EL APOYO ADECUADO",
+      "text": "ASEGURARSE DE QUE EL ADOLESCENTE RECIBE EL APOYO ADECUADO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 141.70559760359993,
+            "r": 752.2470643623712,
+            "b": 101.26109990378745,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            263
+          ]
+        }
+      ],
+      "orig": "Identificar necesidades de apoyo emocional: Si las crisis de autorregulaci\u00f3n son recurrentes, puede ser \u00fatil derivar al adolescente a un profesional, como un psic\u00f3logo, que pueda trabajar con \u00e9l en estrategias a largo plazo para manejar sus emociones y conductas.",
+      "text": "Identificar necesidades de apoyo emocional: Si las crisis de autorregulaci\u00f3n son recurrentes, puede ser \u00fatil derivar al adolescente a un profesional, como un psic\u00f3logo, que pueda trabajar con \u00e9l en estrategias a largo plazo para manejar sus emociones y conductas."
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 90.70559972859996,
+            "r": 169.32379960284146,
+            "b": 75.76110096628747,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            29
+          ]
+        }
+      ],
+      "orig": "\u00a1\u00a1OJO, C\u00d3MO HACEMOS ESTO...!!",
+      "text": "\u00a1\u00a1OJO, C\u00d3MO HACEMOS ESTO...!!",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 13.374694002721059,
+            "t": 65.20560079109998,
+            "r": 757.5424429644806,
+            "b": 24.76110309128751,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            264
+          ]
+        }
+      ],
+      "orig": "Involucrar a los padres o tutores: En situaciones escolares o fuera de casa, informar a los padres o cuidadores sobre lo ocurrido puede ser beneficioso para asegurar que el adolescente reciba el apoyo necesario tanto en el entorno escolar como en su vida personal.",
+      "text": "Involucrar a los padres o tutores: En situaciones escolares o fuera de casa, informar a los padres o cuidadores sobre lo ocurrido puede ser beneficioso para asegurar que el adolescente reciba el apoyo necesario tanto en el entorno escolar como en su vida personal."
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/0"
+        },
+        {
+          "$ref": "#/texts/1"
+        },
+        {
+          "$ref": "#/texts/2"
+        },
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 49.783287048339844,
+            "t": 539.3114471435547,
+            "r": 736.89794921875,
+            "b": 2.878662109375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 76.29732513427734,
+            "t": 547.0035648345947,
+            "r": 138.94992065429688,
+            "b": 466.6102981567383,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/9"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 8.990432739257812,
+            "t": 208.32275390625,
+            "r": 242.56324768066406,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 634.6744384765625,
+            "t": 540.8526000976562,
+            "r": 688.0845336914062,
+            "b": 472.44298553466797,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 670.7516479492188,
+            "t": 86.96908569335938,
+            "r": 768.0,
+            "b": 0.4210205078125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 672.1776123046875,
+            "t": 575.8238754272461,
+            "r": 767.9390258789062,
+            "b": 481.3648910522461,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 157.74964904785156,
+            "t": 93.26931762695312,
+            "r": 236.48541259765625,
+            "b": 0.091064453125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 472.0346374511719,
+            "t": 99.7833251953125,
+            "r": 570.4609375,
+            "b": 0.0301513671875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 3
+    },
+    "4": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 4
+    },
+    "5": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 5
+    }
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "CONSUMO",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 5982588214356814569,
+    "filename": "CONSUMO.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 53.33424882103954,
+            "t": 1388.331460553356,
+            "r": 567.4259768208724,
+            "b": 1287.4178507695847,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "Alumnado con consumo de sustancias",
+      "text": "Alumnado con consumo de sustancias",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 63.64571134809525,
+            "t": 1275.6693658471083,
+            "r": 537.4403815816497,
+            "b": 1209.0946022659168,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            112
+          ]
+        }
+      ],
+      "orig": "Alumnado que acude al centro bajo los efectos de sustancias psicoactivas o post los efectos de estas sustancias.",
+      "text": "Alumnado que acude al centro bajo los efectos de sustancias psicoactivas o post los efectos de estas sustancias."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 68.78067495213843,
+            "t": 1168.0453311561482,
+            "r": 234.94692220303534,
+            "b": 1052.103089172587,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "\u00bfQu\u00e9 NO podemos hacer?",
+      "text": "\u00bfQu\u00e9 NO podemos hacer?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 58.5388343608818,
+            "t": 993.7944403918973,
+            "r": 264.1863099172366,
+            "b": 891.6192460510664,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            96
+          ]
+        }
+      ],
+      "orig": "No podemos decir directamente a la familia que su hijo consume sustancias sin su consentimiento.",
+      "text": "No podemos decir directamente a la familia que su hijo consume sustancias sin su consentimiento."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 356.01634291598504,
+            "t": 1168.2269165738771,
+            "r": 521.2154108531903,
+            "b": 1053.007398923756,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "\u00bfQu\u00e9 SI podemos hacer?",
+      "text": "\u00bfQu\u00e9 SI podemos hacer?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 335.1525155853113,
+            "t": 993.7944403918973,
+            "r": 542.095561787684,
+            "b": 891.6192460510664,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            114
+          ]
+        }
+      ],
+      "orig": "Si podemos hacer de su comportamiento de forma objetiva \"le vemos nervioso, tras los recreos no puede parar, etc.\"",
+      "text": "Si podemos hacer de su comportamiento de forma objetiva \"le vemos nervioso, tras los recreos no puede parar, etc.\""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 63.19593958508574,
+            "t": 827.5538760294918,
+            "r": 259.54019580442275,
+            "b": 670.11531045574,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            173
+          ]
+        }
+      ],
+      "orig": "Ante un comportamiento disruptivo y bajo la sospecha de consumo, no debemos utilizar el castigo, ni recriminar directamente. Podemos enontrar una postura mucho m\u00e1s agresiva.",
+      "text": "Ante un comportamiento disruptivo y bajo la sospecha de consumo, no debemos utilizar el castigo, ni recriminar directamente. Podemos enontrar una postura mucho m\u00e1s agresiva."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 336.7931405169519,
+            "t": 810.7217760199253,
+            "r": 540.457104880953,
+            "b": 686.7965825853444,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            116
+          ]
+        }
+      ],
+      "orig": "Podemos hablarle desde la calma y ofrecerle \"tiempo fuera\". Tambi\u00e9n podemos llamar a la familia para que le recojan.",
+      "text": "Podemos hablarle desde la calma y ofrecerle \"tiempo fuera\". Tambi\u00e9n podemos llamar a la familia para que le recojan."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 339.4181404075769,
+            "t": 612.5862082755742,
+            "r": 537.8350968902033,
+            "b": 488.6610148409934,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            133
+          ]
+        }
+      ],
+      "orig": "Comunicarle a \u00e9l y su familia que ante \"su comportamiento\" no puede entrar en el taller ni utilizar herramientas que sean peligrosas.",
+      "text": "Comunicarle a \u00e9l y su familia que ante \"su comportamiento\" no puede entrar en el taller ni utilizar herramientas que sean peligrosas."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 333.4298594070886,
+            "t": 405.66954489710224,
+            "r": 543.8117105911776,
+            "b": 303.49435055627146,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            108
+          ]
+        }
+      ],
+      "orig": "Si la familia es consciente del problema, podemos recomentar y derivar a servicios de atenci\u00f3n como GIZAKIA.",
+      "text": "Si la familia es consciente del problema, podemos recomentar y derivar a servicios de atenci\u00f3n como GIZAKIA."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 60.63026755166375,
+            "t": 176.90087343781875,
+            "r": 566.1851028744396,
+            "b": 114.72882862708934,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            138
+          ]
+        }
+      ],
+      "orig": "En todo este proceso, aunque la figura intermediadora es el tutor, el equipo de orientaci\u00f3n podemos ayudaros y guiaros en todo el proceso.",
+      "text": "En todo este proceso, aunque la figura intermediadora es el tutor, el equipo de orientaci\u00f3n podemos ayudaros y guiaros en todo el proceso."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 151.87546167185548,
+            "t": 28.330871520829987,
+            "r": 475.526354311401,
+            "b": 4.55991883468073,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "https://www.gizakia.org/es",
+      "text": "https://www.gizakia.org/es",
+      "hyperlink": "https://www.gizakia.org/es",
+      "level": 1
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 548.6480102539062,
+            "t": 1493.6198662352201,
+            "r": 600.0,
+            "b": 1429.3878224872487,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 71.96763610839844,
+            "t": 558.3017940218353,
+            "r": 261.6380310058594,
+            "b": 370.6026446533474,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 600.0,
+        "height": 1499.9999333
+      },
+      "page_no": 1
+    }
+  }
+}

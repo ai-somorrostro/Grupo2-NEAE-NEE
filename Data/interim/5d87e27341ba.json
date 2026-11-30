@@ -1,0 +1,914 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "TEL",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 14018111357312224530,
+    "filename": "TEL.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/pictures/6"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 97.73023182790683,
+            "t": 564.8519419170019,
+            "r": 744.1431846440327,
+            "b": 484.58831243194635,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "Trastornos especificos del lenguaje (TEL)",
+      "text": "Trastornos especificos del lenguaje (TEL)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 33.33410687670382,
+            "t": 334.576223210138,
+            "r": 293.7897032430317,
+            "b": 235.78734764125693,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            225
+          ]
+        }
+      ],
+      "orig": "Los trastornos espec\u00edficos del lenguaje (TEL) en adolescentes se refieren a dificultades en el desarrollo del lenguaje que no est\u00e1n relacionadas con una discapacidad intelectual, trastornos neurol\u00f3gicos o problemas auditivos.",
+      "text": "Los trastornos espec\u00edficos del lenguaje (TEL) en adolescentes se refieren a dificultades en el desarrollo del lenguaje que no est\u00e1n relacionadas con una discapacidad intelectual, trastornos neurol\u00f3gicos o problemas auditivos."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 25.595095646662635,
+            "t": 230.30322979484617,
+            "r": 300.3089553539963,
+            "b": 148.8931864618471,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            202
+          ]
+        }
+      ],
+      "orig": "Estos trastornos afectan principalmente la capacidad para comprender o producir lenguaje de manera adecuada, lo que puede influir en el rendimiento acad\u00e9mico, las interacciones sociales y la autoestima.",
+      "text": "Estos trastornos afectan principalmente la capacidad para comprender o producir lenguaje de manera adecuada, lo que puede influir en el rendimiento acad\u00e9mico, las interacciones sociales y la autoestima."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 365.41920322419924,
+            "t": 399.9053284497778,
+            "r": 391.05765740593023,
+            "b": 379.58147632924596,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            2
+          ]
+        }
+      ],
+      "orig": "01",
+      "text": "01"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 418.715382553525,
+            "t": 425.6288627779638,
+            "r": 827.6419301399183,
+            "b": 356.37416788909553,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            258
+          ]
+        }
+      ],
+      "orig": "Trastorno del lenguaje expresivo: Dificultad para expresar ideas, pensamientos o necesidades de manera clara y adecuada. Esto puede incluir una estructura gramatical incorrecta, vocabulario limitado, o dificultad para organizar las ideas de manera coherente.",
+      "text": "Trastorno del lenguaje expresivo: Dificultad para expresar ideas, pensamientos o necesidades de manera clara y adecuada. Esto puede incluir una estructura gramatical incorrecta, vocabulario limitado, o dificultad para organizar las ideas de manera coherente."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 405.8834007381909,
+            "t": 297.1035791331842,
+            "r": 431.5218549199219,
+            "b": 276.77972701265236,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            2
+          ]
+        }
+      ],
+      "orig": "02",
+      "text": "02"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 461.733436761106,
+            "t": 320.2886665671389,
+            "r": 831.1195965200154,
+            "b": 253.92600271503932,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            234
+          ]
+        }
+      ],
+      "orig": "Trastorno del lenguaje receptivo: Dificultad para comprender instrucciones, preguntas o el contenido de conversaciones. Pueden tener problemas para seguir conversaciones complejas, lo que puede afectar su rendimiento escolar y social.",
+      "text": "Trastorno del lenguaje receptivo: Dificultad para comprender instrucciones, preguntas o el contenido de conversaciones. Pueden tener problemas para seguir conversaciones complejas, lo que puede afectar su rendimiento escolar y social."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 429.2817293632605,
+            "t": 193.17664026347347,
+            "r": 454.9201835449915,
+            "b": 172.85278814294168,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            2
+          ]
+        }
+      ],
+      "orig": "03",
+      "text": "03"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 483.7151798452,
+            "t": 216.92431407398703,
+            "r": 800.0259917655824,
+            "b": 150.56165022188748,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            168
+          ]
+        }
+      ],
+      "orig": "Trastorno fonol\u00f3gico: Implica dificultades en la producci\u00f3n de sonidos del habla, lo que puede llevar a una pronunciaci\u00f3n incorrecta o dificultar la claridad al hablar.",
+      "text": "Trastorno fonol\u00f3gico: Implica dificultades en la producci\u00f3n de sonidos del habla, lo que puede llevar a una pronunciaci\u00f3n incorrecta o dificultar la claridad al hablar."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 412.35262281864,
+            "t": 119.36331403902886,
+            "r": 830.6630677890373,
+            "b": 38.30739901873267,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            306
+          ]
+        }
+      ],
+      "orig": "Trastorno pragm\u00e1tico del lenguaje (trastorno de la comunicaci\u00f3n social): Dificultades para usar el lenguaje de manera adecuada en contextos sociales, como comprender y responder a normas sociales en la conversaci\u00f3n, como turnos de palabra, la interpretaci\u00f3n de sarcasmo o el uso de expresiones idiom\u00e1ticas.",
+      "text": "Trastorno pragm\u00e1tico del lenguaje (trastorno de la comunicaci\u00f3n social): Dificultades para usar el lenguaje de manera adecuada en contextos sociales, como comprender y responder a normas sociales en la conversaci\u00f3n, como turnos de palabra, la interpretaci\u00f3n de sarcasmo o el uso de expresiones idiom\u00e1ticas."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 357.9192035366993,
+            "t": 89.94570376476264,
+            "r": 383.5576577184303,
+            "b": 69.62185164423079,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            2
+          ]
+        }
+      ],
+      "orig": "04",
+      "text": "04"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 124.07179535034163,
+            "t": 573.123206622366,
+            "r": 739.7307589153837,
+            "b": 469.8729806946533,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            35
+          ]
+        }
+      ],
+      "orig": "CARACTER\u00cdSTICAS EN LOS ADOLESCENTES",
+      "text": "CARACTER\u00cdSTICAS EN LOS ADOLESCENTES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 21.93117460620102,
+            "t": 456.85967291668004,
+            "r": 826.0292745521125,
+            "b": 365.4959795424919,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            351
+          ]
+        }
+      ],
+      "orig": "Dificultades acad\u00e9micas: A medida que los adolescentes avanzan en la educaci\u00f3n secundaria, las tareas ling\u00fc\u00edsticas se vuelven m\u00e1s complejas (lectura cr\u00edtica, redacci\u00f3n de ensayos, interpretaci\u00f3n de textos acad\u00e9micos). Los adolescentes con TEL pueden experimentar dificultades significativas en estas \u00e1reas, lo que puede afectar su rendimiento escolar.",
+      "text": "Dificultades acad\u00e9micas: A medida que los adolescentes avanzan en la educaci\u00f3n secundaria, las tareas ling\u00fc\u00edsticas se vuelven m\u00e1s complejas (lectura cr\u00edtica, redacci\u00f3n de ensayos, interpretaci\u00f3n de textos acad\u00e9micos). Los adolescentes con TEL pueden experimentar dificultades significativas en estas \u00e1reas, lo que puede afectar su rendimiento escolar."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 21.93117460620102,
+            "t": 333.1096780729301,
+            "r": 820.9248871147952,
+            "b": 266.4959836674919,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            283
+          ]
+        }
+      ],
+      "orig": "Problemas de autoestima y relaci\u00f3n social: Las dificultades para comunicarse eficazmente pueden hacer que los adolescentes con TEL se sientan aislados, incomprendidos o incluso marginados por sus compa\u00f1eros. Esto puede llevar a la ansiedad social y, en algunos casos, a la depresi\u00f3n.",
+      "text": "Problemas de autoestima y relaci\u00f3n social: Las dificultades para comunicarse eficazmente pueden hacer que los adolescentes con TEL se sientan aislados, incomprendidos o incluso marginados por sus compa\u00f1eros. Esto puede llevar a la ansiedad social y, en algunos casos, a la depresi\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 21.93117460620102,
+            "t": 234.10968219793006,
+            "r": 821.1548341802139,
+            "b": 167.49598779249186,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            220
+          ]
+        }
+      ],
+      "orig": "Dificultades en la escritura: La escritura suele ser un desaf\u00edo mayor para los adolescentes con TEL. Pueden tener problemas con la gram\u00e1tica, la estructura de las oraciones, la ortograf\u00eda y la organizaci\u00f3n del contenido.",
+      "text": "Dificultades en la escritura: La escritura suele ser un desaf\u00edo mayor para los adolescentes con TEL. Pueden tener problemas con la gram\u00e1tica, la estructura de las oraciones, la ortograf\u00eda y la organizaci\u00f3n del contenido."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 216.8278868655043,
+            "t": 564.8519419170019,
+            "r": 610.1197794783415,
+            "b": 484.58831243194635,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00f3mo podemos ayudarles?",
+      "text": "\u00bfC\u00f3mo podemos ayudarles?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 24.88003504333183,
+            "t": 422.6444197023156,
+            "r": 835.063053935705,
+            "b": 356.0307252968774,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            263
+          ]
+        }
+      ],
+      "orig": "Ajustes en la evaluaci\u00f3n: Ofrecer tiempos adicionales para realizar tareas escritas, permitir el uso de tecnolog\u00eda de apoyo (como software de lectura o escritura), o permitir respuestas orales en lugar de escritas, dependiendo de las dificultades del adolescente.",
+      "text": "Ajustes en la evaluaci\u00f3n: Ofrecer tiempos adicionales para realizar tareas escritas, permitir el uso de tecnolog\u00eda de apoyo (como software de lectura o escritura), o permitir respuestas orales en lugar de escritas, dependiendo de las dificultades del adolescente."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 24.88003504333183,
+            "t": 323.6444238273156,
+            "r": 462.9147577668842,
+            "b": 306.5307273593774,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            55
+          ]
+        }
+      ],
+      "orig": "No exponer a leer en voz alta o escribir en la pizarra.",
+      "text": "No exponer a leer en voz alta o escribir en la pizarra."
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 24.88003504333183,
+            "t": 274.14442588981564,
+            "r": 829.523076116537,
+            "b": 207.53073148437738,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            229
+          ]
+        }
+      ],
+      "orig": "Materiales accesibles: Proporcionar materiales en formatos adaptados, como grabaciones de textos o presentaciones visuales que complementen las explicaciones orales, para que puedan procesar la informaci\u00f3n de manera m\u00e1s efectiva.",
+      "text": "Materiales accesibles: Proporcionar materiales en formatos adaptados, como grabaciones de textos o presentaciones visuales que complementen las explicaciones orales, para que puedan procesar la informaci\u00f3n de manera m\u00e1s efectiva."
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 24.88003504333183,
+            "t": 175.1444300148156,
+            "r": 824.0429347198763,
+            "b": 133.2807345781274,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            185
+          ]
+        }
+      ],
+      "orig": "Apoyo visual: Usar ayudas visuales, como esquemas, diagramas y presentaciones multimedia, para facilitar la comprensi\u00f3n de conceptos complejos y promover un aprendizaje m\u00e1s interactivo.",
+      "text": "Apoyo visual: Usar ayudas visuales, como esquemas, diagramas y presentaciones multimedia, para facilitar la comprensi\u00f3n de conceptos complejos y promover un aprendizaje m\u00e1s interactivo."
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 24.88003504333183,
+            "t": 100.89443310856564,
+            "r": 828.1506759987205,
+            "b": 34.28073870312744,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            220
+          ]
+        }
+      ],
+      "orig": "Reforzar sus logros: Celebrar sus avances, aunque sean peque\u00f1os, y reconocer sus fortalezas. A menudo, los adolescentes con TEL pueden sentirse frustrados, por lo que es importante que reciban retroalimentaci\u00f3n positiva.",
+      "text": "Reforzar sus logros: Celebrar sus avances, aunque sean peque\u00f1os, y reconocer sus fortalezas. A menudo, los adolescentes con TEL pueden sentirse frustrados, por lo que es importante que reciban retroalimentaci\u00f3n positiva."
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 40.03607076685672,
+            "t": 528.5699257045749,
+            "r": 80.94881299234059,
+            "b": 489.1415907478016,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 762.6255937082467,
+            "t": 528.7561859367609,
+            "r": 801.743214607148,
+            "b": 488.9346874482193,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.72981989989654,
+            "t": 131.70691689672952,
+            "r": 339.16439704804407,
+            "b": 0.5173878398516081,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/11"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 124.41043487766292,
+            "t": 583.5855927238048,
+            "r": 829.8272769911669,
+            "b": 476.08965310581175,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 0.16398962259292602,
+            "t": 143.67382808343416,
+            "r": 199.60975604494504,
+            "b": 0.1485569045119064,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 673.0557355765661,
+            "t": 171.5317237646101,
+            "r": 841.5978870527761,
+            "b": 0.1009894227715904,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 647.1455388954869,
+            "t": 591.8232826636745,
+            "r": 834.7521630279468,
+            "b": 429.96795600568237,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 841.92,
+        "height": 595.4999872
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 841.92,
+        "height": 595.4999872
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 841.92,
+        "height": 595.4999872
+      },
+      "page_no": 3
+    }
+  }
+}
