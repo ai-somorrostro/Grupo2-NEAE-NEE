@@ -1,0 +1,5 @@
+# Paquetes de Elastic Stack (ELK)
+elasticsearch-9.5.5-linux-x86_64.tar.gz
+kibana-9.5.5-linux-x86_64.tar.gz
+logstash-9.5.5-linux-x86_64.tar.gz
+metricbeat-9.5.5-linux-x86_64.tar.gz
