@@ -1,0 +1,476 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "PAS",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 18342621152554339095,
+    "filename": "PAS.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 334.3447555689679,
+            "t": 123.64854367024293,
+            "r": 428.27828834975963,
+            "b": 85.20280424431678,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            3
+          ]
+        }
+      ],
+      "orig": "PAS",
+      "text": "PAS"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 91.76462073180906,
+            "t": 457.375265390928,
+            "r": 196.4859115094039,
+            "b": 380.3465193899976,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            46
+          ]
+        }
+      ],
+      "orig": "MAYOR SENSIBILIDAD A LOS EST\u00cdMULOS SENSORIALES",
+      "text": "MAYOR SENSIBILIDAD A LOS EST\u00cdMULOS SENSORIALES"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 332.0523395746103,
+            "t": 522.0934782187371,
+            "r": 430.5519683375346,
+            "b": 442.55816948891743,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "PROFUNDA CAPACIDAD DE REFLEXI\u00d3N Y AN\u00c1LISIS",
+      "text": "PROFUNDA CAPACIDAD DE REFLEXI\u00d3N Y AN\u00c1LISIS"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 546.3802770668533,
+            "t": 470.5877940070199,
+            "r": 664.6504051679775,
+            "b": 394.1537516786609,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            32
+          ]
+        }
+      ],
+      "orig": "EMPAT\u00cdA Y SENSIBILIDAD EMOCIONAL",
+      "text": "EMPAT\u00cdA Y SENSIBILIDAD EMOCIONAL"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 91.70918086067455,
+            "t": 227.4656751797391,
+            "r": 211.863742535193,
+            "b": 109.33745968091034,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "REACCI\u00d3N INTENSA ANTE EL ESTR\u00c9S Y LA SOBRECARGA",
+      "text": "REACCI\u00d3N INTENSA ANTE EL ESTR\u00c9S Y LA SOBRECARGA"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 558.9991659628078,
+            "t": 225.10298123696703,
+            "r": 669.7328841008424,
+            "b": 167.14381754143176,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "NECESIDAD DE TIEMPO A SOLAS",
+      "text": "NECESIDAD DE TIEMPO A SOLAS"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 210.24757958968382,
+            "t": 56.73670468597061,
+            "r": 581.7369140679609,
+            "b": 22.25942086252428,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            53
+          ]
+        }
+      ],
+      "orig": "PERSONA ALTAMENTE SENSIBLE PERSONA ALTAMENTE SENSIBLE",
+      "text": "PERSONA ALTAMENTE SENSIBLE PERSONA ALTAMENTE SENSIBLE"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 197.16955803460138,
+            "t": 551.5645608004081,
+            "r": 615.2910805575596,
+            "b": 466.61882331198194,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 196.59181446167406,
+            "t": 374.9542001300719,
+            "r": 330.24332106701473,
+            "b": 290.6817166299705,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            69
+          ]
+        }
+      ],
+      "orig": "AMBIENTE SENSORIALMENTE AMIGABLE Y CONTROL DE LA SOBRECARGA SENSORIAL",
+      "text": "AMBIENTE SENSORIALMENTE AMIGABLE Y CONTROL DE LA SOBRECARGA SENSORIAL"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/pictures/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 195.43219364374158,
+            "t": 162.5422643674837,
+            "r": 331.39693464887614,
+            "b": 83.55127861367725,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            79
+          ]
+        }
+      ],
+      "orig": "PAUTAS CLARAS Y CONCISAS QUE OTORGUEN SEGURIDAD Y \"TENER LAS COSAS CONTROLADAS\"",
+      "text": "PAUTAS CLARAS Y CONCISAS QUE OTORGUEN SEGURIDAD Y \"TENER LAS COSAS CONTROLADAS\""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 457.75909094095374,
+            "t": 360.49497833253946,
+            "r": 586.679462595724,
+            "b": 305.1708972422545,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            49
+          ]
+        }
+      ],
+      "orig": "OPORTUNIDAD DE PAUSAS REGULARES Y/O TIEMPOS FUERA",
+      "text": "OPORTUNIDAD DE PAUSAS REGULARES Y/O TIEMPOS FUERA"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 458.67400848870716,
+            "t": 153.5175997565973,
+            "r": 585.7600073533915,
+            "b": 83.7193174614041,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            60
+          ]
+        }
+      ],
+      "orig": "OFRECER TIEMPO ADICIONAL EN EX\u00c1MENES Y ACTIVIDADES COMPLEJAS",
+      "text": "OFRECER TIEMPO ADICIONAL EN EX\u00c1MENES Y ACTIVIDADES COMPLEJAS"
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/0"
+        },
+        {
+          "$ref": "#/texts/1"
+        },
+        {
+          "$ref": "#/texts/2"
+        },
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 7.0663604736328125,
+            "t": 576.0,
+            "r": 739.6488037109375,
+            "b": 83.33645629882812,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 0.0,
+            "t": 442.2031555175781,
+            "r": 349.72821044921875,
+            "b": 3.0093994140625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 768.0,
+        "height": 576.0
+      },
+      "page_no": 2
+    }
+  }
+}

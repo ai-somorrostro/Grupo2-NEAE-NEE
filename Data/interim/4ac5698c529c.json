@@ -1,0 +1,1550 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "PANEL AUTOLESIONES",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 13129286386013464793,
+    "filename": "PANEL AUTOLESIONES.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/pictures/6"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/pictures/7"
+      },
+      {
+        "$ref": "#/pictures/8"
+      },
+      {
+        "$ref": "#/pictures/9"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        },
+        {
+          "$ref": "#/texts/23"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/25"
+        },
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 117.19548471685461,
+            "t": 1276.0115761571947,
+            "r": 333.4236707317764,
+            "b": 1205.6581254825035,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "CONDUCTA AUTOLESIVA",
+      "text": "CONDUCTA AUTOLESIVA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.001886549921295,
+            "t": 1176.78316255883,
+            "r": 361.2389131952341,
+            "b": 1064.6275776291886,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            66
+          ]
+        }
+      ],
+      "orig": "LAS AUTOLESIONES SON ACTOS CONSCIENTES PARA AUTOINFRINGIRSE DOLOR.",
+      "text": "LAS AUTOLESIONES SON ACTOS CONSCIENTES PARA AUTOINFRINGIRSE DOLOR."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 53.2518865811713,
+            "t": 1026.5691021347104,
+            "r": 365.4504330128523,
+            "b": 887.2831890520443,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            82
+          ]
+        }
+      ],
+      "orig": "GENERALMENTE ES UNA RESPUESTA PARA EVADIR DOLOR EMOCIONAL A TRAV\u00c9S DE DOLOR F\u00cdSICO",
+      "text": "GENERALMENTE ES UNA RESPUESTA PARA EVADIR DOLOR EMOCIONAL A TRAV\u00c9S DE DOLOR F\u00cdSICO"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 108.0523274978195,
+            "t": 783.5567342761475,
+            "r": 370.294738270111,
+            "b": 752.4749353971374,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "USUARIOS M\u00c1S",
+      "text": "USUARIOS M\u00c1S",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 108.0523274978195,
+            "t": 744.2850824804664,
+            "r": 284.5721455691001,
+            "b": 713.2032836014563,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            7
+          ]
+        }
+      ],
+      "orig": "COMUNES",
+      "text": "COMUNES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 687.2517655965348,
+            "r": 325.89632281707964,
+            "b": 665.4569953295346,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "ENFERMEDAD MENTAL",
+      "text": "ENFERMEDAD MENTAL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 630.2517679715347,
+            "r": 344.6232709429454,
+            "b": 551.4570000795347,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            46
+          ]
+        }
+      ],
+      "orig": "PASADO O PRESENTE DE SITUACIONES DE ACOSO (EM)",
+      "text": "PASADO O PRESENTE DE SITUACIONES DE ACOSO (EM)"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 516.2517727215347,
+            "r": 372.48267357765053,
+            "b": 465.9570036420346,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            40
+          ]
+        }
+      ],
+      "orig": "DEPRESI\u00d3N Y/O ANSIEDAD INCONTROLADA (EM)",
+      "text": "DEPRESI\u00d3N Y/O ANSIEDAD INCONTROLADA (EM)"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 430.7517762840348,
+            "r": 361.99008048016526,
+            "b": 380.4570072045344,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "TRASTORNOS GENERALES DEL DESARROLLO - TEA",
+      "text": "TRASTORNOS GENERALES DEL DESARROLLO - TEA"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 345.25177984653465,
+            "r": 294.8223389562715,
+            "b": 266.45701195453466,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            38
+          ]
+        }
+      ],
+      "orig": "PROBLEMAS DE AUTORREGULACI\u00d3N EMOCIONAL",
+      "text": "PROBLEMAS DE AUTORREGULACI\u00d3N EMOCIONAL"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 231.2517845965349,
+            "r": 355.7795786889361,
+            "b": 209.45701432953456,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "CONFLICTOS FAMILIARES",
+      "text": "CONFLICTOS FAMILIARES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 52.067400230524896,
+            "t": 174.25178697153478,
+            "r": 382.28240168465186,
+            "b": 95.45701907953458,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            57
+          ]
+        }
+      ],
+      "orig": "RESPUESTA A SITUACIONES DE ESTR\u00c9S/ANSIEDAD NO CANALIZADAS",
+      "text": "RESPUESTA A SITUACIONES DE ESTR\u00c9S/ANSIEDAD NO CANALIZADAS"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 373.76693777637695,
+            "t": 1509.0242177231148,
+            "r": 1057.018703243099,
+            "b": 1405.4403981576759,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "PANEL DE CONTENCI\u00d3N CONDUCTAS AUTOLESIVAS",
+      "text": "PANEL DE CONTENCI\u00d3N CONDUCTAS AUTOLESIVAS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 488.45302789778964,
+            "t": 1162.3359626118086,
+            "r": 761.19680901194,
+            "b": 1092.250278791378,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "\u00bfCU\u00c1NDO ES \u00daTIL EL PANEL ?",
+      "text": "\u00bfCU\u00c1NDO ES \u00daTIL EL PANEL ?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 448.87462129689,
+            "t": 1064.9910008786233,
+            "r": 760.1842837674151,
+            "b": 874.5603664913901,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            93
+          ]
+        }
+      ],
+      "orig": "PODEMOS UTILIZAR EL PANEL DE CONTECI\u00d3N EN EL CASO DE EXISTIR CONDUCTAS AUTOLESIVAS DE GOLPEO.",
+      "text": "PODEMOS UTILIZAR EL PANEL DE CONTECI\u00d3N EN EL CASO DE EXISTIR CONDUCTAS AUTOLESIVAS DE GOLPEO."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 480.91368246192906,
+            "t": 833.9910105036234,
+            "r": 730.7591972271248,
+            "b": 742.5603719913902,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            38
+          ]
+        }
+      ],
+      "orig": "\u00bf\u00bfCONDUCTAS REGULADAS O NO REGULADAS??",
+      "text": "\u00bf\u00bfCONDUCTAS REGULADAS O NO REGULADAS??"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 448.87462129689,
+            "t": 701.9910160036235,
+            "r": 752.3339912067613,
+            "b": 643.5603761163902,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "PANEL COMPLETO VS. PARCIAL",
+      "text": "PANEL COMPLETO VS. PARCIAL"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 485.930907752878,
+            "t": 572.6403990643284,
+            "r": 737.4462298564652,
+            "b": 541.5586001853185,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "ANTICIPACI\u00d3N",
+      "text": "ANTICIPACI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 442.469141563785,
+            "t": 498.1932634930997,
+            "r": 735.8387325180342,
+            "b": 476.1084217210064,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "PASOS PREVIOS AL USO:",
+      "text": "PASOS PREVIOS AL USO:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 442.469141563785,
+            "t": 440.1256732405827,
+            "r": 734.8239448835111,
+            "b": 418.0408314684894,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "1. CONOCER EXISTENCIA",
+      "text": "CONOCER EXISTENCIA",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 442.469141563785,
+            "t": 382.05808298806573,
+            "r": 723.0454836733868,
+            "b": 359.9732412159724,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            20
+          ]
+        }
+      ],
+      "orig": "2. PLANIFICAR CU\u00c1NDO",
+      "text": "PLANIFICAR CU\u00c1NDO",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 442.469141563785,
+            "t": 323.99049273554874,
+            "r": 730.7248006951521,
+            "b": 272.871855837197,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "3. PLANIFICAR SECUENCIAS EN SU USO",
+      "text": "PLANIFICAR SECUENCIAS EN SU USO",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 442.469141563785,
+            "t": 236.88910735677337,
+            "r": 686.0223390641859,
+            "b": 185.77047045842164,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            35
+          ]
+        }
+      ],
+      "orig": "4. DEFINIR JUNTOS SE\u00d1ALES DE ALERTA",
+      "text": "DEFINIR JUNTOS SE\u00d1ALES DE ALERTA",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 442.469141563785,
+            "t": 149.78772197799776,
+            "r": 722.5760131195352,
+            "b": 98.66908507964604,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "5. PAUTAR VUELTA A LA CALMA",
+      "text": "PAUTAR VUELTA A LA CALMA",
+      "enumerated": true,
+      "marker": "5."
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 903.4958983543361,
+            "t": 1284.7627293925634,
+            "r": 1094.8812009913684,
+            "b": 1214.4092787178722,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            16
+          ]
+        }
+      ],
+      "orig": "\u00bfPARA QU\u00c9 SIRVE?",
+      "text": "\u00bfPARA QU\u00c9 SIRVE?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 837.747397093857,
+            "t": 1177.7925798065585,
+            "r": 1131.003732808826,
+            "b": 1155.7999846577313,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            20
+          ]
+        }
+      ],
+      "orig": "1- OTORGAR SEGURIDAD",
+      "text": "1- OTORGAR SEGURIDAD",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 837.747397093857,
+            "t": 1120.7925821815586,
+            "r": 1034.4006387134486,
+            "b": 1070.2999882202314,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "2- FOMENTAR EL AUTOCONTROL",
+      "text": "2- FOMENTAR EL AUTOCONTROL",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 837.747397093857,
+            "t": 1035.2925857440587,
+            "r": 1044.1572860049691,
+            "b": 984.7999917827314,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            30
+          ]
+        }
+      ],
+      "orig": "3- EVITAR DA\u00d1OS F\u00cdSICOS GRAVES",
+      "text": "3- EVITAR DA\u00d1OS F\u00cdSICOS GRAVES",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 837.747397093857,
+            "t": 949.7925893065586,
+            "r": 1127.5163122015974,
+            "b": 927.7999941577315,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "4- INDUCIR RELAJACI\u00d3N",
+      "text": "4- INDUCIR RELAJACI\u00d3N",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 837.747397093857,
+            "t": 892.7925916815587,
+            "r": 1031.229194845592,
+            "b": 842.2999977202314,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "5- ASEGURAR EL ESPACIO",
+      "text": "5- ASEGURAR EL ESPACIO",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 830.8802098799899,
+            "t": 734.5008336049978,
+            "r": 1115.982019353687,
+            "b": 649.3847203229702,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "UNA AUTOLESI\u00d3N ES UNA FORMA DE PEDIR AYUDA",
+      "text": "UNA AUTOLESI\u00d3N ES UNA FORMA DE PEDIR AYUDA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 824.9505226270602,
+            "t": 611.5008387299977,
+            "r": 1121.9154612564603,
+            "b": 464.8847280104701,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            83
+          ]
+        }
+      ],
+      "orig": "LAS AUTOLESIONES REGULADAS SON M\u00c1S F\u00c1CILES DE DISMINUIR O DESAPARECER CON EL TIEMPO",
+      "text": "LAS AUTOLESIONES REGULADAS SON M\u00c1S F\u00c1CILES DE DISMINUIR O DESAPARECER CON EL TIEMPO"
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 816.6888042212985,
+            "t": 427.00084641749777,
+            "r": 1130.1813301649586,
+            "b": 95.88474338547007,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            198
+          ]
+        }
+      ],
+      "orig": "SABER GESTIONAR UNA AUTOLESI\u00d3N Y TENER RECURSOS DE CANALIZACI\u00d3N NO SOLO SALVAGUARDA LA SALUD DEL USUARIO, SINO QUE TAMBI\u00c9N PREVIENE LA ALERTA SOCIAL Y LA PUESTA EN EVIDENCIA DE LA SITUACI\u00d3N PERSONAL",
+      "text": "SABER GESTIONAR UNA AUTOLESI\u00d3N Y TENER RECURSOS DE CANALIZACI\u00d3N NO SOLO SALVAGUARDA LA SALUD DEL USUARIO, SINO QUE TAMBI\u00c9N PREVIENE LA ALERTA SOCIAL Y LA PUESTA EN EVIDENCIA DE LA SITUACI\u00d3N PERSONAL"
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 99.79042073406562,
+            "t": 325.67592458642,
+            "r": 546.4833797458583,
+            "b": 70.4388383389462,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            23
+          ]
+        }
+      ],
+      "orig": "PREVIO PREVIO POST POST",
+      "text": "PREVIO PREVIO POST POST"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/pictures/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 828.4459889814157,
+            "t": 1158.9577912027653,
+            "r": 1015.6323696875975,
+            "b": 1133.1110369688024,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "ACOMPA\u00d1AR",
+      "text": "ACOMPA\u00d1AR"
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/pictures/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 791.051463039521,
+            "t": 1126.7077925465153,
+            "r": 1053.0251657028557,
+            "b": 1100.8610383125524,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            14
+          ]
+        }
+      ],
+      "orig": "ES FUNDAMENTAL",
+      "text": "ES FUNDAMENTAL"
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/pictures/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 0.0,
+            "t": 1081.755239286239,
+            "r": 1189.2272083444643,
+            "b": 636.8580057887207,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "ESKERRIK ESKERRIK ASKO ASKO",
+      "text": "ESKERRIK ESKERRIK ASKO ASKO",
+      "level": 1
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 35.644467055947715,
+            "t": 1607.0013866275997,
+            "r": 355.8935423113537,
+            "b": 1316.6134592005383,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 35.29924086419401,
+            "t": 794.7496468996185,
+            "r": 97.52950237860307,
+            "b": 720.0963660400243,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 526.0712831050383,
+            "t": 1285.9422634709958,
+            "r": 636.9910144181335,
+            "b": 1194.2412519318316,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/13"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 421.2267337097629,
+            "t": 1169.5811874103492,
+            "r": 761.4312789109853,
+            "b": 1094.7783926223715,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 431.83522243163446,
+            "t": 583.6251173768985,
+            "r": 476.84903363436837,
+            "b": 519.6906426083824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 836.8419520764868,
+            "t": 1297.2936965574177,
+            "r": 883.7001821292138,
+            "b": 1230.1049443419618,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 85.34218977920955,
+            "t": 1441.8012425885638,
+            "r": 596.7358014085131,
+            "b": 760.5501970776347,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 663.9349739977936,
+            "t": 1393.4378958915934,
+            "r": 1182.5459921426077,
+            "b": 878.014991060221,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 642.5133525550516,
+            "t": 695.720896704264,
+            "r": 1127.627594378493,
+            "b": 41.502015214721496,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/36"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 14.948097579124893,
+            "t": 1104.6795100904221,
+            "r": 1189.6220997538915,
+            "b": 670.5398219119335,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 1190.25,
+        "height": 1683.749945
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 1190.25,
+        "height": 1683.749945
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 1190.25,
+        "height": 1683.749945
+      },
+      "page_no": 3
+    }
+  }
+}

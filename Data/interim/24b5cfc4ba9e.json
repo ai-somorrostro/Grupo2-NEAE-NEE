@@ -1,0 +1,730 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "Infografia_Trastorno_Bipolar_FP",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 12350733293916122978,
+    "filename": "Infografia_Trastorno_Bipolar_FP.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 50.846457,
+            "t": 791.915604568,
+            "r": 153.45420398212505,
+            "b": 783.42410481775,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            18
+          ]
+        }
+      ],
+      "orig": "GU\u00cdA DOCENTE DE FP",
+      "text": "GU\u00cdA DOCENTE DE FP"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 43.346457,
+            "t": 773.15594575,
+            "r": 192.83645699999994,
+            "b": 755.17394575,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "Trastorno Bipolar",
+      "text": "Trastorno Bipolar",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 43.346457,
+            "t": 749.123893525,
+            "r": 518.2564451272499,
+            "b": 737.63389381225,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            109
+          ]
+        }
+      ],
+      "orig": "\"La adaptabilidad y el ajuste de exigencia seg\u00fan la fase son vitales para sostener la trayectoria acad\u00e9mica.\"",
+      "text": "\"La adaptabilidad y el ajuste de exigencia seg\u00fan la fase son vitales para sostener la trayectoria acad\u00e9mica.\""
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 50.096457,
+            "t": 697.412851432,
+            "r": 107.59545830679546,
+            "b": 686.42385118225,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            8
+          ]
+        }
+      ],
+      "orig": "\u00bfQU\u00c9 ES?",
+      "text": "\u00bfQU\u00c9 ES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 50.096457,
+            "t": 671.58635668225,
+            "r": 270.60096280275025,
+            "b": 606.9958569325,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            217
+          ]
+        }
+      ],
+      "orig": "Un trastorno del estado de \u00e1nimo caracterizado por fluctuaciones severas que van desde **fases man\u00edacas/hipoman\u00edacas** (euforia, hiperactividad, verborrea) hasta **fases depresivas** (apat\u00eda, fatiga, enlentecimiento).",
+      "text": "Un trastorno del estado de \u00e1nimo caracterizado por fluctuaciones severas que van desde **fases man\u00edacas/hipoman\u00edacas** (euforia, hiperactividad, verborrea) hasta **fases depresivas** (apat\u00eda, fatiga, enlentecimiento)."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 50.096457,
+            "t": 588.9363566822501,
+            "r": 270.08796278925024,
+            "b": 551.8958566825,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            111
+          ]
+        }
+      ],
+      "orig": "Entre fases existen periodos de eutimia (estabilidad) donde el rendimiento puede ser completamente normot\u00edpico.",
+      "text": "Entre fases existen periodos de eutimia (estabilidad) donde el rendimiento puede ser completamente normot\u00edpico."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 42.596457,
+            "t": 510.91196875,
+            "r": 255.16445700000003,
+            "b": 498.92396875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            36
+          ]
+        }
+      ],
+      "orig": "Pautas Clave de Actuaci\u00f3n en el Aula",
+      "text": "Pautas Clave de Actuaci\u00f3n en el Aula",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 472.01409881800004,
+            "r": 275.0164514894998,
+            "b": 462.02409906775006,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            48
+          ]
+        }
+      ],
+      "orig": "1. Ajuste razonable y flexibilidad seg\u00fan la fase",
+      "text": "1. Ajuste razonable y flexibilidad seg\u00fan la fase",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 456.94898050000006,
+            "r": 525.0534570000009,
+            "b": 435.80798050000004,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            140
+          ]
+        }
+      ],
+      "orig": "En fase depresiva, adec\u00faa temporalmente la carga o fechas de entrega. En fase expansiva, encauza su energ\u00eda hacia tareas concretas acotadas.",
+      "text": "En fase depresiva, adec\u00faa temporalmente la carga o fechas de entrega. En fase expansiva, encauza su energ\u00eda hacia tareas concretas acotadas."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 62.846457,
+            "t": 424.9113202750001,
+            "r": 430.3949461897504,
+            "b": 415.14482056225006,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            97
+          ]
+        }
+      ],
+      "orig": "Estrategia: Negociar calendarios ajustados con el Departamento de Orientaci\u00f3n durante las crisis.",
+      "text": "Estrategia: Negociar calendarios ajustados con el Departamento de Orientaci\u00f3n durante las crisis."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 385.814099068,
+            "r": 203.08645328774998,
+            "b": 375.82409931775,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            32
+          ]
+        }
+      ],
+      "orig": "2. Estructura y rutinas estables",
+      "text": "2. Estructura y rutinas estables",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 370.7489807500001,
+            "r": 475.2834570000007,
+            "b": 361.75798075,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            104
+          ]
+        }
+      ],
+      "orig": "Los horarios fijos y las rutinas normadas act\u00faan como reguladores biol\u00f3gicos y cognitivos fundamentales.",
+      "text": "Los horarios fijos y las rutinas normadas act\u00faan como reguladores biol\u00f3gicos y cognitivos fundamentales."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 337.164098818,
+            "r": 364.80644924474973,
+            "b": 327.1740990677499,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            65
+          ]
+        }
+      ],
+      "orig": "3. Supervisi\u00f3n estricta de seguridad en taller (Fase Hipoman\u00edaca)",
+      "text": "3. Supervisi\u00f3n estricta de seguridad en taller (Fase Hipoman\u00edaca)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 322.09898050000004,
+            "r": 518.8704570000006,
+            "b": 300.95798049999996,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            127
+          ]
+        }
+      ],
+      "orig": "Si se detecta hiperactividad o p\u00e9rdida de noci\u00f3n del peligro, intensifica la supervisi\u00f3n con maquinaria o herramientas pesadas.",
+      "text": "Si se detecta hiperactividad o p\u00e9rdida de noci\u00f3n del peligro, intensifica la supervisi\u00f3n con maquinaria o herramientas pesadas."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 62.846457,
+            "t": 290.06132027500007,
+            "r": 455.3594454555006,
+            "b": 280.29482056225004,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            100
+          ]
+        }
+      ],
+      "orig": "Ejemplo: \"Antes de encender la maquetadora, repasemos juntos la lista de comprobaci\u00f3n de seguridad.\"",
+      "text": "Ejemplo: \"Antes de encender la maquetadora, repasemos juntos la lista de comprobaci\u00f3n de seguridad.\""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 250.964099068,
+            "r": 257.51645192699993,
+            "b": 240.97409931774996,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "4. Coordinaci\u00f3n con salud mental y familia",
+      "text": "4. Coordinaci\u00f3n con salud mental y familia",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 54.596457,
+            "t": 235.89898074999996,
+            "r": 539.2554570000009,
+            "b": 214.75798075,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            127
+          ]
+        }
+      ],
+      "orig": "Mantener abierto el canal de comunicaci\u00f3n con los servicios externos para detectar de forma precoz virajes del estado de \u00e1nimo.",
+      "text": "Mantener abierto el canal de comunicaci\u00f3n con los servicios externos para detectar de forma precoz virajes del estado de \u00e1nimo."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 46.525857,
+            "t": 168.09898075,
+            "r": 548.852448750001,
+            "b": 150.88186293249998,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            191
+          ]
+        }
+      ],
+      "orig": "Clave Docente: Flexibilidad modulada. Mantener la exigencia de fondo adecuando los ritmos a la fase afectiva del estudiante. Orientaci\u00f3n Educativa y Profesorado de FP \u00b7 Ficha de Apoyo en Aula",
+      "text": "Clave Docente: Flexibilidad modulada. Mantener la exigencia de fondo adecuando los ritmos a la fase afectiva del estudiante. Orientaci\u00f3n Educativa y Profesorado de FP \u00b7 Ficha de Apoyo en Aula"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 314.8877955,
+            "t": 697.412851432,
+            "r": 518.9068001367959,
+            "b": 686.42385118225,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            30
+          ]
+        }
+      ],
+      "orig": "MANIFESTACI\u00d3N EN AULA / TALLER",
+      "text": "MANIFESTACI\u00d3N EN AULA / TALLER",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 317.8877955,
+            "t": 671.82385693225,
+            "r": 540.3993010792504,
+            "b": 635.7333564325,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            115
+          ]
+        }
+      ],
+      "orig": "Fase Hipoman\u00edaca: Exceso de proyectos, dispersi\u00f3n, habla acelerada, impulsividad en taller, omisi\u00f3n de seguridad. \u00b7",
+      "text": "Fase Hipoman\u00edaca: Exceso de proyectos, dispersi\u00f3n, habla acelerada, impulsividad en taller, omisi\u00f3n de seguridad. \u00b7",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 317.8877955,
+            "t": 625.92385693225,
+            "r": 542.8425784807501,
+            "b": 589.8333564325001,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            113
+          ]
+        }
+      ],
+      "orig": "Fase Depresiva: Absentismo, retraso en entregas, lentitud cognitiva, p\u00e9rdida total de motivaci\u00f3n y aislamiento. \u00b7",
+      "text": "Fase Depresiva: Absentismo, retraso en entregas, lentitud cognitiva, p\u00e9rdida total de motivaci\u00f3n y aislamiento. \u00b7",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 317.8877955,
+            "t": 580.02385693225,
+            "r": 529.0200051150001,
+            "b": 557.2333569325001,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            78
+          ]
+        }
+      ],
+      "orig": "Fase de Estabilidad: Integraci\u00f3n y rendimiento est\u00e1ndar con apoyo de rutina. \u00b7",
+      "text": "Fase de Estabilidad: Integraci\u00f3n y rendimiento est\u00e1ndar con apoyo de rutina. \u00b7",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 595.275591,
+        "height": 841.889764
+      },
+      "page_no": 1
+    }
+  }
+}

@@ -1,0 +1,598 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "NEURODIVERSIDAD",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 295071416438133402,
+    "filename": "NEURODIVERSIDAD.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 171.79686784179688,
+            "t": 1253.536594969307,
+            "r": 419.0873763880253,
+            "b": 1222.4347900152156,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "Neurodiversidad",
+      "text": "Neurodiversidad",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 75.02945552377255,
+            "t": 1168.9904261420643,
+            "r": 524.9488714771294,
+            "b": 1096.8473803261384,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            199
+          ]
+        }
+      ],
+      "orig": "La neurodiversidad se refiere a la variaci\u00f3n natural en la funci\u00f3n y el desarrollo del cerebro. Esto significa que los ni\u00f1os pueden tener diferentes formas de pensar, aprender y procesar informaci\u00f3n.",
+      "text": "La neurodiversidad se refiere a la variaci\u00f3n natural en la funci\u00f3n y el desarrollo del cerebro. Esto significa que los ni\u00f1os pueden tener diferentes formas de pensar, aprender y procesar informaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 143.91979365334169,
+            "t": 1051.9155079701861,
+            "r": 452.0608022141325,
+            "b": 1035.9180086367485,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            37
+          ]
+        }
+      ],
+      "orig": "Trastorno del espectro autista (TEA):",
+      "text": "Trastorno del espectro autista (TEA):",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 92.19576770850952,
+            "t": 1011.135933519335,
+            "r": 503.7875476588512,
+            "b": 931.4928880159092,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            225
+          ]
+        }
+      ],
+      "orig": "El TEA es un trastorno del desarrollo que afecta la interacci\u00f3n social, la comunicaci\u00f3n y el comportamiento. Los ni\u00f1os con TEA pueden tener dificultades con las se\u00f1ales sociales, el lenguaje y los comportamientos repetitivos.",
+      "text": "El TEA es un trastorno del desarrollo que afecta la interacci\u00f3n social, la comunicaci\u00f3n y el comportamiento. Los ni\u00f1os con TEA pueden tener dificultades con las se\u00f1ales sociales, el lenguaje y los comportamientos repetitivos."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 168.20104264162293,
+            "t": 891.9343286360688,
+            "r": 423.3735545094345,
+            "b": 861.0290386737893,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            60
+          ]
+        }
+      ],
+      "orig": "Trastorno por d\u00e9ficit de atenci\u00f3n con hiperactividad (TDAH):",
+      "text": "Trastorno por d\u00e9ficit de atenci\u00f3n con hiperactividad (TDAH):",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 91.09420525440795,
+            "t": 840.898924612544,
+            "r": 504.9052246122814,
+            "b": 777.7558784216181,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            188
+          ]
+        }
+      ],
+      "orig": "El TDAH es un trastorno que afecta la atenci\u00f3n, la hiperactividad y la impulsividad. Los j\u00f3venes con TDAH pueden tener dificultades para concentrarse, organizarse y controlar los impulsos.",
+      "text": "El TDAH es un trastorno que afecta la atenci\u00f3n, la hiperactividad y la impulsividad. Los j\u00f3venes con TDAH pueden tener dificultades para concentrarse, organizarse y controlar los impulsos."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 266.1815073091034,
+            "t": 714.114730045219,
+            "r": 329.81134528286003,
+            "b": 698.1172307117815,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "Dislexia:",
+      "text": "Dislexia:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 98.39498620020873,
+            "t": 667.421819840757,
+            "r": 497.60151401660266,
+            "b": 604.2787736498312,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            189
+          ]
+        }
+      ],
+      "orig": "La dislexia es un trastorno del aprendizaje que afecta la capacidad de lectura. Los j\u00f3venes con dislexia pueden tener dificultades para descifrar palabras, ortograf\u00eda y comprensi\u00f3n lectora.",
+      "text": "La dislexia es un trastorno del aprendizaje que afecta la capacidad de lectura. Los j\u00f3venes con dislexia pueden tener dificultades para descifrar palabras, ortograf\u00eda y comprensi\u00f3n lectora."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 258.6815076216034,
+            "t": 546.1316090445159,
+            "r": 337.30529097061236,
+            "b": 530.1341097110785,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            10
+          ]
+        }
+      ],
+      "orig": "Dispraxia:",
+      "text": "Dispraxia:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 88.48092411329468,
+            "t": 504.6718266220071,
+            "r": 507.5067862538829,
+            "b": 425.02878111858126,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            238
+          ]
+        }
+      ],
+      "orig": "La dispraxia es un trastorno que afecta el movimiento y la coordinaci\u00f3n. Los j\u00f3venes con dispraxia pueden tener dificultades con las habilidades motoras gruesas, las habilidades motoras finas y la planificaci\u00f3n y ejecuci\u00f3n de movimientos.",
+      "text": "La dispraxia es un trastorno que afecta el movimiento y la coordinaci\u00f3n. Los j\u00f3venes con dispraxia pueden tener dificultades con las habilidades motoras gruesas, las habilidades motoras finas y la planificaci\u00f3n y ejecuci\u00f3n de movimientos."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 117.03698227345888,
+            "t": 377.8574640559391,
+            "r": 478.943979519,
+            "b": 361.85996472250145,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            44
+          ]
+        }
+      ],
+      "orig": "Trastorno del procesamiento sensorial (SPD):",
+      "text": "Trastorno del procesamiento sensorial (SPD):",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 88.98483034229858,
+            "t": 336.5012176291161,
+            "r": 506.9999505250012,
+            "b": 256.8581721256903,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            227
+          ]
+        }
+      ],
+      "orig": "SPD es una condici\u00f3n que afecta la forma en que el cerebro procesa la informaci\u00f3n sensorial. Los j\u00f3venes con SPD pueden tener una respuesta excesiva o insuficiente a ciertas sensaciones, lo que genera incomodidad o distracci\u00f3n.",
+      "text": "SPD es una condici\u00f3n que afecta la forma en que el cerebro procesa la informaci\u00f3n sensorial. Los j\u00f3venes con SPD pueden tener una respuesta excesiva o insuficiente a ciertas sensaciones, lo que genera incomodidad o distracci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 87.85546508935546,
+            "t": 205.4749270885452,
+            "r": 512.1254681614379,
+            "b": 133.33188127261928,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            199
+          ]
+        }
+      ],
+      "orig": "Es importante saber acerca de la neurodiversidad en el aprendizaje de los j\u00f3venes, esto nos ayuda a comprender y apreciar las fortalezas y desaf\u00edos \u00fanicos que los j\u00f3venes neurodiversos traen al aula.",
+      "text": "Es importante saber acerca de la neurodiversidad en el aprendizaje de los j\u00f3venes, esto nos ayuda a comprender y apreciar las fortalezas y desaf\u00edos \u00fanicos que los j\u00f3venes neurodiversos traen al aula."
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 55.894805908203125,
+            "t": 1484.869057431682,
+            "r": 140.35813903808594,
+            "b": 1447.667934894608,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 60.033355712890625,
+            "t": 1428.960149166422,
+            "r": 148.78250122070312,
+            "b": 1241.9004574721364,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 181.95286560058594,
+            "t": 1431.9547169043574,
+            "r": 418.68292236328125,
+            "b": 1287.6288947698,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 446.62506103515625,
+            "t": 1496.6145219496073,
+            "r": 599.4683227539062,
+            "b": 1378.973083212911,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 452.35845947265625,
+            "t": 1345.5778210260119,
+            "r": 560.0427856445312,
+            "b": 1218.9470283170176,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 600.0,
+        "height": 1499.9999333
+      },
+      "page_no": 1
+    }
+  }
+}
