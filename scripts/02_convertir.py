@@ -14,12 +14,12 @@ Salida:   data/interim/<titulo>__<doc_id>.json  (documento Docling, lo lee el pa
 Rutas de conversión (columna ruta_conversion del inventario):
   normal  PDF o Word con texto  -> Docling sin OCR
   ocr     imagen o PDF escaneado -> Docling con OCR en español (EasyOCR), página completa
-  vlm     imagen o PDF escaneado -> modelo de visión local (Ollama) transcribe a Markdown,
+  vlm     imagen o PDF escaneado -> modelo de visión local (Ollama, qwen3.5) transcribe a Markdown,
                                     y Docling convierte ese Markdown a su formato
   En "ocr" y "vlm", si el archivo es un Word, primero se extrae la imagen que contiene.
 
 Requisitos para la ruta vlm:  Ollama en marcha y el modelo descargado:
-          ollama pull qwen2.5vl:7b
+          ollama pull qwen3.5:9b
           pip install ollama pypdfium2
 
 Uso:      python scripts/02_convertir.py              (solo lo que falta por convertir)
@@ -52,7 +52,7 @@ FORZAR_RUTA = RAIZ / "config" / "forzar_ruta.csv"
 INFORME = RAIZ / "data" / "reports" / "conversion.csv"
 
 # ---- Modelo de visión (ruta vlm)
-MODELO_VLM = "qwen2.5vl:7b"     # qwen2.5vl:3b si la GPU tiene poca memoria
+MODELO_VLM = "qwen3.5:9b"       # alternativas: qwen3.5:27b (17 GB), qwen2.5vl:7b
 ESCALA_PDF = 2.0                # resolución al pasar páginas de PDF a imagen (2 = 144 ppp)
 PROMPT_VLM = """Transcribe TODO el texto de esta imagen en español y en formato Markdown.
 
@@ -156,20 +156,26 @@ def paginas_pdf_a_imagenes(ruta_pdf, doc_id):
     return rutas
 
 
+def llamar_vlm(imagen, prompt):
+    """Una imagen + instrucción -> Markdown limpio. Desactiva el 'thinking' de Qwen3.5."""
+    import ollama
+    argumentos = dict(model=MODELO_VLM,
+                      messages=[{"role": "user", "content": prompt, "images": [str(imagen)]}],
+                      options={"temperature": 0})
+    try:
+        respuesta = ollama.chat(**argumentos, think=False)
+    except TypeError:                      # cliente de ollama antiguo, sin el parámetro think
+        respuesta = ollama.chat(**argumentos)
+    texto = respuesta["message"]["content"]
+    texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.DOTALL).strip()   # por si acaso
+    return re.sub(r"^```(?:markdown)?\s*|\s*```$", "", texto)    # quita ```markdown ... ```
+
+
 def transcribir_con_vlm(imagenes):
     """Envía cada imagen al modelo de visión de Ollama y junta el Markdown."""
-    import ollama
     partes = []
     for imagen in imagenes:
-        respuesta = ollama.chat(
-            model=MODELO_VLM,
-            messages=[{"role": "user", "content": PROMPT_VLM, "images": [str(imagen)]}],
-            options={"temperature": 0},
-        )
-        texto = respuesta["message"]["content"].strip()
-        # Algunos modelos envuelven la respuesta en ```markdown ... ```
-        texto = re.sub(r"^```(?:markdown)?\s*|\s*```$", "", texto)
-        partes.append(texto)
+        partes.append(llamar_vlm(imagen, PROMPT_VLM))
     return "\n\n".join(partes)
 
 
@@ -179,7 +185,7 @@ def pct_caracteres_raros(texto):
         return 0.0
     habituales = set(".,;:¿?¡!()[]{}\"'«»-–—_/\\%&+=*#|<>@€$ºª·•…\n\t ")
     raros = sum(1 for c in texto
-                if c == "\ufffd" or not (c.isalnum() or c in habituales))
+                if c == "�" or not (c.isalnum() or c in habituales))
     return round(100 * raros / len(texto), 2)
 
 
