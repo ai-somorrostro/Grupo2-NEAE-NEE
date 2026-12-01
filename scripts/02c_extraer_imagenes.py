@@ -2,7 +2,7 @@
 02c_extraer_imagenes.py · Preparación de datos NEAE
 ----------------------------------------------------
 Saca la información de las imágenes que Clef-flash (paso 02b) ha marcado como
-útiles, con un modelo de visión local (Ollama).
+útiles, con un modelo de visión local (Ollama, qwen3.5).
 
   1. Lee data/reports/imagenes.csv (paso 02b).
   2. Aplica las correcciones manuales de config/decision_imagenes.csv
@@ -19,7 +19,7 @@ Entrada:  data/reports/imagenes.csv               (paso 02b)
 Salida:   data/interim/imagenes_pdf/<imagen>.md   (texto extraído de cada imagen)
           data/reports/imagenes_extraidas.csv     (resumen: modo, palabras, tiempo...)
 
-Requisitos:  Ollama en marcha con el modelo:  ollama pull qwen2.5vl:7b
+Requisitos:  Ollama en marcha con el modelo:  ollama pull qwen3.5:9b
              pip install ollama polars
              (no ejecutar a la vez que el 02b: Clef y el VLM no caben juntos en la GPU)
 
@@ -40,7 +40,7 @@ IMAGENES_CSV = RAIZ / "data" / "reports" / "imagenes.csv"
 DECISION_MANUAL = RAIZ / "config" / "decision_imagenes.csv"
 SALIDA = RAIZ / "data" / "reports" / "imagenes_extraidas.csv"
 
-MODELO_VLM = "qwen2.5vl:7b"          # qwen2.5vl:3b si la GPU va justa
+MODELO_VLM = "qwen3.5:9b"       # alternativas: qwen3.5:27b (17 GB), qwen2.5vl:7b
 
 # Si Clef ve texto con esta probabilidad o más, se transcribe; si no, se describe
 UMBRAL_TEXTO = 0.5
@@ -97,14 +97,18 @@ def elegir_modo(fila):
 
 
 def preguntar_vlm(imagen, prompt):
+    """Una imagen + instrucción -> Markdown limpio. Desactiva el 'thinking' de Qwen3.5."""
     import ollama
-    respuesta = ollama.chat(
-        model=MODELO_VLM,
-        messages=[{"role": "user", "content": prompt, "images": [str(imagen)]}],
-        options={"temperature": 0},
-    )
-    texto = respuesta["message"]["content"].strip()
-    return re.sub(r"^```(?:markdown)?\s*|\s*```$", "", texto)   # quita ```markdown ... ```
+    argumentos = dict(model=MODELO_VLM,
+                      messages=[{"role": "user", "content": prompt, "images": [str(imagen)]}],
+                      options={"temperature": 0})
+    try:
+        respuesta = ollama.chat(**argumentos, think=False)
+    except TypeError:                      # cliente de ollama antiguo, sin el parámetro think
+        respuesta = ollama.chat(**argumentos)
+    texto = respuesta["message"]["content"]
+    texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.DOTALL).strip()   # por si acaso
+    return re.sub(r"^```(?:markdown)?\s*|\s*```$", "", texto)    # quita ```markdown ... ```
 
 
 # ----------------------------------------------------------------- main
