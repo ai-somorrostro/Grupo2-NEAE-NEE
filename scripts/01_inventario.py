@@ -27,11 +27,16 @@ SALIDA = RAIZ / "data" / "reports" / "inventario.csv"
 FORMATOS_DOC = {".pdf", ".docx"}
 FORMATOS_IMAGEN = {".jpg", ".jpeg", ".png"}
 
-# Por debajo de estas palabras por página, el PDF es (casi) solo imagen -> OCR
+# Por debajo de estas palabras por página, el PDF es (casi) solo imagen
 MIN_PALABRAS_POR_PAGINA = 20
+
+# Ruta para todo lo que es imagen (capturas, PDF sin texto, Word con una imagen):
+#   "vlm" -> modelo de visión local (Ollama). Lee texto vertical, pequeño y decorativo.
+#   "ocr" -> OCR clásico de Docling (EasyOCR). Más rápido, pero falla con infografías.
+RUTA_IMAGENES = "vlm"
 # Motivos por los que un archivo se EXCLUYE.
 # Si quieres incluir algún tipo, bórralo de esta lista: el archivo entrará
-# (con ruta OCR si es una imagen) y el motivo quedará anotado en la columna "nota".
+# (con ruta RUTA_IMAGENES si es una imagen) y el motivo quedará anotado en la columna "nota".
 #   duplicado_exacto          mismo archivo en dos sitios           -> recomendado excluir
 #   imagen_duplica_documento  PNG/JPG que son páginas del PDF       -> recomendado excluir
 #   version_pdf_de_docx       PDF exportado de un Word que ya entra -> recomendado excluir
@@ -43,8 +48,8 @@ MOTIVOS_EXCLUIR = {
     "duplicado_exacto",
     "imagen_duplica_documento",
     "version_pdf_de_docx",
-    # "captura_pantalla",      # incluidas por decisión del grupo (OCR)
-    # "docx_solo_imagen",      # incluidas por decisión del grupo (OCR)
+    # "captura_pantalla",      # incluidas por decisión del grupo
+    # "docx_solo_imagen",      # incluidas por decisión del grupo
     "docx_vacio",
     "formato_no_soportado",
 }
@@ -208,7 +213,7 @@ def main(carpeta_raw):
         elif motivo in MOTIVOS_EXCLUIR:
             f["decision"], f["motivo"] = "excluir", motivo
         else:
-            # El usuario ha decidido incluir este tipo: entra, pero se anota
+            # El grupo ha decidido incluir este tipo: entra, pero se anota
             f["decision"], f["motivo"] = "incluir", None
             f["nota"] = "incluido aunque es " + motivo
             if motivo in {"captura_pantalla", "docx_solo_imagen"}:
@@ -229,15 +234,15 @@ def main(carpeta_raw):
             continue
 
         if f["formato"] in {"jpg", "jpeg", "png"}:
-            f["ruta_conversion"] = "ocr"
+            f["ruta_conversion"] = RUTA_IMAGENES
         elif f["formato"] == "docx" and (f["palabras"] or 0) < MIN_PALABRAS_DOCX:
-            f["ruta_conversion"] = "ocr_imagen_docx"   # hay que sacar la imagen del Word
+            f["ruta_conversion"] = RUTA_IMAGENES       # se extrae la imagen del Word
         elif f["formato"] == "pdf" and (f["palabras_por_pagina"] or 0) < MIN_PALABRAS_POR_PAGINA:
-            f["ruta_conversion"] = "ocr"
+            f["ruta_conversion"] = RUTA_IMAGENES
         else:
             f["ruta_conversion"] = "normal"
 
-        # Revisar a mano: todo lo corto (fichas, infografías) y todo lo que va por OCR
+        # Revisar a mano: todo lo corto (fichas, infografías) y todo lo que va por OCR o VLM
         if f["ruta_conversion"] != "normal" or f["tipo_documento"] in {"ficha", "infografia"} \
                 or (f["paginas"] or 0) <= 5:
             f["revisar_manual"] = True
