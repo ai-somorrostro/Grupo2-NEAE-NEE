@@ -65,8 +65,11 @@ Reglas:
 - Empieza con una línea "## " que diga qué representa la imagen.
 - Recoge todos los textos y etiquetas que aparecen, tal cual están escritos.
 - Explica cómo se relacionan (qué lleva a qué, qué contiene qué, qué se compara).
-- Si es un gráfico, indica qué se mide y los valores que se leen con claridad.
+- Solo si es un gráfico con datos, indica qué se mide y los valores que se leen con claridad.
+- No comentes lo que NO aparece en la imagen (por ejemplo, no digas que no hay datos numéricos).
 - No inventes datos que no se vean en la imagen. Si algo no se lee, no lo incluyas.
+- Usa SOLO lo que está escrito o dibujado: no expliques para qué sirve, quién lo propuso ni a quién se aplica, salvo que lo ponga la imagen.
+- No añadas conclusiones ni comentarios finales: termina con el último elemento de la imagen.
 - No describas colores ni estilo, solo la información.
 - Responde solo con el Markdown, sin explicaciones."""
 
