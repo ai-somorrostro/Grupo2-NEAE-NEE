@@ -1,56 +1,56 @@
-doc_id,ruta_limpia,ruta_conversion,forzado_ocr,revisar_manual,palabras_docling,titulos,tablas,pct_raros,estado,motivo,segundos
-1fa3b3d43655,ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf,normal,false,true,,,,,error,[WinError 1314] El cliente no dispone de un privilegio requerido: '..\\..\\blobs\\575b058b45230d48a06df9b1944f4bd40949db1d' -> 'C:\\Users\\aimar\\.cache\\huggingface\\hub\\models--docling-project--doc,39.6
-b075c9a49ebb,ASPERGER/ASPERGER.pdf,normal,false,true,379,8,0,0.0,ok,,6.9
-ee5624e310e9,ASPERGER/Screenshot_20241010_082746_Instagram.jpg,ocr,false,true,134,3,0,0.0,ok,,35.7
-b55391f2f0a2,ASPERGER/Screenshot_20241010_082822_Instagram.jpg,ocr,false,true,106,1,0,0.0,ok,,11.3
-ff006b492512,ASPERGER/Screenshot_20241010_082947_Instagram.jpg,ocr,false,true,13,2,0,0.0,ok,,22.5
-1728c80da3c5,ASPERGER/Screenshot_20241010_083557_Instagram.jpg,ocr,false,true,88,1,0,0.0,ok,,20.3
-d290490cb280,ASPERGER/Screenshot_20241010_084025_Samsung Internet.jpg,ocr,false,true,85,1,0,0.0,ok,,21.5
-46222db59e81,ASPERGER/Screenshot_20241010_084128_Samsung Internet.jpg,ocr,false,true,132,2,0,0.0,ok,,22.1
-d803c1e42e11,BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf,normal,false,true,652,12,0,0.0,ok,,6.2
-0711e5147529,BLOQUEO EMOCIONAL/Bloqueo emocional por ABANDONO PARENTAL (2).pdf,normal,false,true,212,5,0,0.0,ok,,2.2
-dba810bce80c,CIL/CIL.pdf,normal,false,true,86,4,0,0.0,ok,,4.2
-c7184e81b5ce,DGA/DGA.pdf,normal,false,true,311,7,0,0.0,ok,,3.3
-f8e631e80f45,DISCALCULIA/DISCALCULIA.pdf,normal,false,true,122,5,0,0.0,ok,,2.3
-c30b2f5cfe56,DISLEXIA/dislexia.pdf,normal,false,true,275,16,0,0.0,ok,,2.5
-adb58ebef41d,GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf,normal,false,false,4549,47,1,0.01,ok,,26.3
-18081a0d0938,Guia-Prevenir-Acoso-Escolar-2024.pdf,normal,false,false,3521,62,0,0.0,ok,,23.4
-e232c43f79db,Manual Altas Capacidades Euskadi.pdf,normal,false,false,49009,295,40,0.01,ok,,270.0
-9fbbd230660d,NEURODIVERSIDAD/NEURODIVERSIDAD.pdf,normal,false,true,265,6,0,0.0,ok,,2.1
-4ac5698c529c,PANEL AUTOLESIONES.pdf,normal,false,true,242,12,0,0.0,ok,,4.0
-8f5e38e7a0bc,PROBLEMAS AUTORREGULACION/PROBLEMAS DE AUTORREGULACION.pdf,normal,false,true,825,12,0,0.0,ok,,6.4
-cac8be4b5ec8,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/1002019001c_Pub_EJ_eskola_inklusiboa_II_plana_c.pdf,normal,false,false,17794,76,16,0.0,ok,,51.2
-59e2b4613bdf,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/2012_2006_08_30_Atencion_sanitaria_c PROTOCOLO ESCOLAR.pdf,normal,false,true,584,4,0,0.19,ok,,4.3
-6b73a536699a,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf,normal,false,false,32814,98,24,0.0,ok,,145.6
-de681948a7a7,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/AACC PROTOCOLO.pdf,normal,false,false,14154,156,15,0.04,ok,,243.7
-8b136d1b3a69,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/DOC SALUD MENTAL.pdf,normal,false,false,4794,68,0,0.01,ok,,32.5
-d09f19ae1b28,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/Orientaciones_para_familias_alumnado_necesidad_especifica_c.pdf,normal,false,false,2276,11,0,0.03,ok,,12.4
-e330d00439e2,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/PROTOCOLO SAAC.pdf,normal,false,false,6931,40,14,0.82,ok,,46.1
-e607062f2f81,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/_EJ_protokolo_trans_c.pdf,normal,false,false,41869,63,8,0.0,ok,,125.0
-3258921f2c3e,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/proteccion_datos_guia_centros_ok_c.pdf,normal,false,false,6529,91,2,0.01,ok,,51.1
-5701ec6b385e,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf,normal,false,false,24569,79,9,0.0,ok,,74.3
-7d7b58567294,SALUD MENTAL/1. ANSIEDAD SOCIAL/ANSIEDAD SOCIAL.pdf,ocr,false,true,541,8,0,0.0,ok,,101.2
-5b67c5aea47c,SALUD MENTAL/1. ANSIEDAD SOCIAL/ansiedad vs estres.docx,ocr_imagen_docx,false,true,177,1,0,0.0,ok,,34.4
-e4f894bd79aa,SALUD MENTAL/2. ESQUIZOFRENIA/ESQUIZOFRENIA.docx,normal,false,true,493,0,1,0.07,ok,,1.0
-4d21771d46a4,SALUD MENTAL/3. DEPENDENCIA SUSTANCIAS/CONSUMO.pdf,normal,false,true,182,4,0,0.0,ok,,1.6
-f95f20ebbc2c,SALUD MENTAL/4. TCA/TCA.docx,normal,false,true,273,0,0,0.11,ok,,1.1
-f6c03bdffab1,SALUD MENTAL/5. TRASTORNOS DE LA PERSONALIDAD/TRASTORNOS DE LA PERSONALIDAD Y DE SALUD MENTAL.docx,normal,false,true,332,0,0,0.0,ok,,1.1
-b69a8c5e5aaa,SALUD MENTAL/6. TRASTORNO DISOCIAL/T. DISOCIAL.docx,normal,false,true,333,0,0,0.0,ok,,0.1
-ca5ccc5d2d35,SALUD MENTAL/DISARMONIA EV PSICOTICA/Infografia_Disharmonia_Psicotica_FP.docx,normal,false,true,281,0,0,0.0,ok,,0.0
-293bcbbf1428,SALUD MENTAL/TRASTORNO ANSIEDAD GENERALIZADA/Infografia_Ansiedad_Generalizada_FP.pdf,normal,false,true,292,8,0,0.0,ok,,1.5
-4ddcdaf0299f,SALUD MENTAL/TRASTORNO BIPOLAR/BIPOLAR.docx,ocr_imagen_docx,false,true,285,0,0,0.0,ok,,39.1
-24b5cfc4ba9e,SALUD MENTAL/TRASTORNO BIPOLAR/Infografia_Trastorno_Bipolar_FP.pdf,normal,false,true,282,8,0,0.0,ok,,1.6
-e1b6b0f84938,SALUD MENTAL/TRASTORNO COMPORTAMENTAL/TRASTORNO NEGACIONISTA DESAFIANTE/Infografia_TND_FP.pdf,normal,false,true,311,8,0,0.0,ok,,1.5
-66ac8ed489af,SALUD MENTAL/TRASTORNO DEL VINCULO/Infografia_Trastorno_Vinculo_FP.pdf,normal,false,true,294,8,0,0.0,ok,,1.7
-e2981317937b,SALUD MENTAL/TRASTORNO LÍMITE PERSONALIDAD/Infografia_Trastorno_Limite_Personalidad_FP.pdf,normal,false,true,299,9,0,0.0,ok,,1.5
-413d6d18031a,SINDROME TOURETTE/Síndrome de Tourette.pdf,normal,false,true,279,6,0,0.0,ok,,1.9
-35d27ebffa4d,TDAH/TDAH.pdf,normal,false,true,225,2,0,0.0,ok,,5.4
-0641a962f591,TEA/INKLUSIOGUNEA/infografía autonomía.pdf,normal,false,true,256,9,0,0.0,ok,,2.7
-3e8bf521bf49,TEA/INKLUSIOGUNEA/infografía guiones sociales.pdf,normal,false,true,227,11,0,0.0,ok,,2.7
-68fbba0e1a68,TEA/INKLUSIOGUNEA/infografía rutinas.pdf,normal,false,true,386,9,0,0.0,ok,,2.5
-81e2c3eea4fc,TEA/INKLUSIOGUNEA/infografía situaciones de crisis.pdf,normal,false,true,329,10,0,0.0,ok,,2.8
-7620a4ba1c7d,TEA/INKLUSIOGUNEA/infografía transiciones.pdf,normal,false,true,313,10,0,0.0,ok,,2.7
-b85479c303d9,TEA/TEA.pdf,normal,false,true,457,6,0,0.0,ok,,6.5
-5d87e27341ba,TEL/TEL.pdf,normal,false,true,482,3,0,0.0,ok,,4.1
-02c7df85f679,TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf,normal,false,true,169,2,0,0.0,ok,,2.8
-47576d905d1c,PAS/PAS.pdf,normal,false,true,31,1,0,0.0,revisar,pocas palabras (31 de 81),3.1
+doc_id,archivo_interim,ruta_limpia,ruta_conversion,ruta_forzada,modelo_vlm,revisar_manual,palabras_docling,titulos,tablas,pct_raros,estado,motivo,segundos
+1fa3b3d43655,ALTAS_CAPACIDADES_CON_DOBLE_EXCEPCIONALIDAD__1fa3b3d43655,ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf,vlm,true,qwen3.5:9b,true,182,5,0,0.16,ok,,6.3
+b075c9a49ebb,ASPERGER__b075c9a49ebb,ASPERGER/ASPERGER.pdf,normal,false,,true,331,8,0,0.0,ok,,0.4
+ee5624e310e9,Screenshot_20241010_082746_Instagram__ee5624e310e9,ASPERGER/Screenshot_20241010_082746_Instagram.jpg,vlm,false,qwen3.5:9b,true,144,3,0,0.0,ok,,2.5
+b55391f2f0a2,Screenshot_20241010_082822_Instagram__b55391f2f0a2,ASPERGER/Screenshot_20241010_082822_Instagram.jpg,vlm,false,qwen3.5:9b,true,120,7,0,0.0,ok,,2.2
+ff006b492512,Screenshot_20241010_082947_Instagram__ff006b492512,ASPERGER/Screenshot_20241010_082947_Instagram.jpg,vlm,false,qwen3.5:9b,true,33,2,0,0.0,ok,,1.1
+1728c80da3c5,Screenshot_20241010_083557_Instagram__1728c80da3c5,ASPERGER/Screenshot_20241010_083557_Instagram.jpg,vlm,false,qwen3.5:9b,true,95,2,0,0.0,ok,,1.7
+d290490cb280,Screenshot_20241010_084025_Samsung_Internet__d290490cb280,ASPERGER/Screenshot_20241010_084025_Samsung Internet.jpg,vlm,false,qwen3.5:9b,true,80,5,0,0.0,ok,,1.6
+46222db59e81,Screenshot_20241010_084128_Samsung_Internet__46222db59e81,ASPERGER/Screenshot_20241010_084128_Samsung Internet.jpg,vlm,false,qwen3.5:9b,true,113,3,0,0.0,ok,,1.7
+d803c1e42e11,BLOQUEO_POR_BAJA_TOLERANCIA_A_LA_FRUSTACION__d803c1e42e11,BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf,normal,false,,true,598,12,0,0.0,ok,,0.6
+0711e5147529,Bloqueo_emocional_por_ABANDONO_PARENTAL_2__0711e5147529,BLOQUEO EMOCIONAL/Bloqueo emocional por ABANDONO PARENTAL (2).pdf,normal,false,,true,200,5,0,0.0,ok,,0.6
+dba810bce80c,CIL__dba810bce80c,CIL/CIL.pdf,vlm,true,qwen3.5:9b,true,219,14,0,0.14,ok,,11.3
+c7184e81b5ce,DGA__c7184e81b5ce,DGA/DGA.pdf,normal,false,,true,296,7,0,0.0,ok,,0.1
+f8e631e80f45,DISCALCULIA__f8e631e80f45,DISCALCULIA/DISCALCULIA.pdf,normal,false,,true,101,5,0,0.0,ok,,0.1
+c30b2f5cfe56,dislexia__c30b2f5cfe56,DISLEXIA/dislexia.pdf,normal,false,,true,245,16,0,0.0,ok,,0.2
+adb58ebef41d,GUIAS_DIVERSAS_Trastorno_Conducta_Alimentaria_TCA__adb58ebef41d,GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf,normal,false,,false,4336,47,1,0.01,ok,,1.3
+18081a0d0938,Guia_Prevenir_Acoso_Escolar_2024__18081a0d0938,Guia-Prevenir-Acoso-Escolar-2024.pdf,normal,false,,false,3464,62,0,0.0,ok,,0.6
+e232c43f79db,Manual_Altas_Capacidades_Euskadi__e232c43f79db,Manual Altas Capacidades Euskadi.pdf,normal,false,,false,48722,294,39,0.01,ok,,18.0
+9fbbd230660d,NEURODIVERSIDAD__9fbbd230660d,NEURODIVERSIDAD/NEURODIVERSIDAD.pdf,normal,false,,true,250,6,0,0.0,ok,,0.2
+4ac5698c529c,PANEL_AUTOLESIONES__4ac5698c529c,PANEL AUTOLESIONES.pdf,normal,false,,true,212,12,0,0.0,ok,,0.3
+47576d905d1c,PAS__47576d905d1c,PAS/PAS.pdf,vlm,true,qwen3.5:9b,true,84,7,0,0.36,ok,,3.8
+8f5e38e7a0bc,PROBLEMAS_DE_AUTORREGULACION__8f5e38e7a0bc,PROBLEMAS AUTORREGULACION/PROBLEMAS DE AUTORREGULACION.pdf,normal,false,,true,801,12,0,0.0,ok,,0.2
+cac8be4b5ec8,1002019001c_Pub_EJ_eskola_inklusiboa_II_plana_c__cac8be4b5ec8,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/1002019001c_Pub_EJ_eskola_inklusiboa_II_plana_c.pdf,normal,false,,false,17686,76,16,0.0,ok,,4.6
+59e2b4613bdf,2012_2006_08_30_Atencion_sanitaria_c_PROTOCOLO_ESCOLAR__59e2b4613bdf,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/2012_2006_08_30_Atencion_sanitaria_c PROTOCOLO ESCOLAR.pdf,normal,false,,true,568,3,0,0.19,ok,,0.1
+6b73a536699a,6002024002c_Pub_EJ_Pub_EJ_protocolo_desproteccion_violencia___6b73a536699a,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf,normal,false,,false,32754,98,24,0.0,ok,,9.2
+de681948a7a7,AACC_PROTOCOLO__de681948a7a7,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/AACC PROTOCOLO.pdf,normal,false,,false,14016,156,15,0.04,ok,,16.7
+8b136d1b3a69,DOC_SALUD_MENTAL__8b136d1b3a69,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/DOC SALUD MENTAL.pdf,normal,false,,false,4758,69,0,0.01,ok,,1.1
+d09f19ae1b28,Orientaciones_para_familias_alumnado_necesidad_especifica_c__d09f19ae1b28,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/Orientaciones_para_familias_alumnado_necesidad_especifica_c.pdf,normal,false,,false,2243,11,0,0.03,ok,,0.3
+e330d00439e2,PROTOCOLO_SAAC__e330d00439e2,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/PROTOCOLO SAAC.pdf,normal,false,,false,6916,40,14,0.82,ok,,3.7
+e607062f2f81,EJ_protokolo_trans_c__e607062f2f81,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/_EJ_protokolo_trans_c.pdf,normal,false,,false,41838,63,8,0.0,ok,,7.6
+3258921f2c3e,proteccion_datos_guia_centros_ok_c__3258921f2c3e,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/proteccion_datos_guia_centros_ok_c.pdf,normal,false,,false,6454,91,2,0.01,ok,,1.8
+5701ec6b385e,protocolo_SUI__5701ec6b385e,PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf,normal,false,,false,24497,79,9,0.0,ok,,4.3
+7d7b58567294,ANSIEDAD_SOCIAL__7d7b58567294,SALUD MENTAL/1. ANSIEDAD SOCIAL/ANSIEDAD SOCIAL.pdf,vlm,false,qwen3.5:9b,true,522,12,0,0.0,ok,,20.5
+5b67c5aea47c,ansiedad_vs_estres__5b67c5aea47c,SALUD MENTAL/1. ANSIEDAD SOCIAL/ansiedad vs estres.docx,vlm,false,qwen3.5:9b,true,95,7,0,0.0,ok,,2.6
+e4f894bd79aa,ESQUIZOFRENIA__e4f894bd79aa,SALUD MENTAL/2. ESQUIZOFRENIA/ESQUIZOFRENIA.docx,normal,false,,true,484,0,1,0.07,ok,,0.8
+4d21771d46a4,CONSUMO__4d21771d46a4,SALUD MENTAL/3. DEPENDENCIA SUSTANCIAS/CONSUMO.pdf,normal,false,,true,176,4,0,0.0,ok,,0.1
+f95f20ebbc2c,TCA__f95f20ebbc2c,SALUD MENTAL/4. TCA/TCA.docx,normal,false,,true,261,0,0,0.11,ok,,1.1
+f6c03bdffab1,TRASTORNOS_DE_LA_PERSONALIDAD_Y_DE_SALUD_MENTAL__f6c03bdffab1,SALUD MENTAL/5. TRASTORNOS DE LA PERSONALIDAD/TRASTORNOS DE LA PERSONALIDAD Y DE SALUD MENTAL.docx,normal,false,,true,314,0,0,0.0,ok,,1.0
+b69a8c5e5aaa,T_DISOCIAL__b69a8c5e5aaa,SALUD MENTAL/6. TRASTORNO DISOCIAL/T. DISOCIAL.docx,normal,false,,true,324,0,0,0.0,ok,,0.1
+ca5ccc5d2d35,Infografia_Disharmonia_Psicotica_FP__ca5ccc5d2d35,SALUD MENTAL/DISARMONIA EV PSICOTICA/Infografia_Disharmonia_Psicotica_FP.docx,normal,false,,true,281,0,0,0.0,ok,,0.0
+293bcbbf1428,Infografia_Ansiedad_Generalizada_FP__293bcbbf1428,SALUD MENTAL/TRASTORNO ANSIEDAD GENERALIZADA/Infografia_Ansiedad_Generalizada_FP.pdf,normal,false,,true,292,8,0,0.0,ok,,0.1
+4ddcdaf0299f,BIPOLAR__4ddcdaf0299f,SALUD MENTAL/TRASTORNO BIPOLAR/BIPOLAR.docx,vlm,false,qwen3.5:9b,true,219,5,0,0.0,ok,,5.0
+24b5cfc4ba9e,Infografia_Trastorno_Bipolar_FP__24b5cfc4ba9e,SALUD MENTAL/TRASTORNO BIPOLAR/Infografia_Trastorno_Bipolar_FP.pdf,normal,false,,true,282,8,0,0.0,ok,,0.1
+e1b6b0f84938,Infografia_TND_FP__e1b6b0f84938,SALUD MENTAL/TRASTORNO COMPORTAMENTAL/TRASTORNO NEGACIONISTA DESAFIANTE/Infografia_TND_FP.pdf,normal,false,,true,311,8,0,0.0,ok,,0.1
+66ac8ed489af,Infografia_Trastorno_Vinculo_FP__66ac8ed489af,SALUD MENTAL/TRASTORNO DEL VINCULO/Infografia_Trastorno_Vinculo_FP.pdf,normal,false,,true,294,8,0,0.0,ok,,0.1
+e2981317937b,Infografia_Trastorno_Limite_Personalidad_FP__e2981317937b,SALUD MENTAL/TRASTORNO LÍMITE PERSONALIDAD/Infografia_Trastorno_Limite_Personalidad_FP.pdf,normal,false,,true,299,9,0,0.0,ok,,0.1
+413d6d18031a,Sindrome_de_Tourette__413d6d18031a,SINDROME TOURETTE/Síndrome de Tourette.pdf,normal,false,,true,252,6,0,0.0,ok,,0.1
+35d27ebffa4d,TDAH__35d27ebffa4d,TDAH/TDAH.pdf,normal,false,,true,192,2,0,0.0,ok,,0.3
+0641a962f591,infografia_autonomia__0641a962f591,TEA/INKLUSIOGUNEA/infografía autonomía.pdf,normal,false,,true,229,9,0,0.0,ok,,0.5
+3e8bf521bf49,infografia_guiones_sociales__3e8bf521bf49,TEA/INKLUSIOGUNEA/infografía guiones sociales.pdf,normal,false,,true,197,11,0,0.0,ok,,0.5
+68fbba0e1a68,infografia_rutinas__68fbba0e1a68,TEA/INKLUSIOGUNEA/infografía rutinas.pdf,normal,false,,true,350,9,0,0.0,ok,,0.4
+81e2c3eea4fc,infografia_situaciones_de_crisis__81e2c3eea4fc,TEA/INKLUSIOGUNEA/infografía situaciones de crisis.pdf,normal,false,,true,296,10,0,0.0,ok,,0.6
+7620a4ba1c7d,infografia_transiciones__7620a4ba1c7d,TEA/INKLUSIOGUNEA/infografía transiciones.pdf,normal,false,,true,286,10,0,0.0,ok,,0.5
+b85479c303d9,TEA__b85479c303d9,TEA/TEA.pdf,normal,false,,true,430,6,0,0.0,ok,,0.2
+5d87e27341ba,TEL__5d87e27341ba,TEL/TEL.pdf,normal,false,,true,461,3,0,0.0,ok,,0.1
+02c7df85f679,TGD_LENGUAJE__02c7df85f679,TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf,normal,false,,true,163,2,0,0.0,ok,,0.2

@@ -180,7 +180,7 @@ def main(solo_ids, sin_modelo):
                     "pct_pagina": area, "p_util": None, "p_texto": None,
                     "tipo": None, "p_tipo": None, "segundos": None}
 
-            if min(ancho, alto) < MIN_LADO_PT or area < 100 * MIN_AREA_PAGINA:
+            if max(ancho, alto) < MIN_LADO_PT or area < 100 * MIN_AREA_PAGINA:
                 fila.update(decision="descartar", motivo="icono pequeño (filtro de tamaño)")
             elif clef is None:
                 fila.update(decision="pendiente", motivo="sin modelo")
