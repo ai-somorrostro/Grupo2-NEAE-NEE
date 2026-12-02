@@ -27,6 +27,9 @@ pillow>=10.0
 # Esto es solo el cliente de Python: el servidor Ollama se instala aparte (curl ... | sh)
 ollama>=0.4
 
+# --- Orquestación del pipeline (pipeline/flujo_preparacion.py)
+prefect>=3.0
+
 # --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
 jupyter
 ipykernel
