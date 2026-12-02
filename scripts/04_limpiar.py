@@ -269,6 +269,10 @@ def separar(df):
 def integrar(df):
     """Añade las etiquetas del inventario y el nombre completo de cada necesidad."""
     inventario = pl.read_csv(INVENTARIO)
+    if "decision" in inventario.columns:
+        incluidos = inventario.filter(pl.col("decision") == "incluir")["doc_id"].unique().to_list()
+    else:
+        incluidos = inventario["doc_id"].unique().to_list()
     # Los duplicados exactos tienen el mismo hash -> el mismo doc_id en dos filas del inventario.
     # Si no se quitan, el join repite los chunks de ese documento. Se usa la fila incluida.
     if "decision" in inventario.columns:
@@ -278,6 +282,12 @@ def integrar(df):
                           "organismo", "publico", "sensible"))
     diccionario = pl.read_csv(DICCIONARIO).select(
         "tipo_necesidad", pl.col("nombre").alias("nombre_necesidad"))
+    # Chunks de documentos que ya no están incluidos (borrados de data/raw o sustituidos por
+    # otra versión): el 03 ya no los trocea, pero sus textos de imagen podrían seguir llegando.
+    retirados = df.filter(~pl.col("doc_id").is_in(incluidos))
+    df = df.filter(pl.col("doc_id").is_in(incluidos))
+    if retirados.height:
+        print(f"   quitados {retirados.height} chunks de documentos que ya no están en el inventario")
     return (df.join(inventario, on="doc_id", how="left")
               .join(diccionario, on="tipo_necesidad", how="left"))
 
@@ -442,7 +452,7 @@ def main(modelo, sin_tokenizador):
     print("\n4. INTEGRACIÓN")
     antes = limpios.height
     limpios = integrar(limpios)
-    assert limpios.height == antes, "el join con el inventario ha repetido chunks"
+    assert limpios.height <= antes, "el join con el inventario ha repetido chunks"
     print(f"   chunks sin etiqueta: {limpios.filter(pl.col('tipo_necesidad').is_null()).height}")
 
     print("\n5. DATASET FINAL")

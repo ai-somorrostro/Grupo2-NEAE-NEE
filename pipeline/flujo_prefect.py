@@ -1,5 +1,5 @@
 """
-flujo_preparacion.py · Pipeline de preparación de datos NEAE orquestado con Prefect
+flujo_prefect.py · Pipeline de preparación de datos NEAE orquestado con Prefect
 ----------------------------------------------------------------------------------
 Convierte los scripts 01-04 en un flow de Prefect. Cada fase es una task:
 
@@ -18,14 +18,22 @@ Convierte los scripts 01-04 en un flow de Prefect. Cada fase es una task:
 
 Los scripts no cambian: las tasks llaman a sus funciones. Solo se procesan los documentos
 nuevos (02, 02b, 02c); el troceo y la limpieza se rehacen enteros porque son rápidos.
+
+Además de los documentos nuevos (o modificados: nuevo contenido = nuevo hash = nuevo doc_id),
+cada ejecución detecta:
+  - documentos retirados de data/raw            -> rehace troceo y limpieza
+  - cambios en config/*.csv                      -> rehace troceo y limpieza
+  - forzar_ruta.csv con otra ruta                -> vuelve a convertir esos documentos
+  - decision_imagenes.csv cambiado               -> extrae las imágenes marcadas como "extraer"
+Si no hay nada de eso, termina sin hacer nada.
 Cada ejecución queda registrada en data/reports/ejecuciones_pipeline.csv.
 
 Uso (desde la raíz del repo):
-  python pipeline/flujo_preparacion.py                     una ejecución
-  python pipeline/flujo_preparacion.py --desde trocear     sin convertir (p. ej. tras cambiar umbrales)
-  python pipeline/flujo_preparacion.py --doc 47576d905d1c  reprocesar estos doc_id
-  python pipeline/flujo_preparacion.py --todo              reprocesar todo (lento)
-  python pipeline/flujo_preparacion.py --servir            ejecución programada cada noche
+  python pipeline/flujo_prefect.py                     una ejecución
+  python pipeline/flujo_prefect.py --desde trocear     sin convertir (p. ej. tras cambiar umbrales)
+  python pipeline/flujo_prefect.py --doc 47576d905d1c  reprocesar estos doc_id
+  python pipeline/flujo_prefect.py --todo              reprocesar todo (lento)
+  python pipeline/flujo_prefect.py --servir            ejecución programada cada noche
 """
 from datetime import datetime
 from pathlib import Path
@@ -46,6 +54,10 @@ CONVERSION = REPORTS / "conversion.csv"
 IMAGENES = REPORTS / "imagenes.csv"
 IMAGENES_EXTRAIDAS = REPORTS / "imagenes_extraidas.csv"
 EJECUCIONES = REPORTS / "ejecuciones_pipeline.csv"
+CONFIG = RAIZ / "config"
+FORZAR_RUTA = CONFIG / "forzar_ruta.csv"
+DECISION_IMAGENES = CONFIG / "decision_imagenes.csv"
+LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
 
 PASOS = ["inventario", "trocear", "limpieza"]     # valores posibles de --desde
 CRON = "0 2 * * *"                                # ejecución programada: todos los días a las 2:00
@@ -72,6 +84,9 @@ class ConservarFilas:
         self.ruta, self.ids = ruta, ids
 
     def __enter__(self):
+        if self.ids is None:                     # se procesa todo: no hay nada que conservar
+            self.antes = None
+            return self
         self.antes = pl.read_csv(self.ruta, infer_schema_length=None) if self.ruta.exists() else None
         self.mtime = self.ruta.stat().st_mtime if self.ruta.exists() else None
         return self
@@ -128,6 +143,49 @@ def inventario(todo, docs):
     return nuevos
 
 
+@task(name="01b detectar cambios")
+def detectar_cambios():
+    """
+    Cambios que no son documentos nuevos pero que obligan a rehacer parte del pipeline.
+    Devuelve {"motivos": [...], "reconvertir": [doc_id], "reextraer": bool}.
+    """
+    log = get_run_logger()
+    cambios = {"motivos": [], "reconvertir": [], "reextraer": False}
+    if not LIMPIOS.exists():
+        cambios["motivos"].append("todavía no existe data/clean/chunks_limpios.json")
+        return cambios
+    hecho = LIMPIOS.stat().st_mtime
+
+    # 1. configuración modificada después del último dataset limpio
+    tocados = sorted(p.name for p in CONFIG.glob("*.csv") if p.stat().st_mtime > hecho)
+    if tocados:
+        cambios["motivos"].append(f"configuración modificada: {tocados}")
+    if DECISION_IMAGENES.name in tocados:
+        cambios["reextraer"] = True
+
+    # 2. documentos que están en el dataset pero ya no en data/raw (borrados o sustituidos)
+    incluidos = set(pl.read_csv(INVENTARIO).filter(pl.col("decision") == "incluir")["doc_id"])
+    en_dataset = set(pl.read_json(LIMPIOS).get_column("doc_id")) if LIMPIOS.stat().st_size > 2 else set()
+    retirados = sorted(en_dataset - incluidos)
+    if retirados:
+        cambios["motivos"].append(f"documentos retirados de data/raw: {retirados}")
+
+    # 3. documentos con una ruta forzada distinta de la que se usó al convertirlos
+    if FORZAR_RUTA.exists() and CONVERSION.exists():
+        forzados = pl.read_csv(FORZAR_RUTA).select("doc_id", pl.col("ruta").alias("forzada"))
+        usada = pl.read_csv(CONVERSION, infer_schema_length=None).select("doc_id", "ruta_conversion")
+        distintos = (forzados.join(usada, on="doc_id")
+                     .filter(pl.col("forzada") != pl.col("ruta_conversion"))
+                     .filter(pl.col("doc_id").is_in(list(incluidos))))
+        cambios["reconvertir"] = distintos["doc_id"].to_list()
+        if cambios["reconvertir"]:
+            cambios["motivos"].append(f"ruta forzada nueva: {cambios['reconvertir']}")
+
+    for m in cambios["motivos"]:
+        log.info("Cambio detectado: %s", m)
+    return cambios
+
+
 @task(name="02 convertir", retries=2, retry_delay_seconds=60)
 def convertir(ids):
     """
@@ -159,8 +217,10 @@ def extraer_imagenes(ids):
     with ConservarFilas(IMAGENES_EXTRAIDAS, ids):
         script("02c_extraer_imagenes").main(todo=False, solo_ids=ids)
     if IMAGENES.exists():
-        revisar = pl.read_csv(IMAGENES, infer_schema_length=None).filter(
-            pl.col("doc_id").is_in(ids) & (pl.col("decision") == "revisar")).height
+        tabla = pl.read_csv(IMAGENES, infer_schema_length=None)
+        if ids is not None:
+            tabla = tabla.filter(pl.col("doc_id").is_in(ids))
+        revisar = tabla.filter(pl.col("decision") == "revisar").height
         if revisar:
             log.warning("%d imágenes en 'revisar': decide en config/decision_imagenes.csv "
                         "y vuelve a ejecutar con --doc", revisar)
@@ -205,7 +265,7 @@ def transformacion(df):
 def integracion(limpios):
     antes = limpios.height
     limpios = limpieza_modulo().integrar(limpios)
-    if limpios.height != antes:
+    if limpios.height > antes:
         raise ValueError("El join con el inventario ha repetido chunks (doc_id duplicado)")
     return limpios
 
@@ -245,13 +305,18 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
     procesados = []
     if desde == "inventario":
         ids = inventario(todo, docs)
-        if not ids:
-            log.info("No hay documentos nuevos: no se convierte ni se rehace nada.")
+        cambios = detectar_cambios()
+        ids = sorted(set(ids) | set(cambios["reconvertir"]))
+        if not ids and not cambios["motivos"]:
+            log.info("No hay documentos nuevos ni cambios: no se rehace nada.")
             return "sin cambios"
-        procesados = convertir(ids)
-        if procesados:
-            clasificar_imagenes(procesados)
-            extraer_imagenes(procesados)
+        if ids:
+            procesados = convertir(ids)
+            if procesados:
+                clasificar_imagenes(procesados)
+                extraer_imagenes(procesados)
+        if cambios["reextraer"]:
+            extraer_imagenes(None)        # todas las marcadas como "extraer" (salta las ya hechas)
 
     if desde in ("inventario", "trocear"):
         trocear()
