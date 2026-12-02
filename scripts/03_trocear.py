@@ -152,7 +152,12 @@ def main(modelo, max_tokens):
         tokenizer=AutoTokenizer.from_pretrained(modelo), max_tokens=max_tokens)
     chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True)
 
-    inventario = pl.read_csv(INVENTARIO).select("doc_id", "ruta_limpia", "formato")
+    # Solo la fila incluida de cada documento. Un duplicado exacto tiene el mismo hash y por tanto
+    # el mismo doc_id: sin esto, el join con conversion.csv trocearía ese documento dos veces.
+    inventario = (pl.read_csv(INVENTARIO)
+                  .filter(pl.col("decision") == "incluir")
+                  .unique(subset="doc_id", keep="first", maintain_order=True)
+                  .select("doc_id", "ruta_limpia", "formato"))
     docs = (pl.read_csv(CONVERSION)
             .filter(pl.col("estado") != "error")
             .select("doc_id", "archivo_interim", "ruta_conversion")
