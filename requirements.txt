@@ -33,3 +33,7 @@ prefect>=3.0
 # --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
 jupyter
 ipykernel
+
+# --- Scraping de Inklusiogunea (00)
+requests
+beautifulsoup4
