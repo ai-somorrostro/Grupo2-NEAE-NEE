@@ -10,3 +10,4 @@ Try increasing `infer_schema_length` or specifying a schema."
 2026-12-02T12:12:08,acoustic-axolotl,"{'desde': 'inventario', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
 2026-12-02T12:17:10,dramatic-tanuki,"{'desde': 'limpieza', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
 2026-12-02T12:17:50,cerulean-potoo,"{'desde': 'limpieza', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Crashed,Execution was aborted by an interrupt signal.
+2026-12-02T12:29:35,educational-mastiff,"{'desde': 'trocear', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
