@@ -1,0 +1,32 @@
+# Preparación de datos NEAE · dependencias del pipeline
+# Instalar:  python -m pip install -r requirements.txt
+# Python 3.11 o superior
+
+# --- Tablas y limpieza (01, 02b, 02c, 03, 04)
+polars>=1.0
+
+# --- PDFs: número de páginas, renderizar y recortar imágenes (01, 02, 02b)
+pypdfium2>=4.0
+
+# --- Conversión y troceo (02, 03)
+docling>=2.0                  # incluye docling-core y EasyOCR
+docling-core[chunking]>=2.0   # HybridChunker
+
+# --- Tokenizador del modelo de embeddings (03, 04) y modelo Clef (02b)
+transformers>=4.40
+huggingface_hub>=0.23
+
+# --- Clef-flash: clasificar imágenes de los PDFs (02b). Necesita GPU (clúster)
+# En el clúster, instalar torch con CUDA:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+accelerate>=0.30
+pillow>=10.0
+
+# --- Modelo de visión qwen3.5 vía Ollama (02, 02c)
+# Esto es solo el cliente de Python: el servidor Ollama se instala aparte (curl ... | sh)
+ollama>=0.4
+
+# --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
+jupyter
+ipykernel
