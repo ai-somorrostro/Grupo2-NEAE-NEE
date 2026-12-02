@@ -1,0 +1,13 @@
+fecha,ejecucion,parametros,estado,mensaje
+2026-12-02T09:37:30,fast-crayfish,"{'desde': 'trocear', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
+2026-12-02T11:57:26,masked-labradoodle,"{'desde': 'inventario', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Failed,"Flow run encountered an exception: ComputeError: error deserializing value ""String(""c7184e81b5ce_p002_i04.png"")"" as null.
+
+Try increasing `infer_schema_length` or specifying a schema."
+2026-12-02T11:57:33,blond-doberman,"{'desde': 'inventario', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Failed,"Flow run encountered an exception: ComputeError: error deserializing value ""String(""c7184e81b5ce_p002_i04.png"")"" as null.
+
+Try increasing `infer_schema_length` or specifying a schema."
+2026-12-02T12:05:11,impossible-eel,"{'desde': 'inventario', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
+2026-12-02T12:12:08,acoustic-axolotl,"{'desde': 'inventario', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
+2026-12-02T12:17:10,dramatic-tanuki,"{'desde': 'limpieza', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""
+2026-12-02T12:17:50,cerulean-potoo,"{'desde': 'limpieza', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Crashed,Execution was aborted by an interrupt signal.
+2026-12-02T12:29:35,educational-mastiff,"{'desde': 'trocear', 'todo': False, 'docs': None, 'sin_tokenizador': False}",Completed,""

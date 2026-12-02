@@ -408,7 +408,8 @@ def validar(df, max_tokens=MAX_TOKENS):
         problemas.append("hay chunk_id repetidos")
     if df.filter(pl.col("texto").str.strip_chars() == "").height:
         problemas.append("hay chunks sin texto")
-    sin_etiqueta = df.filter(pl.col("tipo_necesidad").is_null()).height
+    sin_etiqueta = df.filter(pl.col("tipo_necesidad").is_null()
+                             | (pl.col("tipo_necesidad") == "sin_etiqueta")).height
     if sin_etiqueta:
         problemas.append(f"{sin_etiqueta} chunks sin tipo_necesidad")
     pasados = df.filter(pl.col("n_tokens") > max_tokens).height
@@ -453,7 +454,7 @@ def main(modelo, sin_tokenizador):
     antes = limpios.height
     limpios = integrar(limpios)
     assert limpios.height <= antes, "el join con el inventario ha repetido chunks"
-    print(f"   chunks sin etiqueta: {limpios.filter(pl.col('tipo_necesidad').is_null()).height}")
+    print(f"   chunks sin etiqueta: {limpios.filter(pl.col('tipo_necesidad').is_null() | (pl.col('tipo_necesidad') == 'sin_etiqueta')).height}")
 
     print("\n5. DATASET FINAL")
     contar = crear_contador(modelo, sin_tokenizador)

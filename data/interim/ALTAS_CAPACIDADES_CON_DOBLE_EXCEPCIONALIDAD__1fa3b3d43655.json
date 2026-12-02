@@ -1,0 +1,253 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ALTAS_CAPACIDADES_CON_DOBLE_EXCEPCIONALIDAD__1fa3b3d43655.vlm",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 13543228067353924949,
+    "filename": "ALTAS_CAPACIDADES_CON_DOBLE_EXCEPCIONALIDAD__1fa3b3d43655.vlm.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "ALTAS CAPACIDADES",
+      "text": "ALTAS CAPACIDADES"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "1. NO CONFUNDIR CON SUPERDOTADO",
+      "text": "1. NO CONFUNDIR CON SUPERDOTADO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ALTAS CAPACIDADES: LA INTELIGENCIA ES M\u00daLTIPLE (Ling\u00fc\u00edstica, CORPORAL, INTRAPERSONAL ETC....) LAS ALTAS CAPACIDADES INCLUYEN SUPERDOTACI\u00d3N PERO TAMBI\u00c9N TALENTO SIMPLE (NIVELES ALTOS EN UNA DE LAS INTELIGENCIAS) O TALENTO COMPLEJO (NIVELES ALTOS EN VARIAS INTELIGENCIAS)",
+      "text": "ALTAS CAPACIDADES: LA INTELIGENCIA ES M\u00daLTIPLE (Ling\u00fc\u00edstica, CORPORAL, INTRAPERSONAL ETC....) LAS ALTAS CAPACIDADES INCLUYEN SUPERDOTACI\u00d3N PERO TAMBI\u00c9N TALENTO SIMPLE (NIVELES ALTOS EN UNA DE LAS INTELIGENCIAS) O TALENTO COMPLEJO (NIVELES ALTOS EN VARIAS INTELIGENCIAS)"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A VECES CREEMOS QUE VAN A SER ALUMNOS EXCELENTES PERO TAMBI\u00c9N PRESENTAN DIFICULTADES EN ALGUNAS \u00c1REAS",
+      "text": "A VECES CREEMOS QUE VAN A SER ALUMNOS EXCELENTES PERO TAMBI\u00c9N PRESENTAN DIFICULTADES EN ALGUNAS \u00c1REAS"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "2. DOBLE EXCEPCIONALIDAD",
+      "text": "2. DOBLE EXCEPCIONALIDAD",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "COEXISTENCIA DE ALTAS CAPACIDADES INTELECTUALES CON UNA O M\u00c1S DIFICULTADES O TRASTORNOS DEL DESARROLLO.",
+      "text": "COEXISTENCIA DE ALTAS CAPACIDADES INTELECTUALES CON UNA O M\u00c1S DIFICULTADES O TRASTORNOS DEL DESARROLLO."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "HABITUAL: TEA, DEA, TDAH, SALUD MENTAL, DF F\u00cdSICA Y SENSORIAL",
+      "text": "HABITUAL: TEA, DEA, TDAH, SALUD MENTAL, DF F\u00cdSICA Y SENSORIAL"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "3. DESAFIO",
+      "text": "3. DESAFIO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "SI EXISTE ENMASCARAMIENTO DE LA DIFICULTAD POR SUS HABILIDADES INTELECTUALES, SE PUEDE CAMUFLAR. ANTE SOSPECHA, INTENTAREMOS IDENTIFICAR LA NECESIDAD ESPECIFICA PARA AYUDARLE EN ESA DIRECCI\u00d3N. EN LAS MUJERES ES M\u00c1S COM\u00daN.",
+      "text": "SI EXISTE ENMASCARAMIENTO DE LA DIFICULTAD POR SUS HABILIDADES INTELECTUALES, SE PUEDE CAMUFLAR. ANTE SOSPECHA, INTENTAREMOS IDENTIFICAR LA NECESIDAD ESPECIFICA PARA AYUDARLE EN ESA DIRECCI\u00d3N. EN LAS MUJERES ES M\u00c1S COM\u00daN."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "4. \u00bfC\u00d3MO AYUDARLES?",
+      "text": "4. \u00bfC\u00d3MO AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adaptaciones metodol\u00f3gicas seg\u00fan NE que sospechemos o sepamos.",
+      "text": "Adaptaciones metodol\u00f3gicas seg\u00fan NE que sospechemos o sepamos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comunicarnos a menudo con la persona y preocuparnos por c\u00f3mo se encuentra",
+      "text": "Comunicarnos a menudo con la persona y preocuparnos por c\u00f3mo se encuentra",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Si termina tareas antes que el resto no darle \u201cm\u00e1s de lo mismo\u201d sino actividades de ampliaci\u00f3n (b\u00fasqueda de casos sobre el tema, etc.) que se enfoquen como retos y que tengan carga l\u00fadica.",
+      "text": "Si termina tareas antes que el resto no darle \u201cm\u00e1s de lo mismo\u201d sino actividades de ampliaci\u00f3n (b\u00fasqueda de casos sobre el tema, etc.) que se enfoquen como retos y que tengan carga l\u00fadica.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

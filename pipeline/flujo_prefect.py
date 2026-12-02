@@ -22,8 +22,10 @@ nuevos (02, 02b, 02c); el troceo y la limpieza se rehacen enteros porque son rá
 Además de los documentos nuevos (o modificados: nuevo contenido = nuevo hash = nuevo doc_id),
 cada ejecución detecta:
   - documentos retirados de data/raw            -> rehace troceo y limpieza
-  - documentos convertidos pero sin trocear      -> rehace troceo y limpieza (p. ej. un PDF
-                                                    que se quitó y se ha vuelto a poner)
+  - documentos que vuelven a data/raw            -> rehace troceo y limpieza
+    (se compara con data/reports/estado_pipeline.json, que guarda los documentos
+     con los que se hizo el último dataset)
+  - archivos sin etiqueta                        -> no se procesan hasta etiquetarlos
   - cambios en config/*.csv                      -> rehace troceo y limpieza
   - forzar_ruta.csv con otra ruta                -> vuelve a convertir esos documentos
   - decision_imagenes.csv cambiado               -> extrae las imágenes marcadas como "extraer"
@@ -41,6 +43,7 @@ from datetime import datetime
 from pathlib import Path
 import argparse
 import importlib.util
+import json
 import sys
 
 import polars as pl
@@ -60,13 +63,36 @@ CONFIG = RAIZ / "config"
 FORZAR_RUTA = CONFIG / "forzar_ruta.csv"
 DECISION_IMAGENES = CONFIG / "decision_imagenes.csv"
 LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
-CHUNKS = RAIZ / "data" / "chunks" / "chunks.json"
+ESTADO = REPORTS / "estado_pipeline.json"   # documentos con los que se hizo el último dataset
 
 PASOS = ["inventario", "trocear", "limpieza"]     # valores posibles de --desde
 CRON = "0 2 * * *"                                # ejecución programada: todos los días a las 2:00
 
 
 # =================================================================== utilidades
+def documentos_actuales(solo_incluidos=False):
+    """Documentos que deben estar en el dataset: incluidos, con etiqueta y convertidos sin error.
+    Con solo_incluidos=True, no mira si están convertidos."""
+    inv = pl.read_csv(INVENTARIO)
+    incluidos = set(inv.filter((pl.col("decision") == "incluir") & ~sin_etiqueta())["doc_id"])
+    if solo_incluidos or not CONVERSION.exists():
+        return incluidos
+    convertidos = set(pl.read_csv(CONVERSION, infer_schema_length=None)
+                      .filter(pl.col("estado") != "error")["doc_id"])
+    return incluidos & convertidos
+
+
+def guardar_estado():
+    ESTADO.write_text(json.dumps({"fecha": datetime.now().isoformat(timespec="seconds"),
+                                  "documentos": sorted(documentos_actuales())},
+                                 ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def sin_etiqueta():
+    """Documentos que el 01 no ha podido etiquetar (vacío o 'sin_etiqueta')."""
+    return pl.col("tipo_necesidad").is_null() | (pl.col("tipo_necesidad") == "sin_etiqueta")
+
+
 def script(nombre):
     """Carga scripts/<nombre>.py como módulo (los nombres empiezan por número: no vale import)."""
     if nombre in sys.modules:
@@ -129,9 +155,14 @@ def inventario(todo, docs):
     script("01_inventario").main(RAIZ / "data" / "raw")
     incluidos = pl.read_csv(INVENTARIO).filter(pl.col("decision") == "incluir")
 
-    sin_etiqueta = incluidos.filter(pl.col("tipo_necesidad").is_null())["ruta_limpia"].to_list()
-    if sin_etiqueta:
-        log.warning("Archivos sin etiqueta (añádelos a config/etiquetas.csv): %s", sin_etiqueta)
+    # Los documentos sin etiqueta NO se procesan: entrarían en el dataset sin tipo_necesidad.
+    # Se avisa y se procesan en cuanto alguien añada su carpeta a config/etiquetas.csv.
+    pendientes = incluidos.filter(sin_etiqueta())
+    if pendientes.height:
+        log.warning("%d archivos sin etiqueta: no se procesan hasta añadirlos a "
+                    "config/etiquetas.csv -> %s", pendientes.height,
+                    pendientes["ruta_limpia"].to_list())
+    incluidos = incluidos.filter(~sin_etiqueta())
 
     if todo:
         return incluidos["doc_id"].to_list()
@@ -166,24 +197,20 @@ def detectar_cambios():
     if DECISION_IMAGENES.name in tocados:
         cambios["reextraer"] = True
 
-    # 2. documentos que están en el dataset pero ya no en data/raw (borrados o sustituidos)
-    incluidos = set(pl.read_csv(INVENTARIO).filter(pl.col("decision") == "incluir")["doc_id"])
-    en_dataset = set(pl.read_json(LIMPIOS).get_column("doc_id")) if LIMPIOS.stat().st_size > 2 else set()
-    retirados = sorted(en_dataset - incluidos)
-    if retirados:
-        cambios["motivos"].append(f"documentos retirados de data/raw: {retirados}")
+    # 2. documentos con los que se hizo el último dataset vs. los que hay ahora
+    incluidos = documentos_actuales(solo_incluidos=True)
+    actuales = documentos_actuales()
+    if not ESTADO.exists():
+        cambios["motivos"].append("no hay registro del último dataset (estado_pipeline.json)")
+    else:
+        anteriores = set(json.loads(ESTADO.read_text(encoding="utf-8"))["documentos"])
+        if anteriores - actuales:
+            cambios["motivos"].append(f"documentos retirados: {sorted(anteriores - actuales)}")
+        if actuales - anteriores:
+            cambios["motivos"].append(f"documentos que no estaban en el dataset: "
+                                      f"{sorted(actuales - anteriores)}")
 
-    # 3. documentos ya convertidos que no están en el troceo (se quitaron y se han vuelto a
-    #    poner, o el troceo anterior se hizo sin ellos)
-    if CONVERSION.exists():
-        convertidos = set(pl.read_csv(CONVERSION, infer_schema_length=None)
-                          .filter(pl.col("estado") != "error")["doc_id"]) & incluidos
-        troceados = set(pl.read_json(CHUNKS).get_column("doc_id")) if CHUNKS.exists() else set()
-        sin_trocear = sorted(convertidos - troceados)
-        if sin_trocear:
-            cambios["motivos"].append(f"documentos convertidos sin trocear: {sin_trocear}")
-
-    # 4. documentos con una ruta forzada distinta de la que se usó al convertirlos
+    # 3. documentos con una ruta forzada distinta de la que se usó al convertirlos
     if FORZAR_RUTA.exists() and CONVERSION.exists():
         forzados = pl.read_csv(FORZAR_RUTA).select("doc_id", pl.col("ruta").alias("forzada"))
         usada = pl.read_csv(CONVERSION, infer_schema_length=None).select("doc_id", "ruta_conversion")
@@ -335,6 +362,8 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
         trocear()
 
     n_chunks = limpieza(sin_tokenizador)
+    if desde in ("inventario", "trocear"):
+        guardar_estado()              # solo si el troceo y la limpieza han ido bien
 
     create_markdown_artifact(key="resumen-preparacion", markdown=(
         f"## Preparación de datos NEAE\n\n"

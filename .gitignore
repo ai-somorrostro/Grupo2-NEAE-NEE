@@ -1,23 +1,10 @@
-# Paquetes de Elastic Stack (ELK)
-elasticsearch-9.5.5-linux-x86_64.tar.gz
-kibana-9.5.5-linux-x86_64.tar.gz
-logstash-9.5.5-linux-x86_64.tar.gz
-metricbeat-9.5.5-linux-x86_64.tar.gz
-
-# Entorno virtual de Python
+# Entornos virtuales
 venv/
+.venv/
 
-# Archivos temporales de Python
+# Python
 __pycache__/
 *.pyc
 
-# Variables de entorno y credenciales
+# Secretos
 .env
-
-# Páginas descargadas de Inklusiogunea (Gobierno Vasco): aún no las añadimos
-# porque el permiso de reutilización está pendiente de confirmación
-Data/raw/web/
-
-
-#Pesa mucho y no me deja pushearlo a GitHub
-data/raw/pdfs_revision/DISLEXIA.pdf
