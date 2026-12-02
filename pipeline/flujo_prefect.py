@@ -22,6 +22,8 @@ nuevos (02, 02b, 02c); el troceo y la limpieza se rehacen enteros porque son rá
 Además de los documentos nuevos (o modificados: nuevo contenido = nuevo hash = nuevo doc_id),
 cada ejecución detecta:
   - documentos retirados de data/raw            -> rehace troceo y limpieza
+  - documentos convertidos pero sin trocear      -> rehace troceo y limpieza (p. ej. un PDF
+                                                    que se quitó y se ha vuelto a poner)
   - cambios en config/*.csv                      -> rehace troceo y limpieza
   - forzar_ruta.csv con otra ruta                -> vuelve a convertir esos documentos
   - decision_imagenes.csv cambiado               -> extrae las imágenes marcadas como "extraer"
@@ -58,6 +60,7 @@ CONFIG = RAIZ / "config"
 FORZAR_RUTA = CONFIG / "forzar_ruta.csv"
 DECISION_IMAGENES = CONFIG / "decision_imagenes.csv"
 LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
+CHUNKS = RAIZ / "data" / "chunks" / "chunks.json"
 
 PASOS = ["inventario", "trocear", "limpieza"]     # valores posibles de --desde
 CRON = "0 2 * * *"                                # ejecución programada: todos los días a las 2:00
@@ -170,7 +173,17 @@ def detectar_cambios():
     if retirados:
         cambios["motivos"].append(f"documentos retirados de data/raw: {retirados}")
 
-    # 3. documentos con una ruta forzada distinta de la que se usó al convertirlos
+    # 3. documentos ya convertidos que no están en el troceo (se quitaron y se han vuelto a
+    #    poner, o el troceo anterior se hizo sin ellos)
+    if CONVERSION.exists():
+        convertidos = set(pl.read_csv(CONVERSION, infer_schema_length=None)
+                          .filter(pl.col("estado") != "error")["doc_id"]) & incluidos
+        troceados = set(pl.read_json(CHUNKS).get_column("doc_id")) if CHUNKS.exists() else set()
+        sin_trocear = sorted(convertidos - troceados)
+        if sin_trocear:
+            cambios["motivos"].append(f"documentos convertidos sin trocear: {sin_trocear}")
+
+    # 4. documentos con una ruta forzada distinta de la que se usó al convertirlos
     if FORZAR_RUTA.exists() and CONVERSION.exists():
         forzados = pl.read_csv(FORZAR_RUTA).select("doc_id", pl.col("ruta").alias("forzada"))
         usada = pl.read_csv(CONVERSION, infer_schema_length=None).select("doc_id", "ruta_conversion")
