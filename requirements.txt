@@ -33,3 +33,8 @@ prefect>=3.0
 # --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
 jupyter
 ipykernel
+
+# --- Benchmark de embeddings y recuperación (benchmark/embedding)
+sentence-transformers>=3.0    # Qwen3-Embedding, bge-m3, EmbeddingGemma 2
+chromadb>=0.6                 # Base vectorial local persistente en benchmark/chroma_db
+rank-bm25>=0.2.2              # Línea base léxica (BM25) para búsqueda híbrida

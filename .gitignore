@@ -9,3 +9,6 @@ __pycache__/
 # Secretos
 .env
 data/interim/
+
+# tar.gz
+*.tar.gz
