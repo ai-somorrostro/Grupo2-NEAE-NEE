@@ -1,0 +1,276 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "guia_deteccion_tdl",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 16165917309095789182,
+    "filename": "guia_deteccion_tdl.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Gu\u00eda para la detecci\u00f3n temprana del trastorno del desarrollo del lenguaje \u00b7 TDL",
+      "text": "Gu\u00eda para la detecci\u00f3n temprana del trastorno del desarrollo del lenguaje \u00b7 TDL"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Esta gu\u00eda pretende ayudar al profesorado en la detecci\u00f3n e identificaci\u00f3n del trastorno del desarrollo del lenguaje, aportando el procedimiento en el que se establecen las actuaciones de los diferentes profesionales y las herramientas necesarias para ello. I mplica la necesaria coordinaci\u00f3n y colaboraci\u00f3n de diferentes profesionales: tutor o tutora, profesorado de Audici\u00f3n y Lenguaje (ALE), consultor o consultora, asesor o asesora de Necesidades Espec\u00edficas de Apoyo Educativo (NEAE)... Adem\u00e1s, es indispensable la colaboraci\u00f3n de los profesionales de la educaci\u00f3n mencionados y la familia.",
+      "text": "Esta gu\u00eda pretende ayudar al profesorado en la detecci\u00f3n e identificaci\u00f3n del trastorno del desarrollo del lenguaje, aportando el procedimiento en el que se establecen las actuaciones de los diferentes profesionales y las herramientas necesarias para ello. I mplica la necesaria coordinaci\u00f3n y colaboraci\u00f3n de diferentes profesionales: tutor o tutora, profesorado de Audici\u00f3n y Lenguaje (ALE), consultor o consultora, asesor o asesora de Necesidades Espec\u00edficas de Apoyo Educativo (NEAE)... Adem\u00e1s, es indispensable la colaboraci\u00f3n de los profesionales de la educaci\u00f3n mencionados y la familia."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La gu\u00eda ha de servir para que en los centros educativos y en concreto en la Etapa de Educaci\u00f3n Infantil se inicien e implanten procesos de detecci\u00f3n e identificaci\u00f3n temprana del Trastorno del Desarrollo del Lenguaje (TDL), para lo que se realizar\u00e1 una evaluaci\u00f3n exhaustiva del lenguaje y otras \u00e1reas del desarrollo, se identificar\u00e1n las fortalezas y debilidades del ni\u00f1o o ni\u00f1a, para poner en marcha planes de actuaci\u00f3n personalizados que ayuden al alumno o alumna con TDL a desarrollar su competencia comunicativa y ling\u00fc\u00edstica y minimizar el impacto en otros \u00e1mbitos (personal, social, acad\u00e9mico...). Paralelamente a la valoraci\u00f3n de las capacidades del ni\u00f1o o ni\u00f1a (sujeto), se debe realizar la valoraci\u00f3n del contexto aula.",
+      "text": "La gu\u00eda ha de servir para que en los centros educativos y en concreto en la Etapa de Educaci\u00f3n Infantil se inicien e implanten procesos de detecci\u00f3n e identificaci\u00f3n temprana del Trastorno del Desarrollo del Lenguaje (TDL), para lo que se realizar\u00e1 una evaluaci\u00f3n exhaustiva del lenguaje y otras \u00e1reas del desarrollo, se identificar\u00e1n las fortalezas y debilidades del ni\u00f1o o ni\u00f1a, para poner en marcha planes de actuaci\u00f3n personalizados que ayuden al alumno o alumna con TDL a desarrollar su competencia comunicativa y ling\u00fc\u00edstica y minimizar el impacto en otros \u00e1mbitos (personal, social, acad\u00e9mico...). Paralelamente a la valoraci\u00f3n de las capacidades del ni\u00f1o o ni\u00f1a (sujeto), se debe realizar la valoraci\u00f3n del contexto aula."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En definitiva, resulta imprescindible promover la concienciaci\u00f3n, conocimiento y comprensi\u00f3n del TDL entre el profesorado, las familias o tutores legales y el entorno social del ni\u00f1o o ni\u00f1a para garantizar la inclusi\u00f3n, el bienestar emocional y social y el \u00e9xito acad\u00e9mico del alumnado con TDL.",
+      "text": "En definitiva, resulta imprescindible promover la concienciaci\u00f3n, conocimiento y comprensi\u00f3n del TDL entre el profesorado, las familias o tutores legales y el entorno social del ni\u00f1o o ni\u00f1a para garantizar la inclusi\u00f3n, el bienestar emocional y social y el \u00e9xito acad\u00e9mico del alumnado con TDL."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los objetivos de la gu\u00eda son:",
+      "text": "Los objetivos de la gu\u00eda son:"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Garantizar que la comunidad educativa conozca el Trastorno del Desarrollo del Lenguaje (TDL).",
+      "text": "Garantizar que la comunidad educativa conozca el Trastorno del Desarrollo del Lenguaje (TDL).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Concienciar a la comunidad educativa de la importancia de instaurar procesos de detecci\u00f3n e intervenci\u00f3n temprana en los centros educativos y su inclusi\u00f3n en la pr\u00e1ctica habitual docente.",
+      "text": "Concienciar a la comunidad educativa de la importancia de instaurar procesos de detecci\u00f3n e intervenci\u00f3n temprana en los centros educativos y su inclusi\u00f3n en la pr\u00e1ctica habitual docente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Promover la reflexi\u00f3n sobre la importancia de la detecci\u00f3n precoz del Trastorno del Desarrollo del Lenguaje para planificar una intervenci\u00f3n temprana en el desarrollo de la competencia en comunicaci\u00f3n ling\u00fc\u00edstica de este alumnado.",
+      "text": "Promover la reflexi\u00f3n sobre la importancia de la detecci\u00f3n precoz del Trastorno del Desarrollo del Lenguaje para planificar una intervenci\u00f3n temprana en el desarrollo de la competencia en comunicaci\u00f3n ling\u00fc\u00edstica de este alumnado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establecer un proceso de detecci\u00f3n e identificaci\u00f3n temprana del Trastorno del Desarrollo del Lenguaje (TDL) en los centros educativos en el que se especifique la actuaci\u00f3n de cada profesional.",
+      "text": "Establecer un proceso de detecci\u00f3n e identificaci\u00f3n temprana del Trastorno del Desarrollo del Lenguaje (TDL) en los centros educativos en el que se especifique la actuaci\u00f3n de cada profesional.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Facilitar pautas y herramientas a los diferentes agentes educativos en el proceso de detecci\u00f3n e identificaci\u00f3n del Trastorno del Desarrollo del Lenguaje (TDL).",
+      "text": "Facilitar pautas y herramientas a los diferentes agentes educativos en el proceso de detecci\u00f3n e identificaci\u00f3n del Trastorno del Desarrollo del Lenguaje (TDL).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Promover el trabajo colaborativo entre los diferentes profesionales del centro y definir las actuaciones a realizar por los mismos.",
+      "text": "Promover el trabajo colaborativo entre los diferentes profesionales del centro y definir las actuaciones a realizar por los mismos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impulsar la coordinaci\u00f3n y colaboraci\u00f3n sistem\u00e1tica entre el centro y la familia durante el proceso de detecci\u00f3n.",
+      "text": "Impulsar la coordinaci\u00f3n y colaboraci\u00f3n sistem\u00e1tica entre el centro y la familia durante el proceso de detecci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impulsar la coordinaci\u00f3n y el trabajo en red entre diferentes agentes (sistema sanitario, social, atenci\u00f3n temprana...).",
+      "text": "Impulsar la coordinaci\u00f3n y el trabajo en red entre diferentes agentes (sistema sanitario, social, atenci\u00f3n temprana...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Garantizar la continuidad en la respuesta educativa al alumno o alumna con TDL en etapas educativas posteriores. Ver gu\u00eda \u2192",
+      "text": "Garantizar la continuidad en la respuesta educativa al alumno o alumna con TDL en etapas educativas posteriores. Ver gu\u00eda \u2192",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

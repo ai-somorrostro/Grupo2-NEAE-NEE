@@ -1,0 +1,93 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "eskolaratze-garaian",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 17989107985965295551,
+    "filename": "eskolaratze-garaian.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Escolarizaci\u00f3n",
+      "text": "Escolarizaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La etapa escolar es un periodo clave en el desarrollo de todo ni\u00f1o, y para el alumnado con Trastorno del Espectro Autista (TEA) representa una oportunidad fundamental para favorecer su aprendizaje, socializaci\u00f3n y participaci\u00f3n en la comunidad. Durante esta etapa, es esencial comprender sus caracter\u00edsticas, necesidades educativas y estilos de aprendizaje para poder ofrecer una respuesta educativa ajustada, flexible e inclusiva. La escuela, como espacio de desarrollo personal y social, desempe\u00f1a un papel crucial en la detecci\u00f3n temprana de las necesidades de apoyo, en la implementaci\u00f3n de metodolog\u00edas inclusivas y en la creaci\u00f3n de un entorno estructurado y seguro que facilite el bienestar del alumnado con TEA. Adem\u00e1s, la colaboraci\u00f3n entre familia, escuela y servicios externos resulta imprescindible para garantizar una atenci\u00f3n integral que permita al alumnado con autismo alcanzar su m\u00e1ximo potencial, desarrollando habilidades comunicativas, sociales, acad\u00e9micas y de autonom\u00eda en un contexto de respeto y aceptaci\u00f3n de la diversidad.",
+      "text": "La etapa escolar es un periodo clave en el desarrollo de todo ni\u00f1o, y para el alumnado con Trastorno del Espectro Autista (TEA) representa una oportunidad fundamental para favorecer su aprendizaje, socializaci\u00f3n y participaci\u00f3n en la comunidad. Durante esta etapa, es esencial comprender sus caracter\u00edsticas, necesidades educativas y estilos de aprendizaje para poder ofrecer una respuesta educativa ajustada, flexible e inclusiva. La escuela, como espacio de desarrollo personal y social, desempe\u00f1a un papel crucial en la detecci\u00f3n temprana de las necesidades de apoyo, en la implementaci\u00f3n de metodolog\u00edas inclusivas y en la creaci\u00f3n de un entorno estructurado y seguro que facilite el bienestar del alumnado con TEA. Adem\u00e1s, la colaboraci\u00f3n entre familia, escuela y servicios externos resulta imprescindible para garantizar una atenci\u00f3n integral que permita al alumnado con autismo alcanzar su m\u00e1ximo potencial, desarrollando habilidades comunicativas, sociales, acad\u00e9micas y de autonom\u00eda en un contexto de respeto y aceptaci\u00f3n de la diversidad."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Algunos materiales para la intervenci\u00f3n:",
+      "text": "Algunos materiales para la intervenci\u00f3n:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Materiales para la intervenci\u00f3n \u2192 Otras herramientas \u2192",
+      "text": "Materiales para la intervenci\u00f3n \u2192 Otras herramientas \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

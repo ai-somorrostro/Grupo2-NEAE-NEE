@@ -1,0 +1,1476 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "dislexia",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 13796416165724432768,
+    "filename": "dislexia.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/52"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/texts/65"
+      },
+      {
+        "$ref": "#/texts/66"
+      },
+      {
+        "$ref": "#/texts/67"
+      },
+      {
+        "$ref": "#/groups/4"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        },
+        {
+          "$ref": "#/texts/23"
+        },
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        },
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        },
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        },
+        {
+          "$ref": "#/texts/36"
+        },
+        {
+          "$ref": "#/texts/37"
+        },
+        {
+          "$ref": "#/texts/38"
+        },
+        {
+          "$ref": "#/texts/39"
+        },
+        {
+          "$ref": "#/texts/40"
+        },
+        {
+          "$ref": "#/texts/41"
+        },
+        {
+          "$ref": "#/texts/42"
+        },
+        {
+          "$ref": "#/texts/43"
+        },
+        {
+          "$ref": "#/texts/44"
+        },
+        {
+          "$ref": "#/texts/45"
+        },
+        {
+          "$ref": "#/texts/46"
+        },
+        {
+          "$ref": "#/texts/47"
+        },
+        {
+          "$ref": "#/texts/48"
+        },
+        {
+          "$ref": "#/texts/49"
+        },
+        {
+          "$ref": "#/texts/50"
+        },
+        {
+          "$ref": "#/texts/51"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/53"
+        },
+        {
+          "$ref": "#/texts/54"
+        },
+        {
+          "$ref": "#/texts/55"
+        },
+        {
+          "$ref": "#/texts/56"
+        },
+        {
+          "$ref": "#/texts/57"
+        },
+        {
+          "$ref": "#/texts/58"
+        },
+        {
+          "$ref": "#/texts/59"
+        },
+        {
+          "$ref": "#/texts/60"
+        },
+        {
+          "$ref": "#/texts/61"
+        },
+        {
+          "$ref": "#/texts/62"
+        },
+        {
+          "$ref": "#/texts/63"
+        },
+        {
+          "$ref": "#/texts/64"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/68"
+        },
+        {
+          "$ref": "#/texts/69"
+        },
+        {
+          "$ref": "#/texts/70"
+        },
+        {
+          "$ref": "#/texts/71"
+        },
+        {
+          "$ref": "#/texts/72"
+        },
+        {
+          "$ref": "#/texts/73"
+        },
+        {
+          "$ref": "#/texts/74"
+        },
+        {
+          "$ref": "#/texts/75"
+        },
+        {
+          "$ref": "#/texts/76"
+        },
+        {
+          "$ref": "#/texts/77"
+        },
+        {
+          "$ref": "#/texts/78"
+        },
+        {
+          "$ref": "#/texts/79"
+        },
+        {
+          "$ref": "#/texts/80"
+        },
+        {
+          "$ref": "#/texts/81"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Dificultades en la lectura: dislexia",
+      "text": "Dificultades en la lectura: dislexia"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "text": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El trastorno del desarrollo del aprendizaje con dificultades en la lectura se caracteriza por dificultades significativas y persistentes en el aprendizaje de habilidades acad\u00e9micas relacionadas con la lectura, como precisi\u00f3n en la lectura de la palabra, fluidez en la lectura y comprensi\u00f3n de la lectura. En estos casos, el desempe\u00f1o de la lectura est\u00e1 muy por debajo de lo que cabr\u00eda esperar para la edad cronol\u00f3gica y el nivel de funcionamiento intelectual, y da lugar a un deterioro significativo en el funcionamiento acad\u00e9mico del alumnado.",
+      "text": "El trastorno del desarrollo del aprendizaje con dificultades en la lectura se caracteriza por dificultades significativas y persistentes en el aprendizaje de habilidades acad\u00e9micas relacionadas con la lectura, como precisi\u00f3n en la lectura de la palabra, fluidez en la lectura y comprensi\u00f3n de la lectura. En estos casos, el desempe\u00f1o de la lectura est\u00e1 muy por debajo de lo que cabr\u00eda esperar para la edad cronol\u00f3gica y el nivel de funcionamiento intelectual, y da lugar a un deterioro significativo en el funcionamiento acad\u00e9mico del alumnado."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este trastorno no se debe a un d\u00e9ficit del desarrollo intelectual, discapacidad sensorial (visi\u00f3n o audici\u00f3n), trastorno neurol\u00f3gico, falta de disponibilidad de educaci\u00f3n, falta de dominio del idioma de instrucci\u00f3n acad\u00e9mica o adversidad psicosocial.",
+      "text": "Este trastorno no se debe a un d\u00e9ficit del desarrollo intelectual, discapacidad sensorial (visi\u00f3n o audici\u00f3n), trastorno neurol\u00f3gico, falta de disponibilidad de educaci\u00f3n, falta de dominio del idioma de instrucci\u00f3n acad\u00e9mica o adversidad psicosocial."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "International Dyslexia Association , 2002, define la dislexia como dificultad espec\u00edfica de aprendizaje, de origen neurobiol\u00f3gico, que se caracteriza por dificultades en el reconocimiento preciso y fluido de las palabras y por problemas de ortograf\u00eda y descodificaci\u00f3n. Estas dificultades resultan de un d\u00e9ficit en el componente fonol\u00f3gico.",
+      "text": "International Dyslexia Association , 2002, define la dislexia como dificultad espec\u00edfica de aprendizaje, de origen neurobiol\u00f3gico, que se caracteriza por dificultades en el reconocimiento preciso y fluido de las palabras y por problemas de ortograf\u00eda y descodificaci\u00f3n. Estas dificultades resultan de un d\u00e9ficit en el componente fonol\u00f3gico."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfCu\u00e1les son las se\u00f1ales o indicadores que podemos observar?",
+      "text": "\u00bfCu\u00e1les son las se\u00f1ales o indicadores que podemos observar?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades en el procesamiento fonol\u00f3gico: confunde palabras similares, no segmenta palabras en s\u00edlabas, le cuesta reconocer si un fonema est\u00e1 en una palabra.",
+      "text": "Tiene dificultades en el procesamiento fonol\u00f3gico: confunde palabras similares, no segmenta palabras en s\u00edlabas, le cuesta reconocer si un fonema est\u00e1 en una palabra.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades para recordar el alfabeto.",
+      "text": "Tiene dificultades para recordar el alfabeto.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le cuesta asociar fonemas (sonidos) y grafemas.",
+      "text": "Le cuesta asociar fonemas (sonidos) y grafemas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades para entender la informaci\u00f3n le\u00edda.",
+      "text": "Tiene dificultades para entender la informaci\u00f3n le\u00edda.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comete habitualmente errores al leer: omisiones, adiciones, sustituciones, rotaciones, se para en donde no debe (en medio de una palabra).",
+      "text": "Comete habitualmente errores al leer: omisiones, adiciones, sustituciones, rotaciones, se para en donde no debe (en medio de una palabra).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La lectura es lenta y le cuesta mucho.",
+      "text": "La lectura es lenta y le cuesta mucho.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Est\u00e1 muy nervioso/a o inc\u00f3modo/a al leer en voz alta.",
+      "text": "Est\u00e1 muy nervioso/a o inc\u00f3modo/a al leer en voz alta.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evita situaciones en las que tiene que leer.",
+      "text": "Evita situaciones en las que tiene que leer.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realiza saltos entre l\u00edneas sin darse cuenta y se pierde con frecuencia.",
+      "text": "Realiza saltos entre l\u00edneas sin darse cuenta y se pierde con frecuencia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 podemos hacer en el aula para ayudar a estos ni\u00f1os y ni\u00f1as?",
+      "text": "\u00bfQu\u00e9 podemos hacer en el aula para ayudar a estos ni\u00f1os y ni\u00f1as?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Trabajar habilidades de decodificaci\u00f3n (para mejorar en la lectura de palabras):",
+      "text": "Trabajar habilidades de decodificaci\u00f3n (para mejorar en la lectura de palabras):"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Identificaci\u00f3n de letras (caracter\u00edsticas semejantes y diferentes de pares de letras, buscar una letra determinada sobre una hoja llena de letras...)",
+      "text": "Identificaci\u00f3n de letras (caracter\u00edsticas semejantes y diferentes de pares de letras, buscar una letra determinada sobre una hoja llena de letras...)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Desarrollo de la v\u00eda subl\u00e9xica o fonol\u00f3gica en edades tempranas:",
+      "text": "Desarrollo de la v\u00eda subl\u00e9xica o fonol\u00f3gica en edades tempranas:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Segmentaci\u00f3n de las palabras en sus letras componentes (utilizando letras de pl\u00e1stico o de madera, unir letras para componer palabras, romper palabras en letras).",
+      "text": "Segmentaci\u00f3n de las palabras en sus letras componentes (utilizando letras de pl\u00e1stico o de madera, unir letras para componer palabras, romper palabras en letras).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Segmentaci\u00f3n de las palabras habladas en sus fonemas componentes (segmentaci\u00f3n fonol\u00f3gica. Conocimiento fonol\u00f3gico).",
+      "text": "Segmentaci\u00f3n de las palabras habladas en sus fonemas componentes (segmentaci\u00f3n fonol\u00f3gica. Conocimiento fonol\u00f3gico).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Conversi\u00f3n de letras en sonidos. Reglas de conversi\u00f3n grafema-fonema. Conocimiento alfab\u00e9tico o conocimiento del nombre de las letras de forma aislada. Trabajar la relaci\u00f3n entre el grafema y el fonema. Utilizar gestos de recuerdo (Marc Monfort)",
+      "text": "Conversi\u00f3n de letras en sonidos. Reglas de conversi\u00f3n grafema-fonema. Conocimiento alfab\u00e9tico o conocimiento del nombre de las letras de forma aislada. Trabajar la relaci\u00f3n entre el grafema y el fonema. Utilizar gestos de recuerdo (Marc Monfort)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ensamblaje de los sonidos. (Unir los sonidos en la palabra global. Presentar grupos de letras para que se lean cada vez con mayor rapidez (s\u00edlabas, palabras y seudopalabras). Primero el alumno las tiene que leer una vez despacio y sin errores.",
+      "text": "Ensamblaje de los sonidos. (Unir los sonidos en la palabra global. Presentar grupos de letras para que se lean cada vez con mayor rapidez (s\u00edlabas, palabras y seudopalabras). Primero el alumno las tiene que leer una vez despacio y sin errores.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar la precisi\u00f3n l\u00e9xica mediante la comparaci\u00f3n de palabras similares, la b\u00fasqueda de letras dentro de las palabras, o la selecci\u00f3n r\u00e1pida de una palabra dentro de un grupo de palabras.",
+      "text": "Trabajar la precisi\u00f3n l\u00e9xica mediante la comparaci\u00f3n de palabras similares, la b\u00fasqueda de letras dentro de las palabras, o la selecci\u00f3n r\u00e1pida de una palabra dentro de un grupo de palabras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Morfolog\u00eda. Trabajo espec\u00edfico de las declinaciones en euskera.",
+      "text": "Morfolog\u00eda. Trabajo espec\u00edfico de las declinaciones en euskera.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Entrenamiento en la lectura de palabras de diferente longitud (multisil\u00e1bicas). listados de palabras. para consolidar las representaciones ortogr\u00e1ficas de las palabras , mejorar la ruta l\u00e9xica y consecuentemente ganar en velocidad lectora. Cuidar que el ni\u00f1o o ni\u00f1a lea correctamente las palabras",
+      "text": "Entrenamiento en la lectura de palabras de diferente longitud (multisil\u00e1bicas). listados de palabras. para consolidar las representaciones ortogr\u00e1ficas de las palabras , mejorar la ruta l\u00e9xica y consecuentemente ganar en velocidad lectora. Cuidar que el ni\u00f1o o ni\u00f1a lea correctamente las palabras",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Presentar simult\u00e1neamente dibujos de objetos junto con su nombre escrito. Ir incidiendo en la velocidad.",
+      "text": "Presentar simult\u00e1neamente dibujos de objetos junto con su nombre escrito. Ir incidiendo en la velocidad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura de textos para mejorar la fluidez y la prosodia. Ejercicios de lectura asistida (una persona que supervisa y ayuda al alumno/a a mejorar esa lectura, usando el modelado, la correcci\u00f3n de errores o la lectura repetida de los textos). Ejercicio de lectura en alto, en entornos privados. Trabajar componentes relacionados con la comprensi\u00f3n lectora:",
+      "text": "Lectura de textos para mejorar la fluidez y la prosodia. Ejercicios de lectura asistida (una persona que supervisa y ayuda al alumno/a a mejorar esa lectura, usando el modelado, la correcci\u00f3n de errores o la lectura repetida de los textos). Ejercicio de lectura en alto, en entornos privados. Trabajar componentes relacionados con la comprensi\u00f3n lectora:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sintaxis . Trabajar diferentes estructuras sint\u00e1cticas, trabajar el significado de los diferentes tipos de oraciones (simples y compuestas). Ense\u00f1anza expl\u00edcita si se observan dificultades a este nivel.",
+      "text": "Sintaxis . Trabajar diferentes estructuras sint\u00e1cticas, trabajar el significado de los diferentes tipos de oraciones (simples y compuestas). Ense\u00f1anza expl\u00edcita si se observan dificultades a este nivel.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sem\u00e1ntica . Amplitud de vocabulario. Actividades que promueven el aprendizaje de nuevo vocabulario en cada lecci\u00f3n.",
+      "text": "Sem\u00e1ntica . Amplitud de vocabulario. Actividades que promueven el aprendizaje de nuevo vocabulario en cada lecci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura de textos : Se inicia con textos cortos y se va aumentando progresivamente la dificultad y el n\u00famero de palabras. Creaci\u00f3n de esquemas para mejorar la comprensi\u00f3n.",
+      "text": "Lectura de textos : Se inicia con textos cortos y se va aumentando progresivamente la dificultad y el n\u00famero de palabras. Creaci\u00f3n de esquemas para mejorar la comprensi\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizaci\u00f3n de inferencias : localizar en el texto las acciones sobre las que es necesario hacer inferencias, explic\u00e1ndole que debe completar por s\u00ed mismo la informaci\u00f3n que falta. Adivinar c\u00f3mo contin\u00faa el relato.",
+      "text": "Realizaci\u00f3n de inferencias : localizar en el texto las acciones sobre las que es necesario hacer inferencias, explic\u00e1ndole que debe completar por s\u00ed mismo la informaci\u00f3n que falta. Adivinar c\u00f3mo contin\u00faa el relato.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 trabajar en cursos superiores?",
+      "text": "\u00bfQu\u00e9 trabajar en cursos superiores?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "An\u00e1lisis de palabras:",
+      "text": "An\u00e1lisis de palabras:"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Leer palabras multisil\u00e1bicas y usar estrategias para leer palabras desconocidas.",
+      "text": "Leer palabras multisil\u00e1bicas y usar estrategias para leer palabras desconocidas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establecer conexiones entre los patrones de letras y los sonidos y emplear esta comprensi\u00f3n para leer palabras.",
+      "text": "Establecer conexiones entre los patrones de letras y los sonidos y emplear esta comprensi\u00f3n para leer palabras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dividir las palabras desconocidas en s\u00edlabas durante la lectura.",
+      "text": "Dividir las palabras desconocidas en s\u00edlabas durante la lectura.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Emplear estrategias de an\u00e1lisis de palabras para dividir las palabras dif\u00edciles o largas en partes significativas, como terminaciones flexionales, prefijos, sufijos y ra\u00edces. Fluidez:",
+      "text": "Emplear estrategias de an\u00e1lisis de palabras para dividir las palabras dif\u00edciles o largas en partes significativas, como terminaciones flexionales, prefijos, sufijos y ra\u00edces. Fluidez:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Descodificar palabras con precisi\u00f3n y autom\u00e1ticamente.",
+      "text": "Descodificar palabras con precisi\u00f3n y autom\u00e1ticamente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Entrenamiento en lectura de palabras , cronometrando el tiempo.",
+      "text": "Entrenamiento en lectura de palabras , cronometrando el tiempo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Agrupar palabras por su significado y dentro de frases.",
+      "text": "Agrupar palabras por su significado y dentro de frases.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Leer con prosodia. Vocabulario:",
+      "text": "Leer con prosodia. Vocabulario:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Registros de palabras nuevas , no conocidas por el alumno o alumna",
+      "text": "Registros de palabras nuevas , no conocidas por el alumno o alumna",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la conciencia del significado de las palabras...",
+      "text": "Fomentar la conciencia del significado de las palabras...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Emplear t\u00e9cnicas para averiguar el significado de las palabras desconocidas para ampliar su vocabulario",
+      "text": "Emplear t\u00e9cnicas para averiguar el significado de las palabras desconocidas para ampliar su vocabulario",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aprender palabras de forma incremental a trav\u00e9s de m\u00faltiples exposiciones a nuevos vocablos.",
+      "text": "Aprender palabras de forma incremental a trav\u00e9s de m\u00faltiples exposiciones a nuevos vocablos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Activar conocimientos previos espec\u00edficos del contenido. Comprensi\u00f3n:",
+      "text": "Activar conocimientos previos espec\u00edficos del contenido. Comprensi\u00f3n:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Monitorizar el progreso de su propia comprensi\u00f3n..",
+      "text": "Monitorizar el progreso de su propia comprensi\u00f3n..",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Enlazar el contenido del texto con su conocimiento previo.",
+      "text": "Enlazar el contenido del texto con su conocimiento previo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar preguntas que faciliten la identificaci\u00f3b de las ideas principales.",
+      "text": "Utilizar preguntas que faciliten la identificaci\u00f3b de las ideas principales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Usar una variedad de estrategias efectivas de comprensi\u00f3n lectora antes, durante y despu\u00e9s de la lectura: subrayar las ideas principales, representar mediante un dibujo lo que ocurre en el texto, utilizar diagramas...",
+      "text": "Usar una variedad de estrategias efectivas de comprensi\u00f3n lectora antes, durante y despu\u00e9s de la lectura: subrayar las ideas principales, representar mediante un dibujo lo que ocurre en el texto, utilizar diagramas...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establecer un prop\u00f3sito lector.",
+      "text": "Establecer un prop\u00f3sito lector.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Metodolog\u00eda",
+      "text": "Metodolog\u00eda",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar el inter\u00e9s y curiosidad por los temas.",
+      "text": "Fomentar el inter\u00e9s y curiosidad por los temas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adecuar la complejidad y extensi\u00f3n del texto, aumentando su experiencia gratificante y exitosa.",
+      "text": "Adecuar la complejidad y extensi\u00f3n del texto, aumentando su experiencia gratificante y exitosa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Instruir de forma expl\u00edcita, sistem\u00e1tica y directa en habilidades de comprensi\u00f3n.",
+      "text": "Instruir de forma expl\u00edcita, sistem\u00e1tica y directa en habilidades de comprensi\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar pr\u00e1cticas de comprensi\u00f3n lectora en diferentes \u00e1reas y contextos.",
+      "text": "Realizar pr\u00e1cticas de comprensi\u00f3n lectora en diferentes \u00e1reas y contextos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la motivaci\u00f3n y el aprendizaje autodirigido, ofreciendo herramientas para aumentar la capacidad para enfrentarse a las tareas que implican la lectura de forma independiente.",
+      "text": "Fomentar la motivaci\u00f3n y el aprendizaje autodirigido, ofreciendo herramientas para aumentar la capacidad para enfrentarse a las tareas que implican la lectura de forma independiente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ofrecer pr\u00e1cticas de aprendizaje colaborativo basado en texto, que involucre a los alumnos interactuando entre s\u00ed en textos variados.",
+      "text": "Ofrecer pr\u00e1cticas de aprendizaje colaborativo basado en texto, que involucre a los alumnos interactuando entre s\u00ed en textos variados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar con textos con diferente dificultad y tem\u00e1tica.",
+      "text": "Trabajar con textos con diferente dificultad y tem\u00e1tica.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Emplear herramientas tecnol\u00f3gicas.",
+      "text": "Emplear herramientas tecnol\u00f3gicas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar evaluaciones formativas continuas que le permita conocer su propio progreso (esto se puede realizar diariamente de forma informal).",
+      "text": "Realizar evaluaciones formativas continuas que le permita conocer su propio progreso (esto se puede realizar diariamente de forma informal).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/62",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tutor\u00eda personalizada.",
+      "text": "Tutor\u00eda personalizada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/63",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dedicar m\u00e1s tiempo a tareas lectoras.",
+      "text": "Dedicar m\u00e1s tiempo a tareas lectoras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/64",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Determinar el tiempo dedicado diariamente a estas actividades.",
+      "text": "Determinar el tiempo dedicado diariamente a estas actividades.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/65",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n",
+      "text": "La evaluaci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/66",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n debe ser continua, contextual, sistem\u00e1tica e integral. Se debe evitar que la nota de un examen tenga todo el peso en la nota final. En este sentido, el apoyo de la evaluaci\u00f3n en recursos como la agenda, la carpeta portfolio, los esquemas conceptuales, etc., ayudan a organizar mejor la gesti\u00f3n del tiempo de aprendizaje, as\u00ed como la evaluaci\u00f3n.",
+      "text": "La evaluaci\u00f3n debe ser continua, contextual, sistem\u00e1tica e integral. Se debe evitar que la nota de un examen tenga todo el peso en la nota final. En este sentido, el apoyo de la evaluaci\u00f3n en recursos como la agenda, la carpeta portfolio, los esquemas conceptuales, etc., ayudan a organizar mejor la gesti\u00f3n del tiempo de aprendizaje, as\u00ed como la evaluaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/67",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Podemos utilizar variadas y complementarias formas de evaluaci\u00f3n, adecuando esta siempre a las caracter\u00edsticas de nuestro alumnado:",
+      "text": "Podemos utilizar variadas y complementarias formas de evaluaci\u00f3n, adecuando esta siempre a las caracter\u00edsticas de nuestro alumnado:"
+    },
+    {
+      "self_ref": "#/texts/68",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Considerar la tarea como informadora de su proceso de aprendizaje.",
+      "text": "Considerar la tarea como informadora de su proceso de aprendizaje.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/69",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Valorar la realizaci\u00f3n diaria de las tareas y entrega en los plazos acordados.",
+      "text": "Valorar la realizaci\u00f3n diaria de las tareas y entrega en los plazos acordados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/70",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dar importancia al esfuerzo.",
+      "text": "Dar importancia al esfuerzo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/71",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Valorar el logro de los objetivos mediante la elaboraci\u00f3n de proyectos, de trabajos, esquemas, mapas conceptuales, res\u00famenes, ...",
+      "text": "Valorar el logro de los objetivos mediante la elaboraci\u00f3n de proyectos, de trabajos, esquemas, mapas conceptuales, res\u00famenes, ...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/72",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar cuestionarios cortos y frecuentes sobre conceptos trabajados.",
+      "text": "Realizar cuestionarios cortos y frecuentes sobre conceptos trabajados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/73",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Anticipar informaci\u00f3n sobre modelos de buena presentaci\u00f3n de los trabajos: esquema a seguir, tipo de letra, formato\u2026",
+      "text": "Anticipar informaci\u00f3n sobre modelos de buena presentaci\u00f3n de los trabajos: esquema a seguir, tipo de letra, formato\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/74",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Anticipar una r\u00fabrica sobre los criterios de evaluaci\u00f3n del proyecto o el trabajo.",
+      "text": "Anticipar una r\u00fabrica sobre los criterios de evaluaci\u00f3n del proyecto o el trabajo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/75",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Corregir con rapidez las actividades: cuanto m\u00e1s se demora la correcci\u00f3n m\u00e1s desvinculaci\u00f3n hay con la tarea y cuando se hace de forma m\u00e1s inmediata se motiva m\u00e1s.",
+      "text": "Corregir con rapidez las actividades: cuanto m\u00e1s se demora la correcci\u00f3n m\u00e1s desvinculaci\u00f3n hay con la tarea y cuando se hace de forma m\u00e1s inmediata se motiva m\u00e1s.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/76",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Transmitir expectativas positivas.",
+      "text": "Transmitir expectativas positivas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/77",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ampliaci\u00f3n del tiempo en el examen.",
+      "text": "Ampliaci\u00f3n del tiempo en el examen.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/78",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura inicial del examen en voz alta por parte del profesor y cuando sea necesario.",
+      "text": "Lectura inicial del examen en voz alta por parte del profesor y cuando sea necesario.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/79",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Informar sobre la estructura del examen para organizar el tiempo y recalcar las instrucciones de forma personalizada al alumno/a.",
+      "text": "Informar sobre la estructura del examen para organizar el tiempo y recalcar las instrucciones de forma personalizada al alumno/a.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/80",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Revisi\u00f3n del examen por parte del profesorado al finalizar para comprobar que es comprensible y se han contestado todas las preguntas.",
+      "text": "Revisi\u00f3n del examen por parte del profesorado al finalizar para comprobar que es comprensible y se han contestado todas las preguntas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/81",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Uso del ordenador en los ex\u00e1menes.",
+      "text": "Uso del ordenador en los ex\u00e1menes.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

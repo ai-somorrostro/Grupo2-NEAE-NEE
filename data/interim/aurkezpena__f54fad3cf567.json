@@ -1,0 +1,366 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "aurkezpena",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 14625576318281642376,
+    "filename": "aurkezpena.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Presentaci\u00f3n",
+      "text": "Presentaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El Plan Marco para el desarrollo de una escuela inclusiva (2019-2022) , insiste en que la intervenci\u00f3n educativa debe contemplar los derechos de todas las personas y en que ha de garantizar desarrollar al m\u00e1ximo las potencialidades de todo el alumnado. Dado que uno de los retos estrat\u00e9gicos del sistema educativo es la atenci\u00f3n a la diversidad, esta respuesta prev\u00e9 la atenci\u00f3n al alumnado con altas capacidades intelectuales desde una perspectiva amplia e inclusiva.",
+      "text": "El Plan Marco para el desarrollo de una escuela inclusiva (2019-2022) , insiste en que la intervenci\u00f3n educativa debe contemplar los derechos de todas las personas y en que ha de garantizar desarrollar al m\u00e1ximo las potencialidades de todo el alumnado. Dado que uno de los retos estrat\u00e9gicos del sistema educativo es la atenci\u00f3n a la diversidad, esta respuesta prev\u00e9 la atenci\u00f3n al alumnado con altas capacidades intelectuales desde una perspectiva amplia e inclusiva."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En el Plan de atenci\u00f3n educativa al alumnado con altas capacidades intelectuales (2019-2022) se hace hincapi\u00e9 en que la pr\u00e1ctica educativa debe ser flexible e incorporar medidas espec\u00edficas para dar respuesta a necesidades emergentes. Esto supone trabajar especialmente y en profundidad un \u00e1mbito determinado, en este caso, el del alumnado con altas capacidades, para procurar propuestas adecuadas a sus necesidades y coherentes con la escuela inclusiva y la convivencia positiva.",
+      "text": "En el Plan de atenci\u00f3n educativa al alumnado con altas capacidades intelectuales (2019-2022) se hace hincapi\u00e9 en que la pr\u00e1ctica educativa debe ser flexible e incorporar medidas espec\u00edficas para dar respuesta a necesidades emergentes. Esto supone trabajar especialmente y en profundidad un \u00e1mbito determinado, en este caso, el del alumnado con altas capacidades, para procurar propuestas adecuadas a sus necesidades y coherentes con la escuela inclusiva y la convivencia positiva."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es responsabilidad del sistema educativo establecer las medidas necesarias para ofrecer una adecuada respuesta al alumnado con altas capacidades intelectuales. As\u00ed mismo, corresponde al profesorado, al propio alumnado, a sus familias y a otros agentes corresponsabilizarse para que la respuesta revierta con \u00e9xito en el alumnado.",
+      "text": "Es responsabilidad del sistema educativo establecer las medidas necesarias para ofrecer una adecuada respuesta al alumnado con altas capacidades intelectuales. As\u00ed mismo, corresponde al profesorado, al propio alumnado, a sus familias y a otros agentes corresponsabilizarse para que la respuesta revierta con \u00e9xito en el alumnado."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es importante poner de relieve la necesidad de la detecci\u00f3n e identificaci\u00f3n del alumnado de altas capacidades para una respuesta educativa ajustada. En efecto, el alumnado con alta capacidad que no es identificado por mostrar bajo rendimiento y/o disponer de niveles elevados de creatividad, tienen mayor riesgo de mostrar bajos niveles de bienestar psicol\u00f3gico, sufrir fracaso escolar, rendir por debajo de sus posibilidades y que su talento no florezca en la edad adulta (Kroesbergen et al., 2016).",
+      "text": "Es importante poner de relieve la necesidad de la detecci\u00f3n e identificaci\u00f3n del alumnado de altas capacidades para una respuesta educativa ajustada. En efecto, el alumnado con alta capacidad que no es identificado por mostrar bajo rendimiento y/o disponer de niveles elevados de creatividad, tienen mayor riesgo de mostrar bajos niveles de bienestar psicol\u00f3gico, sufrir fracaso escolar, rendir por debajo de sus posibilidades y que su talento no florezca en la edad adulta (Kroesbergen et al., 2016)."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El alumnado con altas capacidades dispone de la oportunidad de desarrollar su potencial y mejorar su rendimiento escolar si se adapta la educaci\u00f3n a sus necesidades espec\u00edficas (Dixon, Yssel, McConnell y Hardin, 2014; Kroesbergen et al., 2016; P\u00e9rez, 2006; P\u00e9rez y Betr\u00e1n, 2010; Schmitt y Goebel, 2015; Subotnik et al., 2011; VanTassel-Baska, 2015; Van Tassel-Baska y Brown, 2007).",
+      "text": "El alumnado con altas capacidades dispone de la oportunidad de desarrollar su potencial y mejorar su rendimiento escolar si se adapta la educaci\u00f3n a sus necesidades espec\u00edficas (Dixon, Yssel, McConnell y Hardin, 2014; Kroesbergen et al., 2016; P\u00e9rez, 2006; P\u00e9rez y Betr\u00e1n, 2010; Schmitt y Goebel, 2015; Subotnik et al., 2011; VanTassel-Baska, 2015; Van Tassel-Baska y Brown, 2007)."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Principios de intervenci\u00f3n",
+      "text": "Principios de intervenci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Principio de Inclusi\u00f3n. La escuela inclusiva es aquella que garantiza el acceso universal a una educaci\u00f3n de calidad, y la que promueve que la totalidad del alumnado alcance el mayor nivel de desarrollo de las competencias para la vida, en un espacio com\u00fan de aprendizaje y convivencia positiva.",
+      "text": "Principio de Inclusi\u00f3n. La escuela inclusiva es aquella que garantiza el acceso universal a una educaci\u00f3n de calidad, y la que promueve que la totalidad del alumnado alcance el mayor nivel de desarrollo de las competencias para la vida, en un espacio com\u00fan de aprendizaje y convivencia positiva.",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Principio de prevenci\u00f3n y detecci\u00f3n temprana. La detecci\u00f3n temprana de las necesidades educativas es la base de una actuaci\u00f3n eficaz. Para ello los centros educativos extremar\u00e1n las medidas de vigilancia del desarrollo al comienzo de la escolarizaci\u00f3n, sobre todo, en Educaci\u00f3n Infantil, en el marco de una atenci\u00f3n integrada. La detecci\u00f3n e identificaci\u00f3n temprana y multidimensional de los diversos perfiles de alta capacidad intelectual y sus necesidades educativas, favorece el dise\u00f1o de intervenciones educativas personalizadas, inclusivas y eficaces, orientadas a la optimizaci\u00f3n de su desarrollo, a la promoci\u00f3n de su bienestar y al alto rendimiento a largo plazo.",
+      "text": "Principio de prevenci\u00f3n y detecci\u00f3n temprana. La detecci\u00f3n temprana de las necesidades educativas es la base de una actuaci\u00f3n eficaz. Para ello los centros educativos extremar\u00e1n las medidas de vigilancia del desarrollo al comienzo de la escolarizaci\u00f3n, sobre todo, en Educaci\u00f3n Infantil, en el marco de una atenci\u00f3n integrada. La detecci\u00f3n e identificaci\u00f3n temprana y multidimensional de los diversos perfiles de alta capacidad intelectual y sus necesidades educativas, favorece el dise\u00f1o de intervenciones educativas personalizadas, inclusivas y eficaces, orientadas a la optimizaci\u00f3n de su desarrollo, a la promoci\u00f3n de su bienestar y al alto rendimiento a largo plazo.",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Principio de participaci\u00f3n y colaboraci\u00f3n. El sistema educativo promover\u00e1 una red de soporte en torno a la respuesta al alumnado con altas capacidades para ofrecer una respuesta integrada. Para ello, contar\u00e1 con las instituciones que intervienen en el proceso educativo, las familias de sus alumnado y cuando corresponda, con los servicios sociales de base o especializados de las Diputaciones Forales y con los profesionales sanitarios.",
+      "text": "Principio de participaci\u00f3n y colaboraci\u00f3n. El sistema educativo promover\u00e1 una red de soporte en torno a la respuesta al alumnado con altas capacidades para ofrecer una respuesta integrada. Para ello, contar\u00e1 con las instituciones que intervienen en el proceso educativo, las familias de sus alumnado y cuando corresponda, con los servicios sociales de base o especializados de las Diputaciones Forales y con los profesionales sanitarios.",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Visibilidad de g\u00e9nero. Desde el principio de equidad, la respuesta al alumnado debe ajustarse a sus necesidades. Para ello, en el marco de este plan se responder\u00e1 de manera diferencial atendiendo a la diversidad y en concreto, a la diversidad de g\u00e9nero desde las edades m\u00e1s tempranas ya que los estudios realizados en este campo muestran de manera reiterada la menor presencia de alumnas identificadas con altas capacidades.",
+      "text": "Visibilidad de g\u00e9nero. Desde el principio de equidad, la respuesta al alumnado debe ajustarse a sus necesidades. Para ello, en el marco de este plan se responder\u00e1 de manera diferencial atendiendo a la diversidad y en concreto, a la diversidad de g\u00e9nero desde las edades m\u00e1s tempranas ya que los estudios realizados en este campo muestran de manera reiterada la menor presencia de alumnas identificadas con altas capacidades.",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Flexibilizaci\u00f3n y personalizaci\u00f3n de la intervenci\u00f3n educativa. En el desarrollo del talento y la excelencia del alumnado, la educaci\u00f3n debe implicarse activamente para conocer qui\u00e9nes son sus escolares m\u00e1s capaces, cu\u00e1l es el potencial para el aprendizaje y qu\u00e9 medidas educativas esenciales debe adoptar. Se necesita una respuesta educativa personalizada, \u00e1gil e inmediata capaz de responder a las necesidades educativas de cada estudiante. Desde la medida de la flexibilizaci\u00f3n, la escuela personaliza los itinerarios de aprendizaje de los estudiantes.",
+      "text": "Flexibilizaci\u00f3n y personalizaci\u00f3n de la intervenci\u00f3n educativa. En el desarrollo del talento y la excelencia del alumnado, la educaci\u00f3n debe implicarse activamente para conocer qui\u00e9nes son sus escolares m\u00e1s capaces, cu\u00e1l es el potencial para el aprendizaje y qu\u00e9 medidas educativas esenciales debe adoptar. Se necesita una respuesta educativa personalizada, \u00e1gil e inmediata capaz de responder a las necesidades educativas de cada estudiante. Desde la medida de la flexibilizaci\u00f3n, la escuela personaliza los itinerarios de aprendizaje de los estudiantes.",
+      "enumerated": true,
+      "marker": "5."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Personalizaci\u00f3n y diversificaci\u00f3n de la ense\u00f1anza. En la educaci\u00f3n inclusiva personalizar y diversificar tiene que ver con asegurar para el alumnado oportunidades de tener experiencias educativas y de aprendizaje que se ajusten a sus necesidades e intereses, motivaciones y capacidades y deber\u00e1n suponer en cualquier caso opciones diversas que les permita alcanzar el m\u00e1ximo desarrollo de las competencias transversales y disciplinares.",
+      "text": "Personalizaci\u00f3n y diversificaci\u00f3n de la ense\u00f1anza. En la educaci\u00f3n inclusiva personalizar y diversificar tiene que ver con asegurar para el alumnado oportunidades de tener experiencias educativas y de aprendizaje que se ajusten a sus necesidades e intereses, motivaciones y capacidades y deber\u00e1n suponer en cualquier caso opciones diversas que les permita alcanzar el m\u00e1ximo desarrollo de las competencias transversales y disciplinares.",
+      "enumerated": true,
+      "marker": "6."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Formaci\u00f3n de los agentes educativos. Para realizar una intervenci\u00f3n acertada y eficaz se hace indispensable conocer aquellos aspectos fundamentales sobre al alumnado con altas capacidades. Por ello, todos los agentes que vayan a participar en dicha intervenci\u00f3n deben recibir una formaci\u00f3n ajustada y actualizada a trav\u00e9s de la cooperaci\u00f3n y responsabilidad compartida entre los distintos agentes educativos y de los servicios de apoyo del Departamento, la Inspecci\u00f3n de Educaci\u00f3n, el ISEI-IVEI y, en su caso, con la colaboraci\u00f3n de la Universidad o la intervenci\u00f3n de otros agentes espec\u00edficos.",
+      "text": "Formaci\u00f3n de los agentes educativos. Para realizar una intervenci\u00f3n acertada y eficaz se hace indispensable conocer aquellos aspectos fundamentales sobre al alumnado con altas capacidades. Por ello, todos los agentes que vayan a participar en dicha intervenci\u00f3n deben recibir una formaci\u00f3n ajustada y actualizada a trav\u00e9s de la cooperaci\u00f3n y responsabilidad compartida entre los distintos agentes educativos y de los servicios de apoyo del Departamento, la Inspecci\u00f3n de Educaci\u00f3n, el ISEI-IVEI y, en su caso, con la colaboraci\u00f3n de la Universidad o la intervenci\u00f3n de otros agentes espec\u00edficos.",
+      "enumerated": true,
+      "marker": "7."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La formaci\u00f3n velar\u00e1 por el desarrollo de actitudes inclusivas y respetuosas hacia las caracter\u00edsticas, potencialidades y debilidades del alumnado con alta capacidad y procurar\u00e1 el desarrollo de acciones que mejoren su participaci\u00f3n en el aula tanto acad\u00e9mico, social como emocional.",
+      "text": "La formaci\u00f3n velar\u00e1 por el desarrollo de actitudes inclusivas y respetuosas hacia las caracter\u00edsticas, potencialidades y debilidades del alumnado con alta capacidad y procurar\u00e1 el desarrollo de acciones que mejoren su participaci\u00f3n en el aula tanto acad\u00e9mico, social como emocional."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evaluaci\u00f3n y seguimiento. La intervenci\u00f3n con el alumnado con altas capacidades debe considerar diversas opciones para facilitar el avance en el proceso educativo. En este contexto, la evaluaci\u00f3n de las medidas adoptadas y procedimientos aplicados, la evaluaci\u00f3n del desarrollo del alumnado as\u00ed como sus niveles de bienestar personal y social deber\u00e1n ser imprescindibles para ajustar los procesos a las necesidades de este alumnado. La evaluaci\u00f3n es por tanto un elemento de apoyo para la revisi\u00f3n y adecuaci\u00f3n de la intervenci\u00f3n educativa con este alumnado.",
+      "text": "Evaluaci\u00f3n y seguimiento. La intervenci\u00f3n con el alumnado con altas capacidades debe considerar diversas opciones para facilitar el avance en el proceso educativo. En este contexto, la evaluaci\u00f3n de las medidas adoptadas y procedimientos aplicados, la evaluaci\u00f3n del desarrollo del alumnado as\u00ed como sus niveles de bienestar personal y social deber\u00e1n ser imprescindibles para ajustar los procesos a las necesidades de este alumnado. La evaluaci\u00f3n es por tanto un elemento de apoyo para la revisi\u00f3n y adecuaci\u00f3n de la intervenci\u00f3n educativa con este alumnado.",
+      "enumerated": true,
+      "marker": "8."
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Especial atenci\u00f3n a los diferentes tr\u00e1nsitos. Se tratar\u00e1 de coordinar las diferentes actuaciones que deber\u00e1n llevarse a cabo para ofrecer una respuesta educativa adecuada a las necesidades que plantean los alumnado, as\u00ed como sus familias, al pasar de la etapa infantil a primaria, o desde esta, a secundaria.",
+      "text": "Especial atenci\u00f3n a los diferentes tr\u00e1nsitos. Se tratar\u00e1 de coordinar las diferentes actuaciones que deber\u00e1n llevarse a cabo para ofrecer una respuesta educativa adecuada a las necesidades que plantean los alumnado, as\u00ed como sus familias, al pasar de la etapa infantil a primaria, o desde esta, a secundaria.",
+      "enumerated": true,
+      "marker": "9."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "M\u00e1s informaci\u00f3n en...",
+      "text": "M\u00e1s informaci\u00f3n en..."
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Orientaciones educativas. Alumnado con altas capacidades intelectuales (2013) \u2192",
+      "text": "Orientaciones educativas. Alumnado con altas capacidades intelectuales (2013) \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

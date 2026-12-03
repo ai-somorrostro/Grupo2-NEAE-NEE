@@ -1,0 +1,365 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ambito-socioemocional",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 3074365317529487738,
+    "filename": "ambito-socioemocional.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "El alumnado de altas capacidades intelectuales en la escuela inclusiva",
+      "text": "El alumnado de altas capacidades intelectuales en la escuela inclusiva"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En la actualidad existen numerosas y variadas definiciones sobre las grandes capacidades intelectuales. Desde la Educaci\u00f3n Inclusiva hay que saber que el alumnado con altas capacidades intelectuales forma un grupo muy heterog\u00e9neo, aunque puede tener algunas caracter\u00edsticas comunes. En principio, lo entenderemos como una competencia excepcional que tienen algunas alumnas y algunos alumnos , pero no existe un estereotipo \u00fanico, ya que dentro de este tipo de alumnado hay tantas diferencias como puedan existir entre otros alumnos y alumnas.",
+      "text": "En la actualidad existen numerosas y variadas definiciones sobre las grandes capacidades intelectuales. Desde la Educaci\u00f3n Inclusiva hay que saber que el alumnado con altas capacidades intelectuales forma un grupo muy heterog\u00e9neo, aunque puede tener algunas caracter\u00edsticas comunes. En principio, lo entenderemos como una competencia excepcional que tienen algunas alumnas y algunos alumnos , pero no existe un estereotipo \u00fanico, ya que dentro de este tipo de alumnado hay tantas diferencias como puedan existir entre otros alumnos y alumnas."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Para Renzulli, una persona con una alta capacidad intelectual son tres conjuntos inseparables b\u00e1sicos de rasgos con una estrecha relaci\u00f3n:",
+      "text": "Para Renzulli, una persona con una alta capacidad intelectual son tres conjuntos inseparables b\u00e1sicos de rasgos con una estrecha relaci\u00f3n:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "capacidad intelectual superior a la media,",
+      "text": "capacidad intelectual superior a la media,",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "altos niveles de creatividad",
+      "text": "altos niveles de creatividad",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "alta motivaci\u00f3n y dedicaci\u00f3n a la tarea. Adem\u00e1s de estas caracter\u00edsticas, el alumnado con altas capacidades intelectuales puede presentar otras caracter\u00edsticas:",
+      "text": "alta motivaci\u00f3n y dedicaci\u00f3n a la tarea. Adem\u00e1s de estas caracter\u00edsticas, el alumnado con altas capacidades intelectuales puede presentar otras caracter\u00edsticas:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "curiosidad y gran deseo de aprender",
+      "text": "curiosidad y gran deseo de aprender",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "gran sensibilidad e intensidad emocional",
+      "text": "gran sensibilidad e intensidad emocional",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "excelente memoria verbal",
+      "text": "excelente memoria verbal",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "razonamiento y creatividad extraordinarias Por sus caracter\u00edsticas pueden tener necesidades espec\u00edficas de apoyo educativo en diferentes \u00e1mbitos:",
+      "text": "razonamiento y creatividad extraordinarias Por sus caracter\u00edsticas pueden tener necesidades espec\u00edficas de apoyo educativo en diferentes \u00e1mbitos:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Emocionales : necesidad de conocerse y de reconocer a los dem\u00e1s, de intervenir en los procesos de planificaci\u00f3n, de recibir propuestas m\u00e1s flexibles...",
+      "text": "Emocionales : necesidad de conocerse y de reconocer a los dem\u00e1s, de intervenir en los procesos de planificaci\u00f3n, de recibir propuestas m\u00e1s flexibles...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sociales : necesidad de ser aceptados por los dem\u00e1s, de compartir, de ayudar...",
+      "text": "Sociales : necesidad de ser aceptados por los dem\u00e1s, de compartir, de ayudar...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Intelectuales : necesidad de disponer de ense\u00f1anza y recursos educativos adaptados. Necesitan una organizaci\u00f3n que deje espacio para el trabajo aut\u00f3nomo y que respete el ritmo personal de trabajo, todo ello bajo la orientaci\u00f3n, est\u00edmulo y liderazgo del profesorado.",
+      "text": "Intelectuales : necesidad de disponer de ense\u00f1anza y recursos educativos adaptados. Necesitan una organizaci\u00f3n que deje espacio para el trabajo aut\u00f3nomo y que respete el ritmo personal de trabajo, todo ello bajo la orientaci\u00f3n, est\u00edmulo y liderazgo del profesorado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Necesidades derivadas de posibles disincron\u00edas: Disincron\u00eda externa",
+      "text": "Necesidades derivadas de posibles disincron\u00edas: Disincron\u00eda externa",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Disincron\u00eda ni\u00f1o-escuela: este tipo de disincron\u00eda se produce cuando el desarrollo mental del ni\u00f1o o ni\u00f1a con altas capacidades intelectuales es superior al de sus compa\u00f1eros o compa\u00f1eras.",
+      "text": "Disincron\u00eda ni\u00f1o-escuela: este tipo de disincron\u00eda se produce cuando el desarrollo mental del ni\u00f1o o ni\u00f1a con altas capacidades intelectuales es superior al de sus compa\u00f1eros o compa\u00f1eras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Disincron\u00eda ni\u00f1o-familia: se produce cuando los padres no estimulan o tratan adecuadamente la precocidad, el talento o la supercapacidad del ni\u00f1o. Disincron\u00eda interna",
+      "text": "Disincron\u00eda ni\u00f1o-familia: se produce cuando los padres no estimulan o tratan adecuadamente la precocidad, el talento o la supercapacidad del ni\u00f1o. Disincron\u00eda interna",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Disincron\u00eda entre la mente y la psicomotricidad, entre la mente y el lenguaje, entre los diferentes aspectos del desarrollo intelectual...",
+      "text": "Disincron\u00eda entre la mente y la psicomotricidad, entre la mente y el lenguaje, entre los diferentes aspectos del desarrollo intelectual...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La disincron\u00eda entre capacidad intelectual y afectiva; la incapacidad para procesar el enriquecimiento mental, la dificultad para comprender las emociones, los miedos y la angustia o para captar toda la informaci\u00f3n que se pueda recibir.",
+      "text": "La disincron\u00eda entre capacidad intelectual y afectiva; la incapacidad para procesar el enriquecimiento mental, la dificultad para comprender las emociones, los miedos y la angustia o para captar toda la informaci\u00f3n que se pueda recibir.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La disincron\u00eda con los compa\u00f1eros o compa\u00f1eras por diferencias de inter\u00e9s o necesidad. Suelen elegir a compa\u00f1eros de m\u00e1s edad, con los diferentes aspectos del desarrollo intelectual...",
+      "text": "La disincron\u00eda con los compa\u00f1eros o compa\u00f1eras por diferencias de inter\u00e9s o necesidad. Suelen elegir a compa\u00f1eros de m\u00e1s edad, con los diferentes aspectos del desarrollo intelectual...",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

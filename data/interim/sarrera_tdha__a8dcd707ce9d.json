@@ -1,0 +1,311 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "sarrera-tdha",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 18019281970047922867,
+    "filename": "sarrera-tdha.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Trastorno por d\u00e9ficit de atenci\u00f3n e hiperactividad \u00b7 TDAH",
+      "text": "Trastorno por d\u00e9ficit de atenci\u00f3n e hiperactividad \u00b7 TDAH"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "text": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La Clasificaci\u00f3n Internacional de Enfermedades, CIE-11, lo describe as\u00ed: \u00abEl trastorno por d\u00e9ficit de atenci\u00f3n con hiperactividad (TDAH) se caracteriza por un patr\u00f3n persistente (al menos 6 meses) de falta de atenci\u00f3n y/ o hiperactividad-impulsividad que tiene un impacto negativo directo en el funcionamiento acad\u00e9mico, ocupacional o social\u00bb.",
+      "text": "La Clasificaci\u00f3n Internacional de Enfermedades, CIE-11, lo describe as\u00ed: \u00abEl trastorno por d\u00e9ficit de atenci\u00f3n con hiperactividad (TDAH) se caracteriza por un patr\u00f3n persistente (al menos 6 meses) de falta de atenci\u00f3n y/ o hiperactividad-impulsividad que tiene un impacto negativo directo en el funcionamiento acad\u00e9mico, ocupacional o social\u00bb."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Existe evidencia de s\u00edntomas importantes de falta de atenci\u00f3n y/o hiperactividad-impulsividad antes de los 12 a\u00f1os, generalmente en la ni\u00f1ez temprana o media, aunque algunas personas pueden recibir atenci\u00f3n cl\u00ednica m\u00e1s tarde.",
+      "text": "Existe evidencia de s\u00edntomas importantes de falta de atenci\u00f3n y/o hiperactividad-impulsividad antes de los 12 a\u00f1os, generalmente en la ni\u00f1ez temprana o media, aunque algunas personas pueden recibir atenci\u00f3n cl\u00ednica m\u00e1s tarde."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El grado de inatenci\u00f3n e hiperactividad-impulsividad est\u00e1 fuera de los l\u00edmites de variaci\u00f3n normal esperada para la edad y el nivel de funcionamiento intelectual.",
+      "text": "El grado de inatenci\u00f3n e hiperactividad-impulsividad est\u00e1 fuera de los l\u00edmites de variaci\u00f3n normal esperada para la edad y el nivel de funcionamiento intelectual."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La falta de atenci\u00f3n se refiere a una dificultad significativa para mantener la atenci\u00f3n en tareas que no proporcionan un alto nivel de estimulaci\u00f3n o recompensas frecuentes, distracci\u00f3n y problemas de organizaci\u00f3n.",
+      "text": "La falta de atenci\u00f3n se refiere a una dificultad significativa para mantener la atenci\u00f3n en tareas que no proporcionan un alto nivel de estimulaci\u00f3n o recompensas frecuentes, distracci\u00f3n y problemas de organizaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La hiperactividad se refiere a una actividad motora excesiva y dificultades para permanecer quieto, m\u00e1s evidente en situaciones estructuradas que requieren autocontrol conductual.",
+      "text": "La hiperactividad se refiere a una actividad motora excesiva y dificultades para permanecer quieto, m\u00e1s evidente en situaciones estructuradas que requieren autocontrol conductual.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La impulsividad es una tendencia a actuar en respuesta a est\u00edmulos inmediatos, sin deliberaci\u00f3n ni consideraci\u00f3n de los riesgos y consecuencias. El equilibrio relativo y las manifestaciones espec\u00edficas de las caracter\u00edsticas de falta de atenci\u00f3n e hiperactividad-impulsividad var\u00edan de un individuo a otro y pueden cambiar a lo largo del desarrollo.",
+      "text": "La impulsividad es una tendencia a actuar en respuesta a est\u00edmulos inmediatos, sin deliberaci\u00f3n ni consideraci\u00f3n de los riesgos y consecuencias. El equilibrio relativo y las manifestaciones espec\u00edficas de las caracter\u00edsticas de falta de atenci\u00f3n e hiperactividad-impulsividad var\u00edan de un individuo a otro y pueden cambiar a lo largo del desarrollo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Para que se pueda hacer un diagn\u00f3stico, las manifestaciones de falta de atenci\u00f3n y / o hiperactividad-impulsividad deben ser evidentes en m\u00faltiples situaciones o entornos (por ejemplo, hogar, escuela, trabajo, con amigos o familiares), pero es probable que var\u00eden seg\u00fan la estructura y exigencias del entorno. As\u00ed, los ni\u00f1os y ni\u00f1as con TDAH suelen tener problemas para relacionarse con las personas que los rodean. Suelen presentar conductas inadecuadas, generando discusiones y problemas con sus familiares, profesorado y amistades. Adem\u00e1s, los ni\u00f1os o ni\u00f1as inatentos no tienen por qu\u00e9 expresar conductas de hiperactividad, esto hace que en las escuelas pasen m\u00e1s desapercibidos por lo que tendremos que extremar la observaci\u00f3n.",
+      "text": "Para que se pueda hacer un diagn\u00f3stico, las manifestaciones de falta de atenci\u00f3n y / o hiperactividad-impulsividad deben ser evidentes en m\u00faltiples situaciones o entornos (por ejemplo, hogar, escuela, trabajo, con amigos o familiares), pero es probable que var\u00eden seg\u00fan la estructura y exigencias del entorno. As\u00ed, los ni\u00f1os y ni\u00f1as con TDAH suelen tener problemas para relacionarse con las personas que los rodean. Suelen presentar conductas inadecuadas, generando discusiones y problemas con sus familiares, profesorado y amistades. Adem\u00e1s, los ni\u00f1os o ni\u00f1as inatentos no tienen por qu\u00e9 expresar conductas de hiperactividad, esto hace que en las escuelas pasen m\u00e1s desapercibidos por lo que tendremos que extremar la observaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los s\u00edntomas no se explican por otro trastorno mental, del comportamiento o del neurodesarrollo y no se deben al efecto de una sustancia o medicamento (CIE 11).",
+      "text": "Los s\u00edntomas no se explican por otro trastorno mental, del comportamiento o del neurodesarrollo y no se deben al efecto de una sustancia o medicamento (CIE 11)."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El Manual de psiquiatr\u00eda de la infancia y la adolescencia (2020) se\u00f1ala que el TDAH afecta entre el 5 y el 8% de la poblaci\u00f3n de edad escolar, indicando que este trastorno es m\u00e1s frecuente en los ni\u00f1os que en las ni\u00f1as, en la proporci\u00f3n de 2,9 ni\u00f1os por cada ni\u00f1a.",
+      "text": "El Manual de psiquiatr\u00eda de la infancia y la adolescencia (2020) se\u00f1ala que el TDAH afecta entre el 5 y el 8% de la poblaci\u00f3n de edad escolar, indicando que este trastorno es m\u00e1s frecuente en los ni\u00f1os que en las ni\u00f1as, en la proporci\u00f3n de 2,9 ni\u00f1os por cada ni\u00f1a."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfPuede coexistir el TDAH con otras dificultades?",
+      "text": "\u00bfPuede coexistir el TDAH con otras dificultades?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A menudo el TDAH y las Dificultades Espec\u00edficas de Aprendizaje (DEA) suele presentarse de manera com\u00f3rbida (asociada). Si bien no existe acuerdo acerca de las causas de la relaci\u00f3n entre ambos, todos los autores coinciden en que las dificultades espec\u00edficas de cada trastorno favorecen el desarrollo del otro (Aguilera, A. et al., 2014).",
+      "text": "A menudo el TDAH y las Dificultades Espec\u00edficas de Aprendizaje (DEA) suele presentarse de manera com\u00f3rbida (asociada). Si bien no existe acuerdo acerca de las causas de la relaci\u00f3n entre ambos, todos los autores coinciden en que las dificultades espec\u00edficas de cada trastorno favorecen el desarrollo del otro (Aguilera, A. et al., 2014)."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan la Sociedad Espa\u00f1ola de Pediatr\u00eda Extrahospitalaria y Atenci\u00f3n Primaria (SEPEAP, 2022), aproximadamente un 20-40% de los pacientes con TDAH tienen una dificultad espec\u00edfica de aprendizaje. Y en el caso de la dislexia (dificultad espec\u00edfica de aprendizaje m\u00e1s prevalente y mejor conocida), un 25% de los ni\u00f1os y ni\u00f1as con dislexia sufren tambi\u00e9n un TDAH.",
+      "text": "Seg\u00fan la Sociedad Espa\u00f1ola de Pediatr\u00eda Extrahospitalaria y Atenci\u00f3n Primaria (SEPEAP, 2022), aproximadamente un 20-40% de los pacientes con TDAH tienen una dificultad espec\u00edfica de aprendizaje. Y en el caso de la dislexia (dificultad espec\u00edfica de aprendizaje m\u00e1s prevalente y mejor conocida), un 25% de los ni\u00f1os y ni\u00f1as con dislexia sufren tambi\u00e9n un TDAH."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Actualmente, el modelo de d\u00e9ficit m\u00faltiple intentar\u00eda dar explicaci\u00f3n a dicha comorbilidad atendiendo a la relaci\u00f3n de procesos o mecanismos comunes entre ambos trastornos: disfunci\u00f3n ejecutiva de la memoria de trabajo, control inhibitorio y una baja velocidad de procesamiento, implicaci\u00f3n de regiones cerebrales comunes en ambos trastornos y la existencia de genes implicados en su aparici\u00f3n.",
+      "text": "Actualmente, el modelo de d\u00e9ficit m\u00faltiple intentar\u00eda dar explicaci\u00f3n a dicha comorbilidad atendiendo a la relaci\u00f3n de procesos o mecanismos comunes entre ambos trastornos: disfunci\u00f3n ejecutiva de la memoria de trabajo, control inhibitorio y una baja velocidad de procesamiento, implicaci\u00f3n de regiones cerebrales comunes en ambos trastornos y la existencia de genes implicados en su aparici\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En una investigaci\u00f3n realizada por Alemany Panadero, C. (2019), los resultados muestran que un 2,2 % de la muestra padece de forma com\u00f3rbida TDAH, dislexia y discalculia. Por otro lado, tambi\u00e9n han encontrado que alumnos y alumnas con TDAH en la adolescencia tienen m\u00e1s riesgo de padecer desmotivaci\u00f3n, frustraci\u00f3n y baja autoestima (Rodillo, 2015).",
+      "text": "En una investigaci\u00f3n realizada por Alemany Panadero, C. (2019), los resultados muestran que un 2,2 % de la muestra padece de forma com\u00f3rbida TDAH, dislexia y discalculia. Por otro lado, tambi\u00e9n han encontrado que alumnos y alumnas con TDAH en la adolescencia tienen m\u00e1s riesgo de padecer desmotivaci\u00f3n, frustraci\u00f3n y baja autoestima (Rodillo, 2015)."
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los trastornos de comportamiento son problemas asociados al TDAH que requieren de una atenci\u00f3n especial ya que pueden crear serios problemas tanto en la convivencia familiar como en la escolar. La ansiedad (trastorno psiqui\u00e1trico m\u00e1s frecuente en la edad infantil) o la depresi\u00f3n (que suele apreciarse en falta de autoestima, estado de \u00e1nimo irritable, falta de energ\u00eda, somatizaciones y problemas del sue\u00f1o) (Artigas-Pallar\u00e9s, 2003) son algunos de estos trastornos.",
+      "text": "Los trastornos de comportamiento son problemas asociados al TDAH que requieren de una atenci\u00f3n especial ya que pueden crear serios problemas tanto en la convivencia familiar como en la escolar. La ansiedad (trastorno psiqui\u00e1trico m\u00e1s frecuente en la edad infantil) o la depresi\u00f3n (que suele apreciarse en falta de autoestima, estado de \u00e1nimo irritable, falta de energ\u00eda, somatizaciones y problemas del sue\u00f1o) (Artigas-Pallar\u00e9s, 2003) son algunos de estos trastornos."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

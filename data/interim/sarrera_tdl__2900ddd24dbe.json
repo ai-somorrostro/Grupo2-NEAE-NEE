@@ -1,0 +1,138 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "sarrera-tdl",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 9272415941950271189,
+    "filename": "sarrera-tdl.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Trastornos del desarrollo del lenguaje \u00b7 TDL",
+      "text": "Trastornos del desarrollo del lenguaje \u00b7 TDL"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El TDL (Trastorno del Desarrollo del Lenguaje) es un t\u00e9rmino que se ha propuesto para sustituir al TEL (Trastorno Espec\u00edfico del Lenguaje). El cambio de la denominaci\u00f3n se ha producido para reflejar mejor la naturaleza heterog\u00e9nea y multifactorial de este trastorno del neurodesarrollo que afecta la adquisici\u00f3n y uso del lenguaje en la infancia. Este cambio terminol\u00f3gico ha sido respaldado por estudios que enfatizan las dificultades funcionales que genera el trastorno y su pron\u00f3stico, as\u00ed como la necesidad de una mayor claridad en la nomenclatura y los criterios diagn\u00f3sticos. El TDL se caracteriza por presentar una variedad de manifestaciones sintom\u00e1ticas, lo que lo diferencia del TEL. La evoluci\u00f3n hacia el t\u00e9rmino TDL busca una mejor comprensi\u00f3n y abordaje de este trastorno, permitiendo una intervenci\u00f3n m\u00e1s efectiva y adaptada a las necesidades individuales de cada persona afectada.",
+      "text": "El TDL (Trastorno del Desarrollo del Lenguaje) es un t\u00e9rmino que se ha propuesto para sustituir al TEL (Trastorno Espec\u00edfico del Lenguaje). El cambio de la denominaci\u00f3n se ha producido para reflejar mejor la naturaleza heterog\u00e9nea y multifactorial de este trastorno del neurodesarrollo que afecta la adquisici\u00f3n y uso del lenguaje en la infancia. Este cambio terminol\u00f3gico ha sido respaldado por estudios que enfatizan las dificultades funcionales que genera el trastorno y su pron\u00f3stico, as\u00ed como la necesidad de una mayor claridad en la nomenclatura y los criterios diagn\u00f3sticos. El TDL se caracteriza por presentar una variedad de manifestaciones sintom\u00e1ticas, lo que lo diferencia del TEL. La evoluci\u00f3n hacia el t\u00e9rmino TDL busca una mejor comprensi\u00f3n y abordaje de este trastorno, permitiendo una intervenci\u00f3n m\u00e1s efectiva y adaptada a las necesidades individuales de cada persona afectada."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Se dice que el TDL es un trastorno invisible porque en muchos casos no se detecta ni se diagnostica adecuadamente. Estudiosas del trastorno, como Dorothy Bishop, psic\u00f3loga brit\u00e1nica, profesora de la Universidad de Oxford y una de las principales investigadoras del TDL, consideran que el TDL es un trastorno invisible porque a pesar de ser muy frecuente y tener un impacto negativo en el desarrollo de los ni\u00f1os y ni\u00f1as, es muy desconocido y poco reconocido por la sociedad, los profesionales y los medios de comunicaci\u00f3n.",
+      "text": "Se dice que el TDL es un trastorno invisible porque en muchos casos no se detecta ni se diagnostica adecuadamente. Estudiosas del trastorno, como Dorothy Bishop, psic\u00f3loga brit\u00e1nica, profesora de la Universidad de Oxford y una de las principales investigadoras del TDL, consideran que el TDL es un trastorno invisible porque a pesar de ser muy frecuente y tener un impacto negativo en el desarrollo de los ni\u00f1os y ni\u00f1as, es muy desconocido y poco reconocido por la sociedad, los profesionales y los medios de comunicaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El profesorado debe conocer que el TDL (Trastorno del Desarrollo del Lenguaje) es una dificultad severa y persistente para adquirir, comprender y expresar el lenguaje oral y escrito, que afecta al desarrollo acad\u00e9mico y social de los alumnos y alumnas que lo presentan. Es interesante que el profesorado conozca tambi\u00e9n los signos de alerta del TDL en las diferentes etapas del desarrollo, as\u00ed como los instrumentos de evaluaci\u00f3n y las pautas de actuaci\u00f3n.",
+      "text": "El profesorado debe conocer que el TDL (Trastorno del Desarrollo del Lenguaje) es una dificultad severa y persistente para adquirir, comprender y expresar el lenguaje oral y escrito, que afecta al desarrollo acad\u00e9mico y social de los alumnos y alumnas que lo presentan. Es interesante que el profesorado conozca tambi\u00e9n los signos de alerta del TDL en las diferentes etapas del desarrollo, as\u00ed como los instrumentos de evaluaci\u00f3n y las pautas de actuaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El profesorado se enfrenta al reto de adaptar el curr\u00edculo, la metodolog\u00eda y la evaluaci\u00f3n a las necesidades educativas especiales o espec\u00edficas de los alumnos y alumnas con TDL, as\u00ed como buscar las maneras de intervenir desde el aula para estimular y mejorar sus habilidades ling\u00fc\u00edsticas. La colaboraci\u00f3n familia-escuela resulta esencial ante estas dificultades.",
+      "text": "El profesorado se enfrenta al reto de adaptar el curr\u00edculo, la metodolog\u00eda y la evaluaci\u00f3n a las necesidades educativas especiales o espec\u00edficas de los alumnos y alumnas con TDL, as\u00ed como buscar las maneras de intervenir desde el aula para estimular y mejorar sus habilidades ling\u00fc\u00edsticas. La colaboraci\u00f3n familia-escuela resulta esencial ante estas dificultades."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "De esta manera, realizar una evaluaci\u00f3n temprana y exhaustiva del lenguaje y otras \u00e1reas del desarrollo para identificar las fortalezas y debilidades del ni\u00f1o o ni\u00f1a y establecer un plan de intervenci\u00f3n personalizado; fomentar la colaboraci\u00f3n entre los profesionales de la educaci\u00f3n y la familia para proporcionar un apoyo consistente y coordinado al ni\u00f1o o ni\u00f1a en todos los contextos; y promover la concienciaci\u00f3n y la comprensi\u00f3n sobre el TDL entre la familia, el profesorado y el entorno social del ni\u00f1o o ni\u00f1a, son requisitos indispensables para facilitar la inclusi\u00f3n, bienestar emocional y social y el \u00e9xito acad\u00e9mico del alumnado con TDL.",
+      "text": "De esta manera, realizar una evaluaci\u00f3n temprana y exhaustiva del lenguaje y otras \u00e1reas del desarrollo para identificar las fortalezas y debilidades del ni\u00f1o o ni\u00f1a y establecer un plan de intervenci\u00f3n personalizado; fomentar la colaboraci\u00f3n entre los profesionales de la educaci\u00f3n y la familia para proporcionar un apoyo consistente y coordinado al ni\u00f1o o ni\u00f1a en todos los contextos; y promover la concienciaci\u00f3n y la comprensi\u00f3n sobre el TDL entre la familia, el profesorado y el entorno social del ni\u00f1o o ni\u00f1a, son requisitos indispensables para facilitar la inclusi\u00f3n, bienestar emocional y social y el \u00e9xito acad\u00e9mico del alumnado con TDL."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ver infograf\u00eda",
+      "text": "Ver infograf\u00eda"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

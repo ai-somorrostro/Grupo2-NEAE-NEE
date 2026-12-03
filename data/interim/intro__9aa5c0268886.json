@@ -1,0 +1,153 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "intro",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 11367016756045516042,
+    "filename": "intro.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "MARCO DE ACTUACI\u00d3N Y PROCEDIMIENTO PARA LA ACTUACI\u00d3N EN CENTRO",
+      "text": "MARCO DE ACTUACI\u00d3N Y PROCEDIMIENTO PARA LA ACTUACI\u00d3N EN CENTRO"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este documento tiene como finalidad ofrecer una serie de recursos para la intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) y est\u00e1 dirigido a todos y todas las profesionales que desempe\u00f1an sus funciones dentro de la comunidad educativa.",
+      "text": "Este documento tiene como finalidad ofrecer una serie de recursos para la intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) y est\u00e1 dirigido a todos y todas las profesionales que desempe\u00f1an sus funciones dentro de la comunidad educativa."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En el desarrollo del mismo, se incluye un marco y un procedimiento para facilitar la intervenci\u00f3n en aquellos centros que se encuentren con este tipo de alumnado, subrayando siempre la importancia de la prevenci\u00f3n.",
+      "text": "En el desarrollo del mismo, se incluye un marco y un procedimiento para facilitar la intervenci\u00f3n en aquellos centros que se encuentren con este tipo de alumnado, subrayando siempre la importancia de la prevenci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Antes de continuar, es conveniente recordar que tanto el pre\u00e1mbulo como varios de los objetivos generales de la Educaci\u00f3n B\u00e1sica recogidos en el Decreto 77 de 30 de mayo de 2023 subrayan que el alumnado es la clave del sistema educativo vasco y nos recuerdan la importancia de su bienestar emocional y su cuidado, las garant\u00edas de \u00e9xito, la inclusi\u00f3n y los contextos inclusivos , la universalidad del curr\u00edculo y el perfil de salida de cara a afrontar los retos del siglo XXI tanto a nivel personal y social como profesional.",
+      "text": "Antes de continuar, es conveniente recordar que tanto el pre\u00e1mbulo como varios de los objetivos generales de la Educaci\u00f3n B\u00e1sica recogidos en el Decreto 77 de 30 de mayo de 2023 subrayan que el alumnado es la clave del sistema educativo vasco y nos recuerdan la importancia de su bienestar emocional y su cuidado, las garant\u00edas de \u00e9xito, la inclusi\u00f3n y los contextos inclusivos , la universalidad del curr\u00edculo y el perfil de salida de cara a afrontar los retos del siglo XXI tanto a nivel personal y social como profesional."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "As\u00ed, la especial atenci\u00f3n al bienestar emocional del alumnado ( Decreto 77 de 30 de mayo de 2023 ) y el cuidado de toda la comunidad educativa son referentes b\u00e1sicos a la hora de proponer una intervenci\u00f3n en situaciones de crisis con este alumnado. Adem\u00e1s, es fundamental reforzar en el/la alumno/a la experiencia subjetiva de sentirse bien, de satisfacci\u00f3n consigo mismo en un entorno que, a consecuencia de sus comportamientos, puede resultar inicialmente hostil y excluyente.",
+      "text": "As\u00ed, la especial atenci\u00f3n al bienestar emocional del alumnado ( Decreto 77 de 30 de mayo de 2023 ) y el cuidado de toda la comunidad educativa son referentes b\u00e1sicos a la hora de proponer una intervenci\u00f3n en situaciones de crisis con este alumnado. Adem\u00e1s, es fundamental reforzar en el/la alumno/a la experiencia subjetiva de sentirse bien, de satisfacci\u00f3n consigo mismo en un entorno que, a consecuencia de sus comportamientos, puede resultar inicialmente hostil y excluyente."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Aceptar la singularidad, el derecho a elegir la forma de estar (no lesiva) en el mundo y el derecho a existir de todas las personas es fundamental para entender al alumnado de dif\u00edcil regulaci\u00f3n. Por eso tenemos que cambiar la perspectiva para mirar y conocer al alumnado y entender que act\u00faan desde el sufrimiento.",
+      "text": "Aceptar la singularidad, el derecho a elegir la forma de estar (no lesiva) en el mundo y el derecho a existir de todas las personas es fundamental para entender al alumnado de dif\u00edcil regulaci\u00f3n. Por eso tenemos que cambiar la perspectiva para mirar y conocer al alumnado y entender que act\u00faan desde el sufrimiento."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Personalizar tambi\u00e9n implica ayudar a la responsabilizaci\u00f3n de lo que hacemos con los dem\u00e1s, buscar un mayor nivel de conciencia del da\u00f1o y de la necesidad de reparaci\u00f3n cuando \u00e9ste se produce. Los y las profesionales debemos ayudar al alumno o alumna con dificultades graves de regulaci\u00f3n del comportamiento a modelar un comportamiento emp\u00e1tico (o no da\u00f1ino para los dem\u00e1s). Para ello, trabajaremos a partir de su propio sufrimiento , ahondando en el concepto de que ninguna situaci\u00f3n personal justifica hacer sufrir a los dem\u00e1s.",
+      "text": "Personalizar tambi\u00e9n implica ayudar a la responsabilizaci\u00f3n de lo que hacemos con los dem\u00e1s, buscar un mayor nivel de conciencia del da\u00f1o y de la necesidad de reparaci\u00f3n cuando \u00e9ste se produce. Los y las profesionales debemos ayudar al alumno o alumna con dificultades graves de regulaci\u00f3n del comportamiento a modelar un comportamiento emp\u00e1tico (o no da\u00f1ino para los dem\u00e1s). Para ello, trabajaremos a partir de su propio sufrimiento , ahondando en el concepto de que ninguna situaci\u00f3n personal justifica hacer sufrir a los dem\u00e1s."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por \u00faltimo, en este marco se muestran orientaciones para la realizaci\u00f3n de un Plan de Actuaci\u00f3n Personalizado (PAP) y un modelo orientativo para dise\u00f1ar el Protocolo de Intervenci\u00f3n en Crisis General que, como se recoge en la \u00abOrganizaci\u00f3n del Curso Escolar en los Centros P\u00fablicos de Educaci\u00f3n Infantil y Primaria\u00bb y en la de \u00abEducaci\u00f3n Secundaria\u00bb , deben tener todos los centros a comienzo de curso.",
+      "text": "Por \u00faltimo, en este marco se muestran orientaciones para la realizaci\u00f3n de un Plan de Actuaci\u00f3n Personalizado (PAP) y un modelo orientativo para dise\u00f1ar el Protocolo de Intervenci\u00f3n en Crisis General que, como se recoge en la \u00abOrganizaci\u00f3n del Curso Escolar en los Centros P\u00fablicos de Educaci\u00f3n Infantil y Primaria\u00bb y en la de \u00abEducaci\u00f3n Secundaria\u00bb , deben tener todos los centros a comienzo de curso."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

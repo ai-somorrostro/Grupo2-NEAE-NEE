@@ -1,0 +1,277 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "oinarrizko-heziketa-zikloak",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 1189219401257014536,
+    "filename": "oinarrizko-heziketa-zikloak.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Ciclos formativos de Grado B\u00e1sico | art. 29",
+      "text": "Ciclos formativos de Grado B\u00e1sico | art. 29"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Los Ciclos formativos de Grado B\u00e1sico forman parte de la Educaci\u00f3n B\u00e1sica, conjuntamente con la Educaci\u00f3n Primaria y la Educaci\u00f3n Secundaria Obligatoria. Complementan la oferta formativa de la Formaci\u00f3n Profesional, conjuntamente con los Ciclos formativos de Grado Medio y de Grado Superior.",
+      "text": "1.\u2013 Los Ciclos formativos de Grado B\u00e1sico forman parte de la Educaci\u00f3n B\u00e1sica, conjuntamente con la Educaci\u00f3n Primaria y la Educaci\u00f3n Secundaria Obligatoria. Complementan la oferta formativa de la Formaci\u00f3n Profesional, conjuntamente con los Ciclos formativos de Grado Medio y de Grado Superior."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Estos ciclos se dirigen, preferentemente, al alumnado especialmente motivado por los aprendizajes profesionales y que presente m\u00e1s posibilidades de aprendizaje y de consecuci\u00f3n de las competencias de la educaci\u00f3n secundaria obligatoria en un entorno vinculado al mundo profesional.",
+      "text": "2.\u2013 Estos ciclos se dirigen, preferentemente, al alumnado especialmente motivado por los aprendizajes profesionales y que presente m\u00e1s posibilidades de aprendizaje y de consecuci\u00f3n de las competencias de la educaci\u00f3n secundaria obligatoria en un entorno vinculado al mundo profesional."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Para acceder a un Ciclo formativo de Grado B\u00e1sico, hay que cumplir simult\u00e1neamente los requisitos siguientes:",
+      "text": "3.\u2013 Para acceder a un Ciclo formativo de Grado B\u00e1sico, hay que cumplir simult\u00e1neamente los requisitos siguientes:"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "a) Tener quince a\u00f1os cumplidos o cumplirlos durante el a\u00f1o natural en el que se accede al ciclo.",
+      "text": "a) Tener quince a\u00f1os cumplidos o cumplirlos durante el a\u00f1o natural en el que se accede al ciclo."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "b) Haber cursado tercero de la Educaci\u00f3n Secundaria Obligatoria. Excepcionalmente, se puede acceder despu\u00e9s de cursar segundo de la Educaci\u00f3n Secundaria Obligatoria.",
+      "text": "b) Haber cursado tercero de la Educaci\u00f3n Secundaria Obligatoria. Excepcionalmente, se puede acceder despu\u00e9s de cursar segundo de la Educaci\u00f3n Secundaria Obligatoria."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "c) Haber recibido, en el consejo orientador, una recomendaci\u00f3n del equipo docente de la Educaci\u00f3n Secundaria Obligatoria.",
+      "text": "c) Haber recibido, en el consejo orientador, una recomendaci\u00f3n del equipo docente de la Educaci\u00f3n Secundaria Obligatoria."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 La superaci\u00f3n de la totalidad de los m\u00f3dulos incluidos en un Ciclo Formativo de Grado B\u00e1sico permite la obtenci\u00f3n del t\u00edtulo de graduado o graduada en Educaci\u00f3n Secundaria Obligatoria y del t\u00edtulo de t\u00e9cnica o t\u00e9cnico b\u00e1sico en la especialidad correspondiente, que acredita las competencias profesionales adquiridas.",
+      "text": "4.\u2013 La superaci\u00f3n de la totalidad de los m\u00f3dulos incluidos en un Ciclo Formativo de Grado B\u00e1sico permite la obtenci\u00f3n del t\u00edtulo de graduado o graduada en Educaci\u00f3n Secundaria Obligatoria y del t\u00edtulo de t\u00e9cnica o t\u00e9cnico b\u00e1sico en la especialidad correspondiente, que acredita las competencias profesionales adquiridas."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "5.\u2013 Los Ciclos formativos de Grado B\u00e1sico facilitar\u00e1n la adquisici\u00f3n de las competencias establecidas en el perfil competencial de salida por medio de la organizaci\u00f3n de las ense\u00f1anzas en los siguientes \u00e1mbitos:",
+      "text": "5.\u2013 Los Ciclos formativos de Grado B\u00e1sico facilitar\u00e1n la adquisici\u00f3n de las competencias establecidas en el perfil competencial de salida por medio de la organizaci\u00f3n de las ense\u00f1anzas en los siguientes \u00e1mbitos:"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "a) \u00c1mbito de comunicaci\u00f3n y ciencias sociales, incluye los aspectos b\u00e1sicos correspondientes a las materias de Euskera y Literatura, Lengua Castellana y Literatura, Ciencias Sociales y Lengua Extranjera de Iniciaci\u00f3n profesional.",
+      "text": "a) \u00c1mbito de comunicaci\u00f3n y ciencias sociales, incluye los aspectos b\u00e1sicos correspondientes a las materias de Euskera y Literatura, Lengua Castellana y Literatura, Ciencias Sociales y Lengua Extranjera de Iniciaci\u00f3n profesional."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "b) \u00c1mbito de ciencias aplicadas, incluye los aspectos b\u00e1sicos correspondientes a las materias de Matem\u00e1ticas aplicadas y Ciencias aplicadas.",
+      "text": "b) \u00c1mbito de ciencias aplicadas, incluye los aspectos b\u00e1sicos correspondientes a las materias de Matem\u00e1ticas aplicadas y Ciencias aplicadas."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "c) \u00c1mbito profesional, que debe incluir al menos la formaci\u00f3n necesaria para obtener una cualificaci\u00f3n de nivel 1 del Cat\u00e1logo Nacional de las Cualificaciones Profesionales a que se refiere el art\u00edculo 7 de la Ley Org\u00e1nica 5/2002, de 19 de junio, de las Cualificaciones y de la Formaci\u00f3n Profesional.",
+      "text": "c) \u00c1mbito profesional, que debe incluir al menos la formaci\u00f3n necesaria para obtener una cualificaci\u00f3n de nivel 1 del Cat\u00e1logo Nacional de las Cualificaciones Profesionales a que se refiere el art\u00edculo 7 de la Ley Org\u00e1nica 5/2002, de 19 de junio, de las Cualificaciones y de la Formaci\u00f3n Profesional."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "6.\u2013 El Anexo IV del Decreto 77/2023 concreta la naturaleza de los aprendizajes que el alumnado debe alcanzar en...",
+      "text": "6.\u2013 El Anexo IV del Decreto 77/2023 concreta la naturaleza de los aprendizajes que el alumnado debe alcanzar en..."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "\u00e1mbito de comunicaci\u00f3n y ciencias sociales",
+      "text": "\u00e1mbito de comunicaci\u00f3n y ciencias sociales",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "\u00e1mbito de ciencias aplicadas",
+      "text": "\u00e1mbito de ciencias aplicadas",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

@@ -1,0 +1,211 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "trastorno-desarrollo-coordinacion-motora",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 13100538524363609797,
+    "filename": "trastorno-desarrollo-coordinacion-motora.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Trastornos del desarrollo de la coordinaci\u00f3n motora (TDCM)",
+      "text": "Trastornos del desarrollo de la coordinaci\u00f3n motora (TDCM)"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Incluido en la CIE-11 dentro de los trastornos del neurodesarrollo y en el DSM-5 en los trastornos del desarrollo neurol\u00f3gico dentro de los trastornos motores. La CIE-11 proporciona una descripci\u00f3n sintom\u00e1tica y diagn\u00f3stica similar a la del DSM-5, caracterizando el TDCM como una adquisici\u00f3n y ejecuci\u00f3n de las habilidades de coordinaci\u00f3n motora significativamente por debajo de lo esperado para la edad cronol\u00f3gica y oportunidades de aprendizaje del ni\u00f1o, con un grave impacto en el funcionamiento diario.",
+      "text": "Incluido en la CIE-11 dentro de los trastornos del neurodesarrollo y en el DSM-5 en los trastornos del desarrollo neurol\u00f3gico dentro de los trastornos motores. La CIE-11 proporciona una descripci\u00f3n sintom\u00e1tica y diagn\u00f3stica similar a la del DSM-5, caracterizando el TDCM como una adquisici\u00f3n y ejecuci\u00f3n de las habilidades de coordinaci\u00f3n motora significativamente por debajo de lo esperado para la edad cronol\u00f3gica y oportunidades de aprendizaje del ni\u00f1o, con un grave impacto en el funcionamiento diario."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Se caracteriza por un retraso significativo en la adquisici\u00f3n de las habilidades motoras gruesas y finas, y una deficiencia en la ejecuci\u00f3n de las habilidades motoras coordinadas .",
+      "text": "Se caracteriza por un retraso significativo en la adquisici\u00f3n de las habilidades motoras gruesas y finas, y una deficiencia en la ejecuci\u00f3n de las habilidades motoras coordinadas ."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Indicadores del trastorno:",
+      "text": "Indicadores del trastorno:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Las dificultades de las habilidades motoras coordinadas causan limitaciones significativas y persistentes en el funcionamiento (por ejemplo, en las actividades de la vida diaria, el trabajo escolar y las actividades vocacionales y recreativas).",
+      "text": "Las dificultades de las habilidades motoras coordinadas causan limitaciones significativas y persistentes en el funcionamiento (por ejemplo, en las actividades de la vida diaria, el trabajo escolar y las actividades vocacionales y recreativas).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La adquisici\u00f3n y ejecuci\u00f3n de habilidades motoras coordinadas est\u00e1 muy por debajo de lo esperado para la edad cronol\u00f3gica del individuo y la oportunidad de aprendizaje y el uso de las aptitudes. Las dificultades se manifiestan como torpeza (p. ej., dejar caer o chocar con objetos) as\u00ed como lentitud e imprecisi\u00f3n en la realizaci\u00f3n de habilidades motoras (p. ej., coger un objeto, utilizar las tijeras o los cubiertos, escribir a mano, montar en bicicleta o participar en deportes).",
+      "text": "La adquisici\u00f3n y ejecuci\u00f3n de habilidades motoras coordinadas est\u00e1 muy por debajo de lo esperado para la edad cronol\u00f3gica del individuo y la oportunidad de aprendizaje y el uso de las aptitudes. Las dificultades se manifiestan como torpeza (p. ej., dejar caer o chocar con objetos) as\u00ed como lentitud e imprecisi\u00f3n en la realizaci\u00f3n de habilidades motoras (p. ej., coger un objeto, utilizar las tijeras o los cubiertos, escribir a mano, montar en bicicleta o participar en deportes).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El inicio de las dificultades motoras coordinadas ocurre durante el per\u00edodo de desarrollo y generalmente resulta evidente desde la primera infancia.",
+      "text": "El inicio de las dificultades motoras coordinadas ocurre durante el per\u00edodo de desarrollo y generalmente resulta evidente desde la primera infancia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El d\u00e9ficit de actividades motoras interfiere de forma significativa y persistente con las actividades de la vida cotidiana apropiadas para la edad cronol\u00f3gica (p. ej., el cuidado y mantenimiento de uno mismo) y afecta a la productividad acad\u00e9mica/ escolar, las actividades prevocacionales y vocacionales, el ocio y el juego.",
+      "text": "El d\u00e9ficit de actividades motoras interfiere de forma significativa y persistente con las actividades de la vida cotidiana apropiadas para la edad cronol\u00f3gica (p. ej., el cuidado y mantenimiento de uno mismo) y afecta a la productividad acad\u00e9mica/ escolar, las actividades prevocacionales y vocacionales, el ocio y el juego.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Los s\u00edntomas comienzan en las primeras fases del per\u00edodo de desarrollo.",
+      "text": "Los s\u00edntomas comienzan en las primeras fases del per\u00edodo de desarrollo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Las dificultades con las habilidades motoras coordinadas no se pueden atribuir \u00fanicamente a una enfermedad del sistema nervioso, una enfermedad del sistema musculoesquel\u00e9tico o tejido conectivo ni deterioro sensorial, y no se explican mejor por un trastorno del desarrollo intelectual.",
+      "text": "Las dificultades con las habilidades motoras coordinadas no se pueden atribuir \u00fanicamente a una enfermedad del sistema nervioso, una enfermedad del sistema musculoesquel\u00e9tico o tejido conectivo ni deterioro sensorial, y no se explican mejor por un trastorno del desarrollo intelectual.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

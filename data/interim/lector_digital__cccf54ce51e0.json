@@ -1,0 +1,239 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "lector-digital",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 7091154551152136562,
+    "filename": "lector-digital.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Lector digital",
+      "text": "Lector digital"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\"Lector digital\" es una herramienta de apoyo al alumnado con dificultades lectoras en el proceso de lecto-escritura (por ejemplo dislexia). Tambi\u00e9n puede ayudar a muchos otros alumnos y alumnas con deficiencia visual, trastornos ling\u00fc\u00edsticos, etc.",
+      "text": "\"Lector digital\" es una herramienta de apoyo al alumnado con dificultades lectoras en el proceso de lecto-escritura (por ejemplo dislexia). Tambi\u00e9n puede ayudar a muchos otros alumnos y alumnas con deficiencia visual, trastornos ling\u00fc\u00edsticos, etc."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En general, es \u00fatil para la preparaci\u00f3n de ejercicios de fusi\u00f3n de texto y pronunciaci\u00f3n.",
+      "text": "En general, es \u00fatil para la preparaci\u00f3n de ejercicios de fusi\u00f3n de texto y pronunciaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los alumnos y las alumnas podr\u00e1n escuchar los textos que vayan a trabajar a trav\u00e9s de esta herramienta. Los textos, frase a frase, se convierten autom\u00e1ticamente en sonido gracias al sistema de s\u00edntesis de voz que se integra a Internet.",
+      "text": "Los alumnos y las alumnas podr\u00e1n escuchar los textos que vayan a trabajar a trav\u00e9s de esta herramienta. Los textos, frase a frase, se convierten autom\u00e1ticamente en sonido gracias al sistema de s\u00edntesis de voz que se integra a Internet."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El Lector Digital incluye seis idiomas: euskera, castellano, ingl\u00e9s, franc\u00e9s, gallego y catal\u00e1n.",
+      "text": "El Lector Digital incluye seis idiomas: euskera, castellano, ingl\u00e9s, franc\u00e9s, gallego y catal\u00e1n."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Manuales y v\u00eddeos para instalar el Lector Digital",
+      "text": "Manuales y v\u00eddeos para instalar el Lector Digital",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "[para navegadores Edge, Chrome y Firefox]",
+      "text": "[para navegadores Edge, Chrome y Firefox]"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Gu\u00eda de uso e instalaci\u00f3n para Chrome y Edge > descargar manual",
+      "text": "Gu\u00eda de uso e instalaci\u00f3n para Chrome y Edge > descargar manual",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Gu\u00eda de uso e instalaci\u00f3n para Firefox > descargar manual",
+      "text": "Gu\u00eda de uso e instalaci\u00f3n para Firefox > descargar manual",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "archivo .xpi necesario para instalar en Firefox",
+      "text": "archivo .xpi necesario para instalar en Firefox",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lector digital en Firefox (subt\u00edtulos en espa\u00f1ol) > ver video",
+      "text": "Lector digital en Firefox (subt\u00edtulos en espa\u00f1ol) > ver video",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lector Digital en Chrome y Edge (subt\u00edtulos en espa\u00f1ol) > ver video [ LECTOR DIGITAL en la web \u00abeuskadi.eus\u00bb]",
+      "text": "Lector Digital en Chrome y Edge (subt\u00edtulos en espa\u00f1ol) > ver video [ LECTOR DIGITAL en la web \u00abeuskadi.eus\u00bb]",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

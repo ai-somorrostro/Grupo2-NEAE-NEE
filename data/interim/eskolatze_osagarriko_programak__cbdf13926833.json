@@ -1,0 +1,123 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "eskolatze-osagarriko-programak",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 17053167199592212201,
+    "filename": "eskolatze-osagarriko-programak.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Programas de escolarizaci\u00f3n complementaria | art. 26",
+      "text": "Programas de escolarizaci\u00f3n complementaria | art. 26"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Los programas de escolarizaci\u00f3n complementaria se consideran medidas y apoyos de respuesta a la diversidad de car\u00e1cter complementario, y est\u00e1n destinados al alumnado escolarizado en la Educaci\u00f3n Secundaria Obligatoria, con 15 a\u00f1os m\u00e1ximo, cumplidos al 31 de diciembre del a\u00f1o de inicio del programa.",
+      "text": "1.\u2013 Los programas de escolarizaci\u00f3n complementaria se consideran medidas y apoyos de respuesta a la diversidad de car\u00e1cter complementario, y est\u00e1n destinados al alumnado escolarizado en la Educaci\u00f3n Secundaria Obligatoria, con 15 a\u00f1os m\u00e1ximo, cumplidos al 31 de diciembre del a\u00f1o de inicio del programa."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Estos programas, de car\u00e1cter estructural, incluir\u00e1n alumnos y alumnas que presentan barreras de acceso al aprendizaje y la participaci\u00f3n derivadas de sus condiciones personales o de historia escolar, una vez agotadas todas las medidas previstas para la respuesta a la diversidad en la Educaci\u00f3n Secundaria Obligatoria.",
+      "text": "2.\u2013 Estos programas, de car\u00e1cter estructural, incluir\u00e1n alumnos y alumnas que presentan barreras de acceso al aprendizaje y la participaci\u00f3n derivadas de sus condiciones personales o de historia escolar, una vez agotadas todas las medidas previstas para la respuesta a la diversidad en la Educaci\u00f3n Secundaria Obligatoria."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Tienen como objetivo el desarrollo de actitudes positivas hacia el proceso educativo, hacia sus compa\u00f1eros y compa\u00f1eras, el profesorado y su entorno social, de manera que, prioritariamente, el alumnado avance en la consecuci\u00f3n del ajuste personal y social, y, terminado este periodo, pueda reincorporarse al proceso de desarrollo de los objetivos de la Educaci\u00f3n Secundaria Obligatoria.",
+      "text": "3.\u2013 Tienen como objetivo el desarrollo de actitudes positivas hacia el proceso educativo, hacia sus compa\u00f1eros y compa\u00f1eras, el profesorado y su entorno social, de manera que, prioritariamente, el alumnado avance en la consecuci\u00f3n del ajuste personal y social, y, terminado este periodo, pueda reincorporarse al proceso de desarrollo de los objetivos de la Educaci\u00f3n Secundaria Obligatoria."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 Los Programas de Escolarizaci\u00f3n Complementaria se desarrollar\u00e1n en centros sostenidos con fondos p\u00fablicos que impartan Educaci\u00f3n Secundaria Obligatoria, o en instituciones y entidades de intervenci\u00f3n socioeducativa con los que el departamento competente en materia de educaci\u00f3n establezca convenios o acuerdos al respecto, seg\u00fan las convocatorias que realice",
+      "text": "4.\u2013 Los Programas de Escolarizaci\u00f3n Complementaria se desarrollar\u00e1n en centros sostenidos con fondos p\u00fablicos que impartan Educaci\u00f3n Secundaria Obligatoria, o en instituciones y entidades de intervenci\u00f3n socioeducativa con los que el departamento competente en materia de educaci\u00f3n establezca convenios o acuerdos al respecto, seg\u00fan las convocatorias que realice"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "M\u00e1s informaci\u00f3n \u2192",
+      "text": "M\u00e1s informaci\u00f3n \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}
