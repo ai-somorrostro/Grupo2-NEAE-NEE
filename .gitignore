@@ -14,7 +14,8 @@ data/interim/
 *.tar.gz
 
 #ChromaDB para benchmark
-benchmark/chroma_db/*
+benchmark/chroma_db
+/home/g2/Grupo2-NEAE-NEE/benchmark/chroma_db/chroma.sqlite3
 
 # Pesa mucho (158 MB) y GitHub no deja subirlo
 data/raw/pdfs_revision/DISLEXIA.pdf
