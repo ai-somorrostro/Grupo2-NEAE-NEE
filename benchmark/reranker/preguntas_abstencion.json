@@ -1,0 +1,44 @@
+{
+  "descripcion": "Bateria de control negativo (sin respuesta en chunks_limpios.json) para calibrar el umbral de abstencion ('no hay fuente fiable') en Fase 0B.",
+  "notas": [
+    "Verificado sobre data/clean/chunks_limpios.json: ninguno de estos temas tiene chunks en el corpus (0 ocurrencias).",
+    "Se espera que el reranker asigne puntuaciones bajas a los Top-15/20 candidatos devueltos por el recuperador para poder fijar un umbral de corte."
+  ],
+  "preguntas": [
+    {
+      "id": "abs_disgrafia",
+      "categoria": "abstencion_fuera_corpus",
+      "consulta": "¿Qué adaptaciones y ejercicios específicos se recomiendan en el aula para alumnado con disgrafía motriz?",
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_mutismo_selectivo",
+      "categoria": "abstencion_fuera_corpus",
+      "consulta": "¿Cuál es el protocolo de intervención en clase ante un caso diagnosticado de mutismo selectivo?",
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_disfemia",
+      "categoria": "abstencion_fuera_corpus",
+      "consulta": "¿Cómo debe actuar el profesorado durante las exposiciones orales de un alumno con disfemia o tartamudez?",
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_implante_coclear",
+      "categoria": "abstencion_fuera_corpus",
+      "consulta": "¿Qué requisitos técnicos, sistemas de frecuencia modulada o lectura en braille se indican para alumnado con implante coclear?",
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_epilepsia_medicacion",
+      "categoria": "abstencion_fuera_corpus",
+      "consulta": "¿Qué dosis de metilfenidato o protocolo ante convulsiones por epilepsia debe administrarse en el centro escolar?",
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    }
+  ]
+}
