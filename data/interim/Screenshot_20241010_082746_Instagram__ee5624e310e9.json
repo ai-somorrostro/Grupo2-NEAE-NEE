@@ -1,0 +1,273 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "Screenshot_20241010_082746_Instagram__ee5624e310e9.vlm",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 12555088276191280228,
+    "filename": "Screenshot_20241010_082746_Instagram__ee5624e310e9.vlm.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "S\u00cdNDROME DE ASPERGER",
+      "text": "S\u00cdNDROME DE ASPERGER"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es un trastorno del desarrollo que se incluye dentro del espectro autista y que afecta la interacci\u00f3n social, la comunicaci\u00f3n o inflexibilidad del pensamiento con los dem\u00e1s",
+      "text": "Es un trastorno del desarrollo que se incluye dentro del espectro autista y que afecta la interacci\u00f3n social, la comunicaci\u00f3n o inflexibilidad del pensamiento con los dem\u00e1s"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas principales",
+      "text": "Caracter\u00edsticas principales",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Prefieren la rutina y pueden experimentar ansiedad o malestar ante los cambios inesperados",
+      "text": "Prefieren la rutina y pueden experimentar ansiedad o malestar ante los cambios inesperados",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Pueden dedicar mucho tiempo y energ\u00eda a sus obsesiones particulares",
+      "text": "Pueden dedicar mucho tiempo y energ\u00eda a sus obsesiones particulares",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades en el desarrollo de habilidades motoras finas y gruesas.",
+      "text": "Dificultades en el desarrollo de habilidades motoras finas y gruesas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para comprender y participar en interacciones sociales",
+      "text": "Dificultades para comprender y participar en interacciones sociales",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Otras caracter\u00edsticas",
+      "text": "Otras caracter\u00edsticas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tendencia a centrarse en los detalles m\u00e1s que en la imagen general.",
+      "text": "Tendencia a centrarse en los detalles m\u00e1s que en la imagen general.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Algunas personas pueden tener dificultades para comprender y expresar empat\u00eda",
+      "text": "Algunas personas pueden tener dificultades para comprender y expresar empat\u00eda",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para interpretar y utilizar adecuadamente el contacto visual, gestos o tono de voz",
+      "text": "Dificultades para interpretar y utilizar adecuadamente el contacto visual, gestos o tono de voz",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las caracter\u00edsticas puede variar significativamente de una persona a otra, y muchas personas con este s\u00edndrome tienen habilidades y talentos \u00fanicos.",
+      "text": "Las caracter\u00edsticas puede variar significativamente de una persona a otra, y muchas personas con este s\u00edndrome tienen habilidades y talentos \u00fanicos."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Fuente: @NeuroAct\u00faa",
+      "text": "Fuente: @NeuroAct\u00faa"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

@@ -1,0 +1,1394 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "DGA",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 12154850800290857115,
+    "filename": "DGA.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/texts/27"
+      },
+      {
+        "$ref": "#/texts/28"
+      },
+      {
+        "$ref": "#/texts/29"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/texts/34"
+      },
+      {
+        "$ref": "#/texts/35"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/texts/37"
+      },
+      {
+        "$ref": "#/texts/38"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 192.04673559805235,
+            "t": 555.3679267746692,
+            "r": 716.3624014650654,
+            "b": 494.99713070011916,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            48
+          ]
+        }
+      ],
+      "orig": "DGA - DIFICULTADES GENERALIZADAS DEL APRENDIZAJE",
+      "text": "DGA - DIFICULTADES GENERALIZADAS DEL APRENDIZAJE",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 167.4097490245935,
+            "t": 447.09907618337155,
+            "r": 782.1965038084772,
+            "b": 161.1640880973299,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            440
+          ]
+        }
+      ],
+      "orig": "Las dificultades generalizadas de aprendizaje (DGA) se refieren a un conjunto de problemas que afectan de manera amplia las habilidades cognitivas y acad\u00e9micas de una persona, dificultando su capacidad para aprender en diversas \u00e1reas. Estas dificultades no se limitan a una sola \u00e1rea del conocimiento, sino que abarcan varios aspectos del aprendizaje, como la lectura, escritura, c\u00e1lculo, comprensi\u00f3n de conceptos y resoluci\u00f3n de problemas.",
+      "text": "Las dificultades generalizadas de aprendizaje (DGA) se refieren a un conjunto de problemas que afectan de manera amplia las habilidades cognitivas y acad\u00e9micas de una persona, dificultando su capacidad para aprender en diversas \u00e1reas. Estas dificultades no se limitan a una sola \u00e1rea del conocimiento, sino que abarcan varios aspectos del aprendizaje, como la lectura, escritura, c\u00e1lculo, comprensi\u00f3n de conceptos y resoluci\u00f3n de problemas."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 616.304879094629,
+            "t": 539.8259972112696,
+            "r": 761.8559081969584,
+            "b": 528.8542517330658,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            18
+          ]
+        }
+      ],
+      "orig": "ESQUEMA O DIAGRAMA",
+      "text": "ESQUEMA O DIAGRAMA"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 349.79680366289926,
+            "t": 323.36548894311306,
+            "r": 489.8095140161071,
+            "b": 272.5375319573182,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "dificultades",
+      "text": "dificultades"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 368.05120541453243,
+            "t": 464.7963070459869,
+            "r": 473.81945345752194,
+            "b": 453.5163075159869,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            18
+          ]
+        }
+      ],
+      "orig": "Dificultades en el",
+      "text": "Dificultades en el"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 373.6058926830871,
+            "t": 450.5463076397369,
+            "r": 468.27408178857905,
+            "b": 439.2663081097369,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "procesamiento",
+      "text": "procesamiento"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 373.8402676733215,
+            "t": 436.2963082334869,
+            "r": 468.04045417331355,
+            "b": 425.0163087034869,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            14
+          ]
+        }
+      ],
+      "orig": "de informaci\u00f3n",
+      "text": "de informaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 503.28038927998284,
+            "t": 371.3291269404529,
+            "r": 603.0126115494734,
+            "b": 360.0491274104529,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            16
+          ]
+        }
+      ],
+      "orig": "Desajustes en el",
+      "text": "Desajustes en el"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 527.151482035354,
+            "t": 357.0791275342029,
+            "r": 579.1355782693498,
+            "b": 345.7991280042029,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            8
+          ]
+        }
+      ],
+      "orig": "ritmo de",
+      "text": "ritmo de"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 516.3350762360375,
+            "t": 342.8291281279529,
+            "r": 589.9552339685308,
+            "b": 331.5491285979529,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            11
+          ]
+        }
+      ],
+      "orig": "aprendizaje",
+      "text": "aprendizaje"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 499.8819519215844,
+            "t": 239.93103801537347,
+            "r": 606.4061987330739,
+            "b": 228.65103848537353,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            18
+          ]
+        }
+      ],
+      "orig": "Dificultades en la",
+      "text": "Dificultades en la"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 520.565544809768,
+            "t": 225.6810386091235,
+            "r": 585.7256834697621,
+            "b": 214.4010390791235,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            10
+          ]
+        }
+      ],
+      "orig": "atenci\u00f3n y",
+      "text": "atenci\u00f3n y"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 507.9327328361352,
+            "t": 211.43103920287354,
+            "r": 598.3529129686275,
+            "b": 200.15103967287348,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "concentraci\u00f3n",
+      "text": "concentraci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 374.7191738867004,
+            "t": 181.81450043689597,
+            "r": 467.1553566351926,
+            "b": 170.53450090689603,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "Problemas con",
+      "text": "Problemas con"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 373.7113614286926,
+            "t": 167.564501030646,
+            "r": 468.1755992926825,
+            "b": 156.284501500646,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "las habilidades",
+      "text": "las habilidades"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 387.9613608349426,
+            "t": 153.31450162439603,
+            "r": 453.92550733643634,
+            "b": 142.03450209439598,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            11
+          ]
+        }
+      ],
+      "orig": "de lectura,",
+      "text": "de lectura,"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 387.73870459421994,
+            "t": 139.064502218146,
+            "r": 454.1348394527142,
+            "b": 127.784502688146,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            11
+          ]
+        }
+      ],
+      "orig": "escritura y",
+      "text": "escritura y"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 378.69182997117304,
+            "t": 124.81450281189603,
+            "r": 463.1840075756655,
+            "b": 113.53450328189604,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            11
+          ]
+        }
+      ],
+      "orig": "matem\u00e1ticas",
+      "text": "matem\u00e1ticas"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 243.7993555916931,
+            "t": 256.79692451262827,
+            "r": 322.35151161868646,
+            "b": 245.5169249826282,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "Alteraciones",
+      "text": "Alteraciones"
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 269.885292004779,
+            "t": 242.54692510637824,
+            "r": 298.84134839827664,
+            "b": 231.26692557637824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            5
+          ]
+        }
+      ],
+      "orig": "en el",
+      "text": "en el"
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 231.45951235585324,
+            "t": 228.2969257001282,
+            "r": 337.2637180223445,
+            "b": 217.01692617012827,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            14
+          ]
+        }
+      ],
+      "orig": "comportamiento",
+      "text": "comportamiento"
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 246.747661418847,
+            "t": 399.8291257529529,
+            "r": 339.099874095838,
+            "b": 388.5491262229529,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "Dificultades de",
+      "text": "Dificultades de"
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 247.22813014882746,
+            "t": 385.57912634670294,
+            "r": 338.6203462408183,
+            "b": 374.2991268167029,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "planificaci\u00f3n y",
+      "text": "planificaci\u00f3n y"
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/pictures/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 252.2554736893548,
+            "t": 371.3291269404529,
+            "r": 333.59164302534765,
+            "b": 360.0491274104529,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "organizaci\u00f3n",
+      "text": "organizaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 260.7549803352087,
+            "t": 546.7106701903883,
+            "r": 761.8559081969584,
+            "b": 520.393019876957,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "ESQUEMA O DIAGRAMA \u00bfC\u00f3mo podemos ayudarle?",
+      "text": "ESQUEMA O DIAGRAMA \u00bfC\u00f3mo podemos ayudarle?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 480.26795013008507,
+            "r": 454.7458784642543,
+            "b": 466.61914999378513,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            44
+          ]
+        }
+      ],
+      "orig": "1. Adaptaciones en el entorno de aprendizaje",
+      "text": "1. Adaptaciones en el entorno de aprendizaje",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 462.91631084782006,
+            "r": 790.4613075941102,
+            "b": 432.15303143162345,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            107
+          ]
+        }
+      ],
+      "orig": "Entorno de trabajo adaptado: Situarle cerca del profesor y con compa\u00f1eros/as que puedan ayudarle/ser apoyo.",
+      "text": "Entorno de trabajo adaptado: Situarle cerca del profesor y con compa\u00f1eros/as que puedan ayudarle/ser apoyo."
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 416.8510647437055,
+            "r": 344.50258294572507,
+            "b": 402.7581153309117,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "2. Adaptaciones curriculares",
+      "text": "2. Adaptaciones curriculares",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 399.4961179668283,
+            "r": 832.5735541094339,
+            "b": 351.04309998570415,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            196
+          ]
+        }
+      ],
+      "orig": "Modificaci\u00f3n de los materiales: Ofrecer materiales de aprendizaje m\u00e1s accesibles, como gu\u00edas visuales, res\u00famenes, v\u00eddeos explicativos, y recursos interactivos que complementen los textos escritos.",
+      "text": "Modificaci\u00f3n de los materiales: Ofrecer materiales de aprendizaje m\u00e1s accesibles, como gu\u00edas visuales, res\u00famenes, v\u00eddeos explicativos, y recursos interactivos que complementen los textos escritos."
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 347.7461201230783,
+            "r": 799.0161865576576,
+            "b": 316.5431014232041,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            135
+          ]
+        }
+      ],
+      "orig": "Desglosar tareas complejas: Dividir tareas grandes o proyectos en pasos m\u00e1s peque\u00f1os y manejables para evitar que se sientan abrumados.",
+      "text": "Desglosar tareas complejas: Dividir tareas grandes o proyectos en pasos m\u00e1s peque\u00f1os y manejables para evitar que se sientan abrumados."
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 313.2461215605783,
+            "r": 829.1688868762951,
+            "b": 282.0431028607041,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            150
+          ]
+        }
+      ],
+      "orig": "Tiempo adicional: Otorgar m\u00e1s tiempo para completar las evaluaciones y tareas, permitiendo que el estudiante procese la informaci\u00f3n a su propio ritmo.",
+      "text": "Tiempo adicional: Otorgar m\u00e1s tiempo para completar las evaluaciones y tareas, permitiendo que el estudiante procese la informaci\u00f3n a su propio ritmo."
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 270.13577138559293,
+            "r": 385.77779536942455,
+            "b": 256.6632212419492,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "3. M\u00e9todos de ense\u00f1anza inclusivos",
+      "text": "3. M\u00e9todos de ense\u00f1anza inclusivos",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 253.53544457202315,
+            "r": 312.7700583749137,
+            "b": 240.19666442980576,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "Instrucci\u00f3n clara y sencilla",
+      "text": "Instrucci\u00f3n clara y sencilla"
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 237.03544525952316,
+            "r": 810.8994871290197,
+            "b": 207.19666580480578,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            161
+          ]
+        }
+      ],
+      "orig": "Aprendizaje cooperativo: Fomentar el trabajo en equipo y el aprendizaje colaborativo, donde los estudiantes puedan apoyarse mutuamente y compartir conocimientos.",
+      "text": "Aprendizaje cooperativo: Fomentar el trabajo en equipo y el aprendizaje colaborativo, donde los estudiantes puedan apoyarse mutuamente y compartir conocimientos."
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 194.89786529175575,
+            "r": 376.4718109386738,
+            "b": 181.74256583989325,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            33
+          ]
+        }
+      ],
+      "orig": "4. Apoyo emocional y motivacional",
+      "text": "4. Apoyo emocional y motivacional",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 178.29990098333764,
+            "r": 240.77648679264593,
+            "b": 165.27522152603262,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "Refuerzo positivo",
+      "text": "Refuerzo positivo"
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 161.79990167083758,
+            "r": 840.4411368066178,
+            "b": 132.27522290103263,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            173
+          ]
+        }
+      ],
+      "orig": "Fomentar la autonom\u00eda: Ayudar a los estudiantes a desarrollar habilidades para gestionar su tiempo y organizaci\u00f3n, de manera que puedan trabajar de manera m\u00e1s independiente.",
+      "text": "Fomentar la autonom\u00eda: Ayudar a los estudiantes a desarrollar habilidades para gestionar su tiempo y organizaci\u00f3n, de manera que puedan trabajar de manera m\u00e1s independiente."
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 119.89786601675587,
+            "r": 317.8032898831956,
+            "b": 106.74256656489337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            25
+          ]
+        }
+      ],
+      "orig": "5. Evaluaciones adaptadas",
+      "text": "5. Evaluaciones adaptadas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 122.58265409238919,
+            "t": 103.29990170833776,
+            "r": 839.3316631278456,
+            "b": 24.275225001032823,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            405
+          ]
+        }
+      ],
+      "orig": "Evaluaciones flexibles: Ofrecer diferentes formas de evaluar el conocimiento y las habilidades, como ex\u00e1menes orales, presentaciones o proyectos pr\u00e1cticos, en lugar de pruebas escritas tradicionales. Evaluaci\u00f3n continua: Realizar evaluaciones de progreso de manera continua para identificar las \u00e1reas en las que el estudiante pueda necesitar m\u00e1s apoyo, y ajustar el enfoque pedag\u00f3gico seg\u00fan sea necesario.",
+      "text": "Evaluaciones flexibles: Ofrecer diferentes formas de evaluar el conocimiento y las habilidades, como ex\u00e1menes orales, presentaciones o proyectos pr\u00e1cticos, en lugar de pruebas escritas tradicionales. Evaluaci\u00f3n continua: Realizar evaluaciones de progreso de manera continua para identificar las \u00e1reas en las que el estudiante pueda necesitar m\u00e1s apoyo, y ajustar el enfoque pedag\u00f3gico seg\u00fan sea necesario."
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 64.21879716379341,
+            "t": 554.8565393975734,
+            "r": 104.11574006794183,
+            "b": 524.9874463750554,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 35.619616490452415,
+            "t": 143.37787296947846,
+            "r": 189.79309239765809,
+            "b": 0.3488891833794696,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 674.797574459991,
+            "t": 162.47392999002727,
+            "r": 841.773407484041,
+            "b": 0.33949765493332507,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        },
+        {
+          "$ref": "#/texts/23"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 61.93602457295687,
+            "t": 550.5253562907557,
+            "r": 728.3959971143853,
+            "b": 1.3775664679877764,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 64.19320297712385,
+            "t": 554.5582097210277,
+            "r": 103.90361727970512,
+            "b": 525.0810796087437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 841.92,
+        "height": 595.4999872
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 841.92,
+        "height": 595.4999872
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 841.92,
+        "height": 595.4999872
+      },
+      "page_no": 3
+    }
+  }
+}
