@@ -27,8 +27,12 @@ pillow>=10.0
 # Esto es solo el cliente de Python: el servidor Ollama se instala aparte (curl ... | sh)
 ollama>=0.4
 
-# --- Orquestación del pipeline (pipeline/flujo_preparacion.py)
+# --- Orquestación del pipeline (pipeline/flujo_prefect.py)
 prefect>=3.0
+
+# --- Kafka: productor de eventos del pipeline (kafka/)
+# Esto es solo el cliente de Python: Kafka se levanta con docker compose
+confluent-kafka>=2.3
 
 # --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
 jupyter
