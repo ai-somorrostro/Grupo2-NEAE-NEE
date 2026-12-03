@@ -1,0 +1,153 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "helduarora-igarotzeko-programak",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 821470806392238797,
+    "filename": "helduarora-igarotzeko-programak.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Programas para el tr\u00e1nsito a la vida adulta | art. 28",
+      "text": "Programas para el tr\u00e1nsito a la vida adulta | art. 28"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Los Programas para el Tr\u00e1nsito a la Vida Adulta est\u00e1n dirigidos al alumnado con necesidades educativas especiales vinculadas a una discapacidad moderada o severa que, finalizado el periodo de escolarizaci\u00f3n obligatoria, no acceda a la Formaci\u00f3n Profesional B\u00e1sica. Atender\u00e1n a alumnos y alumnas durante un m\u00e1ximo de cuatro cursos, hasta la edad de 20 a\u00f1os, con car\u00e1cter ordinario. Con car\u00e1cter extraordinario podr\u00e1n ser autorizados a prolongar la escolarizaci\u00f3n hasta los 21 a\u00f1os, siempre que el equipo docente considere que pueden llegar a obtener competencias b\u00e1sicas establecidas en el Plan Personalizado de Transici\u00f3n.",
+      "text": "1.\u2013 Los Programas para el Tr\u00e1nsito a la Vida Adulta est\u00e1n dirigidos al alumnado con necesidades educativas especiales vinculadas a una discapacidad moderada o severa que, finalizado el periodo de escolarizaci\u00f3n obligatoria, no acceda a la Formaci\u00f3n Profesional B\u00e1sica. Atender\u00e1n a alumnos y alumnas durante un m\u00e1ximo de cuatro cursos, hasta la edad de 20 a\u00f1os, con car\u00e1cter ordinario. Con car\u00e1cter extraordinario podr\u00e1n ser autorizados a prolongar la escolarizaci\u00f3n hasta los 21 a\u00f1os, siempre que el equipo docente considere que pueden llegar a obtener competencias b\u00e1sicas establecidas en el Plan Personalizado de Transici\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Estos programas se impartir\u00e1n en centros de Educaci\u00f3n Secundaria y en centros de Educaci\u00f3n Especial, dispondr\u00e1n de una programaci\u00f3n espec\u00edfica integrada en el Proyecto Educativo de Centro y cada alumno o alumna dispondr\u00e1 de un Plan de Actuaci\u00f3n Personalizado, que incluir\u00e1 los objetivos que garanticen las competencias espec\u00edficas y transversales necesarias para desenvolverse mejor en la vida, para la inclusi\u00f3n activa en su entorno comunitario, as\u00ed como para la inserci\u00f3n laboral y el bienestar personal. Los programas se desarrollar\u00e1n como aulas abiertas a la inclusi\u00f3n en la comunidad educativa con alumnado de su edad.",
+      "text": "2.\u2013 Estos programas se impartir\u00e1n en centros de Educaci\u00f3n Secundaria y en centros de Educaci\u00f3n Especial, dispondr\u00e1n de una programaci\u00f3n espec\u00edfica integrada en el Proyecto Educativo de Centro y cada alumno o alumna dispondr\u00e1 de un Plan de Actuaci\u00f3n Personalizado, que incluir\u00e1 los objetivos que garanticen las competencias espec\u00edficas y transversales necesarias para desenvolverse mejor en la vida, para la inclusi\u00f3n activa en su entorno comunitario, as\u00ed como para la inserci\u00f3n laboral y el bienestar personal. Los programas se desarrollar\u00e1n como aulas abiertas a la inclusi\u00f3n en la comunidad educativa con alumnado de su edad."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Para el dise\u00f1o y ejecuci\u00f3n de la respuesta educativa, los programas de transici\u00f3n tendr\u00e1n en cuenta a los servicios del espacio social y de la salud que est\u00e9n presentes en el entorno y que ser\u00e1n relevantes para la vida adulta del alumno o alumna.",
+      "text": "3.\u2013 Para el dise\u00f1o y ejecuci\u00f3n de la respuesta educativa, los programas de transici\u00f3n tendr\u00e1n en cuenta a los servicios del espacio social y de la salud que est\u00e9n presentes en el entorno y que ser\u00e1n relevantes para la vida adulta del alumno o alumna."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 Los Programas para el Tr\u00e1nsito a la Vida Adulta ser\u00e1n de dos tipos:",
+      "text": "4.\u2013 Los Programas para el Tr\u00e1nsito a la Vida Adulta ser\u00e1n de dos tipos:"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "a) Programas de Aprendizaje de Tareas, que son programas espec\u00edficos para el alumnado con discapacidad intelectual moderada que puedan alcanzar competencias espec\u00edficas y trasversales que le permitan incorporarse a un empleo protegido o empleo ordinario con apoyo y puedan desarrollar una vida independiente en la comunidad con un nivel moderado de apoyos.",
+      "text": "a) Programas de Aprendizaje de Tareas, que son programas espec\u00edficos para el alumnado con discapacidad intelectual moderada que puedan alcanzar competencias espec\u00edficas y trasversales que le permitan incorporarse a un empleo protegido o empleo ordinario con apoyo y puedan desarrollar una vida independiente en la comunidad con un nivel moderado de apoyos."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "b) Programas para la Autonom\u00eda Personal y Social, que son programas espec\u00edficos para el alumnado con discapacidad severa que va a necesitar apoyos generalizados como servicios ocupacionales, unidades residenciales o centros de d\u00eda, ayudas personales para el desarrollo de su autonom\u00eda y bienestar durante su vida adulta.",
+      "text": "b) Programas para la Autonom\u00eda Personal y Social, que son programas espec\u00edficos para el alumnado con discapacidad severa que va a necesitar apoyos generalizados como servicios ocupacionales, unidades residenciales o centros de d\u00eda, ayudas personales para el desarrollo de su autonom\u00eda y bienestar durante su vida adulta."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Infograf\u00eda. Modelo de ense\u00f1anza postobligatoria y continuidad formativa \u2192",
+      "text": "Infograf\u00eda. Modelo de ense\u00f1anza postobligatoria y continuidad formativa \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

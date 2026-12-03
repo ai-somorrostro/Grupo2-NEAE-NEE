@@ -1,0 +1,63 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "sailkapena",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 17175068778417327466,
+    "filename": "sailkapena.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Discapacidad mot\u00f3rica: tipolog\u00eda",
+      "text": "Discapacidad mot\u00f3rica: tipolog\u00eda"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En funci\u00f3n de la localizaci\u00f3n se puede considerar la siguiente clasificaci\u00f3n e indicar, a modo de ejemplo, algunos de los diagn\u00f3sticos m\u00e1s frecuentes en el sistema educativo...",
+      "text": "En funci\u00f3n de la localizaci\u00f3n se puede considerar la siguiente clasificaci\u00f3n e indicar, a modo de ejemplo, algunos de los diagn\u00f3sticos m\u00e1s frecuentes en el sistema educativo..."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

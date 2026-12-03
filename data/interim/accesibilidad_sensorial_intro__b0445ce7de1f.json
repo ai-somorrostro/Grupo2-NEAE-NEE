@@ -1,0 +1,108 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "accesibilidad-sensorial-intro",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 8241345147084149731,
+    "filename": "accesibilidad-sensorial-intro.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Accesibilidad sensorial",
+      "text": "Accesibilidad sensorial"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La discapacidad sensorial hace referencia a la existencia de limitaciones derivadas de deficiencias en alguno de los sentidos que nos permiten percibir el medio sea externo o interno . Existen alteraciones en todos los sentidos, si bien nos vamos a referir a la discapacidad visual, a la auditiva y a la sordoceguera.",
+      "text": "La discapacidad sensorial hace referencia a la existencia de limitaciones derivadas de deficiencias en alguno de los sentidos que nos permiten percibir el medio sea externo o interno . Existen alteraciones en todos los sentidos, si bien nos vamos a referir a la discapacidad visual, a la auditiva y a la sordoceguera."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es necesario conocer las caracter\u00edsticas y necesidades del alumnado con discapacidad visual o discapacidad auditiva para poder ajustar la respuesta educativa.",
+      "text": "Es necesario conocer las caracter\u00edsticas y necesidades del alumnado con discapacidad visual o discapacidad auditiva para poder ajustar la respuesta educativa."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por otra parte, es imprescindible fijar nuestro foco de atenci\u00f3n en la eliminaci\u00f3n de barreras al aprendizaje y la participaci\u00f3n . Un marco que nos puede guiar en el prop\u00f3sito de identificar y eliminar barreras en el contexto escolar es el \u00abDise\u00f1o Universal de Aprendizaje\u00bb. Hablar de accesibilidad universal es hablar de igualdad de oportunidades por cuanto posibilita que todas las personas, al margen de sus capacidades, puedan acceder a la educaci\u00f3n obligatoria y, posteriormente, a la formaci\u00f3n escogida para su desarrollo e independencia personal.",
+      "text": "Por otra parte, es imprescindible fijar nuestro foco de atenci\u00f3n en la eliminaci\u00f3n de barreras al aprendizaje y la participaci\u00f3n . Un marco que nos puede guiar en el prop\u00f3sito de identificar y eliminar barreras en el contexto escolar es el \u00abDise\u00f1o Universal de Aprendizaje\u00bb. Hablar de accesibilidad universal es hablar de igualdad de oportunidades por cuanto posibilita que todas las personas, al margen de sus capacidades, puedan acceder a la educaci\u00f3n obligatoria y, posteriormente, a la formaci\u00f3n escogida para su desarrollo e independencia personal."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La accesibilidad sensorial debe de garantizar que todas las personas puedan acceder, a trav\u00e9s de sus sentidos, a la informaci\u00f3n necesaria para el aprendizaje y la participaci\u00f3n. La tecnolog\u00eda de apoyo es sumamente \u00fatil. Conocer las opciones de accesibilidad visual y auditiva nos permitir\u00e1 incluirlas en nuestras aulas de cara a facilitar el acceso a la informaci\u00f3n.",
+      "text": "La accesibilidad sensorial debe de garantizar que todas las personas puedan acceder, a trav\u00e9s de sus sentidos, a la informaci\u00f3n necesaria para el aprendizaje y la participaci\u00f3n. La tecnolog\u00eda de apoyo es sumamente \u00fatil. Conocer las opciones de accesibilidad visual y auditiva nos permitir\u00e1 incluirlas en nuestras aulas de cara a facilitar el acceso a la informaci\u00f3n."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

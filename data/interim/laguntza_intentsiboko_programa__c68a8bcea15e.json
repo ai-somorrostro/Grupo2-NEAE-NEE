@@ -1,0 +1,108 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "laguntza-intentsiboko-programa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 15476397249504179732,
+    "filename": "laguntza-intentsiboko-programa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Programa de Apoyo Intensivo para alumnado con necesidades de apoyo generalizados | art. 27",
+      "text": "Programa de Apoyo Intensivo para alumnado con necesidades de apoyo generalizados | art. 27"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan el art\u00edculo 27 del DECRETO 77/2023, de 30 de mayo...",
+      "text": "Seg\u00fan el art\u00edculo 27 del DECRETO 77/2023, de 30 de mayo..."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Este programa, de \u00edndole estructural, constituye un recurso espec\u00edfico de car\u00e1cter extraordinario para el alumnado con necesidades educativas especiales permanentes, con un nivel grave de severidad, limitaciones funcionales importantes y cuya escolarizaci\u00f3n requiere una respuesta especializada, intensiva y personalizada.",
+      "text": "1.\u2013 Este programa, de \u00edndole estructural, constituye un recurso espec\u00edfico de car\u00e1cter extraordinario para el alumnado con necesidades educativas especiales permanentes, con un nivel grave de severidad, limitaciones funcionales importantes y cuya escolarizaci\u00f3n requiere una respuesta especializada, intensiva y personalizada."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 El Programa de Apoyo Intensivo atender\u00e1 al alumnado hasta los 16 a\u00f1os de edad. Cada alumno o alumna dispondr\u00e1 de un Plan de Actuaci\u00f3n Personalizado cuya referencia ser\u00e1n las competencias y habilidades adaptativas necesarias para su desarrollo personal y la adquisici\u00f3n de aprendizajes funcionales. Las medidas definidas en el Plan de cada alumno o alumna facilitar\u00e1n la m\u00e1xima participaci\u00f3n posible en los espacios educativos comunes y tendr\u00e1n en cuenta los recursos del centro escolar y de la comunidad como los principales apoyos para su progreso personal y en los aprendizajes.",
+      "text": "2.\u2013 El Programa de Apoyo Intensivo atender\u00e1 al alumnado hasta los 16 a\u00f1os de edad. Cada alumno o alumna dispondr\u00e1 de un Plan de Actuaci\u00f3n Personalizado cuya referencia ser\u00e1n las competencias y habilidades adaptativas necesarias para su desarrollo personal y la adquisici\u00f3n de aprendizajes funcionales. Las medidas definidas en el Plan de cada alumno o alumna facilitar\u00e1n la m\u00e1xima participaci\u00f3n posible en los espacios educativos comunes y tendr\u00e1n en cuenta los recursos del centro escolar y de la comunidad como los principales apoyos para su progreso personal y en los aprendizajes."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "M\u00e1s informaci\u00f3n en al art\u00edculo 9.9 del DECRETO 78/2024 \u2192",
+      "text": "M\u00e1s informaci\u00f3n en al art\u00edculo 9.9 del DECRETO 78/2024 \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

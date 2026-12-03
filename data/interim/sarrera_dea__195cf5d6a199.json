@@ -1,0 +1,138 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "sarrera-dea",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 1664633184147265312,
+    "filename": "sarrera-dea.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Trastornos del desarrollo del aprendizaje",
+      "text": "Trastornos del desarrollo del aprendizaje"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los Trastornos de Aprendizaje (TA), com\u00fanmente conocidos como Dificultades Espec\u00edficas de Aprendizaje (DEA) , afectan a un 5-15% de la poblaci\u00f3n en edad escolar. Por tanto, es habitual encontrar alumnos y alumnas con DEA en las aulas. Las Dificultades Espec\u00edficas de Aprendizaje (DEA), las conocemos tambi\u00e9n como dislexia , disortograf\u00eda y discalculia .",
+      "text": "Los Trastornos de Aprendizaje (TA), com\u00fanmente conocidos como Dificultades Espec\u00edficas de Aprendizaje (DEA) , afectan a un 5-15% de la poblaci\u00f3n en edad escolar. Por tanto, es habitual encontrar alumnos y alumnas con DEA en las aulas. Las Dificultades Espec\u00edficas de Aprendizaje (DEA), las conocemos tambi\u00e9n como dislexia , disortograf\u00eda y discalculia ."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El alumnado con DEA en la lectura, escritura y/o matem\u00e1ticas, a\u00fan presentando un funcionamiento intelectual adecuado, se enfrenta a algunos problemas que le impiden alcanzar su m\u00e1ximo potencial. As\u00ed, tareas que para otros pueden resultar sencillas, se convierten en obst\u00e1culos que superar, por lo que a menudo, pueden sufrir falta de confianza, de autoestima, y niveles altos de frustraci\u00f3n.",
+      "text": "El alumnado con DEA en la lectura, escritura y/o matem\u00e1ticas, a\u00fan presentando un funcionamiento intelectual adecuado, se enfrenta a algunos problemas que le impiden alcanzar su m\u00e1ximo potencial. As\u00ed, tareas que para otros pueden resultar sencillas, se convierten en obst\u00e1culos que superar, por lo que a menudo, pueden sufrir falta de confianza, de autoestima, y niveles altos de frustraci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las investigaciones muestran que los ni\u00f1os y ni\u00f1as que en los primeros momentos de su escolaridad presentan malas habilidades de lectura/escritura corren el riesgo de seguir estando rezagados con respecto a sus compa\u00f1eros/as durante toda la escolaridad (Colenbrander, Ricketts y Breadmore, 2018). Adem\u00e1s, las DEA son causa frecuente de fracaso escolar y de conductas disruptivas en las aulas.",
+      "text": "Las investigaciones muestran que los ni\u00f1os y ni\u00f1as que en los primeros momentos de su escolaridad presentan malas habilidades de lectura/escritura corren el riesgo de seguir estando rezagados con respecto a sus compa\u00f1eros/as durante toda la escolaridad (Colenbrander, Ricketts y Breadmore, 2018). Adem\u00e1s, las DEA son causa frecuente de fracaso escolar y de conductas disruptivas en las aulas."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "De todo lo anteriormente mencionado se desprende la importancia de la detecci\u00f3n e intervenci\u00f3n temprana de las DEA, ya que de este modo, los ni\u00f1os y ni\u00f1as pueden obtener la ayuda adecuada para conseguir las habilidades necesarias para su progreso acad\u00e9mico. La detecci\u00f3n e intervenci\u00f3n tempranas incrementan las posibilidades de alcanzar el \u00e9xito escolar. Esta intervenci\u00f3n requiere un seguimiento continuo y personalizado.",
+      "text": "De todo lo anteriormente mencionado se desprende la importancia de la detecci\u00f3n e intervenci\u00f3n temprana de las DEA, ya que de este modo, los ni\u00f1os y ni\u00f1as pueden obtener la ayuda adecuada para conseguir las habilidades necesarias para su progreso acad\u00e9mico. La detecci\u00f3n e intervenci\u00f3n tempranas incrementan las posibilidades de alcanzar el \u00e9xito escolar. Esta intervenci\u00f3n requiere un seguimiento continuo y personalizado."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Lamentablemente, cuando estas dificultades se diagnostican como Trastornos o Dificultades Espec\u00edficas de Aprendizaje, persisten durante toda la vida. Sin embargo, con el apoyo y las intervenciones adecuadas, las personas con DEA pueden tener \u00e9xito en la escuela y en la vida.",
+      "text": "Lamentablemente, cuando estas dificultades se diagnostican como Trastornos o Dificultades Espec\u00edficas de Aprendizaje, persisten durante toda la vida. Sin embargo, con el apoyo y las intervenciones adecuadas, las personas con DEA pueden tener \u00e9xito en la escuela y en la vida."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Identificar, aceptar y comprender las DEA son los primeros pasos hacia el logro de esta meta.",
+      "text": "Identificar, aceptar y comprender las DEA son los primeros pasos hacia el logro de esta meta."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

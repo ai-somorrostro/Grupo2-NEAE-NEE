@@ -1,0 +1,174 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "Screenshot_20241010_082822_Instagram__b55391f2f0a2.vlm",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 3726970298247172425,
+    "filename": "Screenshot_20241010_082822_Instagram__b55391f2f0a2.vlm.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Mujer Asperger Caracter\u00edsticas",
+      "text": "Mujer Asperger Caracter\u00edsticas"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las mujeres Asperger pueden presentar unos rasgos que las diferencian de los hombres:",
+      "text": "Las mujeres Asperger pueden presentar unos rasgos que las diferencian de los hombres:"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Intereses m\u00e1s aceptados socialmente, siendo estos a su vez intensos, llegando incluso a ser absorbentes",
+      "text": "Intereses m\u00e1s aceptados socialmente, siendo estos a su vez intensos, llegando incluso a ser absorbentes",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "En apariencia, mejores habilidades sociales y de la comunicaci\u00f3n verbal y no verbal",
+      "text": "En apariencia, mejores habilidades sociales y de la comunicaci\u00f3n verbal y no verbal",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "M\u00e1s capacidad para imitar, disimular o aprender determinadas conductas para encajar en el contexto social",
+      "text": "M\u00e1s capacidad para imitar, disimular o aprender determinadas conductas para encajar en el contexto social",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Las dificultades conductuales son menos frecuentes o menos evidentes, puesto que culturalmente, el comportamiento tranquilo o t\u00edmido se asocia al g\u00e9nero femenino",
+      "text": "Las dificultades conductuales son menos frecuentes o menos evidentes, puesto que culturalmente, el comportamiento tranquilo o t\u00edmido se asocia al g\u00e9nero femenino",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "En mujeres, la regulaci\u00f3n emocional puede presentarse como tareas repetitivas, pensamientos obsesivos y/o recurrentes",
+      "text": "En mujeres, la regulaci\u00f3n emocional puede presentarse como tareas repetitivas, pensamientos obsesivos y/o recurrentes",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Las cuales pueden pasar desapercibidas al tener un mayor ajuste social",
+      "text": "Las cuales pueden pasar desapercibidas al tener un mayor ajuste social",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Fuente: federaci\u00f3n andaluza de s\u00edndrome de asperger",
+      "text": "Fuente: federaci\u00f3n andaluza de s\u00edndrome de asperger"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

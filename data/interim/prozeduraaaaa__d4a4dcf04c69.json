@@ -1,0 +1,63 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "prozeduraaaaa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 12637926096864502925,
+    "filename": "prozeduraaaaa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "PROCEDIMIENTO",
+      "text": "PROCEDIMIENTO"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) se desarrolla en diferentes fases. En el Marco del documento se explican en profundidad y, en esta infograf\u00eda , se concreta el procedimiento .",
+      "text": "La intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) se desarrolla en diferentes fases. En el Marco del documento se explican en profundidad y, en esta infograf\u00eda , se concreta el procedimiento ."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

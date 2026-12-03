@@ -1,0 +1,314 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "arloaren-edukia",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 9899897773669913350,
+    "filename": "arloaren-edukia.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "\u00c1rea general de apoyo a la inclusi\u00f3n",
+      "text": "\u00c1rea general de apoyo a la inclusi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El \u00e1rea general de apoyo a la inclusi\u00f3n se vincula a la detecci\u00f3n temprana, a la evaluaci\u00f3n y a la respuesta a las dificultades espec\u00edficas de aprendizaje, TDHA y a las altas capacidades.",
+      "text": "El \u00e1rea general de apoyo a la inclusi\u00f3n se vincula a la detecci\u00f3n temprana, a la evaluaci\u00f3n y a la respuesta a las dificultades espec\u00edficas de aprendizaje, TDHA y a las altas capacidades."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A esta \u00e1rea le corresponden las siguientes funciones :",
+      "text": "A esta \u00e1rea le corresponden las siguientes funciones :"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Colaborar con los equipos de orientaci\u00f3n psicopedag\u00f3gica de los centros en la identificaci\u00f3n y la evaluaci\u00f3n de las necesidades del alumnado con necesidades espec\u00edficas de apoyo y en la orientaci\u00f3n a las familias.",
+      "text": "Colaborar con los equipos de orientaci\u00f3n psicopedag\u00f3gica de los centros en la identificaci\u00f3n y la evaluaci\u00f3n de las necesidades del alumnado con necesidades espec\u00edficas de apoyo y en la orientaci\u00f3n a las familias.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Promover y apoyar las actuaciones de los profesionales de los centros en la respuesta inclusiva a la diversidad, movilizando los recursos propios y de la comunidad para garantizar los apoyos necesarios.",
+      "text": "Promover y apoyar las actuaciones de los profesionales de los centros en la respuesta inclusiva a la diversidad, movilizando los recursos propios y de la comunidad para garantizar los apoyos necesarios.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Orientar en el desarrollo de los procesos de cribado que tengan car\u00e1cter prescriptivo.",
+      "text": "Orientar en el desarrollo de los procesos de cribado que tengan car\u00e1cter prescriptivo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asesorar espec\u00edficamente en la detecci\u00f3n temprana y respuesta a las dificultades espec\u00edficas de aprendizaje, TDHA y las altas capacidades. Se incluyen en esta categor\u00eda, las relacionadas con el lenguaje, la comunicaci\u00f3n, la lectoescritura, as\u00ed como el retraso global del desarrollo.",
+      "text": "Asesorar espec\u00edficamente en la detecci\u00f3n temprana y respuesta a las dificultades espec\u00edficas de aprendizaje, TDHA y las altas capacidades. Se incluyen en esta categor\u00eda, las relacionadas con el lenguaje, la comunicaci\u00f3n, la lectoescritura, as\u00ed como el retraso global del desarrollo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Participar como consultoras o consultores en el Equipo de Valoraci\u00f3n de Atenci\u00f3n Temprana (EVAT), correspondiente a su \u00e1mbito territorial, as\u00ed como realizar el seguimiento del alumnado con dificultades espec\u00edficas de aprendizaje integrado en este programa.",
+      "text": "Participar como consultoras o consultores en el Equipo de Valoraci\u00f3n de Atenci\u00f3n Temprana (EVAT), correspondiente a su \u00e1mbito territorial, as\u00ed como realizar el seguimiento del alumnado con dificultades espec\u00edficas de aprendizaje integrado en este programa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asesorar en el desarrollo de los procesos de intervenci\u00f3n fomentando las estrategias que consideren la diversidad como el punto de partida de la programaci\u00f3n de aula.",
+      "text": "Asesorar en el desarrollo de los procesos de intervenci\u00f3n fomentando las estrategias que consideren la diversidad como el punto de partida de la programaci\u00f3n de aula.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Proponer y asesorar, igualmente, en la utilizaci\u00f3n adecuada y flexible de los recursos personales espec\u00edficos de apoyo.",
+      "text": "Proponer y asesorar, igualmente, en la utilizaci\u00f3n adecuada y flexible de los recursos personales espec\u00edficos de apoyo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar los informes derivados de la valoraci\u00f3n de las necesidades de apoyo y de la evaluaci\u00f3n psicopedag\u00f3gica, siempre que hayan sido realizados por las asesor\u00edas de este equipo. Realizar, igualmente, los informes que, en el \u00e1mbito de su competencia y de conformidad con la normativa vigente, les demande la administraci\u00f3n educativa.",
+      "text": "Realizar los informes derivados de la valoraci\u00f3n de las necesidades de apoyo y de la evaluaci\u00f3n psicopedag\u00f3gica, siempre que hayan sido realizados por las asesor\u00edas de este equipo. Realizar, igualmente, los informes que, en el \u00e1mbito de su competencia y de conformidad con la normativa vigente, les demande la administraci\u00f3n educativa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Seguir los procesos de asesoramiento establecidos por la administraci\u00f3n educativa, incluido el referido a la evaluaci\u00f3n psicopedag\u00f3gica.",
+      "text": "Seguir los procesos de asesoramiento establecidos por la administraci\u00f3n educativa, incluido el referido a la evaluaci\u00f3n psicopedag\u00f3gica.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Orientar y colaborar en la formaci\u00f3n de los profesionales espec\u00edficos de apoyo en las \u00e1reas de su competencia, en colaboraci\u00f3n con los profesionales del \u00c1rea de apoyo espec\u00edfico a la inclusi\u00f3n y siempre con el concurso del profesorado consultor y orientador de los centros educativos.",
+      "text": "Orientar y colaborar en la formaci\u00f3n de los profesionales espec\u00edficos de apoyo en las \u00e1reas de su competencia, en colaboraci\u00f3n con los profesionales del \u00c1rea de apoyo espec\u00edfico a la inclusi\u00f3n y siempre con el concurso del profesorado consultor y orientador de los centros educativos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Coordinar sus actuaciones con las asesor\u00edas de las otras \u00e1reas del Centro.",
+      "text": "Coordinar sus actuaciones con las asesor\u00edas de las otras \u00e1reas del Centro.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Coordinar, sistem\u00e1ticamente, sus actuaciones con otros agentes comunitarios, del sistema social y sanitario que est\u00e9n interviniendo de manera simult\u00e1nea, ya sea a trav\u00e9s de sesiones peri\u00f3dicas o en el marco de programas de atenci\u00f3n integrada.",
+      "text": "Coordinar, sistem\u00e1ticamente, sus actuaciones con otros agentes comunitarios, del sistema social y sanitario que est\u00e9n interviniendo de manera simult\u00e1nea, ya sea a trav\u00e9s de sesiones peri\u00f3dicas o en el marco de programas de atenci\u00f3n integrada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Disponer de un control sistem\u00e1tico de las actuaciones realizadas en el marco de su actividad profesional con el fin de facilitar el propio desarrollo profesional y poder aportar experiencia y propuestas de mejora a los procesos de asesoramiento.",
+      "text": "Disponer de un control sistem\u00e1tico de las actuaciones realizadas en el marco de su actividad profesional con el fin de facilitar el propio desarrollo profesional y poder aportar experiencia y propuestas de mejora a los procesos de asesoramiento.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

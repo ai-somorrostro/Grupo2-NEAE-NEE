@@ -1,0 +1,198 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "hezkuntza-erantzuna",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 420784850624526653,
+    "filename": "hezkuntza-erantzuna.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Bizikasi ekimena",
+      "text": "Bizikasi ekimena"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Respuesta educativa en el marco de un sistema educativo inclusivo | art. 23",
+      "text": "Respuesta educativa en el marco de un sistema educativo inclusivo | art. 23"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan el art\u00edculo 23 del DECRETO 77/2023, de 30 de mayo, de establecimiento del curr\u00edculo de Educaci\u00f3n B\u00e1sica e implantaci\u00f3n en la Comunidad Aut\u00f3noma de Euskadi, la respuesta educativa en el marco de un sistema educativo inclusivo\u2026",
+      "text": "Seg\u00fan el art\u00edculo 23 del DECRETO 77/2023, de 30 de mayo, de establecimiento del curr\u00edculo de Educaci\u00f3n B\u00e1sica e implantaci\u00f3n en la Comunidad Aut\u00f3noma de Euskadi, la respuesta educativa en el marco de un sistema educativo inclusivo\u2026"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 En el marco de una escuela inclusiva todas las alumnas y alumnos son sujeto de la atenci\u00f3n educativa y deben beneficiarse, en un contexto ordinario, de las medidas de respuesta a la diversidad y apoyos necesarios para garantizar el acceso a la educaci\u00f3n y el \u00e9xito educativo en condiciones de equidad e igualdad de oportunidades.",
+      "text": "1.\u2013 En el marco de una escuela inclusiva todas las alumnas y alumnos son sujeto de la atenci\u00f3n educativa y deben beneficiarse, en un contexto ordinario, de las medidas de respuesta a la diversidad y apoyos necesarios para garantizar el acceso a la educaci\u00f3n y el \u00e9xito educativo en condiciones de equidad e igualdad de oportunidades."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Las medidas de respuesta a la diversidad deben atender a las necesidades educativas del alumnado en un entorno normalizado e inclusivo, teniendo en cuenta sus intereses, motivaciones y capacidades para el aprendizaje y deber\u00e1n suponer, en cualquier caso, una v\u00eda que les permita alcanzar los objetivos de la Educaci\u00f3n B\u00e1sica y la titulaci\u00f3n correspondiente.",
+      "text": "2.\u2013 Las medidas de respuesta a la diversidad deben atender a las necesidades educativas del alumnado en un entorno normalizado e inclusivo, teniendo en cuenta sus intereses, motivaciones y capacidades para el aprendizaje y deber\u00e1n suponer, en cualquier caso, una v\u00eda que les permita alcanzar los objetivos de la Educaci\u00f3n B\u00e1sica y la titulaci\u00f3n correspondiente."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Se definen como medidas de respuesta a la diversidad todas aquellas actuaciones educativas destinadas a superar las barreras de acceso al aprendizaje y la participaci\u00f3n. Se considera apoyo cualquier elemento del contexto (personal, organizativo, material o metodol\u00f3gico) utilizado por los y las profesionales para facilitar que la escuela responda a la diversidad del alumnado.",
+      "text": "3.\u2013 Se definen como medidas de respuesta a la diversidad todas aquellas actuaciones educativas destinadas a superar las barreras de acceso al aprendizaje y la participaci\u00f3n. Se considera apoyo cualquier elemento del contexto (personal, organizativo, material o metodol\u00f3gico) utilizado por los y las profesionales para facilitar que la escuela responda a la diversidad del alumnado."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 La detecci\u00f3n temprana de las necesidades educativas se constituye como un principio de actuaci\u00f3n b\u00e1sico desde el comienzo de la escolarizaci\u00f3n y a lo largo de la Educaci\u00f3n B\u00e1sica. Todo el profesorado y el personal educativo habr\u00e1 de participar activamente en la detecci\u00f3n temprana de las barreras a la inclusi\u00f3n. Los programas y protocolos aprobados por el departamento competente en materia de educaci\u00f3n tendr\u00e1n car\u00e1cter prescriptivo y deber\u00e1n ser aplicados en todos los centros educativos sostenidos con fondos p\u00fablicos.",
+      "text": "4.\u2013 La detecci\u00f3n temprana de las necesidades educativas se constituye como un principio de actuaci\u00f3n b\u00e1sico desde el comienzo de la escolarizaci\u00f3n y a lo largo de la Educaci\u00f3n B\u00e1sica. Todo el profesorado y el personal educativo habr\u00e1 de participar activamente en la detecci\u00f3n temprana de las barreras a la inclusi\u00f3n. Los programas y protocolos aprobados por el departamento competente en materia de educaci\u00f3n tendr\u00e1n car\u00e1cter prescriptivo y deber\u00e1n ser aplicados en todos los centros educativos sostenidos con fondos p\u00fablicos."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "5.\u2013 Corresponde a los centros educativos generar entornos seguros de convivencia y de aprendizaje basados en el enfoque del dise\u00f1o universal para el aprendizaje, as\u00ed como asegurar de manera eficaz las transiciones entre etapas y los itinerarios formativos.",
+      "text": "5.\u2013 Corresponde a los centros educativos generar entornos seguros de convivencia y de aprendizaje basados en el enfoque del dise\u00f1o universal para el aprendizaje, as\u00ed como asegurar de manera eficaz las transiciones entre etapas y los itinerarios formativos."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Documentos y recursos relacionados",
+      "text": "Documentos y recursos relacionados"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ver art\u00edculos 23-29 en DECRETO 77/2023",
+      "text": "ver art\u00edculos 23-29 en DECRETO 77/2023"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ver medidas y apoyos de respuesta a la diversidad en el DECRETO 78/2024",
+      "text": "ver medidas y apoyos de respuesta a la diversidad en el DECRETO 78/2024"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

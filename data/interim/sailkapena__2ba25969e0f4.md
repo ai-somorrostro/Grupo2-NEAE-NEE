@@ -1,0 +1,3 @@
+# Discapacidad motórica: tipología
+
+En función de la localización se puede considerar la siguiente clasificación e indicar, a modo de ejemplo, algunos de los diagnósticos más frecuentes en el sistema educativo...

@@ -26,12 +26,19 @@ import json
 import re
 
 import polars as pl
+from docling_core.transforms.chunker.hierarchical_chunker import (
+    ChunkingDocSerializer,
+    ChunkingSerializerProvider,
+    TripletTableSerializer,
+)
 from docling_core.transforms.chunker.hybrid_chunker import HybridChunker
+from docling_core.transforms.serializer.common import create_ser_result
 from docling_core.transforms.chunker.tokenizer.huggingface import HuggingFaceTokenizer
 from docling_core.types.doc import DoclingDocument
 from transformers import AutoTokenizer
 
 RAIZ = Path(__file__).resolve().parent.parent
+RAW = RAIZ / "data" / "raw"
 INTERIM = RAIZ / "data" / "interim"
 RECORTES = INTERIM / "imagenes_pdf"
 INVENTARIO = RAIZ / "data" / "reports" / "inventario.csv"
@@ -49,8 +56,59 @@ MAX_TOKENS = 512
 # título sino un párrafo (a veces el modelo de visión marca bloques enteros como título)
 MAX_PALABRAS_TITULO = 20
 
+# Tablas que son cuestionarios o fichas sin rellenar ("Nunca / A veces / Siempre" con las
+# casillas vacías). Si menos de este % de las celdas de respuesta tiene texto, la tabla no se
+# escribe como "fila, columna = valor" (cientos de "= ." vacíos) sino como la lista de sus
+# preguntas, con las opciones de respuesta una sola vez.
+MIN_CELDAS_LLENAS = 0.25
+CELDA_VACIA = r"^[\s.·•□■☐_\-–—|]*$"
+
+
+# ----------------------------------------------------------------- tablas sin rellenar
+class SerializadorTablas(TripletTableSerializer):
+    """Como el serializador de Docling, salvo en cuestionarios vacíos: lista de preguntas."""
+
+    def serialize(self, *, item, doc_serializer, doc, **kwargs):
+        tabla = item.export_to_dataframe(doc=doc)
+        if tabla.shape[0] >= 2 and tabla.shape[1] >= 3:
+            respuestas = tabla.iloc[:, 1:].astype(str)
+            llenas = respuestas.apply(lambda col: ~col.str.match(CELDA_VACIA)).to_numpy().mean()
+            if llenas < MIN_CELDAS_LLENAS:
+                opciones = [str(c).strip() for c in tabla.columns[1:]
+                            if str(c).strip() and not str(c).strip().isdigit()]
+                preguntas = [str(v).strip() for v in tabla.iloc[:, 0]
+                             if not re.match(CELDA_VACIA, str(v))]
+                lineas = []
+                titulo = str(tabla.columns[0]).strip()
+                if titulo and not titulo.isdigit():
+                    lineas.append(titulo)
+                if opciones:
+                    lineas.append("Opciones: " + " / ".join(dict.fromkeys(opciones)))
+                lineas += [f"- {p}" for p in dict.fromkeys(preguntas)]
+                pie = doc_serializer.serialize_captions(item=item, **kwargs).text
+                texto = "\n".join(([pie] if pie else []) + lineas)
+                return create_ser_result(text=texto, span_source=item)
+        return super().serialize(item=item, doc_serializer=doc_serializer, doc=doc, **kwargs)
+
+
+class ProveedorSerializador(ChunkingSerializerProvider):
+    def get_serializer(self, doc):
+        return ChunkingDocSerializer(doc=doc, table_serializer=SerializadorTablas())
+
 
 # ----------------------------------------------------------------- utilidades
+def cabecera_web(ruta_limpia):
+    """Título y url de una página web del scraper (00), leídos de su cabecera '---'."""
+    ruta = RAW / ruta_limpia
+    if ruta.suffix != ".md" or not ruta.exists():
+        return {}
+    cabecera = re.match(r"---\r?\n(.*?)\r?\n---", ruta.read_text(encoding="utf-8"), re.DOTALL)
+    if not cabecera:
+        return {}
+    return {clave: valor.strip().strip('"') for clave, valor in
+            re.findall(r"^(titulo|url):\s*(.+)$", cabecera.group(1), re.MULTILINE)}
+
+
 def paginas_de(chunk):
     """Páginas de origen de un chunk de Docling (vacío en Word y en textos del VLM)."""
     return sorted({prov.page_no
@@ -150,14 +208,25 @@ def enlazar(chunks):
 def main(modelo, max_tokens):
     tokenizer = HuggingFaceTokenizer(
         tokenizer=AutoTokenizer.from_pretrained(modelo), max_tokens=max_tokens)
-    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True)
+    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True,
+                            serializer_provider=ProveedorSerializador())
 
-    inventario = pl.read_csv(INVENTARIO).select("doc_id", "ruta_limpia", "formato")
+    # Solo la fila incluida de cada documento. Un duplicado exacto tiene el mismo hash y por tanto
+    # el mismo doc_id: sin esto, el join con conversion.csv trocearía ese documento dos veces.
+    inventario = (pl.read_csv(INVENTARIO)
+                  .filter(pl.col("decision") == "incluir")
+                  .unique(subset="doc_id", keep="first", maintain_order=True)
+                  .select("doc_id", "ruta_limpia", "formato"))
     docs = (pl.read_csv(CONVERSION)
             .filter(pl.col("estado") != "error")
             .select("doc_id", "archivo_interim", "ruta_conversion")
             .join(inventario, on="doc_id"))
     titulos = {f["doc_id"]: Path(f["ruta_limpia"]).stem for f in inventario.iter_rows(named=True)}
+    # Páginas web: título real de la página y su url (para poder citar la fuente)
+    webs = {f["doc_id"]: cabecera_web(f["ruta_limpia"]) for f in inventario.iter_rows(named=True)
+            if f["formato"] == "md"}
+    urls = {doc_id: web.get("url") for doc_id, web in webs.items()}
+    titulos.update({doc_id: web["titulo"] for doc_id, web in webs.items() if web.get("titulo")})
     chunks = []
 
     # ---------------- documentos (HybridChunker)
@@ -219,6 +288,8 @@ def main(modelo, max_tokens):
                 })
 
     chunks = enlazar(chunks)
+    for c in chunks:
+        c["url"] = urls.get(c["doc_id"])
 
     # ---------------- guardar
     SALIDA.parent.mkdir(parents=True, exist_ok=True)

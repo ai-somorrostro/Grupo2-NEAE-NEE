@@ -1,0 +1,186 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "esku-hartzea",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 7052311159112411099,
+    "filename": "esku-hartzea.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) la realizar\u00e1n dos equipos. Por un lado, el grupo BAT del centro y, por otro, un Equipo Interdisciplinar formado por diferentes agentes de la comunidad que tienen relaci\u00f3n directa con el alumno o alumna, coordinado siempre por un agente del centro, en este caso, el/la Coordinador/a de Bienestar y Protecci\u00f3n (OBK) .",
+      "text": "La intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) la realizar\u00e1n dos equipos. Por un lado, el grupo BAT del centro y, por otro, un Equipo Interdisciplinar formado por diferentes agentes de la comunidad que tienen relaci\u00f3n directa con el alumno o alumna, coordinado siempre por un agente del centro, en este caso, el/la Coordinador/a de Bienestar y Protecci\u00f3n (OBK) ."
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "EQUIPO BAT",
+      "text": "EQUIPO BAT",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El equipo BAT es el responsable de la intervenci\u00f3n y se responsabilizar\u00e1 de la gesti\u00f3n de los casos .",
+      "text": "El equipo BAT es el responsable de la intervenci\u00f3n y se responsabilizar\u00e1 de la gesti\u00f3n de los casos ."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El objetivo es trabajar para crear un clima de convivencia positiva y promocionar el buen trato en todas las relaciones interpersonales de la comunidad.",
+      "text": "El objetivo es trabajar para crear un clima de convivencia positiva y promocionar el buen trato en todas las relaciones interpersonales de la comunidad."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Aunque el alumnado objetivo de este procedimiento de intervenci\u00f3n tiene dimensiones muy espec\u00edficas asociadas a las Necesidades Espec\u00edficas de Apoyo Educativo, no deja de retar a la convivencia en el centro, haci\u00e9ndose latente un intenso malestar emocional. Precisamente, por la propuesta inclusiva de este marco de intervenci\u00f3n, todo el alumnado debe estar presente y ser part\u00edcipe en los programas, recursos e iniciativas que surgen en el seno de la comunidad educativa , m\u00e1s all\u00e1 de las necesidades educativas que muestren.",
+      "text": "Aunque el alumnado objetivo de este procedimiento de intervenci\u00f3n tiene dimensiones muy espec\u00edficas asociadas a las Necesidades Espec\u00edficas de Apoyo Educativo, no deja de retar a la convivencia en el centro, haci\u00e9ndose latente un intenso malestar emocional. Precisamente, por la propuesta inclusiva de este marco de intervenci\u00f3n, todo el alumnado debe estar presente y ser part\u00edcipe en los programas, recursos e iniciativas que surgen en el seno de la comunidad educativa , m\u00e1s all\u00e1 de las necesidades educativas que muestren."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "EQUIPO INTERDISCIPLINAR",
+      "text": "EQUIPO INTERDISCIPLINAR",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este equipo est\u00e1 formado por profesionales externos que participan en la intervenci\u00f3n junto con el/la Coordinador/a de Bienestar y Protecci\u00f3n del alumnado (OBK) .",
+      "text": "Este equipo est\u00e1 formado por profesionales externos que participan en la intervenci\u00f3n junto con el/la Coordinador/a de Bienestar y Protecci\u00f3n del alumnado (OBK) ."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Entre las funciones del equipo interdisciplinar se encuentran realizar el seguimiento de la intervenci\u00f3n en cada \u00e1mbito, buscando el apoyo interdependiente pero respetando la autonom\u00eda en la decisi\u00f3n de cada espacio . Adem\u00e1s, se debe fomentar la creaci\u00f3n de un saber compartido sobre las necesidades y el tipo de respuesta que se va a dar al/la menor y a las familias o tutores/as legales.",
+      "text": "Entre las funciones del equipo interdisciplinar se encuentran realizar el seguimiento de la intervenci\u00f3n en cada \u00e1mbito, buscando el apoyo interdependiente pero respetando la autonom\u00eda en la decisi\u00f3n de cada espacio . Adem\u00e1s, se debe fomentar la creaci\u00f3n de un saber compartido sobre las necesidades y el tipo de respuesta que se va a dar al/la menor y a las familias o tutores/as legales."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "FASES",
+      "text": "FASES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La intervenci\u00f3n se organiza en tres fases, como aparece explicado en el documento MARCO y en el PROCEDIMIENTO del mismo.",
+      "text": "La intervenci\u00f3n se organiza en tres fases, como aparece explicado en el documento MARCO y en el PROCEDIMIENTO del mismo."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

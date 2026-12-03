@@ -1,0 +1,444 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "arlo-espezifikoa-edukia",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 15984953478997800146,
+    "filename": "arlo-espezifikoa-edukia.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/groups/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "\u00c1rea de apoyo espec\u00edfico a la inclusi\u00f3n",
+      "text": "\u00c1rea de apoyo espec\u00edfico a la inclusi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El \u00e1rea de apoyo espec\u00edfico a la inclusi\u00f3n est\u00e1 orientada a la identificaci\u00f3n, evaluaci\u00f3n y respuesta a los trastornos del neurodesarrollo que derivan en necesidades educativas especiales y apoyos de alta intensidad.",
+      "text": "El \u00e1rea de apoyo espec\u00edfico a la inclusi\u00f3n est\u00e1 orientada a la identificaci\u00f3n, evaluaci\u00f3n y respuesta a los trastornos del neurodesarrollo que derivan en necesidades educativas especiales y apoyos de alta intensidad."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El \u00e1rea est\u00e1 constituida por las siguientes especialidades :",
+      "text": "El \u00e1rea est\u00e1 constituida por las siguientes especialidades :"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Accesibilidad sensorial: asesoramiento y colaboraci\u00f3n en la detecci\u00f3n, diagn\u00f3stico y respuesta a las necesidades espec\u00edficas de apoyo educativo derivadas de barreras sensoriales (auditivas y visuales).",
+      "text": "Accesibilidad sensorial: asesoramiento y colaboraci\u00f3n en la detecci\u00f3n, diagn\u00f3stico y respuesta a las necesidades espec\u00edficas de apoyo educativo derivadas de barreras sensoriales (auditivas y visuales).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trastornos del comportamiento y el desarrollo personal: asesoramiento y colaboraci\u00f3n en la identificaci\u00f3n, diagn\u00f3stico y respuesta a las barreras al aprendizaje y la participaci\u00f3n derivadas de trastornos del comportamiento y el desarrollo personal.",
+      "text": "Trastornos del comportamiento y el desarrollo personal: asesoramiento y colaboraci\u00f3n en la identificaci\u00f3n, diagn\u00f3stico y respuesta a las barreras al aprendizaje y la participaci\u00f3n derivadas de trastornos del comportamiento y el desarrollo personal.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trastornos del desarrollo intelectual (DDI) y del espectro del autismo (TEA): asesoramiento y colaboraci\u00f3n en la identificaci\u00f3n, diagn\u00f3stico y respuesta a las barreras al aprendizaje y la participaci\u00f3n derivadas de trastornos del desarrollo intelectual y del espectro del autismo.",
+      "text": "Trastornos del desarrollo intelectual (DDI) y del espectro del autismo (TEA): asesoramiento y colaboraci\u00f3n en la identificaci\u00f3n, diagn\u00f3stico y respuesta a las barreras al aprendizaje y la participaci\u00f3n derivadas de trastornos del desarrollo intelectual y del espectro del autismo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trastornos del desarrollo motor y afecciones m\u00e9dicas asociadas: asesoramiento y colaboraci\u00f3n en la identificaci\u00f3n, diagn\u00f3stico y respuesta a las barreras al aprendizaje y la participaci\u00f3n derivadas de trastornos del desarrollo motor y de otras afecciones m\u00e9dicas asociadas relacionadas con \u00e9l.",
+      "text": "Trastornos del desarrollo motor y afecciones m\u00e9dicas asociadas: asesoramiento y colaboraci\u00f3n en la identificaci\u00f3n, diagn\u00f3stico y respuesta a las barreras al aprendizaje y la participaci\u00f3n derivadas de trastornos del desarrollo motor y de otras afecciones m\u00e9dicas asociadas relacionadas con \u00e9l.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Funciones",
+      "text": "Funciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A esta \u00e1rea le corresponden las siguientes funciones :",
+      "text": "A esta \u00e1rea le corresponden las siguientes funciones :"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Colaborar con los equipos de orientaci\u00f3n psicopedag\u00f3gica en la identificaci\u00f3n y la evaluaci\u00f3n de las necesidades espec\u00edficas de apoyo derivadas de barreras sensoriales, motoras, cognitivas y ps\u00edquicas que requieran apoyos extensos o generalizados (alumnado con discapacidad intelectual severa, moderada o leve, discapacidad motora, sensorial -visual y auditiva-, trastornos del espectro del autismo con discapacidad intelectual asociada de grado moderado o leve, trastornos graves de conducta, y otras comorbilidades asociadas).",
+      "text": "Colaborar con los equipos de orientaci\u00f3n psicopedag\u00f3gica en la identificaci\u00f3n y la evaluaci\u00f3n de las necesidades espec\u00edficas de apoyo derivadas de barreras sensoriales, motoras, cognitivas y ps\u00edquicas que requieran apoyos extensos o generalizados (alumnado con discapacidad intelectual severa, moderada o leve, discapacidad motora, sensorial -visual y auditiva-, trastornos del espectro del autismo con discapacidad intelectual asociada de grado moderado o leve, trastornos graves de conducta, y otras comorbilidades asociadas).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar la evaluaci\u00f3n psicopedag\u00f3gica, la propuesta de intervenci\u00f3n y los apoyos necesarios para su implementaci\u00f3n.",
+      "text": "Realizar la evaluaci\u00f3n psicopedag\u00f3gica, la propuesta de intervenci\u00f3n y los apoyos necesarios para su implementaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Orientar a las familias de este alumnado en la educaci\u00f3n de sus hijos e hijas.",
+      "text": "Orientar a las familias de este alumnado en la educaci\u00f3n de sus hijos e hijas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asesorar en el desarrollo de los procesos de intervenci\u00f3n, fomentando las estrategias que consideren la diversidad como el punto de partida de la programaci\u00f3n de aula.",
+      "text": "Asesorar en el desarrollo de los procesos de intervenci\u00f3n, fomentando las estrategias que consideren la diversidad como el punto de partida de la programaci\u00f3n de aula.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Proponer y asesorar, igualmente, en la utilizaci\u00f3n adecuada y flexible de los recursos personales espec\u00edficos de apoyo.",
+      "text": "Proponer y asesorar, igualmente, en la utilizaci\u00f3n adecuada y flexible de los recursos personales espec\u00edficos de apoyo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar los informes derivados de la valoraci\u00f3n de las necesidades de apoyo y de la evaluaci\u00f3n psicopedag\u00f3gica, siempre que hayan sido realizados por las asesor\u00edas de esta \u00e1rea. Realizar\u00e1n igualmente, las que, en el \u00e1mbito de su competencia y de conformidad con la normativa vigente, les demande la administraci\u00f3n educativa.",
+      "text": "Realizar los informes derivados de la valoraci\u00f3n de las necesidades de apoyo y de la evaluaci\u00f3n psicopedag\u00f3gica, siempre que hayan sido realizados por las asesor\u00edas de esta \u00e1rea. Realizar\u00e1n igualmente, las que, en el \u00e1mbito de su competencia y de conformidad con la normativa vigente, les demande la administraci\u00f3n educativa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar el seguimiento del alumnado integrado en los Programas de Apoyo Intensivo y los Programas de Servicios Integrados, incluyendo el de Atenci\u00f3n Temprana, siempre en colaboraci\u00f3n con el profesorado consultor y orientador de los centros educativos.",
+      "text": "Realizar el seguimiento del alumnado integrado en los Programas de Apoyo Intensivo y los Programas de Servicios Integrados, incluyendo el de Atenci\u00f3n Temprana, siempre en colaboraci\u00f3n con el profesorado consultor y orientador de los centros educativos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar, igualmente, el seguimiento de los Programas de Tr\u00e1nsito a la Vida Adulta.",
+      "text": "Realizar, igualmente, el seguimiento de los Programas de Tr\u00e1nsito a la Vida Adulta.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Formar a los profesionales educativos docentes (Profesorado de Pedagog\u00eda Terap\u00e9utica y Profesorado de Audici\u00f3n y Lenguaje) en colaboraci\u00f3n con el \u00c1rea de apoyo general a la inclusi\u00f3n, y de los no docentes adscritos a los propios equipos espec\u00edficos.",
+      "text": "Formar a los profesionales educativos docentes (Profesorado de Pedagog\u00eda Terap\u00e9utica y Profesorado de Audici\u00f3n y Lenguaje) en colaboraci\u00f3n con el \u00c1rea de apoyo general a la inclusi\u00f3n, y de los no docentes adscritos a los propios equipos espec\u00edficos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asesorar y formar a los centros, a los equipos docentes y los servicios educativos sobre criterios organizativos y metodol\u00f3gicos que faciliten la atenci\u00f3n de las necesidades del alumnado considerado.",
+      "text": "Asesorar y formar a los centros, a los equipos docentes y los servicios educativos sobre criterios organizativos y metodol\u00f3gicos que faciliten la atenci\u00f3n de las necesidades del alumnado considerado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Coordinar sus actuaciones con las asesor\u00edas del \u00c1rea general de apoyo a la inclusi\u00f3n y del \u00c1rea de estudios y programas integrados.",
+      "text": "Coordinar sus actuaciones con las asesor\u00edas del \u00c1rea general de apoyo a la inclusi\u00f3n y del \u00c1rea de estudios y programas integrados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Coordinar, sistem\u00e1ticamente, sus actuaciones con otros agentes comunitarios, del sistema social y sanitario que est\u00e9n interviniendo de manera simult\u00e1nea con el alumnado.",
+      "text": "Coordinar, sistem\u00e1ticamente, sus actuaciones con otros agentes comunitarios, del sistema social y sanitario que est\u00e9n interviniendo de manera simult\u00e1nea con el alumnado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Participar como consultores, en su caso, en el Equipo de Valoraci\u00f3n de Atenci\u00f3n Temprana (EVAT), correspondiente a su \u00e1mbito territorial, as\u00ed como realizar el seguimiento del alumnado con trastornos del neurodesarrollo que deriven en necesidades educativas especiales y apoyos de alta intensidad y que se encuentre integrado en este Programa.",
+      "text": "Participar como consultores, en su caso, en el Equipo de Valoraci\u00f3n de Atenci\u00f3n Temprana (EVAT), correspondiente a su \u00e1mbito territorial, as\u00ed como realizar el seguimiento del alumnado con trastornos del neurodesarrollo que deriven en necesidades educativas especiales y apoyos de alta intensidad y que se encuentre integrado en este Programa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Disponer de un control sistem\u00e1tico de las actuaciones realizadas en el marco de su actividad profesional con el fin de facilitar el propio desarrollo profesional y poder aportar experiencia y propuestas de mejora en los procesos de asesoramiento.",
+      "text": "Disponer de un control sistem\u00e1tico de las actuaciones realizadas en el marco de su actividad profesional con el fin de facilitar el propio desarrollo profesional y poder aportar experiencia y propuestas de mejora en los procesos de asesoramiento.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

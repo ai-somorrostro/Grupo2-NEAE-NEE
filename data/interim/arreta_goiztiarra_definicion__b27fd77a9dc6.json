@@ -1,0 +1,123 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "arreta_goiztiarra_definicion",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 16968221589573650388,
+    "filename": "arreta_goiztiarra_definicion.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "La atenci\u00f3n temprana en el \u00e1mbito educativo",
+      "text": "La atenci\u00f3n temprana en el \u00e1mbito educativo"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La atenci\u00f3n temprana es una declaraci\u00f3n de esperanza en el desarrollo humano. Es tambi\u00e9n una acci\u00f3n compleja que ayuda a redise\u00f1ar el futuro para que el presente no lo limite, no lo haga previsible. Es un conjunto de actuaciones que pueden arrancar con el comienzo de la vida y finalizar tras un recorrido por la primera infancia.",
+      "text": "La atenci\u00f3n temprana es una declaraci\u00f3n de esperanza en el desarrollo humano. Es tambi\u00e9n una acci\u00f3n compleja que ayuda a redise\u00f1ar el futuro para que el presente no lo limite, no lo haga previsible. Es un conjunto de actuaciones que pueden arrancar con el comienzo de la vida y finalizar tras un recorrido por la primera infancia."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es una respuesta a necesidades perentorias de un ni\u00f1o, una ni\u00f1a y de una familia sorprendida por la adversidad. Nos referimos al conjunto de intervenciones, dirigidas a la poblaci\u00f3n infantil de 0 a 6 a\u00f1os, a sus familias y al entorno, que, desde una perspectiva interdisciplinar sanitaria, educativa y social, tienen como objetivo dar respuesta, lo m\u00e1s pronto posible y con car\u00e1cter integral, a las necesidadestransitorias y permanentes que presentan los ni\u00f1os y ni\u00f1as con trastornos en su desarrollo o con riesgo de padecerlos\u2026",
+      "text": "Es una respuesta a necesidades perentorias de un ni\u00f1o, una ni\u00f1a y de una familia sorprendida por la adversidad. Nos referimos al conjunto de intervenciones, dirigidas a la poblaci\u00f3n infantil de 0 a 6 a\u00f1os, a sus familias y al entorno, que, desde una perspectiva interdisciplinar sanitaria, educativa y social, tienen como objetivo dar respuesta, lo m\u00e1s pronto posible y con car\u00e1cter integral, a las necesidadestransitorias y permanentes que presentan los ni\u00f1os y ni\u00f1as con trastornos en su desarrollo o con riesgo de padecerlos\u2026"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Todas estas definiciones muestran parte del sentido y raz\u00f3n que animan la intervenci\u00f3n temprana. La \u00faltima de las mencionadas es la que recoge el Decreto de Intervenci\u00f3n Integral en Atenci\u00f3n Temprana en la Comunidad Aut\u00f3noma del Pa\u00eds Vasco , pero las anteriores recogen tambi\u00e9n aspectos de la realidad que a veces las definiciones can\u00f3nicas no siempre contemplan. La \u00faltima de ellas pretende resaltar la globalidad, la participaci\u00f3n activa de la familia en el proceso de desarrollo del ni\u00f1o o ni\u00f1a, la interdisciplinariedad y la importancia de realizar una intervenci\u00f3n espec\u00edfica sistem\u00e1tica y planificada desde las edades m\u00e1s tempranas.",
+      "text": "Todas estas definiciones muestran parte del sentido y raz\u00f3n que animan la intervenci\u00f3n temprana. La \u00faltima de las mencionadas es la que recoge el Decreto de Intervenci\u00f3n Integral en Atenci\u00f3n Temprana en la Comunidad Aut\u00f3noma del Pa\u00eds Vasco , pero las anteriores recogen tambi\u00e9n aspectos de la realidad que a veces las definiciones can\u00f3nicas no siempre contemplan. La \u00faltima de ellas pretende resaltar la globalidad, la participaci\u00f3n activa de la familia en el proceso de desarrollo del ni\u00f1o o ni\u00f1a, la interdisciplinariedad y la importancia de realizar una intervenci\u00f3n espec\u00edfica sistem\u00e1tica y planificada desde las edades m\u00e1s tempranas."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Desde el punto de vista profesional, la atenci\u00f3n temprana es un espacio interdisciplinar de estudio, de investigaci\u00f3n y sobre todo de intervenci\u00f3n, cuyo objeto es el desarrollo infantil y sus posibilidades de mejora en el entorno familiar y comunitario.",
+      "text": "Desde el punto de vista profesional, la atenci\u00f3n temprana es un espacio interdisciplinar de estudio, de investigaci\u00f3n y sobre todo de intervenci\u00f3n, cuyo objeto es el desarrollo infantil y sus posibilidades de mejora en el entorno familiar y comunitario."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Finalmente y sin \u00e1nimo de agotar las aproximaciones a esta realidad poli\u00e9drica sustentada en los avances de las ciencias (la Neurolog\u00eda, la Pediatr\u00eda, la Fisioterapia, la Psicolog\u00eda del Desarrollo, la Psiquiatr\u00eda, la Pedagog\u00eda, la Terapia ocupacional, etc.), la perspectiva educativa contempla la atenci\u00f3n temprana como el apoyo necesario para la superaci\u00f3n de las barreras derivadas de trastornos del desarrollo o de situaciones de riesgo que puedan condicionar la adquisici\u00f3n de las competencias personales del alumnado de Educaci\u00f3n Infantil.",
+      "text": "Finalmente y sin \u00e1nimo de agotar las aproximaciones a esta realidad poli\u00e9drica sustentada en los avances de las ciencias (la Neurolog\u00eda, la Pediatr\u00eda, la Fisioterapia, la Psicolog\u00eda del Desarrollo, la Psiquiatr\u00eda, la Pedagog\u00eda, la Terapia ocupacional, etc.), la perspectiva educativa contempla la atenci\u00f3n temprana como el apoyo necesario para la superaci\u00f3n de las barreras derivadas de trastornos del desarrollo o de situaciones de riesgo que puedan condicionar la adquisici\u00f3n de las competencias personales del alumnado de Educaci\u00f3n Infantil."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

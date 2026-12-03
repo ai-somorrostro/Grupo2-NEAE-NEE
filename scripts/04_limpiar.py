@@ -238,7 +238,7 @@ def marcar_descartes(df):
         (pl.col("texto_norm") == "").alias("_vacio"),
         (pl.col("pct_alfanumerico") < MIN_ALFANUMERICO).alias("_sin_texto"),
         _es_indice().alias("_indice"),
-        pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©").alias("_creditos"),
+        pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©|acrobat reader|internet explorer").alias("_creditos"),
         pl.col("secciones").str.contains(r"(?i)bibliograf|referencias bibl|webgraf").alias("_bibliografia"),
         ((pl.col("n_euskera") > pl.col("n_castellano")) & (pl.col("n_euskera") >= 2)).alias("_euskera"),
         ((pl.col("n_docs_mismo_texto") >= MIN_DOCS_MEMBRETE)
@@ -269,6 +269,10 @@ def separar(df):
 def integrar(df):
     """Añade las etiquetas del inventario y el nombre completo de cada necesidad."""
     inventario = pl.read_csv(INVENTARIO)
+    if "decision" in inventario.columns:
+        incluidos = inventario.filter(pl.col("decision") == "incluir")["doc_id"].unique().to_list()
+    else:
+        incluidos = inventario["doc_id"].unique().to_list()
     # Los duplicados exactos tienen el mismo hash -> el mismo doc_id en dos filas del inventario.
     # Si no se quitan, el join repite los chunks de ese documento. Se usa la fila incluida.
     if "decision" in inventario.columns:
@@ -278,6 +282,12 @@ def integrar(df):
                           "organismo", "publico", "sensible"))
     diccionario = pl.read_csv(DICCIONARIO).select(
         "tipo_necesidad", pl.col("nombre").alias("nombre_necesidad"))
+    # Chunks de documentos que ya no están incluidos (borrados de data/raw o sustituidos por
+    # otra versión): el 03 ya no los trocea, pero sus textos de imagen podrían seguir llegando.
+    retirados = df.filter(~pl.col("doc_id").is_in(incluidos))
+    df = df.filter(pl.col("doc_id").is_in(incluidos))
+    if retirados.height:
+        print(f"   quitados {retirados.height} chunks de documentos que ya no están en el inventario")
     return (df.join(inventario, on="doc_id", how="left")
               .join(diccionario, on="tipo_necesidad", how="left"))
 
@@ -383,7 +393,7 @@ def finalizar(df, contar_tokens):
         (pl.int_range(pl.len()).over(["_unidad", "_grupo"]) + 1).alias("parte"),
         pl.len().over(["_unidad", "_grupo"]).alias("partes_total"),
     )
-    columnas = ["chunk_id", "doc_id", "documento", "titulo_documento", "origen", "ruta_conversion",
+    columnas = ["chunk_id", "doc_id", "documento", "titulo_documento", "url", "origen", "ruta_conversion",
                 "tipo_necesidad", "nombre_necesidad", "subtipo", "tipo_documento", "organismo",
                 "publico", "sensible", "secciones", "paginas", "texto", "texto_contexto", "n_tokens",
                 "imagen", "modo_imagen", "grupo", "parte", "partes_total", "anterior", "siguiente",
@@ -398,7 +408,8 @@ def validar(df, max_tokens=MAX_TOKENS):
         problemas.append("hay chunk_id repetidos")
     if df.filter(pl.col("texto").str.strip_chars() == "").height:
         problemas.append("hay chunks sin texto")
-    sin_etiqueta = df.filter(pl.col("tipo_necesidad").is_null()).height
+    sin_etiqueta = df.filter(pl.col("tipo_necesidad").is_null()
+                             | (pl.col("tipo_necesidad") == "sin_etiqueta")).height
     if sin_etiqueta:
         problemas.append(f"{sin_etiqueta} chunks sin tipo_necesidad")
     pasados = df.filter(pl.col("n_tokens") > max_tokens).height
@@ -442,8 +453,8 @@ def main(modelo, sin_tokenizador):
     print("\n4. INTEGRACIÓN")
     antes = limpios.height
     limpios = integrar(limpios)
-    assert limpios.height == antes, "el join con el inventario ha repetido chunks"
-    print(f"   chunks sin etiqueta: {limpios.filter(pl.col('tipo_necesidad').is_null()).height}")
+    assert limpios.height <= antes, "el join con el inventario ha repetido chunks"
+    print(f"   chunks sin etiqueta: {limpios.filter(pl.col('tipo_necesidad').is_null() | (pl.col('tipo_necesidad') == 'sin_etiqueta')).height}")
 
     print("\n5. DATASET FINAL")
     contar = crear_contador(modelo, sin_tokenizador)

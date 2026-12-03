@@ -1,0 +1,138 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "esparru-teorikoa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 17852991447476416380,
+    "filename": "esparru-teorikoa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "\u00c1mbito te\u00f3rico",
+      "text": "\u00c1mbito te\u00f3rico"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "E l marco te\u00f3rico del autismo busca proporcionar una comprensi\u00f3n amplia y actualizada sobre este trastorno, sentando las bases para el desarrollo de estrategias de intervenci\u00f3n, apoyo y acompa\u00f1amiento que contribuyan al bienestar y participaci\u00f3n plena de las personas con TEA en todos los contextos de la vida. Para ello, es fundamental recordar que el autismo es una condici\u00f3n del neurodesarrollo que requiere comprensi\u00f3n, adaptaciones y apoyos espec\u00edficos seg\u00fan las necesidades individuales de cada persona.",
+      "text": "E l marco te\u00f3rico del autismo busca proporcionar una comprensi\u00f3n amplia y actualizada sobre este trastorno, sentando las bases para el desarrollo de estrategias de intervenci\u00f3n, apoyo y acompa\u00f1amiento que contribuyan al bienestar y participaci\u00f3n plena de las personas con TEA en todos los contextos de la vida. Para ello, es fundamental recordar que el autismo es una condici\u00f3n del neurodesarrollo que requiere comprensi\u00f3n, adaptaciones y apoyos espec\u00edficos seg\u00fan las necesidades individuales de cada persona."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El enfoque actual, basado en la neurodiversidad , considera que las diferencias neurol\u00f3gicas forman parte de la variabilidad humana, promoviendo as\u00ed una visi\u00f3n m\u00e1s respetuosa, alejada de modelos patologizantes , y centrada en la calidad de vida y la autodeterminaci\u00f3n. Desde esta perspectiva, se enfatiza la importancia de la inclusi\u00f3n educativa y social, as\u00ed como el dise\u00f1o de entornos accesibles y predecibles que faciliten la participaci\u00f3n activa en la comunidad.",
+      "text": "El enfoque actual, basado en la neurodiversidad , considera que las diferencias neurol\u00f3gicas forman parte de la variabilidad humana, promoviendo as\u00ed una visi\u00f3n m\u00e1s respetuosa, alejada de modelos patologizantes , y centrada en la calidad de vida y la autodeterminaci\u00f3n. Desde esta perspectiva, se enfatiza la importancia de la inclusi\u00f3n educativa y social, as\u00ed como el dise\u00f1o de entornos accesibles y predecibles que faciliten la participaci\u00f3n activa en la comunidad."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Asimismo, se subraya la relevancia de las estrategias basadas en la evidencia en la intervenci\u00f3n, como el uso de apoyos visuales, Sistemas Aumentativos y Alter nativos de Comunicaci\u00f3n (SAAC) y m\u00e9todos de ense\u00f1anza adaptado s de manera \u00e9tica a las necesidades de cada persona. Estas herramientas permiten fomentar la comunicaci\u00f3n funcional, la autonom\u00eda, la regulaci\u00f3n emocional y la adquisici\u00f3n de habilidades acad\u00e9micas y sociales.",
+      "text": "Asimismo, se subraya la relevancia de las estrategias basadas en la evidencia en la intervenci\u00f3n, como el uso de apoyos visuales, Sistemas Aumentativos y Alter nativos de Comunicaci\u00f3n (SAAC) y m\u00e9todos de ense\u00f1anza adaptado s de manera \u00e9tica a las necesidades de cada persona. Estas herramientas permiten fomentar la comunicaci\u00f3n funcional, la autonom\u00eda, la regulaci\u00f3n emocional y la adquisici\u00f3n de habilidades acad\u00e9micas y sociales."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Adem\u00e1s, la colaboraci\u00f3n con las familias es un pilar fundamental en la intervenci\u00f3n, respetando sus decisiones y acompa\u00f1\u00e1ndolas en el proceso de desarrollo de sus hijos, mediante la formaci\u00f3n y el trabajo conjunto con los profesionales de los distintos \u00e1mbitos: educativo, sanitario y social.",
+      "text": "Adem\u00e1s, la colaboraci\u00f3n con las familias es un pilar fundamental en la intervenci\u00f3n, respetando sus decisiones y acompa\u00f1\u00e1ndolas en el proceso de desarrollo de sus hijos, mediante la formaci\u00f3n y el trabajo conjunto con los profesionales de los distintos \u00e1mbitos: educativo, sanitario y social."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En conclusi\u00f3n, comprender el autismo desde un marco te\u00f3rico integral y actualizado permite avanzar hacia pr\u00e1cticas educativas inclusivas y entornos que promuevan la participaci\u00f3n y la equidad, contribuyendo as\u00ed al desarrollo del potencial de las personas con TEA y al respeto por su diversidad.",
+      "text": "En conclusi\u00f3n, comprender el autismo desde un marco te\u00f3rico integral y actualizado permite avanzar hacia pr\u00e1cticas educativas inclusivas y entornos que promuevan la participaci\u00f3n y la equidad, contribuyendo as\u00ed al desarrollo del potencial de las personas con TEA y al respeto por su diversidad."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "| Ver infografia | Ver infografia |",
+      "text": "| Ver infografia | Ver infografia |"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

@@ -1,0 +1,628 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "TGD + LENGUAJE",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 17473531041549355945,
+    "filename": "TGD + LENGUAJE.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 70.96853404297762,
+            "t": 787.7591450367012,
+            "r": 755.6983619165669,
+            "b": 712.7056350868256,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            79
+          ]
+        }
+      ],
+      "orig": "TRASTORNO GENERALIZADO DEL DESARROLLO DIFICULTADES ESPEC\u00cdFICAS EN \u00c1REA LENGUAJE",
+      "text": "TRASTORNO GENERALIZADO DEL DESARROLLO DIFICULTADES ESPEC\u00cdFICAS EN \u00c1REA LENGUAJE",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 29.891296244529272,
+            "t": 593.8490304062896,
+            "r": 259.1841531906598,
+            "b": 387.374828483066,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            145
+          ]
+        }
+      ],
+      "orig": "ES UN GRUPO DE TRASTORNOS QUE AFECTAN EL DESARROLLO NORMAL DE HABILIDADES DEL NEURODESARROLLO, ACTUALMENTE ENGLOBADO DENTRO DEL ESPECTRO AUTISTA.",
+      "text": "ES UN GRUPO DE TRASTORNOS QUE AFECTAN EL DESARROLLO NORMAL DE HABILIDADES DEL NEURODESARROLLO, ACTUALMENTE ENGLOBADO DENTRO DEL ESPECTRO AUTISTA."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 13.18892271546153,
+            "t": 215.56367739858,
+            "r": 255.45553834206427,
+            "b": 19.81170973545977,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            108
+          ]
+        }
+      ],
+      "orig": "TRASTORNOS EN EL DESARROLLO Y LA EVOLUCI\u00d3N DEL LENGUAJE QUE IMPLICAN DIFICULTADES DE EXPRESI\u00d3N Y COMPRENSI\u00d3N",
+      "text": "TRASTORNOS EN EL DESARROLLO Y LA EVOLUCI\u00d3N DEL LENGUAJE QUE IMPLICAN DIFICULTADES DE EXPRESI\u00d3N Y COMPRENSI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 305.14779963550785,
+            "t": 565.6096775829294,
+            "r": 503.3921272753272,
+            "b": 470.6246289090611,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            37
+          ]
+        }
+      ],
+      "orig": "TRASTORNO GENERALIZADO DEL DESARROLLO",
+      "text": "TRASTORNO GENERALIZADO DEL DESARROLLO"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 285.65430474773683,
+            "t": 220.78677955055082,
+            "r": 509.49052327122735,
+            "b": 166.5723607568534,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            36
+          ]
+        }
+      ],
+      "orig": "DIFICULTADES EN EL \u00c1REA DEL LENGUAJE",
+      "text": "DIFICULTADES EN EL \u00c1REA DEL LENGUAJE"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 550.3490352488642,
+            "t": 555.7893594622071,
+            "r": 772.6602399098904,
+            "b": 373.09679431157934,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            116
+          ]
+        }
+      ],
+      "orig": "ESTE TRASTORNO SE CARACTERIZA POR DIFICULTADES EN EL LENGUAJE, LAS HABILIDADES SOCIALES Y LA COMPRENSI\u00d3N DEL ENTORNO",
+      "text": "ESTE TRASTORNO SE CARACTERIZA POR DIFICULTADES EN EL LENGUAJE, LAS HABILIDADES SOCIALES Y LA COMPRENSI\u00d3N DEL ENTORNO"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 139.95681241846592,
+            "t": 785.8091304779517,
+            "r": 686.709980995083,
+            "b": 699.9540469562996,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            51
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES? ADAPTACIONES METODOL\u00d3GICAS",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES? ADAPTACIONES METODOL\u00d3GICAS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 44.80994012291908,
+            "t": 673.4239789406666,
+            "r": 594.635189225033,
+            "b": 650.7174522446667,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            44
+          ]
+        }
+      ],
+      "orig": "COMPROBAR QUE ENTIENDE LO QUE SE LE PIDE. 1.",
+      "text": "COMPROBAR QUE ENTIENDE LO QUE SE LE PIDE. 1.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 39.161502858270644,
+            "t": 629.9239807531666,
+            "r": 559.3569929449578,
+            "b": 607.2174540571667,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            43
+          ]
+        }
+      ],
+      "orig": "UTILIZAR UN LENGUAJE SENCILLO Y DIRECTO. 2.",
+      "text": "UTILIZAR UN LENGUAJE SENCILLO Y DIRECTO. 2.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 41.05994027916908,
+            "t": 586.4239825656666,
+            "r": 649.7339098542529,
+            "b": 563.7174558696667,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            48
+          ]
+        }
+      ],
+      "orig": "APORTAR EJEMPLOS, MODELOS DE ACTIVIDADES ETC. 3.",
+      "text": "APORTAR EJEMPLOS, MODELOS DE ACTIVIDADES ETC. 3.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 39.829471580438614,
+            "t": 542.9239843781667,
+            "r": 702.6505208743938,
+            "b": 520.2174576821667,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            51
+          ]
+        }
+      ],
+      "orig": "FOMENTAR LAS RELACIONES SOCIALES CON COMPA\u00d1EROS. 4.",
+      "text": "FOMENTAR LAS RELACIONES SOCIALES CON COMPA\u00d1EROS. 4.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 39.20837785631752,
+            "t": 499.42398619066665,
+            "r": 768.7401696391584,
+            "b": 433.21746130716673,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            63
+          ]
+        }
+      ],
+      "orig": "COLOCARLE CERCA DEL PROFESOR Y CON COMPA\u00d1EROS QUE LE AYUDEN. 5.",
+      "text": "COLOCARLE CERCA DEL PROFESOR Y CON COMPA\u00d1EROS QUE LE AYUDEN. 5.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 39.595096590204236,
+            "t": 412.4239898156667,
+            "r": 346.4081566178262,
+            "b": 389.7174631196667,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "INSTRUCCIONES VISUALES. 6.",
+      "text": "INSTRUCCIONES VISUALES. 6.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 39.39587784850502,
+            "t": 368.9239916281667,
+            "r": 249.66500447379107,
+            "b": 346.21746493216676,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "USO DE AGENDA. 7.",
+      "text": "USO DE AGENDA. 7.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 40.72009654332924,
+            "t": 325.42399344066666,
+            "r": 682.2926966556366,
+            "b": 259.21746855716674,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            60
+          ]
+        }
+      ],
+      "orig": "DOCUMENTOS O MAPAS CONCEPTUALES DE CONCEPTOS ACLARATIVOS. 8.",
+      "text": "DOCUMENTOS O MAPAS CONCEPTUALES DE CONCEPTOS ACLARATIVOS. 8.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 39.87634657848549,
+            "t": 238.42399706566675,
+            "r": 768.4838233248396,
+            "b": 172.21747218216683,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            100
+          ]
+        }
+      ],
+      "orig": "OFRECER M\u00c1S TIEMPO EN LOS EX\u00c1MENES Y ASEGURARNOS DE QUE ENTIENDE LO QUE TIENE QUE HACER EN ELLOS. 9.",
+      "text": "OFRECER M\u00c1S TIEMPO EN LOS EX\u00c1MENES Y ASEGURARNOS DE QUE ENTIENDE LO QUE TIENE QUE HACER EN ELLOS. 9.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 590.96337890625,
+            "t": 358.4974029077336,
+            "r": 729.8883056640625,
+            "b": 34.03344697150885,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 256.0811767578125,
+            "t": 155.48205432039038,
+            "r": 537.9078369140625,
+            "b": 0.14770507684852419,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 2
+    }
+  }
+}
