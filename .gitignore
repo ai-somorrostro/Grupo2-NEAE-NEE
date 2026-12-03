@@ -8,3 +8,6 @@ __pycache__/
 
 # Secretos
 .env
+
+#LO IGNORAMOS PORQUE PESA MUCHO Y NO DEJA SUBIR A GITHUB, NO BORRAR
+data/raw/pdfs_revision/DISLEXIA.pdf 
