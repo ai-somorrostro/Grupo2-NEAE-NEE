@@ -1,0 +1,10 @@
+recuperador,reranker,n_pos,pos_min,pos_p10,pos_mediana,n_neg,neg_mediana,neg_max,umbral_sugerido,acc_balanceada,acierto_pos,rechazo_neg
+bge_m3_denso_filtrado,qwen3-reranker-4b,21,0.9196,0.9876,0.9968,5,0.3775,0.8808,0.89,1.0,1.0,1.0
+bge_m3_denso_filtrado,qwen3-reranker-0.6b,21,0.8267,0.9433,0.9968,5,0.4688,0.7879,0.79,1.0,1.0,1.0
+bge_m3_denso_filtrado,bge-reranker-v2-m3,21,0.077,0.17,0.9659,5,0.0511,0.1144,0.12,0.9762,0.9524,1.0
+embeddinggemma2_denso_filtrado,qwen3-reranker-4b,21,0.9284,0.9883,0.9968,5,0.4688,0.9099,0.91,1.0,1.0,1.0
+embeddinggemma2_denso_filtrado,qwen3-reranker-0.6b,21,0.8355,0.9497,0.9968,5,0.5927,0.8597,0.86,0.9524,0.9048,1.0
+embeddinggemma2_denso_filtrado,bge-reranker-v2-m3,21,0.077,0.17,0.9659,5,0.1225,0.1813,0.19,0.9286,0.8571,1.0
+embeddinggemma2_hibrido_bm25,qwen3-reranker-4b,21,0.9433,0.9831,0.9968,5,0.5312,0.9047,0.91,1.0,1.0,1.0
+embeddinggemma2_hibrido_bm25,bge-reranker-v2-m3,21,0.1225,0.3886,0.9659,5,0.1176,0.1413,0.15,0.9524,0.9048,1.0
+embeddinggemma2_hibrido_bm25,qwen3-reranker-0.6b,21,0.8439,0.9553,0.9959,5,0.7879,0.977,0.98,0.881,0.7619,1.0
