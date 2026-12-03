@@ -38,6 +38,7 @@ from docling_core.types.doc import DoclingDocument
 from transformers import AutoTokenizer
 
 RAIZ = Path(__file__).resolve().parent.parent
+RAW = RAIZ / "data" / "raw"
 INTERIM = RAIZ / "data" / "interim"
 RECORTES = INTERIM / "imagenes_pdf"
 INVENTARIO = RAIZ / "data" / "reports" / "inventario.csv"
@@ -96,6 +97,18 @@ class ProveedorSerializador(ChunkingSerializerProvider):
 
 
 # ----------------------------------------------------------------- utilidades
+def cabecera_web(ruta_limpia):
+    """Título y url de una página web del scraper (00), leídos de su cabecera '---'."""
+    ruta = RAW / ruta_limpia
+    if ruta.suffix != ".md" or not ruta.exists():
+        return {}
+    cabecera = re.match(r"---\r?\n(.*?)\r?\n---", ruta.read_text(encoding="utf-8"), re.DOTALL)
+    if not cabecera:
+        return {}
+    return {clave: valor.strip().strip('"') for clave, valor in
+            re.findall(r"^(titulo|url):\s*(.+)$", cabecera.group(1), re.MULTILINE)}
+
+
 def paginas_de(chunk):
     """Páginas de origen de un chunk de Docling (vacío en Word y en textos del VLM)."""
     return sorted({prov.page_no
@@ -209,6 +222,11 @@ def main(modelo, max_tokens):
             .select("doc_id", "archivo_interim", "ruta_conversion")
             .join(inventario, on="doc_id"))
     titulos = {f["doc_id"]: Path(f["ruta_limpia"]).stem for f in inventario.iter_rows(named=True)}
+    # Páginas web: título real de la página y su url (para poder citar la fuente)
+    webs = {f["doc_id"]: cabecera_web(f["ruta_limpia"]) for f in inventario.iter_rows(named=True)
+            if f["formato"] == "md"}
+    urls = {doc_id: web.get("url") for doc_id, web in webs.items()}
+    titulos.update({doc_id: web["titulo"] for doc_id, web in webs.items() if web.get("titulo")})
     chunks = []
 
     # ---------------- documentos (HybridChunker)
@@ -270,6 +288,8 @@ def main(modelo, max_tokens):
                 })
 
     chunks = enlazar(chunks)
+    for c in chunks:
+        c["url"] = urls.get(c["doc_id"])
 
     # ---------------- guardar
     SALIDA.parent.mkdir(parents=True, exist_ok=True)

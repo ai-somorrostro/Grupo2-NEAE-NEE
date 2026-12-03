@@ -1,0 +1,78 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "behatzeko-eskalak",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 4724654626485548469,
+    "filename": "behatzeko-eskalak.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Escalas de observaci\u00f3n",
+      "text": "Escalas de observaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A pesar de las indudables ventajas de los procesos de cribado, no pueden obviarse algunos de sus posibles efectos indeseados, como el que de su aplicaci\u00f3n se derive un etiquetaje apresurado, impropio de un instrumento de screening. Una deducci\u00f3n de estas caracter\u00edsticas podr\u00eda cuestionar el propio desarrollo del ni\u00f1o o ni\u00f1a, reduciendo las expectativas sobre su evoluci\u00f3n.",
+      "text": "A pesar de las indudables ventajas de los procesos de cribado, no pueden obviarse algunos de sus posibles efectos indeseados, como el que de su aplicaci\u00f3n se derive un etiquetaje apresurado, impropio de un instrumento de screening. Una deducci\u00f3n de estas caracter\u00edsticas podr\u00eda cuestionar el propio desarrollo del ni\u00f1o o ni\u00f1a, reduciendo las expectativas sobre su evoluci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por esa raz\u00f3n y por la necesidad igualmente de contar con un instrumento flexible y que responda a los patrones y ritmos evolutivos del alumnado, se han elaborado unas escalas de observaci\u00f3n que permiten, adem\u00e1s, la identificaci\u00f3n de signos de alerta en el desarrollo\u2026",
+      "text": "Por esa raz\u00f3n y por la necesidad igualmente de contar con un instrumento flexible y que responda a los patrones y ritmos evolutivos del alumnado, se han elaborado unas escalas de observaci\u00f3n que permiten, adem\u00e1s, la identificaci\u00f3n de signos de alerta en el desarrollo\u2026"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

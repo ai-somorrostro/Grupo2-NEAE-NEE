@@ -26,6 +26,7 @@ Uso:      python scripts/02_convertir.py              (solo lo que falta por con
           python scripts/02_convertir.py --todo       (reconvierte todo)
           python scripts/02_convertir.py --doc 7d7b58567294  (solo uno o varios doc_id)
 """
+from io import BytesIO
 from pathlib import Path
 import argparse
 import re
@@ -34,7 +35,7 @@ import unicodedata
 import zipfile
 
 import polars as pl
-from docling.datamodel.base_models import InputFormat
+from docling.datamodel.base_models import DocumentStream, InputFormat
 from docling.datamodel.pipeline_options import EasyOcrOptions, PdfPipelineOptions
 from docling.document_converter import (
     DocumentConverter,
@@ -222,6 +223,13 @@ def convertir(fila, ruta, conversores, md_vlm):
     """Devuelve (documento Docling, markdown) según la ruta."""
     origen = RAW / fila["ruta_original"]
     formato = fila["formato"]
+
+    # Página web del scraper (00): se quita la cabecera (título, url, fuente) y Docling lee el Markdown
+    if formato == "md":
+        texto = re.sub(r"\A---\r?\n.*?\r?\n---\r?\n", "", origen.read_text(encoding="utf-8"), flags=re.DOTALL)
+        fuente = DocumentStream(name=origen.name, stream=BytesIO(texto.encode("utf-8")))
+        doc = conversores["markdown"].convert(fuente).document
+        return doc, doc.export_to_markdown(image_placeholder="")
 
     if ruta == "normal":
         doc = conversores["normal"].convert(str(origen)).document

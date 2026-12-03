@@ -1,0 +1,108 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "komunikazioa-eta-hizkuntza-garatzeko-jarduera-esparrua",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 6118510390582236650,
+    "filename": "komunikazioa-eta-hizkuntza-garatzeko-jarduera-esparrua.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "MARCO DE ACTUACI\u00d3N PARA EL DESARROLLO DE LA COMUNICACI\u00d3N Y EL LENGUAJE",
+      "text": "MARCO DE ACTUACI\u00d3N PARA EL DESARROLLO DE LA COMUNICACI\u00d3N Y EL LENGUAJE"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este documento presenta un marco com\u00fan de actuaci\u00f3n para promover el desarrollo de la comunicaci\u00f3n y del lenguaje oral en Educaci\u00f3n Infantil y en el primer ciclo de Educaci\u00f3n Primaria. Desde una perspectiva de educaci\u00f3n inclusiva, propone un Programa de Estimulaci\u00f3n de la Comunicaci\u00f3n y el Lenguaje basado en la colaboraci\u00f3n entre el profesorado, los especialistas de Audici\u00f3n y Lenguaje (ALE) y las familias, con el fin de garantizar la participaci\u00f3n, la accesibilidad y el desarrollo ling\u00fc\u00edstico de todo el alumnado.",
+      "text": "Este documento presenta un marco com\u00fan de actuaci\u00f3n para promover el desarrollo de la comunicaci\u00f3n y del lenguaje oral en Educaci\u00f3n Infantil y en el primer ciclo de Educaci\u00f3n Primaria. Desde una perspectiva de educaci\u00f3n inclusiva, propone un Programa de Estimulaci\u00f3n de la Comunicaci\u00f3n y el Lenguaje basado en la colaboraci\u00f3n entre el profesorado, los especialistas de Audici\u00f3n y Lenguaje (ALE) y las familias, con el fin de garantizar la participaci\u00f3n, la accesibilidad y el desarrollo ling\u00fc\u00edstico de todo el alumnado."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\ud83d\udcc4 Para consultar el documento completo, haz clic en la imagen",
+      "text": "\ud83d\udcc4 Para consultar el documento completo, haz clic en la imagen"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Al hacer clic en la imagen se abrir\u00e1 el documento completo.",
+      "text": "Al hacer clic en la imagen se abrir\u00e1 el documento completo."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ver documento completo",
+      "text": "Ver documento completo"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

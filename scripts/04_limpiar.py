@@ -393,7 +393,7 @@ def finalizar(df, contar_tokens):
         (pl.int_range(pl.len()).over(["_unidad", "_grupo"]) + 1).alias("parte"),
         pl.len().over(["_unidad", "_grupo"]).alias("partes_total"),
     )
-    columnas = ["chunk_id", "doc_id", "documento", "titulo_documento", "origen", "ruta_conversion",
+    columnas = ["chunk_id", "doc_id", "documento", "titulo_documento", "url", "origen", "ruta_conversion",
                 "tipo_necesidad", "nombre_necesidad", "subtipo", "tipo_documento", "organismo",
                 "publico", "sensible", "secciones", "paginas", "texto", "texto_contexto", "n_tokens",
                 "imagen", "modo_imagen", "grupo", "parte", "partes_total", "anterior", "siguiente",

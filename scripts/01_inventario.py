@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ETIQUETAS = RAIZ / "config" / "etiquetas.csv"
 SALIDA = RAIZ / "data" / "reports" / "inventario.csv"
 
-FORMATOS_DOC = {".pdf", ".docx"}
+FORMATOS_DOC = {".pdf", ".docx", ".md"}     # .md: páginas web descargadas por el scraper (00)
 FORMATOS_IMAGEN = {".jpg", ".jpeg", ".png"}
 
 # Por debajo de estas palabras por página, el PDF es (casi) solo imagen
@@ -94,6 +94,11 @@ def info_docx(ruta):
             "imagenes_docx": imagenes}
 
 
+def quitar_cabecera_md(texto):
+    """Quita la cabecera '--- titulo/url/fuente ---' que el scraper pone al principio del .md."""
+    return re.sub(r"\A---\r?\n.*?\r?\n---\r?\n", "", texto, flags=re.DOTALL)
+
+
 def cargar_etiquetas():
     tabla = pl.read_csv(ETIQUETAS, infer_schema_length=0)  # todo como texto
     filas = tabla.to_dicts()
@@ -147,6 +152,9 @@ def main(carpeta_raw):
                 fila["palabras_por_pagina"] = round(fila["palabras"] / fila["paginas"])
         elif formato == ".docx":
             fila.update(info_docx(ruta))
+        elif formato == ".md":
+            texto = quitar_cabecera_md(ruta.read_text(encoding="utf-8"))
+            fila.update({"paginas": None, "palabras": len(texto.split()), "orientacion": None})
 
         regla = buscar_etiquetas(limpia, reglas)
         if regla:

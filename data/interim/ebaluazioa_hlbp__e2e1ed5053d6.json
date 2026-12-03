@@ -1,0 +1,564 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ebaluazioa-hlbp",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 11212266313104399604,
+    "filename": "ebaluazioa-hlbp.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/texts/27"
+      },
+      {
+        "$ref": "#/texts/28"
+      },
+      {
+        "$ref": "#/texts/29"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/33"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Evaluaci\u00f3n, promoci\u00f3n y titulaci\u00f3n",
+      "text": "Evaluaci\u00f3n, promoci\u00f3n y titulaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan la ORDEN de 22 de enero de 2024, del Consejero de Educaci\u00f3n , por la que se regula la evaluaci\u00f3n en Educaci\u00f3n Infantil y la evaluaci\u00f3n, la promoci\u00f3n y la titulaci\u00f3n, en su caso, en Educaci\u00f3n B\u00e1sica y en Bachillerato...",
+      "text": "Seg\u00fan la ORDEN de 22 de enero de 2024, del Consejero de Educaci\u00f3n , por la que se regula la evaluaci\u00f3n en Educaci\u00f3n Infantil y la evaluaci\u00f3n, la promoci\u00f3n y la titulaci\u00f3n, en su caso, en Educaci\u00f3n B\u00e1sica y en Bachillerato..."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Art\u00edculo 6.\u2013 Evaluaci\u00f3n del alumnado con necesidad espec\u00edfica de apoyo educativo.",
+      "text": "Art\u00edculo 6.\u2013 Evaluaci\u00f3n del alumnado con necesidad espec\u00edfica de apoyo educativo.",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 La detecci\u00f3n temprana de las necesidades educativas se constituye como un principio de actuaci\u00f3n b\u00e1sico desde el comienzo de la escolarizaci\u00f3n. Todo el profesorado y el personal educativo habr\u00e1 de participar activamente en la detecci\u00f3n temprana de las barreras a la inclusi\u00f3n. Los programas y protocolos aprobados por el departamento competente en materia de educaci\u00f3n tendr\u00e1n car\u00e1cter prescriptivo y deber\u00e1n ser aplicados en todos los centros educativos sostenidos con fondos p\u00fablicos.",
+      "text": "1.\u2013 La detecci\u00f3n temprana de las necesidades educativas se constituye como un principio de actuaci\u00f3n b\u00e1sico desde el comienzo de la escolarizaci\u00f3n. Todo el profesorado y el personal educativo habr\u00e1 de participar activamente en la detecci\u00f3n temprana de las barreras a la inclusi\u00f3n. Los programas y protocolos aprobados por el departamento competente en materia de educaci\u00f3n tendr\u00e1n car\u00e1cter prescriptivo y deber\u00e1n ser aplicados en todos los centros educativos sostenidos con fondos p\u00fablicos."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Los centros adoptar\u00e1n las medidas m\u00e1s adecuadas para que las condiciones de realizaci\u00f3n de los procesos asociados a la evaluaci\u00f3n se adapten a las circunstancias del alumnado con necesidad espec\u00edfica de apoyo educativo, de acuerdo con la normativa vigente, adaptando los instrumentos de evaluaci\u00f3n necesarios a las diferentes situaciones de aprendizaje del alumnado.",
+      "text": "2.\u2013 Los centros adoptar\u00e1n las medidas m\u00e1s adecuadas para que las condiciones de realizaci\u00f3n de los procesos asociados a la evaluaci\u00f3n se adapten a las circunstancias del alumnado con necesidad espec\u00edfica de apoyo educativo, de acuerdo con la normativa vigente, adaptando los instrumentos de evaluaci\u00f3n necesarios a las diferentes situaciones de aprendizaje del alumnado."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Las medidas organizativas, metodol\u00f3gicas y curriculares que se adopten se regir\u00e1n por los principios del Dise\u00f1o Universal para el Aprendizaje (DUA) con la finalidad de alcanzar el \u00e9xito educativo de cada alumna y cada alumno. 4.\u2013 Todas las medidas de respuesta a la diversidad que adopten los centros se incluir\u00e1n en la concreci\u00f3n curricular del Proyecto Educativo de Centro. Estar\u00e1n orientadas a permitir a todo el alumnado el desarrollo de las competencias previsto en el perfil de salida y la consecuci\u00f3n de los objetivos de cada una de las etapas.",
+      "text": "3.\u2013 Las medidas organizativas, metodol\u00f3gicas y curriculares que se adopten se regir\u00e1n por los principios del Dise\u00f1o Universal para el Aprendizaje (DUA) con la finalidad de alcanzar el \u00e9xito educativo de cada alumna y cada alumno. 4.\u2013 Todas las medidas de respuesta a la diversidad que adopten los centros se incluir\u00e1n en la concreci\u00f3n curricular del Proyecto Educativo de Centro. Estar\u00e1n orientadas a permitir a todo el alumnado el desarrollo de las competencias previsto en el perfil de salida y la consecuci\u00f3n de los objetivos de cada una de las etapas."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Art\u00edculo 7.\u2013 Evaluaci\u00f3n del alumnado con Plan de Actuaci\u00f3n Personalizado.",
+      "text": "Art\u00edculo 7.\u2013 Evaluaci\u00f3n del alumnado con Plan de Actuaci\u00f3n Personalizado.",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Es responsabilidad del equipo docente, liderado por el profesorado tutor y asesorado por el profesorado consultor u orientador del centro, la elaboraci\u00f3n, implementaci\u00f3n, seguimiento y evaluaci\u00f3n del Plan de Actuaci\u00f3n Personalizado.",
+      "text": "1.\u2013 Es responsabilidad del equipo docente, liderado por el profesorado tutor y asesorado por el profesorado consultor u orientador del centro, la elaboraci\u00f3n, implementaci\u00f3n, seguimiento y evaluaci\u00f3n del Plan de Actuaci\u00f3n Personalizado."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Este plan determinar\u00e1 los criterios de evaluaci\u00f3n y de promoci\u00f3n de curso de acuerdo con los objetivos de aprendizaje y las competencias que se hayan establecido con referencia curricular al curso en el que el alumno o alumna est\u00e1 matriculado o matriculada. Estos criterios deben estar consensuados por todo el equipo docente, y dados a conocer al alumnado y a sus padres, madres, tutores o tutoras legales, en el caso del alumnado menor de edad. En el caso del alumnado con Adaptaci\u00f3n Curricular Individualizada (ACI) o del alumnado con un Programa de Apoyo Intensivo (PAI), los criterios de evaluaci\u00f3n ser\u00e1n los establecidos en los mismos.",
+      "text": "2.\u2013 Este plan determinar\u00e1 los criterios de evaluaci\u00f3n y de promoci\u00f3n de curso de acuerdo con los objetivos de aprendizaje y las competencias que se hayan establecido con referencia curricular al curso en el que el alumno o alumna est\u00e1 matriculado o matriculada. Estos criterios deben estar consensuados por todo el equipo docente, y dados a conocer al alumnado y a sus padres, madres, tutores o tutoras legales, en el caso del alumnado menor de edad. En el caso del alumnado con Adaptaci\u00f3n Curricular Individualizada (ACI) o del alumnado con un Programa de Apoyo Intensivo (PAI), los criterios de evaluaci\u00f3n ser\u00e1n los establecidos en los mismos."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Excepcionalmente, el Plan de Actuaci\u00f3n Personalizado puede comportar la no calificaci\u00f3n, de manera temporal, de algunas de las \u00e1reas, materias o \u00e1mbitos en el caso de que, en el marco de un programa aprobado por el departamento competente en materia de educaci\u00f3n, el alumno o alumna no haya cursado dicha \u00e1rea, materia o \u00e1mbito, tal y como se recoge en el art\u00edculo 30.7 de la presente Orden. En este caso deber\u00e1 concretarse en el mismo la duraci\u00f3n de esta medida extraordinaria y justificar dicha decisi\u00f3n.",
+      "text": "3.\u2013 Excepcionalmente, el Plan de Actuaci\u00f3n Personalizado puede comportar la no calificaci\u00f3n, de manera temporal, de algunas de las \u00e1reas, materias o \u00e1mbitos en el caso de que, en el marco de un programa aprobado por el departamento competente en materia de educaci\u00f3n, el alumno o alumna no haya cursado dicha \u00e1rea, materia o \u00e1mbito, tal y como se recoge en el art\u00edculo 30.7 de la presente Orden. En este caso deber\u00e1 concretarse en el mismo la duraci\u00f3n de esta medida extraordinaria y justificar dicha decisi\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 Si la evoluci\u00f3n del alumno o alumna lo aconseja, se puede finalizar un PAP en cualquier momento y antes del tiempo inicialmente previsto, a propuesta del tutor o tutora del alumno o alumna, y con el acuerdo del equipo docente que lo lleva a cabo. La finalizaci\u00f3n del PAP requerir\u00e1 el visto bueno del director o directora.",
+      "text": "4.\u2013 Si la evoluci\u00f3n del alumno o alumna lo aconseja, se puede finalizar un PAP en cualquier momento y antes del tiempo inicialmente previsto, a propuesta del tutor o tutora del alumno o alumna, y con el acuerdo del equipo docente que lo lleva a cabo. La finalizaci\u00f3n del PAP requerir\u00e1 el visto bueno del director o directora."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "5.\u2013 El Plan de Actuaci\u00f3n Personalizado y, en su caso, su finalizaci\u00f3n, deber\u00e1 constar en el expediente personal de la alumna o alumno en los siguientes casos: programas aprobados por el departamento competente en materia de educaci\u00f3n o adaptaciones curriculares significativas.",
+      "text": "5.\u2013 El Plan de Actuaci\u00f3n Personalizado y, en su caso, su finalizaci\u00f3n, deber\u00e1 constar en el expediente personal de la alumna o alumno en los siguientes casos: programas aprobados por el departamento competente en materia de educaci\u00f3n o adaptaciones curriculares significativas."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Art\u00edculo 30.\u2013 Calificaciones.",
+      "text": "Art\u00edculo 30.\u2013 Calificaciones.",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "(...)",
+      "text": "(...)"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "7.\u2013 Cuando, en el marco de un programa aprobado por el departamento competente en materia de educaci\u00f3n, de manera excepcional y temporal, el Plan de Actuaci\u00f3n Personalizado comporte la no calificaci\u00f3n de algunas de las \u00e1reas o materias, la ausencia de calificaci\u00f3n deber\u00e1 explicitarse mediante la expresi\u00f3n \u00abSin Calificaci\u00f3n\u00bb (SC). En este caso ser\u00e1 preceptivo el cumplimiento de los siguientes requisitos:",
+      "text": "7.\u2013 Cuando, en el marco de un programa aprobado por el departamento competente en materia de educaci\u00f3n, de manera excepcional y temporal, el Plan de Actuaci\u00f3n Personalizado comporte la no calificaci\u00f3n de algunas de las \u00e1reas o materias, la ausencia de calificaci\u00f3n deber\u00e1 explicitarse mediante la expresi\u00f3n \u00abSin Calificaci\u00f3n\u00bb (SC). En este caso ser\u00e1 preceptivo el cumplimiento de los siguientes requisitos:"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "a) Que el alumno o alumna no haya cursado dicha \u00e1rea, materia o \u00e1mbito en cursos previos.",
+      "text": "a) Que el alumno o alumna no haya cursado dicha \u00e1rea, materia o \u00e1mbito en cursos previos."
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "b) Que en el PAP del alumno o alumna no conste el desarrollo curricular del \u00e1rea, materia o \u00e1mbito en cuesti\u00f3n.",
+      "text": "b) Que en el PAP del alumno o alumna no conste el desarrollo curricular del \u00e1rea, materia o \u00e1mbito en cuesti\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "c) Que la ausencia de calificaci\u00f3n del mismo \u00e1rea, materia o \u00e1mbito no supere la duraci\u00f3n de un curso escolar.",
+      "text": "c) Que la ausencia de calificaci\u00f3n del mismo \u00e1rea, materia o \u00e1mbito no supere la duraci\u00f3n de un curso escolar."
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "8.\u2013 En el caso del alumnado que tenga aprobado una Adaptaci\u00f3n Curricular Individual, la calificaci\u00f3n responder\u00e1 a los logros del alumno o alumna con respecto a los criterios de evaluaci\u00f3n fijados en su ACI en el marco de su Plan de Actuaci\u00f3n Personalizado.",
+      "text": "8.\u2013 En el caso del alumnado que tenga aprobado una Adaptaci\u00f3n Curricular Individual, la calificaci\u00f3n responder\u00e1 a los logros del alumno o alumna con respecto a los criterios de evaluaci\u00f3n fijados en su ACI en el marco de su Plan de Actuaci\u00f3n Personalizado."
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Cuando la superaci\u00f3n de una ACI conlleve la superaci\u00f3n de los objetivos de un curso o etapa de referencia, esta circunstancia se har\u00e1 constar mediante diligencia en el expediente del alumno o alumna, indicando la fecha en que el alumno o alumna ha superado dichos objetivos y el correspondiente nivel. La referencia curricular aprobada de la ACI correspondiente tambi\u00e9n se har\u00e1 constar en el expediente acad\u00e9mico.",
+      "text": "Cuando la superaci\u00f3n de una ACI conlleve la superaci\u00f3n de los objetivos de un curso o etapa de referencia, esta circunstancia se har\u00e1 constar mediante diligencia en el expediente del alumno o alumna, indicando la fecha en que el alumno o alumna ha superado dichos objetivos y el correspondiente nivel. La referencia curricular aprobada de la ACI correspondiente tambi\u00e9n se har\u00e1 constar en el expediente acad\u00e9mico."
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las \u00e1reas, materias o \u00e1mbitos con ACI, con car\u00e1cter general, tendr\u00e1n una calificaci\u00f3n positiva. Solo en casos excepcionales y debidamente justificado por el equipo docente podr\u00e1n ser calificadas con el t\u00e9rmino de Insuficiente (IN).",
+      "text": "Las \u00e1reas, materias o \u00e1mbitos con ACI, con car\u00e1cter general, tendr\u00e1n una calificaci\u00f3n positiva. Solo en casos excepcionales y debidamente justificado por el equipo docente podr\u00e1n ser calificadas con el t\u00e9rmino de Insuficiente (IN)."
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las \u00e1reas o materias con ACI, a pesar de que su referencia curricular se encuentre en cursos anteriores, no se incluir\u00e1n en las actas complementarias.",
+      "text": "Las \u00e1reas o materias con ACI, a pesar de que su referencia curricular se encuentre en cursos anteriores, no se incluir\u00e1n en las actas complementarias."
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Art\u00edculo 31.\u2013 Promoci\u00f3n o permanencia en un mismo curso como medida extraordinaria.",
+      "text": "Art\u00edculo 31.\u2013 Promoci\u00f3n o permanencia en un mismo curso como medida extraordinaria.",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "(...)",
+      "text": "(...)"
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "6.\u2013 En caso de haber promocionado con alg\u00fan \u00e1rea, materia o \u00e1mbito con evaluaci\u00f3n negativa, se establecer\u00e1n los correspondientes planes de actuaci\u00f3n personalizada .",
+      "text": "6.\u2013 En caso de haber promocionado con alg\u00fan \u00e1rea, materia o \u00e1mbito con evaluaci\u00f3n negativa, se establecer\u00e1n los correspondientes planes de actuaci\u00f3n personalizada ."
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "(...)",
+      "text": "(...)"
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "9.\u2013 En Educaci\u00f3n Secundaria Obligatoria, si tras la repetici\u00f3n el alumno o la alumna no cumpliera los requisitos para pasar al curso siguiente, el equipo docente, asesorado por el departamento de orientaci\u00f3n y previa informaci\u00f3n a los padres, madres, tutores o tutoras legales, emitir\u00e1 un consejo orientador sobre las diferentes opciones existentes para que el alumno o alumna contin\u00fae sus estudios, teniendo en cuenta sus necesidades e intereses:",
+      "text": "9.\u2013 En Educaci\u00f3n Secundaria Obligatoria, si tras la repetici\u00f3n el alumno o la alumna no cumpliera los requisitos para pasar al curso siguiente, el equipo docente, asesorado por el departamento de orientaci\u00f3n y previa informaci\u00f3n a los padres, madres, tutores o tutoras legales, emitir\u00e1 un consejo orientador sobre las diferentes opciones existentes para que el alumno o alumna contin\u00fae sus estudios, teniendo en cuenta sus necesidades e intereses:"
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "a) Si el alumno o alumna estuviera cursando primero, se propondr\u00e1 la promoci\u00f3n a segundo curso con medidas de refuerzo o su acceso a un proyecto espec\u00edfico de refuerzo educativo .",
+      "text": "a) Si el alumno o alumna estuviera cursando primero, se propondr\u00e1 la promoci\u00f3n a segundo curso con medidas de refuerzo o su acceso a un proyecto espec\u00edfico de refuerzo educativo ."
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "b) Si el alumno o alumna estuviera cursando segundo, se propondr\u00e1 entre: la promoci\u00f3n a tercer curso con medidas de refuerzo, a un Programa de Diversificaci\u00f3n Curricular de dos cursos o a un ciclo de Formaci\u00f3n Profesional B\u00e1sica si cumpliera los requisitos para el acceso a este \u00faltimo.",
+      "text": "b) Si el alumno o alumna estuviera cursando segundo, se propondr\u00e1 entre: la promoci\u00f3n a tercer curso con medidas de refuerzo, a un Programa de Diversificaci\u00f3n Curricular de dos cursos o a un ciclo de Formaci\u00f3n Profesional B\u00e1sica si cumpliera los requisitos para el acceso a este \u00faltimo."
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "c) Si el alumno o alumna estuviera cursando tercero, se propondr\u00e1 entre la promoci\u00f3n a cuarto curso con medidas de refuerzo o a un ciclo de Formaci\u00f3n Profesional B\u00e1sica .",
+      "text": "c) Si el alumno o alumna estuviera cursando tercero, se propondr\u00e1 entre la promoci\u00f3n a cuarto curso con medidas de refuerzo o a un ciclo de Formaci\u00f3n Profesional B\u00e1sica ."
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "d) Si el alumno o alumna estuviera cursando cuarto y no cumpliera los requisitos para la titulaci\u00f3n, se propondr\u00e1 entre su incorporaci\u00f3n a un ciclo de Formaci\u00f3n Profesional B\u00e1sica o la permanencia de un a\u00f1o m\u00e1s en cuarto curso, bien en un grupo ordinario o bien, excepcionalmente, en un programa de Diversificaci\u00f3n Curricular. La permanencia de un a\u00f1o m\u00e1s en cuarto curso estar\u00e1 sujeta al cumplimiento de las condiciones establecidas en el punto 2 de este art\u00edculo.",
+      "text": "d) Si el alumno o alumna estuviera cursando cuarto y no cumpliera los requisitos para la titulaci\u00f3n, se propondr\u00e1 entre su incorporaci\u00f3n a un ciclo de Formaci\u00f3n Profesional B\u00e1sica o la permanencia de un a\u00f1o m\u00e1s en cuarto curso, bien en un grupo ordinario o bien, excepcionalmente, en un programa de Diversificaci\u00f3n Curricular. La permanencia de un a\u00f1o m\u00e1s en cuarto curso estar\u00e1 sujeta al cumplimiento de las condiciones establecidas en el punto 2 de este art\u00edculo."
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "10.\u2013 El alumnado que al finalizar el Programa de Diversificaci\u00f3n Curricular no est\u00e9 en condiciones de obtener el t\u00edtulo de Graduado o Graduada en Educaci\u00f3n Secundaria Obligatoria y cumpla los requisitos de edad establecidos con car\u00e1cter general podr\u00e1 permanecer un a\u00f1o m\u00e1s en el Programa, siempre que el equipo docente considere que tiene expectativas favorables de titulaci\u00f3n.",
+      "text": "10.\u2013 El alumnado que al finalizar el Programa de Diversificaci\u00f3n Curricular no est\u00e9 en condiciones de obtener el t\u00edtulo de Graduado o Graduada en Educaci\u00f3n Secundaria Obligatoria y cumpla los requisitos de edad establecidos con car\u00e1cter general podr\u00e1 permanecer un a\u00f1o m\u00e1s en el Programa, siempre que el equipo docente considere que tiene expectativas favorables de titulaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "11.\u2013 Los alumnos y las alumnas que promocionen sin haber superado todas las \u00e1reas o materias deber\u00e1n matricularse de las \u00e1reas o materias no superadas, seguir\u00e1n los programas de refuerzo que establezca el equipo docente y deber\u00e1n superar las evaluaciones correspondientes a dichos programas de refuerzo. Las calificaciones que correspondan a estas \u00e1reas o materias se reflejar\u00e1n en las correspondientes actas complementarias.",
+      "text": "11.\u2013 Los alumnos y las alumnas que promocionen sin haber superado todas las \u00e1reas o materias deber\u00e1n matricularse de las \u00e1reas o materias no superadas, seguir\u00e1n los programas de refuerzo que establezca el equipo docente y deber\u00e1n superar las evaluaciones correspondientes a dichos programas de refuerzo. Las calificaciones que correspondan a estas \u00e1reas o materias se reflejar\u00e1n en las correspondientes actas complementarias."
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "ver tambi\u00e9n cap\u00edtulo VI del Decreto 78/2024 de 18 de junio",
+      "text": "ver tambi\u00e9n cap\u00edtulo VI del Decreto 78/2024 de 18 de junio",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

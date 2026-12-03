@@ -1,0 +1,1119 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "diskalkulia",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 17800772876282944190,
+    "filename": "diskalkulia.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/38"
+      },
+      {
+        "$ref": "#/texts/39"
+      },
+      {
+        "$ref": "#/texts/40"
+      },
+      {
+        "$ref": "#/texts/41"
+      },
+      {
+        "$ref": "#/texts/42"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/46"
+      },
+      {
+        "$ref": "#/texts/47"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/52"
+      },
+      {
+        "$ref": "#/texts/53"
+      },
+      {
+        "$ref": "#/groups/3"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        },
+        {
+          "$ref": "#/texts/23"
+        },
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        },
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        },
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        },
+        {
+          "$ref": "#/texts/32"
+        },
+        {
+          "$ref": "#/texts/33"
+        },
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        },
+        {
+          "$ref": "#/texts/36"
+        },
+        {
+          "$ref": "#/texts/37"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/43"
+        },
+        {
+          "$ref": "#/texts/44"
+        },
+        {
+          "$ref": "#/texts/45"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/48"
+        },
+        {
+          "$ref": "#/texts/49"
+        },
+        {
+          "$ref": "#/texts/50"
+        },
+        {
+          "$ref": "#/texts/51"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/54"
+        },
+        {
+          "$ref": "#/texts/55"
+        },
+        {
+          "$ref": "#/texts/56"
+        },
+        {
+          "$ref": "#/texts/57"
+        },
+        {
+          "$ref": "#/texts/58"
+        },
+        {
+          "$ref": "#/texts/59"
+        },
+        {
+          "$ref": "#/texts/60"
+        },
+        {
+          "$ref": "#/texts/61"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Dificultades en matem\u00e1ticas: discalculia",
+      "text": "Dificultades en matem\u00e1ticas: discalculia"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "text": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La discalculia es un trastorno del aprendizaje que afecta a la habilidad de una persona para comprender y manejar conceptos matem\u00e1ticos. A menudo pasa desapercibida o se confunde con dificultades generales en matem\u00e1ticas. Sin embargo, es importante comprender que la discalculia no es simplemente una dificultad en el c\u00e1lculo, sino un problema m\u00e1s amplio que afecta la comprensi\u00f3n num\u00e9rica, el razonamiento matem\u00e1tico y la fluidez en el manejo de n\u00fameros.",
+      "text": "La discalculia es un trastorno del aprendizaje que afecta a la habilidad de una persona para comprender y manejar conceptos matem\u00e1ticos. A menudo pasa desapercibida o se confunde con dificultades generales en matem\u00e1ticas. Sin embargo, es importante comprender que la discalculia no es simplemente una dificultad en el c\u00e1lculo, sino un problema m\u00e1s amplio que afecta la comprensi\u00f3n num\u00e9rica, el razonamiento matem\u00e1tico y la fluidez en el manejo de n\u00fameros."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este trastorno no se debe a un d\u00e9ficit del desarrollo intelectual, discapacidad sensorial (visi\u00f3n, o audici\u00f3n), trastorno neurol\u00f3gico o motor, falta de disponibilidad de educaci\u00f3n, falta de dominio del idioma, de instrucci\u00f3n acad\u00e9mica o adversidad psicosocial. Se trata de una condici\u00f3n neurol\u00f3gica que dificulta la comprensi\u00f3n de las matem\u00e1ticas y tareas que involucran las matem\u00e1ticas.",
+      "text": "Este trastorno no se debe a un d\u00e9ficit del desarrollo intelectual, discapacidad sensorial (visi\u00f3n, o audici\u00f3n), trastorno neurol\u00f3gico o motor, falta de disponibilidad de educaci\u00f3n, falta de dominio del idioma, de instrucci\u00f3n acad\u00e9mica o adversidad psicosocial. Se trata de una condici\u00f3n neurol\u00f3gica que dificulta la comprensi\u00f3n de las matem\u00e1ticas y tareas que involucran las matem\u00e1ticas."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfCu\u00e1les son las se\u00f1ales o indicadores que podemos observar?",
+      "text": "\u00bfCu\u00e1les son las se\u00f1ales o indicadores que podemos observar?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En Educaci\u00f3n Infantil:",
+      "text": "En Educaci\u00f3n Infantil:"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Problemas para aprender a contar, no mantiene un orden estable",
+      "text": "Problemas para aprender a contar, no mantiene un orden estable",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultad para conectar un n\u00famero a objetos",
+      "text": "Dificultad para conectar un n\u00famero a objetos",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cuando compara dos conjuntos, no sabe decidir cu\u00e1l es el m\u00e1s grande",
+      "text": "Cuando compara dos conjuntos, no sabe decidir cu\u00e1l es el m\u00e1s grande",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No realiza operaciones mentales simples (sumas y/o restas hasta 5)",
+      "text": "No realiza operaciones mentales simples (sumas y/o restas hasta 5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No hace estimaciones peque\u00f1as, hasta 10. ej: \u00bfcu\u00e1ntos elementos hay aqu\u00ed?",
+      "text": "No hace estimaciones peque\u00f1as, hasta 10. ej: \u00bfcu\u00e1ntos elementos hay aqu\u00ed?",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultad para reconocer patrones, como del m\u00e1s peque\u00f1o al m\u00e1s grande o del m\u00e1s alto al m\u00e1s corto En Educaci\u00f3n Primaria",
+      "text": "Tiene dificultad para reconocer patrones, como del m\u00e1s peque\u00f1o al m\u00e1s grande o del m\u00e1s alto al m\u00e1s corto En Educaci\u00f3n Primaria",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene problemas con el valor posicional, a menudo pone n\u00fameros en la columna incorrecta.",
+      "text": "Tiene problemas con el valor posicional, a menudo pone n\u00fameros en la columna incorrecta.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Es posible que no entienda el lenguaje matem\u00e1tico o no pueda dise\u00f1ar un plan para resolver un problema matem\u00e1tico.",
+      "text": "Es posible que no entienda el lenguaje matem\u00e1tico o no pueda dise\u00f1ar un plan para resolver un problema matem\u00e1tico.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le resulta dif\u00edcil entender frases matem\u00e1ticas como: > y <",
+      "text": "Le resulta dif\u00edcil entender frases matem\u00e1ticas como: > y <",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene problemas para llevar la puntuaci\u00f3n en deportes o juegos.",
+      "text": "Tiene problemas para llevar la puntuaci\u00f3n en deportes o juegos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evita situaciones que requieran comprender los n\u00fameros, como jugar a juegos que involucran matem\u00e1ticas: ganar/perder partidas en un juego.",
+      "text": "Evita situaciones que requieran comprender los n\u00fameros, como jugar a juegos que involucran matem\u00e1ticas: ganar/perder partidas en un juego.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultad para calcular el costo total de los art\u00edculos comprados.",
+      "text": "Dificultad para calcular el costo total de los art\u00edculos comprados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "A medida que pasa el tiempo es frecuente que manifieste ansiedad o bloqueo hacia las tareas matem\u00e1ticas ya que existe sensaci\u00f3n de fracaso (a partir de los 6 a\u00f1os).",
+      "text": "A medida que pasa el tiempo es frecuente que manifieste ansiedad o bloqueo hacia las tareas matem\u00e1ticas ya que existe sensaci\u00f3n de fracaso (a partir de los 6 a\u00f1os).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Bajo rendimiento en Matem\u00e1ticas.",
+      "text": "Bajo rendimiento en Matem\u00e1ticas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utiliza mucho los dedos para contar en lugar de usar estrategias m\u00e1s avanzadas (como matem\u00e1ticas mentales).",
+      "text": "Utiliza mucho los dedos para contar en lugar de usar estrategias m\u00e1s avanzadas (como matem\u00e1ticas mentales).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para contar hacia atr\u00e1s.",
+      "text": "Dificultades para contar hacia atr\u00e1s.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le resulta muy complicado hacer c\u00e1lculos aproximados.",
+      "text": "Le resulta muy complicado hacer c\u00e1lculos aproximados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le cuesta mucho manipular cifras grandes, como centenas o miles.",
+      "text": "Le cuesta mucho manipular cifras grandes, como centenas o miles.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene errores de transcripci\u00f3n, por ejemplo, al escribir n\u00fameros dictados.",
+      "text": "Tiene errores de transcripci\u00f3n, por ejemplo, al escribir n\u00fameros dictados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultad para aprender y recordar datos num\u00e9ricos b\u00e1sicos como los v\u00ednculos num\u00e9ricos, por ejemplo, 6 + 4 = 10.",
+      "text": "Tiene dificultad para aprender y recordar datos num\u00e9ricos b\u00e1sicos como los v\u00ednculos num\u00e9ricos, por ejemplo, 6 + 4 = 10.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Falta de comprensi\u00f3n de los signos +, -, x, : O puede confundir estos s\u00edmbolos matem\u00e1ticos.",
+      "text": "Falta de comprensi\u00f3n de los signos +, -, x, : O puede confundir estos s\u00edmbolos matem\u00e1ticos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultad para reconocer que 3 + 5 es lo mismo que 5 + 3 o es posible que no pueda resolver 3 + 26 - 26 sin calcular.",
+      "text": "Tiene dificultad para reconocer que 3 + 5 es lo mismo que 5 + 3 o es posible que no pueda resolver 3 + 26 - 26 sin calcular.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultad para copiar o dibujar formas; identificar figuras desde otro \u00e1ngulo o perspectiva.",
+      "text": "Dificultad para copiar o dibujar formas; identificar figuras desde otro \u00e1ngulo o perspectiva.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para reconocer signos aritm\u00e9ticos.",
+      "text": "Dificultades para reconocer signos aritm\u00e9ticos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultad en el uso de operaciones aritm\u00e9ticas seg\u00fan la edad: sumas simples (2 + 4) y tablas de multiplicar.",
+      "text": "Dificultad en el uso de operaciones aritm\u00e9ticas seg\u00fan la edad: sumas simples (2 + 4) y tablas de multiplicar.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "C\u00e1lculo mental y memoria mec\u00e1nica deficitarios.",
+      "text": "C\u00e1lculo mental y memoria mec\u00e1nica deficitarios.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Falta de adquisici\u00f3n del sistema de base 10.",
+      "text": "Falta de adquisici\u00f3n del sistema de base 10.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Errores en la conversi\u00f3n de unidades de medida.",
+      "text": "Errores en la conversi\u00f3n de unidades de medida.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Errores de l\u00f3gica o razonamiento: resultados incoherentes.",
+      "text": "Errores de l\u00f3gica o razonamiento: resultados incoherentes.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades en la comprensi\u00f3n de enunciados de problemas.",
+      "text": "Dificultades en la comprensi\u00f3n de enunciados de problemas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Pueden tener problemas para entender las horas o ubicarse espacialmente.",
+      "text": "Pueden tener problemas para entender las horas o ubicarse espacialmente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Verbalizan sus dificultades, en especial a partir de 3\u00ba de primaria: \u201cNo se me dan bien las matem\u00e1ticas\u201d, \u201cno me gustan las mates\u201d...",
+      "text": "Verbalizan sus dificultades, en especial a partir de 3\u00ba de primaria: \u201cNo se me dan bien las matem\u00e1ticas\u201d, \u201cno me gustan las mates\u201d...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 podemos hacer en el aula para ayudar a estos ni\u00f1os y ni\u00f1as?",
+      "text": "\u00bfQu\u00e9 podemos hacer en el aula para ayudar a estos ni\u00f1os y ni\u00f1as?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La principal medida de intervenci\u00f3n deber\u00eda ser realizar la prevenci\u00f3n de las dificultades matem\u00e1ticas a trav\u00e9s de la ense\u00f1anza de las matem\u00e1ticas adoptando planteamientos metodol\u00f3gicos actuales. En este sentido, tal y como se\u00f1ala Alsina (2010), se aboga por un modelo de ense\u00f1anza de las matem\u00e1ticas basado en el uso de contextos propios de la vida cotidiana, materiales manipulativos, juegos, recursos literarios, recursos tecnol\u00f3gicos, y en menor medida, libros de texto o fichas y otros recursos gr\u00e1ficos. Todo ello haciendo uso de diferentes agrupamientos de alumnado, promoviendo la interacci\u00f3n, negociaci\u00f3n y di\u00e1logo en el aula.",
+      "text": "La principal medida de intervenci\u00f3n deber\u00eda ser realizar la prevenci\u00f3n de las dificultades matem\u00e1ticas a trav\u00e9s de la ense\u00f1anza de las matem\u00e1ticas adoptando planteamientos metodol\u00f3gicos actuales. En este sentido, tal y como se\u00f1ala Alsina (2010), se aboga por un modelo de ense\u00f1anza de las matem\u00e1ticas basado en el uso de contextos propios de la vida cotidiana, materiales manipulativos, juegos, recursos literarios, recursos tecnol\u00f3gicos, y en menor medida, libros de texto o fichas y otros recursos gr\u00e1ficos. Todo ello haciendo uso de diferentes agrupamientos de alumnado, promoviendo la interacci\u00f3n, negociaci\u00f3n y di\u00e1logo en el aula."
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "De manera simult\u00e1nea se apuesta por el modelo de respuesta a la intervenci\u00f3n (RTI) (Brown-Chidsey y Bickford, 2016; Gibbons et al, 2019) que consta de 3 niveles: en el primer nivel se adoptar\u00edan medidas y apoyos universales, en el segundo nivel, medidas y apoyos complementarios y adicionales,y en el tercer nivel, medidas y apoyos intensivos.",
+      "text": "De manera simult\u00e1nea se apuesta por el modelo de respuesta a la intervenci\u00f3n (RTI) (Brown-Chidsey y Bickford, 2016; Gibbons et al, 2019) que consta de 3 niveles: en el primer nivel se adoptar\u00edan medidas y apoyos universales, en el segundo nivel, medidas y apoyos complementarios y adicionales,y en el tercer nivel, medidas y apoyos intensivos."
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En el aula, es fundamental crear un entorno inclusivo que apoye a los estudiantes con discalculia. El Dise\u00f1o Universal del Aprendizaje (DUA) proporciona un marco que permite a los docentes planificar lecciones accesibles para todos los estudiantes. Seg\u00fan el DUA, se deben ofrecer m\u00faltiples medios de representaci\u00f3n, expresi\u00f3n y participaci\u00f3n (Alsina, 2012).",
+      "text": "En el aula, es fundamental crear un entorno inclusivo que apoye a los estudiantes con discalculia. El Dise\u00f1o Universal del Aprendizaje (DUA) proporciona un marco que permite a los docentes planificar lecciones accesibles para todos los estudiantes. Seg\u00fan el DUA, se deben ofrecer m\u00faltiples medios de representaci\u00f3n, expresi\u00f3n y participaci\u00f3n (Alsina, 2012)."
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A continuaci\u00f3n, se presentan estrategias espec\u00edficas para la intervenci\u00f3n en el aula, utilizando enfoques respaldados por la investigaci\u00f3n educativa:",
+      "text": "A continuaci\u00f3n, se presentan estrategias espec\u00edficas para la intervenci\u00f3n en el aula, utilizando enfoques respaldados por la investigaci\u00f3n educativa:"
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Representaci\u00f3n . Utilizar recursos visuales y manipulativos concretos (p. ej., bloques de base diez, \u00e1bacos, regletas de Cuisenaire) para facilitar la comprensi\u00f3n de conceptos num\u00e9ricos. Estos materiales manipulativos permiten a los estudiantes interactuar f\u00edsicamente con las matem\u00e1ticas, haciendo m\u00e1s tangible y comprensible la abstracci\u00f3n num\u00e9rica.",
+      "text": "Representaci\u00f3n . Utilizar recursos visuales y manipulativos concretos (p. ej., bloques de base diez, \u00e1bacos, regletas de Cuisenaire) para facilitar la comprensi\u00f3n de conceptos num\u00e9ricos. Estos materiales manipulativos permiten a los estudiantes interactuar f\u00edsicamente con las matem\u00e1ticas, haciendo m\u00e1s tangible y comprensible la abstracci\u00f3n num\u00e9rica.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Expresi\u00f3n . Permitir a los estudiantes demostrar su conocimiento a trav\u00e9s de diversos medios, como proyectos, presentaciones orales o actividades pr\u00e1cticas, adem\u00e1s de los m\u00e9todos tradicionales de evaluaci\u00f3n.",
+      "text": "Expresi\u00f3n . Permitir a los estudiantes demostrar su conocimiento a trav\u00e9s de diversos medios, como proyectos, presentaciones orales o actividades pr\u00e1cticas, adem\u00e1s de los m\u00e9todos tradicionales de evaluaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Participaci\u00f3n . Fomentar la participaci\u00f3n activa mediante el trabajo en grupo, juegos matem\u00e1ticos interactivos y actividades pr\u00e1cticas que relacionen las matem\u00e1ticas con situaciones de la vida real.",
+      "text": "Participaci\u00f3n . Fomentar la participaci\u00f3n activa mediante el trabajo en grupo, juegos matem\u00e1ticos interactivos y actividades pr\u00e1cticas que relacionen las matem\u00e1ticas con situaciones de la vida real.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Metodolog\u00eda",
+      "text": "Metodolog\u00eda",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La implementaci\u00f3n de metodolog\u00edas activas es clave para apoyar a los estudiantes con discalculia. Estas metodolog\u00edas promueven la participaci\u00f3n activa y el aprendizaje significativo:",
+      "text": "La implementaci\u00f3n de metodolog\u00edas activas es clave para apoyar a los estudiantes con discalculia. Estas metodolog\u00edas promueven la participaci\u00f3n activa y el aprendizaje significativo:"
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aprendizaje basado en proyectos. Los estudiantes trabajan en proyectos que requieren aplicar conceptos matem\u00e1ticos a problemas del mundo real, lo que facilita la comprensi\u00f3n y retenci\u00f3n de informaci\u00f3n (Alsina, 2012).",
+      "text": "Aprendizaje basado en proyectos. Los estudiantes trabajan en proyectos que requieren aplicar conceptos matem\u00e1ticos a problemas del mundo real, lo que facilita la comprensi\u00f3n y retenci\u00f3n de informaci\u00f3n (Alsina, 2012).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar juegos educativos que involucran matem\u00e1ticas para hacer el aprendizaje m\u00e1s atractivo y menos intimidante. Juegos como los de mesa que requieren conteo, estrategia y l\u00f3gica pueden ser especialmente \u00fatiles.",
+      "text": "Utilizar juegos educativos que involucran matem\u00e1ticas para hacer el aprendizaje m\u00e1s atractivo y menos intimidante. Juegos como los de mesa que requieren conteo, estrategia y l\u00f3gica pueden ser especialmente \u00fatiles.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Modelado y pr\u00e1ctica guiada. Los docentes deben modelar estrategias de resoluci\u00f3n de problemas y luego guiar a los estudiantes a trav\u00e9s de ejercicios pr\u00e1cticos, brindando apoyo continuo y retroalimentaci\u00f3n inmediata.",
+      "text": "Modelado y pr\u00e1ctica guiada. Los docentes deben modelar estrategias de resoluci\u00f3n de problemas y luego guiar a los estudiantes a trav\u00e9s de ejercicios pr\u00e1cticos, brindando apoyo continuo y retroalimentaci\u00f3n inmediata.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Materiales manipulativos. Integrar el uso de materiales manipulativos en las lecciones diarias. Estos materiales permiten a los estudiantes explorar conceptos matem\u00e1ticos de manera pr\u00e1ctica, lo que puede mejorar la comprensi\u00f3n y la retenci\u00f3n de informaci\u00f3n. Por ejemplo, el uso de bloques de base diez para ense\u00f1ar valor posicional o regletas de Cuisenaire para visualizar fracciones (Alsina, 2012).",
+      "text": "Materiales manipulativos. Integrar el uso de materiales manipulativos en las lecciones diarias. Estos materiales permiten a los estudiantes explorar conceptos matem\u00e1ticos de manera pr\u00e1ctica, lo que puede mejorar la comprensi\u00f3n y la retenci\u00f3n de informaci\u00f3n. Por ejemplo, el uso de bloques de base diez para ense\u00f1ar valor posicional o regletas de Cuisenaire para visualizar fracciones (Alsina, 2012).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n",
+      "text": "La evaluaci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Evaluar el progreso de los estudiantes con discalculia requiere un enfoque continuo y adaptativo. A continuaci\u00f3n, se describen algunas adaptaciones espec\u00edficas y puntos importantes a considerar:",
+      "text": "Evaluar el progreso de los estudiantes con discalculia requiere un enfoque continuo y adaptativo. A continuaci\u00f3n, se describen algunas adaptaciones espec\u00edficas y puntos importantes a considerar:"
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adaptaciones en las evaluaciones:",
+      "text": "Adaptaciones en las evaluaciones:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evaluaciones orales. Permitir que los estudiantes respondan preguntas oralmente en lugar de por escrito.",
+      "text": "Evaluaciones orales. Permitir que los estudiantes respondan preguntas oralmente en lugar de por escrito.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiempo adicional. Proporcionar tiempo adicional para completar ex\u00e1menes y tareas.",
+      "text": "Tiempo adicional. Proporcionar tiempo adicional para completar ex\u00e1menes y tareas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evaluaciones segmentadas. Dividir las evaluaciones largas en secciones m\u00e1s peque\u00f1as y manejables.",
+      "text": "Evaluaciones segmentadas. Dividir las evaluaciones largas en secciones m\u00e1s peque\u00f1as y manejables.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evaluaciones formativas frecuentes. Utilizar pruebas breves y observaciones continuas para monitorear el progreso del estudiante. Esto permite realizar ajustes inmediatos en la ense\u00f1anza.",
+      "text": "Evaluaciones formativas frecuentes. Utilizar pruebas breves y observaciones continuas para monitorear el progreso del estudiante. Esto permite realizar ajustes inmediatos en la ense\u00f1anza.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evaluaci\u00f3n pr\u00e1ctica. Incluir actividades pr\u00e1cticas y proyectos que permitan a los estudiantes demostrar su comprensi\u00f3n de manera tangible, utilizando manipulativos y ejemplos del mundo real.",
+      "text": "Evaluaci\u00f3n pr\u00e1ctica. Incluir actividades pr\u00e1cticas y proyectos que permitan a los estudiantes demostrar su comprensi\u00f3n de manera tangible, utilizando manipulativos y ejemplos del mundo real.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Retroalimentaci\u00f3n continua. Proporcionar retroalimentaci\u00f3n inmediata y constructiva, ayudando a los estudiantes a identificar errores y corregirlos de manera efectiva.",
+      "text": "Retroalimentaci\u00f3n continua. Proporcionar retroalimentaci\u00f3n inmediata y constructiva, ayudando a los estudiantes a identificar errores y corregirlos de manera efectiva.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Uso de tecnolog\u00eda. Integrar herramientas tecnol\u00f3gicas, como software educativo espec\u00edfico para matem\u00e1ticas, que puedan ofrecer pr\u00e1cticas adicionales y apoyo individualizado.",
+      "text": "Uso de tecnolog\u00eda. Integrar herramientas tecnol\u00f3gicas, como software educativo espec\u00edfico para matem\u00e1ticas, que puedan ofrecer pr\u00e1cticas adicionales y apoyo individualizado.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

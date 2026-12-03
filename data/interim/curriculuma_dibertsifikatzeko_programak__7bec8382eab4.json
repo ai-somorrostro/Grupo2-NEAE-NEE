@@ -1,0 +1,213 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "curriculuma-dibertsifikatzeko-programak",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 464575680889637099,
+    "filename": "curriculuma-dibertsifikatzeko-programak.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Programas de diversificaci\u00f3n curricular | art. 25",
+      "text": "Programas de diversificaci\u00f3n curricular | art. 25"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Los programas de diversificaci\u00f3n curricular son una medida de respuesta a la diversidad dirigida al alumnado escolarizado en tercero o cuarto curso de Educaci\u00f3n Secundaria Obligatoria que presentan dificultades espec\u00edficas de aprendizaje, distintos ritmos de aprendizaje o adaptaci\u00f3n al medio escolar no imputables a falta de estudio o esfuerzo, a fin de favorecer la obtenci\u00f3n del t\u00edtulo de graduado de Educaci\u00f3n Secundaria Obligatoria.",
+      "text": "1.\u2013 Los programas de diversificaci\u00f3n curricular son una medida de respuesta a la diversidad dirigida al alumnado escolarizado en tercero o cuarto curso de Educaci\u00f3n Secundaria Obligatoria que presentan dificultades espec\u00edficas de aprendizaje, distintos ritmos de aprendizaje o adaptaci\u00f3n al medio escolar no imputables a falta de estudio o esfuerzo, a fin de favorecer la obtenci\u00f3n del t\u00edtulo de graduado de Educaci\u00f3n Secundaria Obligatoria."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 Una vez o\u00eddos los propios alumnos o alumnas y sus padres, madres, tutores o tutoras legales, el alumnado se podr\u00e1 incorporar a estos programas a partir del tercer curso de Educaci\u00f3n Secundaria Obligatoria a propuesta del equipo docente. Esta propuesta requerir\u00e1, adem\u00e1s de la evaluaci\u00f3n acad\u00e9mica y de la evaluaci\u00f3n psicopedag\u00f3gica del alumno/alumna, el correspondiente informe del Departamento de Orientaci\u00f3n de final de curso de cada alumna o alumno con la propuesta de incluir al alumno o alumna en el programa. Dicho informe incluir\u00e1, adem\u00e1s, el grado de logro de los objetivos y de adquisici\u00f3n de las competencias establecidas.",
+      "text": "2.\u2013 Una vez o\u00eddos los propios alumnos o alumnas y sus padres, madres, tutores o tutoras legales, el alumnado se podr\u00e1 incorporar a estos programas a partir del tercer curso de Educaci\u00f3n Secundaria Obligatoria a propuesta del equipo docente. Esta propuesta requerir\u00e1, adem\u00e1s de la evaluaci\u00f3n acad\u00e9mica y de la evaluaci\u00f3n psicopedag\u00f3gica del alumno/alumna, el correspondiente informe del Departamento de Orientaci\u00f3n de final de curso de cada alumna o alumno con la propuesta de incluir al alumno o alumna en el programa. Dicho informe incluir\u00e1, adem\u00e1s, el grado de logro de los objetivos y de adquisici\u00f3n de las competencias establecidas."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 La duraci\u00f3n de los programas de diversificaci\u00f3n curricular, con car\u00e1cter general, comprender\u00e1 dos cursos escolares, a partir de tercero y hasta finalizar la etapa. Excepcionalmente, podr\u00e1 ser propuesto para su incorporaci\u00f3n el alumnado que, al finalizar cuarto curso, no est\u00e9 en condiciones de obtener el t\u00edtulo de Graduado en Educaci\u00f3n Secundaria Obligatoria, si el equipo docente considera que esta medida le permitir\u00e1 obtener dicho t\u00edtulo sin exceder los l\u00edmites de permanencia previstos para la etapa.",
+      "text": "3.\u2013 La duraci\u00f3n de los programas de diversificaci\u00f3n curricular, con car\u00e1cter general, comprender\u00e1 dos cursos escolares, a partir de tercero y hasta finalizar la etapa. Excepcionalmente, podr\u00e1 ser propuesto para su incorporaci\u00f3n el alumnado que, al finalizar cuarto curso, no est\u00e9 en condiciones de obtener el t\u00edtulo de Graduado en Educaci\u00f3n Secundaria Obligatoria, si el equipo docente considera que esta medida le permitir\u00e1 obtener dicho t\u00edtulo sin exceder los l\u00edmites de permanencia previstos para la etapa."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 Estos programas requerir\u00e1n de una determinada organizaci\u00f3n curricular diferente a la establecida con car\u00e1cter general. Se desarrollar\u00e1n mediante \u00e1mbitos o proyectos interdisciplinares. En ambos casos se potenciar\u00e1 la acci\u00f3n tutorial grupal e individual del alumnado participante en el programa que se plasmar\u00e1 en el Plan de Acci\u00f3n Tutorial correspondiente al mismo.",
+      "text": "4.\u2013 Estos programas requerir\u00e1n de una determinada organizaci\u00f3n curricular diferente a la establecida con car\u00e1cter general. Se desarrollar\u00e1n mediante \u00e1mbitos o proyectos interdisciplinares. En ambos casos se potenciar\u00e1 la acci\u00f3n tutorial grupal e individual del alumnado participante en el programa que se plasmar\u00e1 en el Plan de Acci\u00f3n Tutorial correspondiente al mismo."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "5.\u2013 En el caso de organizaci\u00f3n por proyectos interdisciplinares, el alumnado del programa cursar\u00e1 en grupos ordinarios todas las materias de tercero y cuarto curso.",
+      "text": "5.\u2013 En el caso de organizaci\u00f3n por proyectos interdisciplinares, el alumnado del programa cursar\u00e1 en grupos ordinarios todas las materias de tercero y cuarto curso."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "6.\u2013 En el caso de optar por un programa organizado por \u00e1mbitos, el alumnado cursar\u00e1 dos \u00e1mbitos espec\u00edficos y, al menos, tres materias de las establecidas para la etapa no contempladas en los \u00e1mbitos que ser\u00e1n cursadas con car\u00e1cter general en el grupo ordinario. Adem\u00e1s, se podr\u00e1 establecer un \u00e1mbito de car\u00e1cter pr\u00e1ctico. Los dos \u00e1mbitos espec\u00edficos estar\u00e1n compuestos por:",
+      "text": "6.\u2013 En el caso de optar por un programa organizado por \u00e1mbitos, el alumnado cursar\u00e1 dos \u00e1mbitos espec\u00edficos y, al menos, tres materias de las establecidas para la etapa no contempladas en los \u00e1mbitos que ser\u00e1n cursadas con car\u00e1cter general en el grupo ordinario. Adem\u00e1s, se podr\u00e1 establecer un \u00e1mbito de car\u00e1cter pr\u00e1ctico. Los dos \u00e1mbitos espec\u00edficos estar\u00e1n compuestos por:"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "a) \u00c1mbito ling\u00fc\u00edstico y social: incluye los aspectos b\u00e1sicos correspondientes a las materias de Lengua Vasca y Literatura, Lengua Castellana y Literatura, Lengua Extranjera, Geograf\u00eda e Historia.",
+      "text": "a) \u00c1mbito ling\u00fc\u00edstico y social: incluye los aspectos b\u00e1sicos correspondientes a las materias de Lengua Vasca y Literatura, Lengua Castellana y Literatura, Lengua Extranjera, Geograf\u00eda e Historia."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "b) \u00c1mbito cient\u00edfico-tecnol\u00f3gico: incluye los aspectos b\u00e1sicos correspondientes a las materias de Matem\u00e1ticas, Biolog\u00eda y Geolog\u00eda, F\u00edsica y Qu\u00edmica y Tecnolog\u00eda y Digitalizaci\u00f3n.",
+      "text": "b) \u00c1mbito cient\u00edfico-tecnol\u00f3gico: incluye los aspectos b\u00e1sicos correspondientes a las materias de Matem\u00e1ticas, Biolog\u00eda y Geolog\u00eda, F\u00edsica y Qu\u00edmica y Tecnolog\u00eda y Digitalizaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "7.\u2013 Todo el alumnado que cursa un programa de diversificaci\u00f3n curricular deber\u00e1 disponer de un Plan de Actuaci\u00f3n Personalizado.",
+      "text": "7.\u2013 Todo el alumnado que cursa un programa de diversificaci\u00f3n curricular deber\u00e1 disponer de un Plan de Actuaci\u00f3n Personalizado."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "8.\u2013 El departamento competente en materia de educaci\u00f3n establecer\u00e1 mediante convocatorias espec\u00edficas las condiciones en las que habr\u00e1n de desarrollarse estos programas.",
+      "text": "8.\u2013 El departamento competente en materia de educaci\u00f3n establecer\u00e1 mediante convocatorias espec\u00edficas las condiciones en las que habr\u00e1n de desarrollarse estos programas."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "M\u00e1s informaci\u00f3n en \u00abeuskadi.eus\u00bb",
+      "text": "M\u00e1s informaci\u00f3n en \u00abeuskadi.eus\u00bb"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

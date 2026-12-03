@@ -16,3 +16,9 @@ discapacidad_auditiva,Discapacidad auditiva,sordera|hipoacusia|deficiencia audit
 discapacidad_visual,Discapacidad visual,ceguera|baja visión|deficiencia visual|ONCE
 dea,Dificultades específicas de aprendizaje,DEA|trastornos del aprendizaje|dificultades de aprendizaje|lectoescritura|disgrafía
 enfermedad,Enfermedad crónica,enfermedad crónica|cáncer|aula hospitalaria|atención domiciliaria
+conducta,Trastornos de conducta,TGC|trastorno grave de conducta|conducta disruptiva|problemas de comportamiento
+discapacidad_intelectual,Discapacidad intelectual,DI|retraso madurativo|trastorno del desarrollo intelectual
+discapacidad_motora,Discapacidad motora,discapacidad física|discapacidad motórica|parálisis cerebral|movilidad reducida
+disortografia,Disortografía,dificultad ortográfica|DEA escritura|errores ortográficos
+dispraxia,Dispraxia,trastorno del desarrollo de la coordinación|TDC|coordinación motora
+sordoceguera,Sordoceguera,sordoceguera|sordociego

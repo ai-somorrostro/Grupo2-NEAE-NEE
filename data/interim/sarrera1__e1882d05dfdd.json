@@ -1,0 +1,168 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "sarrera1",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 11379996616361933812,
+    "filename": "sarrera1.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Discapacidad mot\u00f3rica",
+      "text": "Discapacidad mot\u00f3rica"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Se entiende por alumnado con discapacidad motora DM , aquel que presenta alguna alteraci\u00f3n motriz, transitoria o permanente, debido a un mal funcionamiento del sistema osteoarticular, muscular y/o nervioso y que, en grado variable, supone ciertas limitaciones a la hora de enfrentarse a algunas de las actividades propias de su edad cronol\u00f3gica ( CREENA, 2000 ).",
+      "text": "Se entiende por alumnado con discapacidad motora DM , aquel que presenta alguna alteraci\u00f3n motriz, transitoria o permanente, debido a un mal funcionamiento del sistema osteoarticular, muscular y/o nervioso y que, en grado variable, supone ciertas limitaciones a la hora de enfrentarse a algunas de las actividades propias de su edad cronol\u00f3gica ( CREENA, 2000 )."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La DM es una alteraci\u00f3n del aparato motor causada por un funcionamiento deficiente del sistema nervioso central, del sistema muscular, del sistema \u00f3seo o de una interacci\u00f3n entre los sistemas que dificulta o imposibilita la movilidad funcional de una o diversas partes del cuerpo. El ni\u00f1o o la ni\u00f1a con DM presenta de manera transitoria o permanente alguna alteraci\u00f3n en su aparato motor, tienen dificultades en la ejecuci\u00f3n de movimientos o ausencia de los mismos y no tienen por qu\u00e9 llevar asociada una discapacidad intelectual. Implica ciertas limitaciones posturales, de desplazamiento y de coordinaci\u00f3n de movimientos.",
+      "text": "La DM es una alteraci\u00f3n del aparato motor causada por un funcionamiento deficiente del sistema nervioso central, del sistema muscular, del sistema \u00f3seo o de una interacci\u00f3n entre los sistemas que dificulta o imposibilita la movilidad funcional de una o diversas partes del cuerpo. El ni\u00f1o o la ni\u00f1a con DM presenta de manera transitoria o permanente alguna alteraci\u00f3n en su aparato motor, tienen dificultades en la ejecuci\u00f3n de movimientos o ausencia de los mismos y no tienen por qu\u00e9 llevar asociada una discapacidad intelectual. Implica ciertas limitaciones posturales, de desplazamiento y de coordinaci\u00f3n de movimientos."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Desde el punto de vista anat\u00f3mico, el sistema nervioso se divide en el Sistema Nervioso Central, formado por el cerebro y la m\u00e9dula espinal y el Sistema Nervioso Perif\u00e9rico, formado por las ra\u00edces y los nervios perif\u00e9ricos.",
+      "text": "Desde el punto de vista anat\u00f3mico, el sistema nervioso se divide en el Sistema Nervioso Central, formado por el cerebro y la m\u00e9dula espinal y el Sistema Nervioso Perif\u00e9rico, formado por las ra\u00edces y los nervios perif\u00e9ricos."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La discapacidad motora se da en grados variables (leve, moderada y severa) no se puede generalizar en funci\u00f3n de un diagn\u00f3stico, ya que cada sujeto puede presentar una capacidad funcional diferente con el mismo tipo de d\u00e9ficit por lo que hay que hacer hincapi\u00e9 en el aprovechamiento de los restos de movimiento y en qu\u00e9 tipo de ejecuci\u00f3n es capaz de realizar el ni\u00f1o-a.",
+      "text": "La discapacidad motora se da en grados variables (leve, moderada y severa) no se puede generalizar en funci\u00f3n de un diagn\u00f3stico, ya que cada sujeto puede presentar una capacidad funcional diferente con el mismo tipo de d\u00e9ficit por lo que hay que hacer hincapi\u00e9 en el aprovechamiento de los restos de movimiento y en qu\u00e9 tipo de ejecuci\u00f3n es capaz de realizar el ni\u00f1o-a."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es fundamental que los entornos sean accesibles y que puedan facilitar la autonom\u00eda a las personas con discapacidad f\u00edsica eliminando las barreras para la participaci\u00f3n y el aprendizaje. Estas barreras condicionar\u00e1n en el ni\u00f1o o ni\u00f1a, una percepci\u00f3n alterada de sus posibilidades reales, y el desarrollo de la autonom\u00eda.",
+      "text": "Es fundamental que los entornos sean accesibles y que puedan facilitar la autonom\u00eda a las personas con discapacidad f\u00edsica eliminando las barreras para la participaci\u00f3n y el aprendizaje. Estas barreras condicionar\u00e1n en el ni\u00f1o o ni\u00f1a, una percepci\u00f3n alterada de sus posibilidades reales, y el desarrollo de la autonom\u00eda."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los productos de apoyo (silla de ruedas, andadores, muletas, pr\u00f3tesis...) son recursos vinculados a la respuesta educativa del alumnado con discapacidad motora.",
+      "text": "Los productos de apoyo (silla de ruedas, andadores, muletas, pr\u00f3tesis...) son recursos vinculados a la respuesta educativa del alumnado con discapacidad motora."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por otra parte, los de sistemas alternativos y aumentativos de comunicaci\u00f3n (SAAC) son fundamentales para eliminar barreras para la comunicaci\u00f3n del alumnado con lenguaje oral pobre o poco funcional.",
+      "text": "Por otra parte, los de sistemas alternativos y aumentativos de comunicaci\u00f3n (SAAC) son fundamentales para eliminar barreras para la comunicaci\u00f3n del alumnado con lenguaje oral pobre o poco funcional."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ver clasificaci\u00f3n \u2192",
+      "text": "Ver clasificaci\u00f3n \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

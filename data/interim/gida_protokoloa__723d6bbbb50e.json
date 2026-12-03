@@ -1,0 +1,333 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "gida-protokoloa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 7892578479673745859,
+    "filename": "gida-protokoloa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Gu\u00eda-protocolo de identificaci\u00f3n del alumnado con altas capacidades intelectuales",
+      "text": "Gu\u00eda-protocolo de identificaci\u00f3n del alumnado con altas capacidades intelectuales"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Objetivo del protocolo",
+      "text": "Objetivo del protocolo"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El objetivo del protocolo es detectar al alumnado con altas capacidades intelectuales de nuestras aulas, para dar una respuesta educativa adecuada a sus necesidades.",
+      "text": "El objetivo del protocolo es detectar al alumnado con altas capacidades intelectuales de nuestras aulas, para dar una respuesta educativa adecuada a sus necesidades."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Fases del proceso",
+      "text": "Fases del proceso"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El Protocolo consta de tres fases (screening, detecci\u00f3n espec\u00edfica y evaluaci\u00f3n psicopedag\u00f3gica) que se aplicar\u00e1n en diferentes momentos del curso:",
+      "text": "El Protocolo consta de tres fases (screening, detecci\u00f3n espec\u00edfica y evaluaci\u00f3n psicopedag\u00f3gica) que se aplicar\u00e1n en diferentes momentos del curso:"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u2022 Curso 1\u00ba de Educaci\u00f3n Primaria: fases 1-2-3 en el segundo y tercer trimestre del curso. \u2022 Curso 6\u00ba de Educaci\u00f3n Primaria: fase 1 en el tercer trimestre del curso. \u2022 Curso 1\u00ba de Educaci\u00f3n Secundaria Obligatoria: fases 2-3 en el primer trimestre del curso .",
+      "text": "\u2022 Curso 1\u00ba de Educaci\u00f3n Primaria: fases 1-2-3 en el segundo y tercer trimestre del curso. \u2022 Curso 6\u00ba de Educaci\u00f3n Primaria: fase 1 en el tercer trimestre del curso. \u2022 Curso 1\u00ba de Educaci\u00f3n Secundaria Obligatoria: fases 2-3 en el primer trimestre del curso ."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Plan de Actuaci\u00f3n Personalizado",
+      "text": "Plan de Actuaci\u00f3n Personalizado"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ser\u00e1 competencia y responsabilidad del equipo docente, con la colaboraci\u00f3n del profesorado consultor-orientador del centro y, en su caso, con el asesoramiento de los referentes de la asesor\u00eda de NEAE, desarrollar y canalizar la respuesta al alumnado identificado. Las respuestas (que podr\u00e1n ser ordinarias y extraordinarias) deber\u00e1n adaptarse a las necesidades espec\u00edficas en cada caso. La intervenci\u00f3n ordinaria espec\u00edfica implica enriquecimiento curricular, generalmente en el contexto de aula ordinaria y ser\u00e1n procesos guiados por medidas inclusivas generales, puesto que no modifican los elementos prescriptivos del curr\u00edculum. Estas propuestas de enriquecimiento curricular deben recogerse en un Plan de Actuaci\u00f3n Personalizado que se revisar\u00e1 trimestralmente junto con la alumna o el alumno, y se compartir\u00e1 con la familia o representantes legales en el marco establecido para la evaluaci\u00f3n trimestral .",
+      "text": "Ser\u00e1 competencia y responsabilidad del equipo docente, con la colaboraci\u00f3n del profesorado consultor-orientador del centro y, en su caso, con el asesoramiento de los referentes de la asesor\u00eda de NEAE, desarrollar y canalizar la respuesta al alumnado identificado. Las respuestas (que podr\u00e1n ser ordinarias y extraordinarias) deber\u00e1n adaptarse a las necesidades espec\u00edficas en cada caso. La intervenci\u00f3n ordinaria espec\u00edfica implica enriquecimiento curricular, generalmente en el contexto de aula ordinaria y ser\u00e1n procesos guiados por medidas inclusivas generales, puesto que no modifican los elementos prescriptivos del curr\u00edculum. Estas propuestas de enriquecimiento curricular deben recogerse en un Plan de Actuaci\u00f3n Personalizado que se revisar\u00e1 trimestralmente junto con la alumna o el alumno, y se compartir\u00e1 con la familia o representantes legales en el marco establecido para la evaluaci\u00f3n trimestral ."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Esquema del protocolo",
+      "text": "Esquema del protocolo"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo I . infograf\u00eda sobre la puesta en marcha del protocolo",
+      "text": "anexo I . infograf\u00eda sobre la puesta en marcha del protocolo"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo II. preguntas frecuentes",
+      "text": "anexo II. preguntas frecuentes"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "FASE 1 - SCREENING/CRIBADO",
+      "text": "FASE 1 - SCREENING/CRIBADO"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo III. C arta informativa a familias del alumnado de EP1 y EP6",
+      "text": "anexo III. C arta informativa a familias del alumnado de EP1 y EP6"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexos IVa - IVb. Escalas de observaci\u00f3n",
+      "text": "anexos IVa - IVb. Escalas de observaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "FASE 2 - DETECCI\u00d3N ESPEC\u00cdFICA",
+      "text": "FASE 2 - DETECCI\u00d3N ESPEC\u00cdFICA"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo V. Carta informativa a familias de alumnas y alumnos de EP1 y ESO1 con indicios de altas capacidades",
+      "text": "anexo V. Carta informativa a familias de alumnas y alumnos de EP1 y ESO1 con indicios de altas capacidades"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo VI. Cuestionario de observaci\u00f3n para las familias del alumnado de EP1 y ESO1",
+      "text": "anexo VI. Cuestionario de observaci\u00f3n para las familias del alumnado de EP1 y ESO1"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo VII. Documento de autorizaci\u00f3n de la familia o tutores/as legales del alumnado de EP1 y ESO1",
+      "text": "anexo VII. Documento de autorizaci\u00f3n de la familia o tutores/as legales del alumnado de EP1 y ESO1"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "FASE 3 - EVALUACI\u00d3N PSICOPEDAG\u00d3GICA",
+      "text": "FASE 3 - EVALUACI\u00d3N PSICOPEDAG\u00d3GICA"
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo VIII. Modelo y plantilla del Plan de Actuaci\u00f3n Personalizado",
+      "text": "anexo VIII. Modelo y plantilla del Plan de Actuaci\u00f3n Personalizado"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}
