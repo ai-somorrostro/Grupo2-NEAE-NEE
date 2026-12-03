@@ -238,7 +238,7 @@ def marcar_descartes(df):
         (pl.col("texto_norm") == "").alias("_vacio"),
         (pl.col("pct_alfanumerico") < MIN_ALFANUMERICO).alias("_sin_texto"),
         _es_indice().alias("_indice"),
-        pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©").alias("_creditos"),
+        pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©|acrobat reader|internet explorer").alias("_creditos"),
         pl.col("secciones").str.contains(r"(?i)bibliograf|referencias bibl|webgraf").alias("_bibliografia"),
         ((pl.col("n_euskera") > pl.col("n_castellano")) & (pl.col("n_euskera") >= 2)).alias("_euskera"),
         ((pl.col("n_docs_mismo_texto") >= MIN_DOCS_MEMBRETE)
