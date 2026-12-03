@@ -26,7 +26,13 @@ import json
 import re
 
 import polars as pl
+from docling_core.transforms.chunker.hierarchical_chunker import (
+    ChunkingDocSerializer,
+    ChunkingSerializerProvider,
+    TripletTableSerializer,
+)
 from docling_core.transforms.chunker.hybrid_chunker import HybridChunker
+from docling_core.transforms.serializer.common import create_ser_result
 from docling_core.transforms.chunker.tokenizer.huggingface import HuggingFaceTokenizer
 from docling_core.types.doc import DoclingDocument
 from transformers import AutoTokenizer
@@ -48,6 +54,45 @@ MAX_TOKENS = 512
 # En los .md de las imágenes, una línea "## ..." con más palabras que esto no es un
 # título sino un párrafo (a veces el modelo de visión marca bloques enteros como título)
 MAX_PALABRAS_TITULO = 20
+
+# Tablas que son cuestionarios o fichas sin rellenar ("Nunca / A veces / Siempre" con las
+# casillas vacías). Si menos de este % de las celdas de respuesta tiene texto, la tabla no se
+# escribe como "fila, columna = valor" (cientos de "= ." vacíos) sino como la lista de sus
+# preguntas, con las opciones de respuesta una sola vez.
+MIN_CELDAS_LLENAS = 0.25
+CELDA_VACIA = r"^[\s.·•□■☐_\-–—|]*$"
+
+
+# ----------------------------------------------------------------- tablas sin rellenar
+class SerializadorTablas(TripletTableSerializer):
+    """Como el serializador de Docling, salvo en cuestionarios vacíos: lista de preguntas."""
+
+    def serialize(self, *, item, doc_serializer, doc, **kwargs):
+        tabla = item.export_to_dataframe(doc=doc)
+        if tabla.shape[0] >= 2 and tabla.shape[1] >= 3:
+            respuestas = tabla.iloc[:, 1:].astype(str)
+            llenas = respuestas.apply(lambda col: ~col.str.match(CELDA_VACIA)).to_numpy().mean()
+            if llenas < MIN_CELDAS_LLENAS:
+                opciones = [str(c).strip() for c in tabla.columns[1:]
+                            if str(c).strip() and not str(c).strip().isdigit()]
+                preguntas = [str(v).strip() for v in tabla.iloc[:, 0]
+                             if not re.match(CELDA_VACIA, str(v))]
+                lineas = []
+                titulo = str(tabla.columns[0]).strip()
+                if titulo and not titulo.isdigit():
+                    lineas.append(titulo)
+                if opciones:
+                    lineas.append("Opciones: " + " / ".join(dict.fromkeys(opciones)))
+                lineas += [f"- {p}" for p in dict.fromkeys(preguntas)]
+                pie = doc_serializer.serialize_captions(item=item, **kwargs).text
+                texto = "\n".join(([pie] if pie else []) + lineas)
+                return create_ser_result(text=texto, span_source=item)
+        return super().serialize(item=item, doc_serializer=doc_serializer, doc=doc, **kwargs)
+
+
+class ProveedorSerializador(ChunkingSerializerProvider):
+    def get_serializer(self, doc):
+        return ChunkingDocSerializer(doc=doc, table_serializer=SerializadorTablas())
 
 
 # ----------------------------------------------------------------- utilidades
@@ -150,7 +195,8 @@ def enlazar(chunks):
 def main(modelo, max_tokens):
     tokenizer = HuggingFaceTokenizer(
         tokenizer=AutoTokenizer.from_pretrained(modelo), max_tokens=max_tokens)
-    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True)
+    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True,
+                            serializer_provider=ProveedorSerializador())
 
     # Solo la fila incluida de cada documento. Un duplicado exacto tiene el mismo hash y por tanto
     # el mismo doc_id: sin esto, el join con conversion.csv trocearía ese documento dos veces.

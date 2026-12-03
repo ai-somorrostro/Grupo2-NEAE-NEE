@@ -1,0 +1,2368 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ACIs_cuestiones_mas_frecuentes_2018_09_03_c",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 1179403198360192485,
+    "filename": "ACIs_cuestiones_mas_frecuentes_2018_09_03_c.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/texts/27"
+      },
+      {
+        "$ref": "#/texts/28"
+      },
+      {
+        "$ref": "#/texts/29"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/texts/34"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/texts/35"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/texts/38"
+      },
+      {
+        "$ref": "#/texts/39"
+      },
+      {
+        "$ref": "#/texts/40"
+      },
+      {
+        "$ref": "#/groups/5"
+      },
+      {
+        "$ref": "#/texts/42"
+      },
+      {
+        "$ref": "#/texts/43"
+      },
+      {
+        "$ref": "#/groups/6"
+      },
+      {
+        "$ref": "#/texts/48"
+      },
+      {
+        "$ref": "#/texts/49"
+      },
+      {
+        "$ref": "#/texts/50"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/texts/51"
+      },
+      {
+        "$ref": "#/texts/52"
+      },
+      {
+        "$ref": "#/texts/53"
+      },
+      {
+        "$ref": "#/texts/54"
+      },
+      {
+        "$ref": "#/groups/7"
+      },
+      {
+        "$ref": "#/groups/8"
+      },
+      {
+        "$ref": "#/texts/57"
+      },
+      {
+        "$ref": "#/groups/9"
+      },
+      {
+        "$ref": "#/texts/60"
+      },
+      {
+        "$ref": "#/texts/61"
+      },
+      {
+        "$ref": "#/groups/10"
+      },
+      {
+        "$ref": "#/texts/63"
+      },
+      {
+        "$ref": "#/texts/64"
+      },
+      {
+        "$ref": "#/texts/65"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/16"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/32"
+        },
+        {
+          "$ref": "#/texts/33"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/37"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/41"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/44"
+        },
+        {
+          "$ref": "#/texts/45"
+        },
+        {
+          "$ref": "#/texts/46"
+        },
+        {
+          "$ref": "#/texts/47"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/55"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/56"
+        }
+      ],
+      "content_layer": "body",
+      "name": "group",
+      "label": "form_area"
+    },
+    {
+      "self_ref": "#/groups/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/58"
+        },
+        {
+          "$ref": "#/texts/59"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/62"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 160.559935776,
+            "t": 783.4876866048,
+            "r": 216.85022791732655,
+            "b": 777.859688856,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "HEZKUNTZA SAILA",
+      "text": "HEZKUNTZA SAILA"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 160.559935776,
+            "t": 775.0876899648001,
+            "r": 230.96270218062776,
+            "b": 769.459692216,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "HezkuntzaSailburuordetza",
+      "text": "HezkuntzaSailburuordetza"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 324.59987016,
+            "t": 783.4876866048,
+            "r": 424.7820263914858,
+            "b": 777.859688856,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "DEPARTAMENTO DE EDUCACI\u00d3N,",
+      "text": "DEPARTAMENTO DE EDUCACI\u00d3N,"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/pictures/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 324.59987016,
+            "t": 775.0876899648001,
+            "r": 402.08288554706434,
+            "b": 769.459692216,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "Viceconsejer\u00eda de Educaci\u00f3n",
+      "text": "Viceconsejer\u00eda de Educaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 90.59991556001928,
+            "t": 709.0157163936001,
+            "r": 504.440581630001,
+            "b": 664.1597343360002,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            121
+          ]
+        }
+      ],
+      "orig": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES CUESTIONES M\u00c1S FRECUENTES",
+      "text": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES CUESTIONES M\u00c1S FRECUENTES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 616.276873489152,
+            "r": 538.5792710063046,
+            "b": 593.32136267136,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            132
+          ]
+        }
+      ],
+      "orig": "1.- \u00bfEn qu\u00e9 se diferencia una ACI global de una ACI de \u00e1rea? \u00bfCon cuantas \u00e1reas o materias adaptadas debe proponerse una ACI global?",
+      "text": "1.- \u00bfEn qu\u00e9 se diferencia una ACI global de una ACI de \u00e1rea? \u00bfCon cuantas \u00e1reas o materias adaptadas debe proponerse una ACI global?",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 578.2368887051518,
+            "r": 538.6740746628113,
+            "b": 542.5613829753598,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            229
+          ]
+        }
+      ],
+      "orig": "En ocasiones se ha observado confusi\u00f3n a la hora de determinar cu\u00e1ndo corresponde plantear una ACI global o una ACI de \u00e1rea. Con frecuencia la referencia que se ha tenido en cuenta ha sido el n\u00famero de \u00e1reas o materias afectadas.",
+      "text": "En ocasiones se ha observado confusi\u00f3n a la hora de determinar cu\u00e1ndo corresponde plantear una ACI global o una ACI de \u00e1rea. Con frecuencia la referencia que se ha tenido en cuenta ha sido el n\u00famero de \u00e1reas o materias afectadas."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 527.5969089611518,
+            "r": 538.6729850488263,
+            "b": 479.32140827135976,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            315
+          ]
+        }
+      ],
+      "orig": "Sin embargo, m\u00e1s que un n\u00famero concreto de \u00e1reas o materias, lo fundamental es considerar la manera en que va a quedar afectado el logro de los objetivos generales de etapa y del desarrollo de la competencias b\u00e1sicas correspondientes al perfil de salida del alumnado, recogido en los decretos de curr\u00edculo vigentes.",
+      "text": "Sin embargo, m\u00e1s que un n\u00famero concreto de \u00e1reas o materias, lo fundamental es considerar la manera en que va a quedar afectado el logro de los objetivos generales de etapa y del desarrollo de la competencias b\u00e1sicas correspondientes al perfil de salida del alumnado, recogido en los decretos de curr\u00edculo vigentes."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 464.3569342571517,
+            "r": 538.6658199820081,
+            "b": 403.4814386073596,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            448
+          ]
+        }
+      ],
+      "orig": "En el caso de la propuestas de ACI global, se est\u00e1n modificando de manera significativa elementos b\u00e1sicos del curr\u00edculo, con lo que las expectativas de lograr los objetivos generales de etapa, y por tanto del t\u00edtulo de GES, se ven muy afectadas. En el caso de la ACI de \u00e1rea, las expectativas de lograr los objetivos generales y el correspondiente grado de desarrollo de las competencias de la etapa se mantienen, as\u00ed como las de obtener el t\u00edtulo.",
+      "text": "En el caso de la propuestas de ACI global, se est\u00e1n modificando de manera significativa elementos b\u00e1sicos del curr\u00edculo, con lo que las expectativas de lograr los objetivos generales de etapa, y por tanto del t\u00edtulo de GES, se ven muy afectadas. En el caso de la ACI de \u00e1rea, las expectativas de lograr los objetivos generales y el correspondiente grado de desarrollo de las competencias de la etapa se mantienen, as\u00ed como las de obtener el t\u00edtulo."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 388.51696459315156,
+            "r": 538.67318437252,
+            "b": 340.2414639033595,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            319
+          ]
+        }
+      ],
+      "orig": "Cuando la propuesta de adaptaci\u00f3n curricular significativa se realiza en las \u00e1reas o materias de lenguas y de matem\u00e1ticas simult\u00e1neamente, debe considerarse la posibilidad de que pudieran estar afectados objetivos generales significativos de la etapa y por tanto la opci\u00f3n m\u00e1s adecuada ser\u00eda la propuesta de ACI global.",
+      "text": "Cuando la propuesta de adaptaci\u00f3n curricular significativa se realiza en las \u00e1reas o materias de lenguas y de matem\u00e1ticas simult\u00e1neamente, debe considerarse la posibilidad de que pudieran estar afectados objetivos generales significativos de la etapa y por tanto la opci\u00f3n m\u00e1s adecuada ser\u00eda la propuesta de ACI global."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 325.27698988915154,
+            "r": 538.6765163819323,
+            "b": 289.6014841593594,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            234
+          ]
+        }
+      ],
+      "orig": "Como norma general, la propuesta de adaptaci\u00f3n de 3 o m\u00e1s \u00e1reas/materias suele obedecer a una situaci\u00f3n de ACI global, por ello es frecuente que la propuesta de ACI en 3 o m\u00e1s \u00e1reas o materias diferentes a las de lenguas sea denegada.",
+      "text": "Como norma general, la propuesta de adaptaci\u00f3n de 3 o m\u00e1s \u00e1reas/materias suele obedecer a una situaci\u00f3n de ACI global, por ello es frecuente que la propuesta de ACI en 3 o m\u00e1s \u00e1reas o materias diferentes a las de lenguas sea denegada."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 281.35700745715144,
+            "r": 281.09000237725,
+            "b": 271.0014915993594,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            43
+          ]
+        }
+      ],
+      "orig": "Sin embargo, cuando se trata de casos como:",
+      "text": "Sin embargo, cuando se trata de casos como:"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 92.03998130639272,
+            "t": 262.63701494515135,
+            "r": 538.4219243478441,
+            "b": 239.6815041273594,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            100
+          ]
+        }
+      ],
+      "orig": "- las tres \u00e1reas o materias ling\u00fc\u00edsticas (situaci\u00f3n normalmente ligada a una discapacidad auditiva),",
+      "text": "las tres \u00e1reas o materias ling\u00fc\u00edsticas (situaci\u00f3n normalmente ligada a una discapacidad auditiva),",
+      "enumerated": false,
+      "marker": "-"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 92.03998130639272,
+            "t": 231.43702742515143,
+            "r": 299.92410329844813,
+            "b": 221.08151156735937,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "- o bien \u00fanicamente del \u00e1rea matem\u00e1ticas,",
+      "text": "o bien \u00fanicamente del \u00e1rea matem\u00e1ticas,",
+      "enumerated": false,
+      "marker": "-"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 92.03998130639269,
+            "t": 212.71703491315134,
+            "r": 538.5946700779863,
+            "b": 189.7615240953594,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            120
+          ]
+        }
+      ],
+      "orig": "- o m\u00faltiples \u00e1reas adaptadas en caso de \"p\u00e1ralisis cerebral\", con afecci\u00f3n mot\u00f3rica o del lenguaje pero no intelectual,",
+      "text": "o m\u00faltiples \u00e1reas adaptadas en caso de \"p\u00e1ralisis cerebral\", con afecci\u00f3n mot\u00f3rica o del lenguaje pero no intelectual,",
+      "enumerated": false,
+      "marker": "-"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399993,
+            "t": 181.39704744115136,
+            "r": 538.6051552013739,
+            "b": 158.4415366233594,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            182
+          ]
+        }
+      ],
+      "orig": "y el alumno o la alumna puede responder a las exigencias curriculares de otras \u00e1reas o materias, debe considerarse la posibilidad de que sea m\u00e1s adecuada la propuesta de ACI de \u00e1rea.",
+      "text": "y el alumno o la alumna puede responder a las exigencias curriculares de otras \u00e1reas o materias, debe considerarse la posibilidad de que sea m\u00e1s adecuada la propuesta de ACI de \u00e1rea."
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 143.11706275315203,
+            "r": 538.6520175511245,
+            "b": 120.04155198336002,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            178
+          ]
+        }
+      ],
+      "orig": "2.- Una vez superado un ACI que incluye objetivos de un nivel de refererencia curricular concreto, \u00bfes posible proponer una nueva ACI con el mismo nivel de referencia curricular?",
+      "text": "2.- Una vez superado un ACI que incluye objetivos de un nivel de refererencia curricular concreto, \u00bfes posible proponer una nueva ACI con el mismo nivel de referencia curricular?",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.63986740982395,
+            "t": 105.07727796907204,
+            "r": 538.6783389089196,
+            "b": 69.40177223928004,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            272
+          ]
+        }
+      ],
+      "orig": "Si la superaci\u00f3n de la ACI supone avances pero no el logro de los objetivos m\u00ednimos del curso/nivel/etapa de referencia curricular de la ACI, s\u00ed es posible proponer una nueva ACI con la misma referencia curricular, que incluir\u00e1 otros objetivos no superados de dicho nivel.",
+      "text": "Si la superaci\u00f3n de la ACI supone avances pero no el logro de los objetivos m\u00ednimos del curso/nivel/etapa de referencia curricular de la ACI, s\u00ed es posible proponer una nueva ACI con la misma referencia curricular, que incluir\u00e1 otros objetivos no superados de dicho nivel."
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 53.89129844347201,
+            "r": 504.79099801599335,
+            "b": 39.07958436816,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            122
+          ]
+        }
+      ],
+      "orig": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES",
+      "text": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES"
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63967752351992,
+            "t": 742.156823137152,
+            "r": 538.7058372846856,
+            "b": 706.4813174073599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            214
+          ]
+        }
+      ],
+      "orig": "Si la superaci\u00f3n de la ACI supone que se han logrado la totalidad de los objetivos m\u00ednimos del curso/nivel/etapa de referencia curricular de la ACI, ya no es posible proponer una ACI de este mismo curso/nivel/etapa",
+      "text": "Si la superaci\u00f3n de la ACI supone que se han logrado la totalidad de los objetivos m\u00ednimos del curso/nivel/etapa de referencia curricular de la ACI, ya no es posible proponer una ACI de este mismo curso/nivel/etapa"
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 688.876844449152,
+            "r": 457.82716280414854,
+            "b": 678.52132859136,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            73
+          ]
+        }
+      ],
+      "orig": "3.- \u00bfUn alumno/a con ACI puede obtener el T\u00edtulo de Educaci\u00f3n Secundaria?",
+      "text": "3.- \u00bfUn alumno/a con ACI puede obtener el T\u00edtulo de Educaci\u00f3n Secundaria?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 663.1968547211519,
+            "r": 538.6773316398702,
+            "b": 614.9213540313599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            331
+          ]
+        }
+      ],
+      "orig": "Si al t\u00e9rmino de la Educaci\u00f3n Secundaria Obligatoria el alumno o alumna con necesidades educativas especiales que haya cursado su escolaridad con adaptaciones curriculares significativas de \u00e1rea hubiera alcanzado los objetivos de esta etapa, recibir\u00e1 el T\u00edtulo de Graduado en Educaci\u00f3n Secundaria. (art\u00edculo 21 de la Orden de 1998)",
+      "text": "Si al t\u00e9rmino de la Educaci\u00f3n Secundaria Obligatoria el alumno o alumna con necesidades educativas especiales que haya cursado su escolaridad con adaptaciones curriculares significativas de \u00e1rea hubiera alcanzado los objetivos de esta etapa, recibir\u00e1 el T\u00edtulo de Graduado en Educaci\u00f3n Secundaria. (art\u00edculo 21 de la Orden de 1998)"
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 600.076879969152,
+            "r": 538.7167566299993,
+            "b": 577.1213691513599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            111
+          ]
+        }
+      ],
+      "orig": "4.- \u00bfD\u00f3nde indicar si un alumno o una alumna escolarizada en 4\u00ba de la ESO con ACI podr\u00e1 o no obtener el t\u00edtulo?",
+      "text": "4.- \u00bfD\u00f3nde indicar si un alumno o una alumna escolarizada en 4\u00ba de la ESO con ACI podr\u00e1 o no obtener el t\u00edtulo?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399996,
+            "t": 562.0368951851518,
+            "r": 538.6799452519089,
+            "b": 513.6413945433598,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            357
+          ]
+        }
+      ],
+      "orig": "En el caso de que un alumno o una alumna est\u00e9 escolarizado/a en 4\u00ba de la ESO con ACI de \u00e1rea en alguna materia, en los criterios de evaluaci\u00f3n de cada una de las materias de dicha ACI deber\u00e1 explicitarse si la superaci\u00f3n de la ACI conlleva alcanzar los objetivos m\u00ednimos de la etapa, y por tanto la obtenci\u00f3n del t\u00edtulo de Graduado en Educaci\u00f3n Secundaria..",
+      "text": "En el caso de que un alumno o una alumna est\u00e9 escolarizado/a en 4\u00ba de la ESO con ACI de \u00e1rea en alguna materia, en los criterios de evaluaci\u00f3n de cada una de las materias de dicha ACI deber\u00e1 explicitarse si la superaci\u00f3n de la ACI conlleva alcanzar los objetivos m\u00ednimos de la etapa, y por tanto la obtenci\u00f3n del t\u00edtulo de Graduado en Educaci\u00f3n Secundaria.."
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 498.9169204331518,
+            "r": 316.9516670319435,
+            "b": 488.56140457535975,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "5.- \u00bfCuando debe motivarse la propuesta de ACI?",
+      "text": "5.- \u00bfCuando debe motivarse la propuesta de ACI?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63458057535869,
+            "t": 473.4769306091518,
+            "r": 538.5443321358348,
+            "b": 450.40141983935973,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            181
+          ]
+        }
+      ],
+      "orig": "Antes de tramitar una propuesta de ACI, es necesario valorar las necesidades de cada alumno o alumna y priorizar todas las medidas ordinarias, antes de realizar la propuesta de ACI.",
+      "text": "Antes de tramitar una propuesta de ACI, es necesario valorar las necesidades de cada alumno o alumna y priorizar todas las medidas ordinarias, antes de realizar la propuesta de ACI."
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63957758335988,
+            "t": 435.5569457771517,
+            "r": 538.666468908818,
+            "b": 399.88144004735966,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            254
+          ]
+        }
+      ],
+      "orig": "Cuando se proponga una adaptaci\u00f3n curricular significativa para un alumno o alumna por primera vez sin haber agotado las medidas ordinarias, incluida la repetici\u00f3n, deber\u00e1 motivarse dicha propuesta por parte del asesor o asesora de NEEs del Berritzegune.",
+      "text": "Cuando se proponga una adaptaci\u00f3n curricular significativa para un alumno o alumna por primera vez sin haber agotado las medidas ordinarias, incluida la repetici\u00f3n, deber\u00e1 motivarse dicha propuesta por parte del asesor o asesora de NEEs del Berritzegune."
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63957758335988,
+            "t": 384.9169660331516,
+            "r": 538.6779001914452,
+            "b": 336.6414653433595,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            361
+          ]
+        }
+      ],
+      "orig": "En la normativa que regula las ACIs se incluyen las circunstancias y criterios a tener en cuenta en la propuesta de tramitaci\u00f3n de una ACI. Siempre que se proponga una ACI que no se ajuste estrictamente a dichas circustancias y criterios debe motivarse adecuadamente, incluyendo argumentos que justifiquen la conveniencia para el o la alumna de dicha propuesta.",
+      "text": "En la normativa que regula las ACIs se incluyen las circunstancias y criterios a tener en cuenta en la propuesta de tramitaci\u00f3n de una ACI. Siempre que se proponga una ACI que no se ajuste estrictamente a dichas circustancias y criterios debe motivarse adecuadamente, incluyendo argumentos que justifiquen la conveniencia para el o la alumna de dicha propuesta."
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63957758335994,
+            "t": 321.6769913291514,
+            "r": 538.5279343148023,
+            "b": 298.72148051135946,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            122
+          ]
+        }
+      ],
+      "orig": "No debe olvidarse que una propuesta de ACI lleva impl\u00edcita la renuncia al logro de elementos significativos del curr\u00edculo.",
+      "text": "No debe olvidarse que una propuesta de ACI lleva impl\u00edcita la renuncia al logro de elementos significativos del curr\u00edculo."
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 271.157011537152,
+            "r": 386.06287848762236,
+            "b": 260.80149567935996,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            59
+          ]
+        }
+      ],
+      "orig": "6.- \u00bfC\u00f3mo se deben denominar las \u00e1reas/materias en una ACI?",
+      "text": "6.- \u00bfC\u00f3mo se deben denominar las \u00e1reas/materias en una ACI?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 245.83702166515195,
+            "r": 538.665722720724,
+            "b": 197.44152102336,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            296
+          ]
+        }
+      ],
+      "orig": "Las denominaciones de las \u00e1reas/materias propuestas deben corresponder con las legalmente establecidas para el curso en el que se encuentra escolarizado. Debe tenerse en cuenta que son las \u00e1reas/materias curriculares que recoge el acta de dicho curso las que van a ser evaluadas a final de curso.",
+      "text": "Las denominaciones de las \u00e1reas/materias propuestas deben corresponder con las legalmente establecidas para el curso en el que se encuentra escolarizado. Debe tenerse en cuenta que son las \u00e1reas/materias curriculares que recoge el acta de dicho curso las que van a ser evaluadas a final de curso."
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 182.477047009152,
+            "r": 105.05848468076103,
+            "b": 172.12153115136005,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "Ejemplos:",
+      "text": "Ejemplos:"
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 157.27705708915198,
+            "r": 538.6772742786954,
+            "b": 134.20154631935998,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            124
+          ]
+        }
+      ],
+      "orig": "- no se puede denominar un \u00e1rea como \"Conocimiento del Medio\", puesto que esta \u00e1rea no se encuentra en el curr\u00edculo oficial.",
+      "text": "no se puede denominar un \u00e1rea como \"Conocimiento del Medio\", puesto que esta \u00e1rea no se encuentra en el curr\u00edculo oficial.",
+      "enumerated": false,
+      "marker": "-"
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 119.23707230515208,
+            "r": 538.5605399547926,
+            "b": 96.28156148736002,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            153
+          ]
+        }
+      ],
+      "orig": "- no se puede hacer una ACI de Ciencias Naturales a un alumno que est\u00e9 en ESO puesto que dicha asignatura no se encuentra en el curr\u00edculo de dicha etapa.",
+      "text": "no se puede hacer una ACI de Ciencias Naturales a un alumno que est\u00e9 en ESO puesto que dicha asignatura no se encuentra en el curr\u00edculo de dicha etapa.",
+      "enumerated": false,
+      "marker": "-"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 40.091303963472,
+            "r": 504.79099801599335,
+            "b": 25.27958988815999,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            122
+          ]
+        }
+      ],
+      "orig": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES",
+      "text": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES"
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 754.876818049152,
+            "r": 538.6904493030034,
+            "b": 731.9213072313601,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            100
+          ]
+        }
+      ],
+      "orig": "7.- En caso de repetici\u00f3n de curso, \u00bfdebe continuarse con la misma ACI o debe tramitarse una nueva?:",
+      "text": "7.- En caso de repetici\u00f3n de curso, \u00bfdebe continuarse con la misma ACI o debe tramitarse una nueva?:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 716.8368332651519,
+            "r": 350.70602001152207,
+            "b": 706.4813174073599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            59
+          ]
+        }
+      ],
+      "orig": "En caso de repetici\u00f3n de curso, se tramitar\u00e1 una nueva ACI.",
+      "text": "En caso de repetici\u00f3n de curso, se tramitar\u00e1 una nueva ACI."
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 684.7968460811519,
+            "r": 538.7075854282105,
+            "b": 636.40134543936,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            276
+          ]
+        }
+      ],
+      "orig": "8.- \u00bfPodrian plantearse adaptaciones curriculares individualizadas en \u00e1reas/materias de un determinado nivel curricular que figure como superado (sin ACI) en el expediente acad\u00e9mico? \u00bfC\u00f3mo puede comprobarse en el expediente de un alumno o alumna con ACI si est\u00e1 superada o no?",
+      "text": "8.- \u00bfPodrian plantearse adaptaciones curriculares individualizadas en \u00e1reas/materias de un determinado nivel curricular que figure como superado (sin ACI) en el expediente acad\u00e9mico? \u00bfC\u00f3mo puede comprobarse en el expediente de un alumno o alumna con ACI si est\u00e1 superada o no?",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 621.4368714251519,
+            "r": 538.6635857935063,
+            "b": 598.3613606553599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            160
+          ]
+        }
+      ],
+      "orig": "No deben proponerse adaptaciones curriculares individualizadas en \u00e1reas/materias que figuren como ya superada (sin ACI) en el expediente acad\u00e9mico del alumnado.",
+      "text": "No deben proponerse adaptaciones curriculares individualizadas en \u00e1reas/materias que figuren como ya superada (sin ACI) en el expediente acad\u00e9mico del alumnado."
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 583.3968866411518,
+            "r": 538.6637356103621,
+            "b": 547.8413808633599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            209
+          ]
+        }
+      ],
+      "orig": "En el caso del alumno o la alumna con ACI, se podr\u00e1 conocer si el nivel curricular correspondiente ha sido superado a trav\u00e9s de la revisi\u00f3n de las diligencias recogidas en el expediente del alumno o la alumna.",
+      "text": "En el caso del alumno o la alumna con ACI, se podr\u00e1 conocer si el nivel curricular correspondiente ha sido superado a trav\u00e9s de la revisi\u00f3n de las diligencias recogidas en el expediente del alumno o la alumna."
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 532.8769068491517,
+            "r": 538.6676554382136,
+            "b": 497.20140111935973,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            196
+          ]
+        }
+      ],
+      "orig": "De ah\u00ed la importancia del cuidadoso registro de dichas diligencias en la documentaci\u00f3n acad\u00e9mica del alumno. Se revisar\u00e1 a final de curso que las diligencias se encuentren adecuadamente recogidas.",
+      "text": "De ah\u00ed la importancia del cuidadoso registro de dichas diligencias en la documentaci\u00f3n acad\u00e9mica del alumno. Se revisar\u00e1 a final de curso que las diligencias se encuentren adecuadamente recogidas."
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 469.7569320971517,
+            "r": 538.7079527970456,
+            "b": 434.08142636735965,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            226
+          ]
+        }
+      ],
+      "orig": "9.- Qu\u00e9 son las ADAPTACIONES DE ACCESO al curr\u00edculo? \u00bfSe gestionan de la misma manera que las ACIs? \u00bfEl procedimiento de tramitaci\u00f3n es semejante al de las adaptaciones Curriculares significativas (mediante el aplicativo W67)?",
+      "text": "9.- Qu\u00e9 son las ADAPTACIONES DE ACCESO al curr\u00edculo? \u00bfSe gestionan de la misma manera que las ACIs? \u00bfEl procedimiento de tramitaci\u00f3n es semejante al de las adaptaciones Curriculares significativas (mediante el aplicativo W67)?",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 418.9969524011516,
+            "r": 538.6450047238717,
+            "b": 350.44145982335965,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            390
+          ]
+        }
+      ],
+      "orig": "Las adaptaciones de acceso son modificaciones en el proceso de ense\u00f1anaza-aprendizaje que promueven el mejor desarrollo del mismo y que facilitan que el alumnado con necesidades educativas espec\u00edficas permanentes o temporales puedan acceder al desarrollo de las competencias b\u00e1sicas del curr\u00edculo ordinario. En este caso se mantienen los objetivos m\u00ednimos correspondientes al nivel cursado.",
+      "text": "Las adaptaciones de acceso son modificaciones en el proceso de ense\u00f1anaza-aprendizaje que promueven el mejor desarrollo del mismo y que facilitan que el alumnado con necesidades educativas espec\u00edficas permanentes o temporales puedan acceder al desarrollo de las competencias b\u00e1sicas del curr\u00edculo ordinario. En este caso se mantienen los objetivos m\u00ednimos correspondientes al nivel cursado."
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 331.7569872971517,
+            "r": 224.91694403526552,
+            "b": 321.40147143935974,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "Suelen conllevar la adaptaci\u00f3n de:",
+      "text": "Suelen conllevar la adaptaci\u00f3n de:"
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 113.15993556360765,
+            "t": 301.8769992491517,
+            "r": 335.98949216890577,
+            "b": 291.52148339135965,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "\u00b7 los elementos humanos y su organizaci\u00f3n",
+      "text": "los elementos humanos y su organizaci\u00f3n",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 113.15993556360765,
+            "t": 286.6370053451517,
+            "r": 288.2254304561143,
+            "b": 276.28148948735975,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "\u00b7 los espacios y elementos f\u00edsicos",
+      "text": "los espacios y elementos f\u00edsicos",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 113.15993556360765,
+            "t": 271.3970114411517,
+            "r": 282.8887579714446,
+            "b": 261.0414955833596,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            33
+          ]
+        }
+      ],
+      "orig": "\u00b7 el equipamiento y los recursos.",
+      "text": "el equipamiento y los recursos.",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 113.15993556360765,
+            "t": 256.0370175851517,
+            "r": 538.6140934663159,
+            "b": 231.16150753535965,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            83
+          ]
+        }
+      ],
+      "orig": "\u00b7 el tiempo de desarrollo y/o evaluaci\u00f3n de las actividades de ense\u00f1anzaaprendizaje",
+      "text": "el tiempo de desarrollo y/o evaluaci\u00f3n de las actividades de ense\u00f1anzaaprendizaje",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.64019721235205,
+            "t": 214.27703428915163,
+            "r": 538.6515350740915,
+            "b": 191.32152347135968,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            186
+          ]
+        }
+      ],
+      "orig": "Este tipo de adaptaciones se gestionan de manera diferente a las Adaptaciones Curriculares Significativas tanto respecto al procedimiento administrativo como a las fechas de tramitaci\u00f3n.",
+      "text": "Este tipo de adaptaciones se gestionan de manera diferente a las Adaptaciones Curriculares Significativas tanto respecto al procedimiento administrativo como a las fechas de tramitaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.63490038387078,
+            "t": 176.35704945715167,
+            "r": 538.6808942382556,
+            "b": 115.36155385535972,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            352
+          ]
+        }
+      ],
+      "orig": "Por tanto, las INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES a las que se hace referencia en este documento no son aplicables a las adaptaciones de acceso al curr\u00edculo ni debe utilizarse para su tramitaci\u00f3n el aplicativo W67. No obstante, s\u00ed debe quedar constancia escrita de las mismas en los centros.",
+      "text": "Por tanto, las INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES a las que se hace referencia en este documento no son aplicables a las adaptaciones de acceso al curr\u00edculo ni debe utilizarse para su tramitaci\u00f3n el aplicativo W67. No obstante, s\u00ed debe quedar constancia escrita de las mismas en los centros."
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 40.091303963472,
+            "r": 504.79099801599335,
+            "b": 25.27958988815999,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            122
+          ]
+        }
+      ],
+      "orig": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES",
+      "text": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES"
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 754.876818049152,
+            "r": 538.6955705326258,
+            "b": 719.20131231936,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            187
+          ]
+        }
+      ],
+      "orig": "10.- \u00bfEn los casos en que no se haya propuesto ACI pero se hayan empleado otras medidas de refuerzo, est\u00e1s se har\u00e1n constar en la documentaci\u00f3n acad\u00e9mica (Actas, espediente del alumno,K)?",
+      "text": "10.- \u00bfEn los casos en que no se haya propuesto ACI pero se hayan empleado otras medidas de refuerzo, est\u00e1s se har\u00e1n constar en la documentaci\u00f3n acad\u00e9mica (Actas, espediente del alumno,K)?"
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 691.5168433931519,
+            "r": 538.6624906956054,
+            "b": 643.2413427033599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            326
+          ]
+        }
+      ],
+      "orig": "En Educaci\u00f3n Primaria, en el caso de que se hayan desarrollado otras actuaciones de apoyo espec\u00edficas con el o la alumna, se indicar\u00e1 en las actas, junto a la calificaci\u00f3n, el t\u00e9rmino \"Refuerzo\"(RE). No obstante, la calificaci\u00f3n estar\u00e1 referida al nivel de referencia curricular en que el alumno o la alumna est\u00e9 escolarizado.",
+      "text": "En Educaci\u00f3n Primaria, en el caso de que se hayan desarrollado otras actuaciones de apoyo espec\u00edficas con el o la alumna, se indicar\u00e1 en las actas, junto a la calificaci\u00f3n, el t\u00e9rmino \"Refuerzo\"(RE). No obstante, la calificaci\u00f3n estar\u00e1 referida al nivel de referencia curricular en que el alumno o la alumna est\u00e9 escolarizado."
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.63997734399999,
+            "t": 628.2768686891518,
+            "r": 538.6712043113773,
+            "b": 592.6013629593598,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            222
+          ]
+        }
+      ],
+      "orig": "En el caso de Educaci\u00f3n Secundaria, en las actas no se reflejar\u00e1n otras medidas de atenci\u00f3n a la diversidad, como Refuerzos Educativos, programas PREE o PCE, que se incorporar\u00e1n como Diligencias en el Expediente Acad\u00e9mico.",
+      "text": "En el caso de Educaci\u00f3n Secundaria, en las actas no se reflejar\u00e1n otras medidas de atenci\u00f3n a la diversidad, como Refuerzos Educativos, programas PREE o PCE, que se incorporar\u00e1n como Diligencias en el Expediente Acad\u00e9mico."
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 565.156893937152,
+            "r": 202.87999889357138,
+            "b": 554.80137807936,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "11.- Modelos de diligencias:",
+      "text": "11.- Modelos de diligencias:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.64041708070409,
+            "t": 533.1169067531519,
+            "r": 538.6913551206376,
+            "b": 497.3214010713599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            189
+          ]
+        }
+      ],
+      "orig": "\u00b7 Cuando a un alumno-alumna se le propone la ACI de \u00e1rea/global y esta es aprobada por la administraci\u00f3n educativa debe indicarse en el expediente del alumno, en el apartado de diligencias.",
+      "text": "Cuando a un alumno-alumna se le propone la ACI de \u00e1rea/global y esta es aprobada por la administraci\u00f3n educativa debe indicarse en el expediente del alumno, en el apartado de diligencias.",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 130.559947776,
+            "t": 482.476927009152,
+            "r": 528.1052106976535,
+            "b": 472.12141115136,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            78
+          ]
+        }
+      ],
+      "orig": "\" Con fecha __/__/20__ se aprueba la ACI de \u00e1rea/global con referencia _______",
+      "text": "\" Con fecha __/__/20__ se aprueba la ACI de \u00e1rea/global con referencia _______"
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 110.03981257985737,
+            "t": 457.15693713715194,
+            "r": 538.6768234072515,
+            "b": 434.08142636735994,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            113
+          ]
+        }
+      ],
+      "orig": "(indicando la referencia curricular para cada \u00e1rea o materia en el caso de que no sea la misma para todas ellas.)",
+      "text": "(indicando la referencia curricular para cada \u00e1rea o materia en el caso de que no sea la misma para todas ellas.)"
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.639660976126535,
+            "t": 405.9169576331519,
+            "r": 481.96186459552496,
+            "b": 395.5614417753599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            83
+          ]
+        }
+      ],
+      "orig": "\u00b7 En la evaluaci\u00f3n de una ACI a final de curso puede producirse dos circunstancias:",
+      "text": "En la evaluaci\u00f3n de una ACI a final de curso puede producirse dos circunstancias:",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 74.64030294670685,
+            "t": 380.596967761152,
+            "r": 538.4850515212788,
+            "b": 357.5214569913599,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            162
+          ]
+        }
+      ],
+      "orig": "a) Cuando la superaci\u00f3n del ACI supone que ha logrado la totalidad de los objetivos m\u00ednimos del nivel de referencia del mismo, se utilizar\u00e1 la siguente diligencia",
+      "text": "Cuando la superaci\u00f3n del ACI supone que ha logrado la totalidad de los objetivos m\u00ednimos del nivel de referencia del mismo, se utilizar\u00e1 la siguente diligencia",
+      "enumerated": true,
+      "marker": "a)"
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 127.559948976,
+            "t": 342.556982977152,
+            "r": 538.6889503075502,
+            "b": 319.51459219411197,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            155
+          ]
+        }
+      ],
+      "orig": "La superaci\u00f3n a fecha \ufffd. de \ufffd.. de \ufffd., de la ACI con referencia al \ufffd.. curso de Primaria/Secundaria supone el logro de los objetivos m\u00ednimos de este nivel.",
+      "text": "La superaci\u00f3n a fecha \ufffd. de \ufffd.. de \ufffd., de la ACI con referencia al \ufffd.. curso de Primaria/Secundaria supone el logro de los objetivos m\u00ednimos de este nivel."
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 127.55998385938601,
+            "t": 304.636998145152,
+            "r": 538.6203066506853,
+            "b": 281.56148737536,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            95
+          ]
+        }
+      ],
+      "orig": "En este caso no se admitir\u00eda una nueva propuesta de ACI con referencia curricular a este curso.",
+      "text": "En este caso no se admitir\u00eda una nueva propuesta de ACI con referencia curricular a este curso."
+    },
+    {
+      "self_ref": "#/texts/62",
+      "parent": {
+        "$ref": "#/groups/10"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 74.63997014399996,
+            "t": 254.11701835315193,
+            "r": 538.7298085274743,
+            "b": 205.72151771135987,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            265
+          ]
+        }
+      ],
+      "orig": "b) Cuando la superaci\u00f3n de la ACI no supone que haya logrado la totalidad de los objetivos m\u00ednimos ni el nivel de desarrollo competencial correspondiente al nivel de referencia curricular de la misma, y por tanto deben seguir trabaj\u00e1ndose otros objetivos del mismo.",
+      "text": "Cuando la superaci\u00f3n de la ACI no supone que haya logrado la totalidad de los objetivos m\u00ednimos ni el nivel de desarrollo competencial correspondiente al nivel de referencia curricular de la misma, y por tanto deben seguir trabaj\u00e1ndose otros objetivos del mismo.",
+      "enumerated": true,
+      "marker": "b)"
+    },
+    {
+      "self_ref": "#/texts/63",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 127.559948976,
+            "t": 190.75704369715197,
+            "r": 538.7129143088312,
+            "b": 155.11465795411198,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            170
+          ]
+        }
+      ],
+      "orig": "La superaci\u00f3n a fecha \ufffd. de \ufffd.. de \ufffd, .de la ACI con referencia al \ufffd.. curso de Primaria/Secundaria no supone el logro de la totalidad de los objetivos m\u00ednimos del nivel.",
+      "text": "La superaci\u00f3n a fecha \ufffd. de \ufffd.. de \ufffd, .de la ACI con referencia al \ufffd.. curso de Primaria/Secundaria no supone el logro de la totalidad de los objetivos m\u00ednimos del nivel."
+    },
+    {
+      "self_ref": "#/texts/64",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 127.5599134608142,
+            "t": 140.11706395315196,
+            "r": 538.6826684859906,
+            "b": 117.16155313536001,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            91
+          ]
+        }
+      ],
+      "orig": "En este caso cabr\u00eda una nueva propuesta de ACI con referencia curricular a este mismo curso",
+      "text": "En este caso cabr\u00eda una nueva propuesta de ACI con referencia curricular a este mismo curso"
+    },
+    {
+      "self_ref": "#/texts/65",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 56.639977344,
+            "t": 40.091303963472,
+            "r": 504.79099801599335,
+            "b": 25.27958988815999,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            122
+          ]
+        }
+      ],
+      "orig": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES",
+      "text": "INSTRUCCIONES DE LA VICECONSEJERA DE EDUCACI\u00d3N SOBRE LAS ADAPTACIONES CURRICULARES INDIVIDUALES. CUESTIONES M\u00c1S FRECUENTES"
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/0"
+        },
+        {
+          "$ref": "#/texts/1"
+        },
+        {
+          "$ref": "#/texts/2"
+        },
+        {
+          "$ref": "#/texts/3"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 147.3748321533203,
+            "t": 815.2773056030273,
+            "r": 448.0511779785156,
+            "b": 768.0582275390625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 198.72402954101562,
+            "t": 814.5402164459229,
+            "r": 396.30914306640625,
+            "b": 788.7329444885254,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 198.87240600585938,
+            "t": 814.3848056793213,
+            "r": 396.38873291015625,
+            "b": 788.8304252624512,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 198.6172332763672,
+            "t": 814.2618198394775,
+            "r": 397.01654052734375,
+            "b": 788.990119934082,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "page_no": 3
+    },
+    "4": {
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "page_no": 4
+    }
+  }
+}
