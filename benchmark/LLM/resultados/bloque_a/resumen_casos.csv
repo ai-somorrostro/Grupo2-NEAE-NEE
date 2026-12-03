@@ -1,0 +1,9 @@
+modelo,tag,backend,caso_id,bloque,n_imagenes,estado,palabras,titulos_md,items_lista,pct_raros,cobertura_clave,terminos_faltantes,jaccard_vs_9b,segundos_total,tokens_por_s,juez_media,juez_veredicto,error
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,infografia_gagne,infografias_clave,1,ok,464,10,34,0.0,0.9091,intelectual,1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,infografia_tannenbaum,infografias_clave,1,ok,150,1,8,0.0,1.0,"",1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,infografia_monks,infografias_clave,1,ok,139,1,7,0.0,1.0,"",1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,infografia_organigrama_plan,infografias_clave,1,ok,408,4,29,0.0,1.0,"",1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,infografia_autismo_mujeres,infografias_clave,1,ok,82,3,6,0.0,1.0,"",1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,ocr_pas,ocr_forzado_vlm,2,ok,84,7,5,0.36,1.0,"",1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,ocr_cil,ocr_forzado_vlm,4,ok,219,14,7,0.14,0.875,coeficiente intelectual limite,1.0,,,,,
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,ocr_aacc_doble_exc,ocr_forzado_vlm,1,ok,182,5,3,0.16,1.0,"",1.0,,,,,

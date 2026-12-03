@@ -1,0 +1,2 @@
+modelo,tag,backend,casos,errores,cobertura_global,cob_infografias,cob_ocr_forzado,pct_raros_medio,palabras_medias,tiempo_total_s,tok_s_medio,juez_media
+qwen3.5-9b-baseline,qwen3.5:9b,baseline_archivo,8,0,0.973,0.9818,0.9583,0.08,216.0,0.0,,
