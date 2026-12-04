@@ -1,10 +1,14 @@
 # Servicios del pipeline NEAE para pruebas en local (Docker Desktop)
 #   docker compose up -d      levantar
 #   docker compose ps         ver el estado
-#   docker compose down       parar
+#   docker compose down       parar (los datos de PostgreSQL se conservan)
+#   docker compose down -v    parar y BORRAR los datos de PostgreSQL
 #
-# Desde tu PC (productor, consumidor):  Kafka en localhost:9092
-# Interfaz web:                          Kafka UI  http://localhost:8080
+# Antes de la primera vez: copiar .env.example a .env y poner una contraseña.
+#
+# Desde tu PC (productor, consumidor):  Kafka en localhost:9092 · PostgreSQL en localhost:5432
+# Interfaces web:                        Kafka UI  http://localhost:8080
+#                                        Adminer   http://localhost:8081  (PostgreSQL)
 
 services:
   zookeeper:
@@ -59,6 +63,24 @@ services:
         echo "Topics:"
         kafka-topics --bootstrap-server kafka:29092 --list
 
+  postgres:
+    image: postgres:16
+    container_name: neae_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-neae}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en el archivo .env}
+      POSTGRES_DB: ${POSTGRES_DB:-neae}
+    volumes:
+      - pgdata:/var/lib/postgresql/data          # los datos sobreviven a docker compose down
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro   # .sql que se ejecutan al crear la BD
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   kafka-ui:
     image: ghcr.io/kafbat/kafka-ui:latest
     container_name: neae_kafka_ui
@@ -70,3 +92,14 @@ services:
     environment:
       KAFKA_CLUSTERS_0_NAME: neae-local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+
+  adminer:
+    image: adminer:latest
+    container_name: neae_adminer
+    depends_on:
+      - postgres
+    ports:
+      - "8081:8080"
+
+volumes:
+  pgdata:

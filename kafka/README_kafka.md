@@ -1,8 +1,8 @@
 # Kafka · Pipeline NEAE
 
 ```
-flow de Prefect ──▶ productor_eventos.py ──▶ topic neae.eventos ──▶ consumidor ──▶ PostgreSQL
- (tras la limpieza)  (task "05 publicar")      (clave = doc_id)       (rama postgres)
+flow de Prefect ──▶ productor_eventos.py ──▶ topic neae.eventos ──▶ consumidor_postgres.py ──▶ PostgreSQL
+ (tras la limpieza)  (task "05 publicar")      (clave = doc_id)       (procesa con Polars)
 ```
 
 El productor avisa de qué documentos del dataset limpio son **nuevos**, han sido
@@ -13,6 +13,7 @@ El consumidor lee el documento de `data/clean/chunks_limpios.json`.
 | Archivo | Qué hace |
 |---|---|
 | `productor_eventos.py` | Calcula los cambios y publica un evento por documento. Lo llama el flow de Prefect y también se puede lanzar solo |
+| `consumidor_postgres.py` | **El consumidor real**: lee cada evento, procesa el documento con Polars y lo guarda en PostgreSQL |
 | `consumidor_prueba.py` | Lee el topic y muestra los eventos por pantalla. Solo para comprobar que llegan: **no guarda nada** |
 
 ## Cómo se ejecuta (en local, con Docker Desktop)
@@ -39,6 +40,30 @@ Los topics los crea el servicio `kafka-init` del `docker-compose.yml`:
 |---|---|---|---|
 | `neae.eventos` | 3 | 7 días | Eventos de documentos |
 | `neae.errores` | 1 | 30 días | Mensajes que el consumidor no ha podido procesar |
+
+## El consumidor de PostgreSQL
+
+```bash
+python kafka/consumidor_postgres.py                 # se queda escuchando (Ctrl+C para salir)
+python kafka/consumidor_postgres.py --hasta-vaciar  # procesa lo pendiente y termina
+```
+
+Usa la configuración del `.env` (PostgreSQL y Kafka). Por cada evento:
+
+1. Valida el mensaje.
+2. `nuevo` / `modificado`: busca el documento en `data/clean/chunks_limpios.json` y lo procesa
+   con Polars: texto completo en orden, nº de chunks, palabras, páginas y etiquetas.
+3. Lo guarda en PostgreSQL en **una sola transacción** (o todo o nada): `documento` (upsert por
+   `doc_id`, estado `procesado`), `fuente`, `dificultad`, `documento_dificultad` y los
+   contadores de su `ejecucion`. Un `borrado` es **lógico**: `estado = 'borrado'`.
+4. **Solo después** confirma el mensaje a Kafka (commit del offset, grupo `neae-postgres`).
+
+| Situación | Qué pasa |
+|---|---|
+| Mensaje mal formado, evento desconocido o documento que no está en `data/clean` | Se manda a `neae.errores` con el motivo, se cuenta en `ejecucion.errores` y se sigue con el siguiente |
+| PostgreSQL caído | El mensaje **no** se confirma: el consumidor espera, se reconecta cuando vuelve y lo procesa. Los mensajes esperan en Kafka |
+| El mismo mensaje llega dos veces | El upsert lo detecta (`sin_cambios`): no se duplica nada |
+| El consumidor se cae a mitad | Al volver, Kafka le entrega desde el último mensaje confirmado |
 
 ## Cómo decide cada evento
 
