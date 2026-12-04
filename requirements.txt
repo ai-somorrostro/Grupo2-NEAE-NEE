@@ -43,6 +43,9 @@ python-dotenv>=1.0          # lee la configuración del archivo .env
 jupyter
 ipykernel
 
+# --- Casos de uso con Kafka y Prefect (casos_uso/)
+confluent-kafka>=2.6
+
 # --- Scraping de Inklusiogunea (00)
 requests
 beautifulsoup4
