@@ -1,0 +1,585 @@
+[
+ {
+  "chunk_id": "caso-tdah-0001",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tdah",
+  "nombre_necesidad": "Trastorno por déficit de atención e hiperactividad",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "infantil",
+  "curso": "2º ciclo de Educación Infantil (5 años)",
+  "titulo": "Gestión del aula y adaptación de pruebas para A.L. en Educación Infantil",
+  "problema": {
+   "descripcion": "La alumna presenta una atención sostenida reducida, con frecuentes momentos de desconexión visual y auditiva incluso tras la administración de medicación. Muestra impulsividad leve al moverse sin consultar antes, lo que genera incidentes menores en el rincón de arte.",
+   "sintomas": [
+    "Falta de atención en actividades grupales largas",
+    "Dificultad para mantener el foco en instrucciones complejas",
+    "Movimiento corporal excesivo (fidgeting) durante la calma"
+   ],
+   "dificultades": [
+    "Pérdida de materiales por distracción rápida",
+    "Dificultad para seguir el ritmo del grupo en dinámicas motoras finas",
+    "Alta ansiedad ante tareas con muchas instrucciones verbales simultáneas"
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se estableció un plan de apoyo personalizado que combina adaptaciones ambientales, pedagógicas y de evaluación, implementado conjuntamente por el equipo docente y la familia.",
+   "medidas": [
+    "Reorganización del espacio: colocación en primera fila con una mesa individual para reducir estímulos laterales.",
+    "Fragmentación de las actividades: dividir las rutinas diarias en bloques de 15-20 minutos con pausas activas guiadas.",
+    "Adaptación de materiales visuales: uso de pictogramas y colores de apoyo (naranja) para marcar instrucciones clave en el aula.",
+    "Evaluación no estandarizada: sustitución de fichas escritas por dibujos o respuestas orales simples, destacando la idea clave antes de pedir la tarea.",
+    "Refuerzo positivo inmediato: reconocimiento verbal específico al mantener la atención durante un periodo corto."
+   ]
+  },
+  "resultado": "Tras dos meses, la alumna mantiene mejor el ritmo en las rutinas estructuradas y ha reducido significativamente las interrupciones no planificadas. Aunque todavía presenta momentos de desconexión puntual que requieren recordatorios suaves, mejora notablemente en la ejecución de tareas simples con ayudas visuales. La relación con los compañeros se ha estabilizado, mostrando mayor capacidad para esperar un turno cuando el entorno está adaptado, aunque la velocidad de aprendizaje sigue siendo individual y requiere paciencia.",
+  "fuentes": [
+   "6c25980887c6-c0016",
+   "6c25980887c6-c0033",
+   "6c25980887c6-c0030",
+   "6c25980887c6-c0009"
+  ],
+  "texto": "Caso de uso: Gestión del aula y adaptación de pruebas para A.L. en Educación Infantil\nNecesidad: Trastorno por déficit de atención e hiperactividad. Etapa: Educación Infantil (2º ciclo, 3 a 6 años). Curso: 2º ciclo de Educación Infantil (5 años).\nProblema en el aula: La alumna presenta una atención sostenida reducida, con frecuentes momentos de desconexión visual y auditiva incluso tras la administración de medicación. Muestra impulsividad leve al moverse sin consultar antes, lo que genera incidentes menores en el rincón de arte.\nSíntomas: Falta de atención en actividades grupales largas; Dificultad para mantener el foco en instrucciones complejas; Movimiento corporal excesivo (fidgeting) durante la calma.\nDificultades: Pérdida de materiales por distracción rápida; Dificultad para seguir el ritmo del grupo en dinámicas motoras finas; Alta ansiedad ante tareas con muchas instrucciones verbales simultáneas.\nSolución aplicada: Se estableció un plan de apoyo personalizado que combina adaptaciones ambientales, pedagógicas y de evaluación, implementado conjuntamente por el equipo docente y la familia.\nMedidas: Reorganización del espacio: colocación en primera fila con una mesa individual para reducir estímulos laterales; Fragmentación de las actividades: dividir las rutinas diarias en bloques de 15-20 minutos con pausas activas guiadas; Adaptación de materiales visuales: uso de pictogramas y colores de apoyo (naranja) para marcar instrucciones clave en el aula; Evaluación no estandarizada: sustitución de fichas escritas por dibujos o respuestas orales simples, destacando la idea clave antes de pedir la tarea; Refuerzo positivo inmediato: reconocimiento verbal específico al mantener la atención durante un periodo corto.\nResultado: Tras dos meses, la alumna mantiene mejor el ritmo en las rutinas estructuradas y ha reducido significativamente las interrupciones no planificadas. Aunque todavía presenta momentos de desconexión puntual que requieren recordatorios suaves, mejora notablemente en la ejecución de tareas simples con ayudas visuales. La relación con los compañeros se ha estabilizado, mostrando mayor capacidad para esperar un turno cuando el entorno está adaptado, aunque la velocidad de aprendizaje sigue siendo individual y requiere paciencia.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-tdah-0002",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tdah",
+  "nombre_necesidad": "Trastorno por déficit de atención e hiperactividad",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "primaria",
+  "curso": "5º Educación Primaria",
+  "titulo": "Adaptación de rutinas visuales y segmentación de tareas para A.L. en 5º Primaria",
+  "problema": {
+   "descripcion": "El alumno A.L., diagnosticado con TDAH, presenta dificultades significativas en el mantenimiento de la atención en tareas académicas rutinarias y falta de organización del espacio de trabajo. Su conducta se caracteriza por impulsividad al responder antes de terminar la instrucción y distracción fácil ante estímulos externos.",
+   "sintomas": [
+    "Incapacidad para completar la lectura completa de las instrucciones antes de actuar",
+    "Movimientos corporales constantes que interfieren con su propia lectura y escritura",
+    "Omisión frecuente de pasos en procedimientos matemáticos o científicos"
+   ],
+   "dificultades": [
+    "Baja producción de trabajos escritos por pérdida del hilo del ejercicio",
+    "Deterioro rápido de la atención al final de una sesión académica larga",
+    "Dificultad para seguir el orden lógico en proyectos grupales sin recordatorios externos"
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan de apoyo individualizado basado en la externalización de la memoria y la gestión del tiempo, coordinado entre el equipo docente y los servicios escolares especializados.",
+   "medidas": [
+    "Organización del pupitre con separación física visual (uso de cajas de colores) para distinguir materiales de trabajo, referenciales y personales.",
+    "Uso sistemático de códigos de color en el pizarrón y en las hojas de trabajo para diferenciar secciones y tareas pendientes.",
+    "División obligatoria de los trabajos largos en micro-tareas entregables por separado con plazos intermedios visibles.",
+    "Aplicación de la técnica Pomodoro adaptada: bloques de 20 minutos de trabajo intensivo seguidos de descansos guiados, anunciados visualmente en el aula.",
+    "Ficha de trabajo pre-estructurada con recuadros para anotar ideas durante la lectura (brainstorming) antes de empezar a escribir."
+   ]
+  },
+  "resultado": "Tras dos meses de seguimiento, A.L. ha logrado mantener la atención en tareas de lectura de instrucciones sin perderse, aunque ocasionalmente necesita recordatorios visuales cuando la motivación baja. La calidad de sus entregas mejoró notablemente al trabajar por bloques separados; no obstante, sigue presentando picos de impulsividad en actividades de libre elección y requiere aún supervisión para organizar su mochila. Se observa una reducción del estrés académico, aunque el rendimiento es más estable que óptimo, reflejando la realidad de un proceso evolutivo.",
+  "fuentes": [
+   "6c25980887c6-c0036",
+   "6c25980887c6-c0027",
+   "a8dcd707ce9d-c0000",
+   "6c25980887c6-c0033"
+  ],
+  "texto": "Caso de uso: Adaptación de rutinas visuales y segmentación de tareas para A.L. en 5º Primaria\nNecesidad: Trastorno por déficit de atención e hiperactividad. Etapa: Educación Primaria. Curso: 5º Educación Primaria.\nProblema en el aula: El alumno A.L., diagnosticado con TDAH, presenta dificultades significativas en el mantenimiento de la atención en tareas académicas rutinarias y falta de organización del espacio de trabajo. Su conducta se caracteriza por impulsividad al responder antes de terminar la instrucción y distracción fácil ante estímulos externos.\nSíntomas: Incapacidad para completar la lectura completa de las instrucciones antes de actuar; Movimientos corporales constantes que interfieren con su propia lectura y escritura; Omisión frecuente de pasos en procedimientos matemáticos o científicos.\nDificultades: Baja producción de trabajos escritos por pérdida del hilo del ejercicio; Deterioro rápido de la atención al final de una sesión académica larga; Dificultad para seguir el orden lógico en proyectos grupales sin recordatorios externos.\nSolución aplicada: Se implementó un plan de apoyo individualizado basado en la externalización de la memoria y la gestión del tiempo, coordinado entre el equipo docente y los servicios escolares especializados.\nMedidas: Organización del pupitre con separación física visual (uso de cajas de colores) para distinguir materiales de trabajo, referenciales y personales; Uso sistemático de códigos de color en el pizarrón y en las hojas de trabajo para diferenciar secciones y tareas pendientes; División obligatoria de los trabajos largos en micro-tareas entregables por separado con plazos intermedios visibles; Aplicación de la técnica Pomodoro adaptada: bloques de 20 minutos de trabajo intensivo seguidos de descansos guiados, anunciados visualmente en el aula; Ficha de trabajo pre-estructurada con recuadros para anotar ideas durante la lectura (brainstorming) antes de empezar a escribir.\nResultado: Tras dos meses de seguimiento, A.L. ha logrado mantener la atención en tareas de lectura de instrucciones sin perderse, aunque ocasionalmente necesita recordatorios visuales cuando la motivación baja. La calidad de sus entregas mejoró notablemente al trabajar por bloques separados; no obstante, sigue presentando picos de impulsividad en actividades de libre elección y requiere aún supervisión para organizar su mochila. Se observa una reducción del estrés académico, aunque el rendimiento es más estable que óptimo, reflejando la realidad de un proceso evolutivo.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-discalculia-0001",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "discalculia",
+  "nombre_necesidad": "Discalculia",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "infantil",
+  "curso": "6 años (Educación Infantil)",
+  "titulo": "Aprendizaje numérico a través del juego y manipulativos en el aula inclusiva",
+  "problema": {
+   "descripcion": "La alumna presenta una dificultad significativa para relacionar la cantidad con el símbolo numérico y comprender las operaciones básicas de suma, a pesar de tener un desarrollo cognitivo global adecuado.",
+   "sintomas": [
+    "Dificultad para contar objetos siguiendo una secuencia lógica estable",
+    "Errores constantes al sumar cantidades pequeñas (ej. creer que 2 manzanas más 3 son 5)",
+    "Incapacidad para identificar la hora en el reloj analógico"
+   ],
+   "dificultades": [
+    "Falta de adquisición del sistema decimal y conceptos de valor posicional",
+    "Memoria mecánica deficitaria que impide retener números simples",
+    "Dificultad para entender enunciados verbales sencillos relacionados con cantidades"
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan de acción basado en el Diseño Universal del Aprendizaje (DUA) y principios de la Intervención a Tiempo (RTI), enfocándose en la prevención mediante contextos cotidianos y materiales manipulativos.",
+   "medidas": [
+    "Uso exclusivo de material concreto (cuentas, bloques lógicos, abacuses) para visualizar sumas antes de introducir símbolos escritos",
+    "Adaptación de las evaluaciones orales: la alumna verbaliza el resultado en lugar de escribirlo",
+    "Provision de tiempo adicional y un 'banco de ayuda' con una calculadora sencilla accesible durante las actividades grupales",
+    "Instrucciones paso a paso simplificadas y visualmente apoyadas para cada tarea matemática",
+    "Realización de micro-evaluaciones formativas semanales usando juegos de rol (ej. comprar en el 'mercado del aula') para ajustar la enseñanza inmediatamente"
+   ]
+  },
+  "resultado": "Tras dos meses, la alumna ha mejorado notablemente su capacidad para reconocer cantidades hasta el 20 utilizando manipulativos y ha comenzado a resolver problemas sencillos de suma en contextos lúdicos. Sin embargo, aún comete errores al trabajar solo con números abstractos sin apoyos visuales y necesita más tiempo que sus compañeros para completar hojas de trabajo tradicionales; el progreso es positivo pero requiere mantener la consistencia en las adaptaciones.",
+  "fuentes": [
+   "8d1acabfa03e-c0002",
+   "8d1acabfa03e-c0005",
+   "f8e631e80f45-c0001",
+   "8d1acabfa03e-c0003"
+  ],
+  "texto": "Caso de uso: Aprendizaje numérico a través del juego y manipulativos en el aula inclusiva\nNecesidad: Discalculia. Etapa: Educación Infantil (2º ciclo, 3 a 6 años). Curso: 6 años (Educación Infantil).\nProblema en el aula: La alumna presenta una dificultad significativa para relacionar la cantidad con el símbolo numérico y comprender las operaciones básicas de suma, a pesar de tener un desarrollo cognitivo global adecuado.\nSíntomas: Dificultad para contar objetos siguiendo una secuencia lógica estable; Errores constantes al sumar cantidades pequeñas (ej. creer que 2 manzanas más 3 son 5); Incapacidad para identificar la hora en el reloj analógico.\nDificultades: Falta de adquisición del sistema decimal y conceptos de valor posicional; Memoria mecánica deficitaria que impide retener números simples; Dificultad para entender enunciados verbales sencillos relacionados con cantidades.\nSolución aplicada: Se implementó un plan de acción basado en el Diseño Universal del Aprendizaje (DUA) y principios de la Intervención a Tiempo (RTI), enfocándose en la prevención mediante contextos cotidianos y materiales manipulativos.\nMedidas: Uso exclusivo de material concreto (cuentas, bloques lógicos, abacuses) para visualizar sumas antes de introducir símbolos escritos; Adaptación de las evaluaciones orales: la alumna verbaliza el resultado en lugar de escribirlo; Provision de tiempo adicional y un 'banco de ayuda' con una calculadora sencilla accesible durante las actividades grupales; Instrucciones paso a paso simplificadas y visualmente apoyadas para cada tarea matemática; Realización de micro-evaluaciones formativas semanales usando juegos de rol (ej. comprar en el 'mercado del aula') para ajustar la enseñanza inmediatamente.\nResultado: Tras dos meses, la alumna ha mejorado notablemente su capacidad para reconocer cantidades hasta el 20 utilizando manipulativos y ha comenzado a resolver problemas sencillos de suma en contextos lúdicos. Sin embargo, aún comete errores al trabajar solo con números abstractos sin apoyos visuales y necesita más tiempo que sus compañeros para completar hojas de trabajo tradicionales; el progreso es positivo pero requiere mantener la consistencia en las adaptaciones.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-discalculia-0002",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "discalculia",
+  "nombre_necesidad": "Discalculia",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "primaria",
+  "curso": "4º de Educación Primaria",
+  "titulo": "Superando el bloqueo numérico en 4º de Educación Primaria",
+  "problema": {
+   "descripcion": "Observación de una alumnA con claras dificultades para descomponer números y comprender el valor posicional, lo que provoca errores sistemáticos en sumas y restas. Presenta ansiedad visible ante las tareas de matemáticas.",
+   "sintomas": [
+    "Utiliza excesivamente los dedos para realizar operaciones básicas como 2 + 4.",
+    "Coloca cifras en columnas incorrectas al sumar números de varias decenas.",
+    "Verbaliza frecuentemente: 'No se me dan las mates' o evita participar en actividades lúdicas con conteo."
+   ],
+   "dificultades": [
+    "Cálculo mental y memoria mecánica deficitarios para tablas simples.",
+    "Dificultad para entender el lenguaje matemático (significado de >, <).",
+    "Falta de adquisición del sistema de base al manipular cifras grandes.",
+    "Resultado incoherente en problemas que requieren lógica simple."
+   ]
+  },
+  "solucion": {
+   "descripcion": "Implementación de un plan de apoyo personalizado basado en metodologías activas y adaptaciones evaluativas, coordinado entre la tutora, la especialista en apoyo educativo y el departamento de orientación.",
+   "medidas": [
+    "Integración diaria de materiales manipulativos (bloques de base diez y regletas) para visualizar conceptos abstractos antes de pasar al papel.",
+    "Adaptación de evaluaciones: permitir respuestas orales o escritas en formato segmentado con tiempo adicional.",
+    "Uso de software educativo específico para ofrecer práctica individualizada fuera del horario lectivo normal.",
+    "Aplicación de evaluación formativa continua mediante pruebas breves y observación, evitando las altas puntuaciones sumativas que generan frustración.",
+    "Incorporación de juegos educativos y proyectos sencillos donde la alumnA aplique conceptos en el mundo real bajo supervisión del docente."
+   ]
+  },
+  "resultado": "Tras dos meses, la alumnA ha reducido significativamente su ansiedad ante las tareas numéricas y ahora utiliza estrategias de descomposición antes de calcular, aunque aún comete errores ocasionales en cálculos mentales rápidos. No ha alcanzado la plena autonomía en todas las operaciones complejas, pero sí logra completar tareas formativas con apoyo visual y retroalimentación inmediata, demostrando progreso en la comprensión del valor posicional.",
+  "fuentes": [
+   "8d1acabfa03e-c0005",
+   "8d1acabfa03e-c0002",
+   "8d1acabfa03e-c0004",
+   "8d1acabfa03e-c0001"
+  ],
+  "texto": "Caso de uso: Superando el bloqueo numérico en 4º de Educación Primaria\nNecesidad: Discalculia. Etapa: Educación Primaria. Curso: 4º de Educación Primaria.\nProblema en el aula: Observación de una alumnA con claras dificultades para descomponer números y comprender el valor posicional, lo que provoca errores sistemáticos en sumas y restas. Presenta ansiedad visible ante las tareas de matemáticas.\nSíntomas: Utiliza excesivamente los dedos para realizar operaciones básicas como 2 + 4; Coloca cifras en columnas incorrectas al sumar números de varias decenas; Verbaliza frecuentemente: 'No se me dan las mates' o evita participar en actividades lúdicas con conteo.\nDificultades: Cálculo mental y memoria mecánica deficitarios para tablas simples; Dificultad para entender el lenguaje matemático (significado de >, <); Falta de adquisición del sistema de base al manipular cifras grandes; Resultado incoherente en problemas que requieren lógica simple.\nSolución aplicada: Implementación de un plan de apoyo personalizado basado en metodologías activas y adaptaciones evaluativas, coordinado entre la tutora, la especialista en apoyo educativo y el departamento de orientación.\nMedidas: Integración diaria de materiales manipulativos (bloques de base diez y regletas) para visualizar conceptos abstractos antes de pasar al papel; Adaptación de evaluaciones: permitir respuestas orales o escritas en formato segmentado con tiempo adicional; Uso de software educativo específico para ofrecer práctica individualizada fuera del horario lectivo normal; Aplicación de evaluación formativa continua mediante pruebas breves y observación, evitando las altas puntuaciones sumativas que generan frustración; Incorporación de juegos educativos y proyectos sencillos donde la alumnA aplique conceptos en el mundo real bajo supervisión del docente.\nResultado: Tras dos meses, la alumnA ha reducido significativamente su ansiedad ante las tareas numéricas y ahora utiliza estrategias de descomposición antes de calcular, aunque aún comete errores ocasionales en cálculos mentales rápidos. No ha alcanzado la plena autonomía en todas las operaciones complejas, pero sí logra completar tareas formativas con apoyo visual y retroalimentación inmediata, demostrando progreso en la comprensión del valor posicional.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-tdah-0003",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tdah",
+  "nombre_necesidad": "Trastorno por déficit de atención e hiperactividad",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "primaria",
+  "curso": "5º de Educación Primaria",
+  "titulo": "Mejora de la organización temporal y reducción de impulsividad en A.L.",
+  "problema": {
+   "descripcion": "El alumnado observa a A.L. con dificultades severas para mantener el foco en las tareas de matemáticas continuadas, lo que deriva en errores por distracción externa (ruido del recreo) o interna (pensamientos intrusivos).",
+   "sintomas": [
+    "Acciones bruscas sin pensar antes de responder preguntas abiertas.",
+    "Interrupción constante de las explicaciones orales de los compañeros.",
+    "Dificultad evidente para esperar su turno en debates grupales.",
+    "Toma de decisiones precipitadas en ejercicios de resolución de problemas."
+   ],
+   "dificultades": [
+    "No diferenciar lo importante del irrelevante al tomar apuntes.",
+    "Pérdida repetida de materiales y olvido de instrucciones multi-paso.",
+    "Quedarse en blanco al intentar acceder a conocimientos memorizados bajo presión.",
+    "Distribución inadecuada del tiempo para completar deberes dentro de la clase."
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan de adaptaciones curriculares no significativas coordinado entre el tutor/a, la orientadora y el equipo docente, integrando apoyos tecnológicos y estructurales.",
+   "medidas": [
+    "Silla en una ubicación estratégica cerca del profesorado y lejos de fuentes de distracción visual/auditiva.",
+    "Uso de un temporizador visible para gestionar bloques de trabajo y pausas activas.",
+    "División de tareas complejas en micro-pasos escritos en la pizarra personal.",
+    "Ficha de autoevaluación rápida al finalizar la clase para verificar si se siguieron todas las instrucciones recibidas.",
+    "Validación positiva inmediata ante cualquier intento de autorregulación, evitando el castigo por errores impulsivos."
+   ]
+  },
+  "resultado": "Tras dos meses, A.L. ha logrado completar la mayoría de sus tareas de matemáticas sin necesitar repetición constante de instrucciones. La frecuencia de interrupciones sociales ha disminuido notablemente tras establecerse señales no verbales acordadas con el grupo, aunque en días de alta carga emocional aún presenta algunos lapsus de atención que se gestionan con recordatorios suaves, indicando una mejora sostenida pero realista.",
+  "fuentes": [
+   "6c25980887c6-c0009",
+   "6c25980887c6-c0026",
+   "6c25980887c6-c0028",
+   "a8dcd707ce9d-c0001"
+  ],
+  "texto": "Caso de uso: Mejora de la organización temporal y reducción de impulsividad en A.L.\nNecesidad: Trastorno por déficit de atención e hiperactividad. Etapa: Educación Primaria. Curso: 5º de Educación Primaria.\nProblema en el aula: El alumnado observa a A.L. con dificultades severas para mantener el foco en las tareas de matemáticas continuadas, lo que deriva en errores por distracción externa (ruido del recreo) o interna (pensamientos intrusivos).\nSíntomas: Acciones bruscas sin pensar antes de responder preguntas abiertas; Interrupción constante de las explicaciones orales de los compañeros; Dificultad evidente para esperar su turno en debates grupales; Toma de decisiones precipitadas en ejercicios de resolución de problemas.\nDificultades: No diferenciar lo importante del irrelevante al tomar apuntes; Pérdida repetida de materiales y olvido de instrucciones multi-paso; Quedarse en blanco al intentar acceder a conocimientos memorizados bajo presión; Distribución inadecuada del tiempo para completar deberes dentro de la clase.\nSolución aplicada: Se implementó un plan de adaptaciones curriculares no significativas coordinado entre el tutor/a, la orientadora y el equipo docente, integrando apoyos tecnológicos y estructurales.\nMedidas: Silla en una ubicación estratégica cerca del profesorado y lejos de fuentes de distracción visual/auditiva; Uso de un temporizador visible para gestionar bloques de trabajo y pausas activas; División de tareas complejas en micro-pasos escritos en la pizarra personal; Ficha de autoevaluación rápida al finalizar la clase para verificar si se siguieron todas las instrucciones recibidas; Validación positiva inmediata ante cualquier intento de autorregulación, evitando el castigo por errores impulsivos.\nResultado: Tras dos meses, A.L. ha logrado completar la mayoría de sus tareas de matemáticas sin necesitar repetición constante de instrucciones. La frecuencia de interrupciones sociales ha disminuido notablemente tras establecerse señales no verbales acordadas con el grupo, aunque en días de alta carga emocional aún presenta algunos lapsus de atención que se gestionan con recordatorios suaves, indicando una mejora sostenida pero realista.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-tdah-0004",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tdah",
+  "nombre_necesidad": "Trastorno por déficit de atención e hiperactividad",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "eso",
+  "curso": "4º de Educación Secundaria Obligatoria",
+  "titulo": "Planificación y regulación emocional para A.L.",
+  "problema": {
+   "descripcion": "La alumnura presenta una dificultad persistente en la autorregulación atencional e impulsiva, lo que afecta directamente a su rendimiento académico y a la dinámica del grupo.",
+   "sintomas": [
+    "Incapacidad para mantener el foco durante explicaciones orales de más de 10 minutos.",
+    "Interrupciones frecuentes de sus compañeros mientras se desenvuelven en las actividades.",
+    "Olvidos sistemáticos al dejar materiales o no entregar las tareas según la fecha.",
+    "Agitación motriz visible (tocar objetos, cambiar de postura constantemente)."
+   ],
+   "dificultades": [
+    "Baja autoestima derivada del fracaso académico acumulado en matemáticas y ciencias.",
+    "Dificultad para establecer límites personales y seguir las normas establecidas por el grupo.",
+    "Tendencia a abandonar tareas largas antes de completarse, generando frustración."
+   ]
+  },
+  "solucion": {
+   "descripcion": "El equipo docente diseñó un Plan Individualizado de Apoyos (PIA) coordinado con las familias y servicios externos, enfocándose en la estructuración del entorno y la modificación de las dinámicas instruccionales.",
+   "medidas": [
+    "Reordenamiento físico del aula: A.L. sentada junto al escritorio del tutor, lejos de ventanas o zonas de tránsito para reducir distractores visuales y auditivos.",
+    "Uso exclusivo de soportes visuales (diapositivas resumidas y esquemas previos) antes de comenzar cualquier explicación oral.",
+    "Instrucciones segmentadas: las órdenes se dan en bloques cortos, uno a uno, verificando la comprensión tras cada bloque.",
+    "Flexibilización de la normativa de movimiento: A.L. tiene permitido usar un pulsador para llamar su atención o moverse discretamente (sentarse al borde del pupitre) cuando sienta inquietud.",
+    "Implementación de una agenda compartida entre tutor y familia para reforzar rutinas de organización."
+   ]
+  },
+  "resultado": "Tras dos meses de intervención, la percepción de los compañeros mejoró notablemente y las interrupciones disminuyeron un 60%, aunque persisten momentos de desatención en tareas complejas. El rendimiento en matemáticas se estabilizó gracias a los soportes visuales, evitando el fracaso académico inmediato. Sin embargo, la alumnura sigue luchando con la motivación intrínseca; cuando las tareas carecen de una utilidad práctica clara o son excesivamente largas, reaparece la desmotivación y el abandono parcial del trabajo, indicando que aún se necesita reforzar la conexión entre el contenido y situaciones reales para mantener su compromiso.",
+  "fuentes": [
+   "6c25980887c6-c0024",
+   "6c25980887c6-c0025",
+   "79d7a2cfa102-c0000",
+   "a8dcd707ce9d-c0002"
+  ],
+  "texto": "Caso de uso: Planificación y regulación emocional para A.L.\nNecesidad: Trastorno por déficit de atención e hiperactividad. Etapa: Educación Secundaria Obligatoria (ESO). Curso: 4º de Educación Secundaria Obligatoria.\nProblema en el aula: La alumnura presenta una dificultad persistente en la autorregulación atencional e impulsiva, lo que afecta directamente a su rendimiento académico y a la dinámica del grupo.\nSíntomas: Incapacidad para mantener el foco durante explicaciones orales de más de 10 minutos; Interrupciones frecuentes de sus compañeros mientras se desenvuelven en las actividades; Olvidos sistemáticos al dejar materiales o no entregar las tareas según la fecha; Agitación motriz visible (tocar objetos, cambiar de postura constantemente).\nDificultades: Baja autoestima derivada del fracaso académico acumulado en matemáticas y ciencias; Dificultad para establecer límites personales y seguir las normas establecidas por el grupo; Tendencia a abandonar tareas largas antes de completarse, generando frustración.\nSolución aplicada: El equipo docente diseñó un Plan Individualizado de Apoyos (PIA) coordinado con las familias y servicios externos, enfocándose en la estructuración del entorno y la modificación de las dinámicas instruccionales.\nMedidas: Reordenamiento físico del aula: A.L. sentada junto al escritorio del tutor, lejos de ventanas o zonas de tránsito para reducir distractores visuales y auditivos; Uso exclusivo de soportes visuales (diapositivas resumidas y esquemas previos) antes de comenzar cualquier explicación oral; Instrucciones segmentadas: las órdenes se dan en bloques cortos, uno a uno, verificando la comprensión tras cada bloque; Flexibilización de la normativa de movimiento: A.L. tiene permitido usar un pulsador para llamar su atención o moverse discretamente (sentarse al borde del pupitre) cuando sienta inquietud; Implementación de una agenda compartida entre tutor y familia para reforzar rutinas de organización.\nResultado: Tras dos meses de intervención, la percepción de los compañeros mejoró notablemente y las interrupciones disminuyeron un 60%, aunque persisten momentos de desatención en tareas complejas. El rendimiento en matemáticas se estabilizó gracias a los soportes visuales, evitando el fracaso académico inmediato. Sin embargo, la alumnura sigue luchando con la motivación intrínseca; cuando las tareas carecen de una utilidad práctica clara o son excesivamente largas, reaparece la desmotivación y el abandono parcial del trabajo, indicando que aún se necesita reforzar la conexión entre el contenido y situaciones reales para mantener su compromiso.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-discalculia-0003",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "discalculia",
+  "nombre_necesidad": "Discalculia",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "infantil",
+  "curso": "3º Ciclo de Educación Infantil (5-6 años)",
+  "titulo": "Aprendizaje numérico a través del juego y manipulativos",
+  "problema": {
+   "descripcion": "La alumnada con iniciales A.L. manifiesta una desconexión significativa entre los números escritos en papel y su significado cuantitativo, presentando un bloqueo ante cualquier tarea que requiera representación simbólica de cantidades.",
+   "sintomas": [
+    "Dificultad para rotar o invertir dígitos (confunde el 6 con el 9, o escribe el 5 como una 's' al revés).",
+    "Incapacidad para contar objetos más allá de tres sin perder la secuencia numérica.",
+    "Desorganización total al intentar realizar operaciones básicas como sumar o restar cantidades pequeñas.",
+    "Ansiedad visible y evitación de actividades que implican usar el lápiz en tareas matemáticas."
+   ],
+   "dificultades": [
+    "Identificación y clasificación incorrecta de los números del 1 al 20.",
+    "Falta de comprensión del valor posicional inicial (unidades frente a decenas).",
+    "Dificultad para aplicar estrategias de resolución de problemas básicos en contextos cotidianos."
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan de apoyo basado en el Diseño Universal del Aprendizaje y la metodología RTI, priorizando la experiencia sensorial sobre la abstracción escrita y fomentando una evaluación formativa continua.",
+   "medidas": [
+    "Uso intensivo de materiales manipulativos (regletas de Cuisenaire y bloques base diez) para que A.L. visualice físicamente las cantidades antes de escribir números.",
+    "Aprendizaje basado en proyectos cotidianos donde se usan juegos de mesa simples para practicar conteo, estrategia y lógica sin presión temporal.",
+    "Adaptación de evaluaciones: sustitución parcial de exámenes escritos por actividades prácticas donde A.L. construye el resultado usando los objetos manipulativos y explica la solución oralmente al docente.",
+    "Modelado guiado: el maestro realiza la operación en grande con los materiales mientras verbaliza el proceso, permitiendo a A.L. copiar o imitar sin forzar la escritura inmediata de dígitos confusos.",
+    "Uso de tecnología educativa: acceso a una tablet con aplicaciones interactivas que ofrecen retroalimentación inmediata y visual para reforzar secuencias numéricas."
+   ]
+  },
+  "resultado": "Tras dos meses, A.L. ha logrado distinguir visualmente la mayoría de los dígitos básicos sin inversión, aunque aún comete errores al transcribirlos rápidamente en el papel. Ha mejorado notablemente su comprensión conceptual gracias a que puede 'ver' la cantidad con las regletas antes de anotarla. Aún requiere tiempo adicional y apoyo oral para completar ejercicios escritos, pero ahora participa activamente en las sesiones de matemáticas sin mostrar rechazo, demostrando una mayor confianza al explicar sus razonamientos mediante el juego.",
+  "fuentes": [
+   "8d1acabfa03e-c0005",
+   "8d1acabfa03e-c0004",
+   "8d1acabfa03e-c0003",
+   "f8e631e80f45-c0000"
+  ],
+  "texto": "Caso de uso: Aprendizaje numérico a través del juego y manipulativos\nNecesidad: Discalculia. Etapa: Educación Infantil (2º ciclo, 3 a 6 años). Curso: 3º Ciclo de Educación Infantil (5-6 años).\nProblema en el aula: La alumnada con iniciales A.L. manifiesta una desconexión significativa entre los números escritos en papel y su significado cuantitativo, presentando un bloqueo ante cualquier tarea que requiera representación simbólica de cantidades.\nSíntomas: Dificultad para rotar o invertir dígitos (confunde el 6 con el 9, o escribe el 5 como una 's' al revés); Incapacidad para contar objetos más allá de tres sin perder la secuencia numérica; Desorganización total al intentar realizar operaciones básicas como sumar o restar cantidades pequeñas; Ansiedad visible y evitación de actividades que implican usar el lápiz en tareas matemáticas.\nDificultades: Identificación y clasificación incorrecta de los números del 1 al 20; Falta de comprensión del valor posicional inicial (unidades frente a decenas); Dificultad para aplicar estrategias de resolución de problemas básicos en contextos cotidianos.\nSolución aplicada: Se implementó un plan de apoyo basado en el Diseño Universal del Aprendizaje y la metodología RTI, priorizando la experiencia sensorial sobre la abstracción escrita y fomentando una evaluación formativa continua.\nMedidas: Uso intensivo de materiales manipulativos (regletas de Cuisenaire y bloques base diez) para que A.L. visualice físicamente las cantidades antes de escribir números; Aprendizaje basado en proyectos cotidianos donde se usan juegos de mesa simples para practicar conteo, estrategia y lógica sin presión temporal; Adaptación de evaluaciones: sustitución parcial de exámenes escritos por actividades prácticas donde A.L. construye el resultado usando los objetos manipulativos y explica la solución oralmente al docente; Modelado guiado: el maestro realiza la operación en grande con los materiales mientras verbaliza el proceso, permitiendo a A.L. copiar o imitar sin forzar la escritura inmediata de dígitos confusos; Uso de tecnología educativa: acceso a una tablet con aplicaciones interactivas que ofrecen retroalimentación inmediata y visual para reforzar secuencias numéricas.\nResultado: Tras dos meses, A.L. ha logrado distinguir visualmente la mayoría de los dígitos básicos sin inversión, aunque aún comete errores al transcribirlos rápidamente en el papel. Ha mejorado notablemente su comprensión conceptual gracias a que puede 'ver' la cantidad con las regletas antes de anotarla. Aún requiere tiempo adicional y apoyo oral para completar ejercicios escritos, pero ahora participa activamente en las sesiones de matemáticas sin mostrar rechazo, demostrando una mayor confianza al explicar sus razonamientos mediante el juego.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-discalculia-0004",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "discalculia",
+  "nombre_necesidad": "Discalculia",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "primaria",
+  "curso": "5º de Educación Primaria",
+  "titulo": "A.L.: De la frustración al aprendizaje significativo mediante manipulativos y proyectos",
+  "problema": {
+   "descripcion": "El alumnado observó que A.L. sufría un bloqueo emocional importante ante cualquier tarea matemática, evitando participar en actividades numéricas por miedo al fracaso. En el ámbito académico, presentaba una serie de síntomas persistentes: confundía frecuentemente la posición de los dígitos (valor posicional incorrecto), invertía números rotando o trasladándolos (ej. escribir '23' como '32'), y utilizaba exclusivamente la conteo manual con los dedos incluso para operaciones básicas inferiores a 50, lo que ralentizaba excesivamente el trabajo en clase.",
+   "sintomas": [
+    "Bloqueo emocional y evitación de tareas matemáticas",
+    "Inversión o rotación de números al escribirlos",
+    "Confusión con el valor posicional en sumas y restas",
+    "Dependencia excesiva del conteo manual (dedos) en lugar de estrategias mentales"
+   ],
+   "dificultades": [
+    "Dislexia numérica que afecta a la identificación y estructuración de los números",
+    "Dificultad para comprender el lenguaje matemático abstracto (símbolos >, <)",
+    "Falta de capacidad para diseñar un plan de resolución ante problemas de texto"
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan individualizado centrado en desbloquear la ansiedad y reestructurar el aprendizaje a través de experiencias concretas. La tutoría de aula, junto con el departamento de apoyo psicopedagógico, diseñaron adaptaciones específicas.",
+   "medidas": [
+    "Uso intensivo de materiales manipulativos (regletas Cuisenaire y bloques base diez) para que A.L. visualizara físicamente el valor posicional y las fracciones.",
+    "Integración del Aprendizaje Basado en Proyectos sobre 'El mercado local', donde A.L. gestionaba un presupuesto real usando una calculadora permitida, conectando conceptos abstractos con situaciones cotidianas.",
+    "Implementación de juegos de mesa adaptados que requerían conteo y lógica estratégica pero en un entorno lúdico no evaluativo.",
+    "Proporcionar instrucciones paso a paso escritas y verbales para desglosar enunciados complejos, asegurando la comprensión antes del cálculo.",
+    "Acuerdos previos con la familia sobre el uso de calculadora en exámenes y tareas de cálculo complejo para reducir la carga cognitiva y fomentar la confianza."
+   ]
+  },
+  "resultado": "Tras tres meses, A.L. ha logrado manejar materiales manipulativos con autonomía para verificar sus cálculos mentales, reduciendo significativamente la ansiedad ante el aula de matemáticas. Aunque aún comete errores ocasionales en la escritura numérica por inversión (un síntoma residual), ahora utiliza estrategias alternativas y la calculadora de forma proactiva cuando detecta dificultad, permitiéndole acceder a contenidos curriculares y participar socialmente en la dinámica del grupo sin sentirse estigmatizado.",
+  "fuentes": [
+   "8d1acabfa03e-c0004",
+   "f8e631e80f45-c0000",
+   "f8e631e80f45-c0001",
+   "8d1acabfa03e-c0001"
+  ],
+  "texto": "Caso de uso: A.L.: De la frustración al aprendizaje significativo mediante manipulativos y proyectos\nNecesidad: Discalculia. Etapa: Educación Primaria. Curso: 5º de Educación Primaria.\nProblema en el aula: El alumnado observó que A.L. sufría un bloqueo emocional importante ante cualquier tarea matemática, evitando participar en actividades numéricas por miedo al fracaso. En el ámbito académico, presentaba una serie de síntomas persistentes: confundía frecuentemente la posición de los dígitos (valor posicional incorrecto), invertía números rotando o trasladándolos (ej. escribir '23' como '32'), y utilizaba exclusivamente la conteo manual con los dedos incluso para operaciones básicas inferiores a 50, lo que ralentizaba excesivamente el trabajo en clase.\nSíntomas: Bloqueo emocional y evitación de tareas matemáticas; Inversión o rotación de números al escribirlos; Confusión con el valor posicional en sumas y restas; Dependencia excesiva del conteo manual (dedos) en lugar de estrategias mentales.\nDificultades: Dislexia numérica que afecta a la identificación y estructuración de los números; Dificultad para comprender el lenguaje matemático abstracto (símbolos >, <); Falta de capacidad para diseñar un plan de resolución ante problemas de texto.\nSolución aplicada: Se implementó un plan individualizado centrado en desbloquear la ansiedad y reestructurar el aprendizaje a través de experiencias concretas. La tutoría de aula, junto con el departamento de apoyo psicopedagógico, diseñaron adaptaciones específicas.\nMedidas: Uso intensivo de materiales manipulativos (regletas Cuisenaire y bloques base diez) para que A.L. visualizara físicamente el valor posicional y las fracciones; Integración del Aprendizaje Basado en Proyectos sobre 'El mercado local', donde A.L. gestionaba un presupuesto real usando una calculadora permitida, conectando conceptos abstractos con situaciones cotidianas; Implementación de juegos de mesa adaptados que requerían conteo y lógica estratégica pero en un entorno lúdico no evaluativo; Proporcionar instrucciones paso a paso escritas y verbales para desglosar enunciados complejos, asegurando la comprensión antes del cálculo; Acuerdos previos con la familia sobre el uso de calculadora en exámenes y tareas de cálculo complejo para reducir la carga cognitiva y fomentar la confianza.\nResultado: Tras tres meses, A.L. ha logrado manejar materiales manipulativos con autonomía para verificar sus cálculos mentales, reduciendo significativamente la ansiedad ante el aula de matemáticas. Aunque aún comete errores ocasionales en la escritura numérica por inversión (un síntoma residual), ahora utiliza estrategias alternativas y la calculadora de forma proactiva cuando detecta dificultad, permitiéndole acceder a contenidos curriculares y participar socialmente en la dinámica del grupo sin sentirse estigmatizado.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-tea-0001",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tea",
+  "nombre_necesidad": "Trastorno del espectro autista",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "infantil",
+  "curso": "3º de Educación Infantil (ciclo medio)",
+  "titulo": "R.P. y la transición a los grupos pequeños",
+  "problema": {
+   "descripcion": "El alumnado R.P. presenta una rigidez extrema ante los cambios en la agenda diaria, lo que desencadena episodios de desregulación emocional y conductas disruptivas que interrumpen las dinámicas grupales.",
+   "sintomas": [
+    "Aumento significativo del llanto y agitación motora al anunciarse la salida a patio o el cambio de actividad.",
+    "Repetición estereotipada de frases relacionadas con horarios o rutinas específicas.",
+    "Dificultad para separarse de las manos de los compañeros durante juegos cooperativos."
+   ],
+   "dificultades": [
+    "Falta de comprensión de instrucciones verbales complejas o indirectas.",
+    "Ansiedad anticipatoria ante imprevistos en la rutina del aula.",
+    "Dificultad en la coordinación motora gruesa para seguir el ritmo del juego físico."
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan de intervención centrado en la previsibilidad y la comunicación visual, coordinado entre docente tutor, especialista educativo y familia.",
+   "medidas": [
+    "Implementación de un pictograma secuencial (tipo agenda visual) colocado en el cartel de la rutina del día para anticipar transiciones.",
+    "Introducción de una 'señal de advertencia' (una campana suave o canción específica) cinco minutos antes de cualquier cambio de actividad.",
+    "Adaptación del espacio físico: asignación de una zona tranquila con material sensorial cerca del pupitre donde R.P. puede autorregularse si nota ansiedad creciente.",
+    "Instrucciones simplificadas y directas, evitando el tono irónico o las preguntas abiertas complejas.",
+    "Planificación de un margen de tiempo extra (20%) en las transiciones para permitirle procesar la información sin presión."
+   ]
+  },
+  "resultado": "Tras dos meses de aplicación consistente, los episodios de crisis por cambios rutinarios han disminuido un 70%, pasando de reacciones inmediatas a necesitar tiempo de regulación. Sin embargo, en situaciones no previstas (como una visita imprevista de un inspector), R.P. vuelve a mostrar signos de ansiedad; el equipo docente trabaja ahora en la detección temprana de esas señales antes de que se produzca la desregulación, reconociendo que la mejora es progresiva y no lineal.",
+  "fuentes": [
+   "ee5624e310e9-c0001",
+   "81e2c3eea4fc-c0002",
+   "0a3211375485-c0009",
+   "0a3211375485-c0003"
+  ],
+  "texto": "Caso de uso: R.P. y la transición a los grupos pequeños\nNecesidad: Trastorno del espectro autista. Etapa: Educación Infantil (2º ciclo, 3 a 6 años). Curso: 3º de Educación Infantil (ciclo medio).\nProblema en el aula: El alumnado R.P. presenta una rigidez extrema ante los cambios en la agenda diaria, lo que desencadena episodios de desregulación emocional y conductas disruptivas que interrumpen las dinámicas grupales.\nSíntomas: Aumento significativo del llanto y agitación motora al anunciarse la salida a patio o el cambio de actividad; Repetición estereotipada de frases relacionadas con horarios o rutinas específicas; Dificultad para separarse de las manos de los compañeros durante juegos cooperativos.\nDificultades: Falta de comprensión de instrucciones verbales complejas o indirectas; Ansiedad anticipatoria ante imprevistos en la rutina del aula; Dificultad en la coordinación motora gruesa para seguir el ritmo del juego físico.\nSolución aplicada: Se implementó un plan de intervención centrado en la previsibilidad y la comunicación visual, coordinado entre docente tutor, especialista educativo y familia.\nMedidas: Implementación de un pictograma secuencial (tipo agenda visual) colocado en el cartel de la rutina del día para anticipar transiciones; Introducción de una 'señal de advertencia' (una campana suave o canción específica) cinco minutos antes de cualquier cambio de actividad; Adaptación del espacio físico: asignación de una zona tranquila con material sensorial cerca del pupitre donde R.P. puede autorregularse si nota ansiedad creciente; Instrucciones simplificadas y directas, evitando el tono irónico o las preguntas abiertas complejas; Planificación de un margen de tiempo extra (20%) en las transiciones para permitirle procesar la información sin presión.\nResultado: Tras dos meses de aplicación consistente, los episodios de crisis por cambios rutinarios han disminuido un 70%, pasando de reacciones inmediatas a necesitar tiempo de regulación. Sin embargo, en situaciones no previstas (como una visita imprevista de un inspector), R.P. vuelve a mostrar signos de ansiedad; el equipo docente trabaja ahora en la detección temprana de esas señales antes de que se produzca la desregulación, reconociendo que la mejora es progresiva y no lineal.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-tea-0002",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tea",
+  "nombre_necesidad": "Trastorno del espectro autista",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "primaria",
+  "curso": "5º de Educación Primaria",
+  "titulo": "Adaptación al aula ordinaria mediante rutinas visuales y zonas de regulación",
+  "problema": {
+   "descripcion": "El alumnado M.G. presenta una sobrecarga sensorial en el recreo y durante las transiciones entre clases, lo que deriva en aislamientos prolongados y conductas de evitación ante ruidos altos o desórdenes visuales.",
+   "sintomas": [
+    "Taparse los oídos ante el timbre o campanas",
+    "Estática inmovilidad durante cambios de actividad no anticipados",
+    "Dificultad para mantener contacto visual o seguir instrucciones verbales complejas en grupo"
+   ],
+   "dificultades": [
+    "Incapacidad para gestionar la transición entre tareas sin apoyo explícito",
+    "Ansiedad previsible ante el fin de la jornada escolar",
+    "Dificultad para participar en juegos colectivos improvisados por falta de inferencia social"
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un Plan de Medidas y Adaptaciones Individualizado (PMI) colaborativo, integrando rutinas visuales para reducir la incertidumbre y proporcionando espacios de autorregulación dentro del aula.",
+   "medidas": [
+    "Diseño de una secuencia gráfica simplificada de la rutina diaria colgada en un panel accesible al alcance de M.G.",
+    "Adaptación del puesto de trabajo con iluminación controlable y ubicación lejos de fuentes de ruido constante",
+    "Uso de tarjetas de comunicación para expresar necesidades básicas (higiene, descanso) antes de que la conducta estereotipada aparezca",
+    "Negociación del tiempo de entrada al recreo en lugar del inicio simultáneo con el resto del grupo"
+   ]
+  },
+  "resultado": "Tras dos meses de intervención, M.G. ha mejorado significativamente su capacidad para anticipar la secuencia de actividades diarias, lo que ha reducido la ansiedad previa al cambio de tarea. Se observa un mayor uso autónomo de las tarjetas de comunicación en situaciones de estrés. Sin embargo, sigue requiriendo apoyo para participar en juegos libres no estructurados y ocasionalmente presenta rigidez ante imprevistos menores, indicando que el progreso es realista pero aún en desarrollo.",
+  "fuentes": [
+   "d290490cb280-c0002",
+   "68fbba0e1a68-c0000",
+   "0a3211375485-c0000",
+   "0641a962f591-c0003"
+  ],
+  "texto": "Caso de uso: Adaptación al aula ordinaria mediante rutinas visuales y zonas de regulación\nNecesidad: Trastorno del espectro autista. Etapa: Educación Primaria. Curso: 5º de Educación Primaria.\nProblema en el aula: El alumnado M.G. presenta una sobrecarga sensorial en el recreo y durante las transiciones entre clases, lo que deriva en aislamientos prolongados y conductas de evitación ante ruidos altos o desórdenes visuales.\nSíntomas: Taparse los oídos ante el timbre o campanas; Estática inmovilidad durante cambios de actividad no anticipados; Dificultad para mantener contacto visual o seguir instrucciones verbales complejas en grupo.\nDificultades: Incapacidad para gestionar la transición entre tareas sin apoyo explícito; Ansiedad previsible ante el fin de la jornada escolar; Dificultad para participar en juegos colectivos improvisados por falta de inferencia social.\nSolución aplicada: Se implementó un Plan de Medidas y Adaptaciones Individualizado (PMI) colaborativo, integrando rutinas visuales para reducir la incertidumbre y proporcionando espacios de autorregulación dentro del aula.\nMedidas: Diseño de una secuencia gráfica simplificada de la rutina diaria colgada en un panel accesible al alcance de M.G; Adaptación del puesto de trabajo con iluminación controlable y ubicación lejos de fuentes de ruido constante; Uso de tarjetas de comunicación para expresar necesidades básicas (higiene, descanso) antes de que la conducta estereotipada aparezca; Negociación del tiempo de entrada al recreo en lugar del inicio simultáneo con el resto del grupo.\nResultado: Tras dos meses de intervención, M.G. ha mejorado significativamente su capacidad para anticipar la secuencia de actividades diarias, lo que ha reducido la ansiedad previa al cambio de tarea. Se observa un mayor uso autónomo de las tarjetas de comunicación en situaciones de estrés. Sin embargo, sigue requiriendo apoyo para participar en juegos libres no estructurados y ocasionalmente presenta rigidez ante imprevistos menores, indicando que el progreso es realista pero aún en desarrollo.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-tea-0003",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "tea",
+  "nombre_necesidad": "Trastorno del espectro autista",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "infantil",
+  "curso": "5 años (2º ciclo Educación Infantil)",
+  "titulo": "Rutinas visuales y espacios seguros para O.A.",
+  "problema": {
+   "descripcion": "O.A. experimentaba una gran ansiedad ante la incertidumbre de las transiciones entre actividades y los cambios imprevistos en el entorno, lo que provocaba episodios de desregulación emocional frecuentes.",
+   "sintomas": [
+    "Reacciones intensas (cubrirse los oídos) ante ruidos fuertes del patio o la cafetera.",
+    "Resistencia activa a abandonar el rincón de juego preferido para ir al comedor.",
+    "Mimado repetitivo (girar sobre sí mismo) cuando se le pedía cambiar de actividad."
+   ],
+   "dificultades": [
+    "Dificultad para entender la secuencia lógica del día sin apoyos visuales.",
+    "Problemas en la interacción social durante los juegos cooperativos estructurados.",
+    "Frustración por no poder procesar verbalmente las instrucciones simultáneas con estímulos sensorales altos."
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se diseñó un plan de intervención centrado en la anticipación, la predictibilidad y el control sensorial, colaborando entre el equipo docente y la familia.",
+   "medidas": [
+    "Implementación de unaagenda visual personal y pictórica pegada en la mesa de O.A., que muestra las siguientes actividades del día con iconos.",
+    "Organización física constante del aula: cada material tiene su lugar fijo y las zonas de juego no cambian de ubicación semanalmente.",
+    "Uso de auriculares con cancelación de ruido (con volumen controlado) durante las transiciones o cuando se detecta desbordamiento sensorial.",
+    "Comunicación de cambios: si una actividad se cancelaba, el monitor anunciaba la noticia 10 minutos antes y mostraba la nueva imagen en la agenda visual.",
+    "Modelado por el adulto de las interacciones sociales: O.A. participaba primero como observador y luego realizando roles asignados y predecibles dentro del juego simbólico."
+   ]
+  },
+  "resultado": "Tras dos meses, los episodios de desregulación han disminuido notablemente al reducirse la ansiedad ante los cambios; O.A. ahora utiliza la agenda visual para anticipar su día con mayor tranquilidad. Sin embargo, en situaciones de alta carga sensorial (jardín en días ventosos), aún requiere el apoyo del adulto y sus auriculares, lo que indica que la adaptación es progresiva y no lineal, tal como predice el concepto de espectro.",
+  "fuentes": [
+   "0641a962f591-c0005",
+   "0a3211375485-c0000",
+   "0a3211375485-c0004",
+   "b8cc3b099e78-c0001"
+  ],
+  "texto": "Caso de uso: Rutinas visuales y espacios seguros para O.A.\nNecesidad: Trastorno del espectro autista. Etapa: Educación Infantil (2º ciclo, 3 a 6 años). Curso: 5 años (2º ciclo Educación Infantil).\nProblema en el aula: O.A. experimentaba una gran ansiedad ante la incertidumbre de las transiciones entre actividades y los cambios imprevistos en el entorno, lo que provocaba episodios de desregulación emocional frecuentes.\nSíntomas: Reacciones intensas (cubrirse los oídos) ante ruidos fuertes del patio o la cafetera; Resistencia activa a abandonar el rincón de juego preferido para ir al comedor; Mimado repetitivo (girar sobre sí mismo) cuando se le pedía cambiar de actividad.\nDificultades: Dificultad para entender la secuencia lógica del día sin apoyos visuales; Problemas en la interacción social durante los juegos cooperativos estructurados; Frustración por no poder procesar verbalmente las instrucciones simultáneas con estímulos sensorales altos.\nSolución aplicada: Se diseñó un plan de intervención centrado en la anticipación, la predictibilidad y el control sensorial, colaborando entre el equipo docente y la familia.\nMedidas: Implementación de unaagenda visual personal y pictórica pegada en la mesa de O.A., que muestra las siguientes actividades del día con iconos; Organización física constante del aula: cada material tiene su lugar fijo y las zonas de juego no cambian de ubicación semanalmente; Uso de auriculares con cancelación de ruido (con volumen controlado) durante las transiciones o cuando se detecta desbordamiento sensorial; Comunicación de cambios: si una actividad se cancelaba, el monitor anunciaba la noticia 10 minutos antes y mostraba la nueva imagen en la agenda visual; Modelado por el adulto de las interacciones sociales: O.A. participaba primero como observador y luego realizando roles asignados y predecibles dentro del juego simbólico.\nResultado: Tras dos meses, los episodios de desregulación han disminuido notablemente al reducirse la ansiedad ante los cambios; O.A. ahora utiliza la agenda visual para anticipar su día con mayor tranquilidad. Sin embargo, en situaciones de alta carga sensorial (jardín en días ventosos), aún requiere el apoyo del adulto y sus auriculares, lo que indica que la adaptación es progresiva y no lineal, tal como predice el concepto de espectro.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ },
+ {
+  "chunk_id": "caso-discalculia-0005",
+  "doc_id": "casos_uso",
+  "origen": "caso_simulado",
+  "simulado": true,
+  "tipo_documento": "caso_uso",
+  "tipo_necesidad": "discalculia",
+  "nombre_necesidad": "Discalculia",
+  "subtipo": null,
+  "publico": "docentes",
+  "sensible": false,
+  "etapa": "infantil",
+  "curso": "2º ciclo Educación Infantil (5-6 años)",
+  "titulo": "L.M., 5 años: De la cuenta en dedos a la estimación visual",
+  "problema": {
+   "descripcion": "El alumnado observó que L.M. mostraba una desorganización persistente durante las actividades lógicas del aula, evitando participar en juegos de numeración y mostrando frustración ante consignas simples.",
+   "sintomas": [
+    "Rotación e inversión constante de números (ej: escribe el '6' como '9' o al revés) sin intención de error.",
+    "No mantenía un orden estable al contar objetos, perdiendo la cuenta inmediatamente después de alcanzar el número 3 o 4.",
+    "Dificultad para conectar el nombre del número con la cantidad real (correspondencia número-objeto).",
+    "Incapacidad para decidir qué conjunto era mayor sin necesidad de contar, confiando en la intuición errónea.",
+    "Dependencia excesiva de los dedos para realizar sumas básicas hasta 5."
+   ],
+   "dificultades": [
+    "No reconocía patrones secuenciales simples (del más pequeño al más grande).",
+    "Dificultad para entender el concepto de 'más' y 'menos' en contextos comparativos básicos.",
+    "Falta de planificación al realizar tareas que implicaban seguir instrucciones numéricas sencillas."
+   ]
+  },
+  "solucion": {
+   "descripcion": "Se implementó un plan de intervención basado en el Diseño Universal del Aprendizaje (DUA) y medidas universales de apoyo, utilizando el modelo de respuesta a la intervención (RTI).",
+   "medidas": [
+    "Cambio metodológico: Sustitución de las fichas numéricas abstractas por materiales manipulativos reales (legos, frutas plásticas) para conectar físicamente la cantidad con la representación.",
+    "Contextualización: Introducción de juegos matemáticos diarios en la rutina del aula (jugar a repartir gusanos de plástico entre 'árbol y hormiga') para normalizar la situación.",
+    "Representación múltiple: Uso intensivo de imágenes, colores y objetos reales para representar operaciones, evitando el uso exclusivo del lápiz y papel hasta consolidar el concepto mental.",
+    "Agrupamiento flexible: L.M. trabajó en parejas pequeñas donde un compañero le ayudaba a verbalizar la cantidad antes de escribir el número, fomentando la negociación y el diálogo.",
+    "Evitación de presión: Se eliminaron las tareas que provocaban bloqueo emocional y se valoró el esfuerzo sobre la velocidad de cálculo."
+   ]
+  },
+  "resultado": "Tras tres meses de intervención, L.M. ha mejorado significativamente en la identificación de cantidades hasta 5 mediante estimación visual, aunque aún comete errores ocasionales con números superiores a 10. Ha dejado de mostrar ansiedad al enfrentarse a actividades lógicas y participa voluntariamente en juegos de clasificación. Sin embargo, sigue necesitando apoyo individualizado para el reconocimiento rápido de números complejos y la inversión ocasional de dígitos específicos, por lo que se mantiene un seguimiento semanal con materiales manipulativos.",
+  "fuentes": [
+   "f8e631e80f45-c0000",
+   "8d1acabfa03e-c0001",
+   "8d1acabfa03e-c0000",
+   "8d1acabfa03e-c0003"
+  ],
+  "texto": "Caso de uso: L.M., 5 años: De la cuenta en dedos a la estimación visual\nNecesidad: Discalculia. Etapa: Educación Infantil (2º ciclo, 3 a 6 años). Curso: 2º ciclo Educación Infantil (5-6 años).\nProblema en el aula: El alumnado observó que L.M. mostraba una desorganización persistente durante las actividades lógicas del aula, evitando participar en juegos de numeración y mostrando frustración ante consignas simples.\nSíntomas: Rotación e inversión constante de números (ej: escribe el '6' como '9' o al revés) sin intención de error; No mantenía un orden estable al contar objetos, perdiendo la cuenta inmediatamente después de alcanzar el número 3 o 4; Dificultad para conectar el nombre del número con la cantidad real (correspondencia número-objeto); Incapacidad para decidir qué conjunto era mayor sin necesidad de contar, confiando en la intuición errónea; Dependencia excesiva de los dedos para realizar sumas básicas hasta 5.\nDificultades: No reconocía patrones secuenciales simples (del más pequeño al más grande); Dificultad para entender el concepto de 'más' y 'menos' en contextos comparativos básicos; Falta de planificación al realizar tareas que implicaban seguir instrucciones numéricas sencillas.\nSolución aplicada: Se implementó un plan de intervención basado en el Diseño Universal del Aprendizaje (DUA) y medidas universales de apoyo, utilizando el modelo de respuesta a la intervención (RTI).\nMedidas: Cambio metodológico: Sustitución de las fichas numéricas abstractas por materiales manipulativos reales (legos, frutas plásticas) para conectar físicamente la cantidad con la representación; Contextualización: Introducción de juegos matemáticos diarios en la rutina del aula (jugar a repartir gusanos de plástico entre 'árbol y hormiga') para normalizar la situación; Representación múltiple: Uso intensivo de imágenes, colores y objetos reales para representar operaciones, evitando el uso exclusivo del lápiz y papel hasta consolidar el concepto mental; Agrupamiento flexible: L.M. trabajó en parejas pequeñas donde un compañero le ayudaba a verbalizar la cantidad antes de escribir el número, fomentando la negociación y el diálogo; Evitación de presión: Se eliminaron las tareas que provocaban bloqueo emocional y se valoró el esfuerzo sobre la velocidad de cálculo.\nResultado: Tras tres meses de intervención, L.M. ha mejorado significativamente en la identificación de cantidades hasta 5 mediante estimación visual, aunque aún comete errores ocasionales con números superiores a 10. Ha dejado de mostrar ansiedad al enfrentarse a actividades lógicas y participa voluntariamente en juegos de clasificación. Sin embargo, sigue necesitando apoyo individualizado para el reconocimiento rápido de números complejos y la inversión ocasional de dígitos específicos, por lo que se mantiene un seguimiento semanal con materiales manipulativos.",
+  "modelo": "ollama:qwen3.5:9b",
+  "fecha": "2026-12-03"
+ }
+]
