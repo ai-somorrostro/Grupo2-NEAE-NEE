@@ -91,7 +91,7 @@ def leer_estado():
 def guardar_estado(checksums, bootstrap):
     ESTADO_KAFKA.parent.mkdir(parents=True, exist_ok=True)
     ESTADO_KAFKA.write_text(json.dumps({
-        "fecha": datetime.now().isoformat(timespec="seconds"),
+        "fecha": datetime.now().astimezone().isoformat(timespec="seconds"),
         "bootstrap": bootstrap, "topic": TOPIC,
         "documentos": dict(sorted(checksums.items())),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -142,7 +142,7 @@ def publicar(todo=False, ejecucion=None, bootstrap=BOOTSTRAP, productor=None):
         if err is not None:
             errores.append(f"{msg.key().decode()}: {err}")
 
-    ahora = datetime.now().isoformat(timespec="seconds")
+    ahora = datetime.now().astimezone().isoformat(timespec="seconds")
     for doc_id, evento, suma in eventos:
         mensaje = {"version": VERSION_FORMATO, "evento": evento, "doc_id": doc_id,
                    "checksum": suma, "ejecucion": ejecucion, "fecha": ahora}

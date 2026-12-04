@@ -34,6 +34,11 @@ prefect>=3.0
 # Esto es solo el cliente de Python: Kafka se levanta con docker compose
 confluent-kafka>=2.3
 
+# --- PostgreSQL: consumidor que guarda los documentos (kafka/consumidor_postgres.py)
+# Esto es solo el cliente de Python: PostgreSQL se levanta con docker compose
+psycopg[binary]>=3.1
+python-dotenv>=1.0          # lee la configuración del archivo .env
+
 # --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
 jupyter
 ipykernel
