@@ -34,6 +34,9 @@ prefect>=3.0
 jupyter
 ipykernel
 
+# --- Casos de uso con Kafka y Prefect (casos_uso/)
+confluent-kafka>=2.6
+
 # --- Scraping de Inklusiogunea (00)
 requests
 beautifulsoup4
