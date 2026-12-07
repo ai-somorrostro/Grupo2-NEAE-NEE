@@ -8,14 +8,12 @@ __pycache__/
 
 # Secretos
 .env
-data/interim/
 
 # tar.gz
 *.tar.gz
 
-#ChromaDB para benchmark
-benchmark/chroma_db
-/home/g2/Grupo2-NEAE-NEE/benchmark/chroma_db/chroma.sqlite3
+# Base vectorial del benchmark: se crea sola al ejecutarlo
+benchmark/chroma_db/
 
 # Pesa mucho (158 MB) y GitHub no deja subirlo
 data/raw/pdfs_revision/DISLEXIA.pdf

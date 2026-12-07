@@ -47,6 +47,8 @@ ipykernel
 sentence-transformers>=3.0    # Qwen3-Embedding, bge-m3, EmbeddingGemma 2
 chromadb>=0.6                 # Base vectorial local persistente en benchmark/chroma_db
 rank-bm25>=0.2.2              # Línea base léxica (BM25) para búsqueda híbrida
+snowballstemmer>=2.2          # Raíces de palabras en español para BM25
+httpx>=0.27                   # Llamadas HTTP a Ollama/vLLM en los benchmarks de LLM
 
 # --- Casos de uso con Kafka y Prefect (casos_uso/)
 confluent-kafka>=2.6
