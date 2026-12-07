@@ -17,3 +17,6 @@ benchmark/chroma_db/
 
 # Pesa mucho (158 MB) y GitHub no deja subirlo
 data/raw/pdfs_revision/DISLEXIA.pdf
+
+# Vectores calculados por los benchmarks: se regeneran solos
+benchmark/cache/

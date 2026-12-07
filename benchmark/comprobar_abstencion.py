@@ -1,6 +1,6 @@
 """Comprueba que las preguntas de abstención NO tienen respuesta en el corpus.
 
-Para cada pregunta de benchmark/reranker/preguntas_abstencion.json busca sus
+Para cada pregunta de benchmark/datos/preguntas_abstencion.json busca sus
 'terminos_ausentes' en data/clean/chunks_limpios.json. Si algún término aparece
 en algún chunk, la pregunta no vale (sí hay respuesta) y se avisa.
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 CHUNKS = RAIZ / "data" / "clean" / "chunks_limpios.json"
-PREGUNTAS = RAIZ / "benchmark" / "reranker" / "preguntas_abstencion.json"
+PREGUNTAS = RAIZ / "benchmark" / "datos" / "preguntas_abstencion.json"
 
 
 def normalizar(texto):

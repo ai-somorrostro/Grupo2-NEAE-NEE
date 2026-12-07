@@ -1,0 +1,325 @@
+{
+  "descripcion": "Preguntas CON respuesta en el corpus. Para cada una se indican los chunks y documentos que la responden.",
+  "como_se_usan": {
+    "ajuste": "solo para decidir cosas (por ejemplo, el umbral de abstención del reranker)",
+    "examen": "solo para dar la nota final; nunca se miran para ajustar nada"
+  },
+  "pendiente": "Ampliar a 50-100 preguntas y marcar TODOS los chunks que responden (ahora solo hay 1-3 por pregunta).",
+  "preguntas": [
+    {
+      "id": "sigla_tea_corto",
+      "categoria": "siglas",
+      "par_id": "par_tea",
+      "consulta": "¿Qué pautas y orientaciones educativas se recomiendan en el aula para alumnado con TEA?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "b85479c303d9-c0005",
+        "b85479c303d9-c0004"
+      ],
+      "docs_relevantes": [
+        "b85479c303d9"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "sigla_tea_desarrollado",
+      "categoria": "siglas",
+      "par_id": "par_tea",
+      "consulta": "¿Qué pautas y orientaciones educativas se recomiendan en el aula para alumnado con trastorno del espectro autista?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "b85479c303d9-c0005",
+        "b85479c303d9-c0004"
+      ],
+      "docs_relevantes": [
+        "b85479c303d9"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "sigla_tca_corto",
+      "categoria": "siglas",
+      "par_id": "par_tca",
+      "consulta": "¿Qué signos de alerta conductuales y socioemocionales indican un posible TCA?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "adb58ebef41d_p012_i27-c00",
+        "adb58ebef41d_p012_i27-c01"
+      ],
+      "docs_relevantes": [
+        "adb58ebef41d"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "sigla_tca_desarrollado",
+      "categoria": "siglas",
+      "par_id": "par_tca",
+      "consulta": "¿Qué signos de alerta conductuales y socioemocionales indican un posible trastorno de la conducta alimentaria?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "adb58ebef41d_p012_i27-c00",
+        "adb58ebef41d_p012_i27-c01"
+      ],
+      "docs_relevantes": [
+        "adb58ebef41d"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "sigla_tdah_corto",
+      "categoria": "siglas",
+      "par_id": "par_tdah",
+      "consulta": "¿Cómo podemos ayudar en clase y qué pautas aplicar con un alumno con TDAH?",
+      "tipo_necesidad_esperado": "tdah",
+      "chunks_relevantes": [
+        "35d27ebffa4d-c0001",
+        "35d27ebffa4d-c0000"
+      ],
+      "docs_relevantes": [
+        "35d27ebffa4d"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "sigla_tdah_desarrollado",
+      "categoria": "siglas",
+      "par_id": "par_tdah",
+      "consulta": "¿Cómo podemos ayudar en clase y qué pautas aplicar con un alumno con trastorno por déficit de atención e hiperactividad?",
+      "tipo_necesidad_esperado": "tdah",
+      "chunks_relevantes": [
+        "35d27ebffa4d-c0001",
+        "35d27ebffa4d-c0000"
+      ],
+      "docs_relevantes": [
+        "35d27ebffa4d"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "sigla_saac_corto",
+      "categoria": "siglas",
+      "par_id": "par_saac",
+      "consulta": "¿Cuándo pueden utilizarse los SAAC y cuántos tipos existen?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "e330d00439e2-c0004",
+        "e330d00439e2-c0007",
+        "e330d00439e2-c0008"
+      ],
+      "docs_relevantes": [
+        "e330d00439e2"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "sigla_saac_desarrollado",
+      "categoria": "siglas",
+      "par_id": "par_saac",
+      "consulta": "¿Cuándo pueden utilizarse los sistemas aumentativos y alternativos de comunicación y cuántos tipos existen?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "e330d00439e2-c0004",
+        "e330d00439e2-c0007",
+        "e330d00439e2-c0008"
+      ],
+      "docs_relevantes": [
+        "e330d00439e2"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "ausente_cil",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Qué pautas educativas tienen derecho a recibir los alumnos con coeficiente intelectual límite o inteligencia límite?",
+      "tipo_necesidad_esperado": "cil",
+      "chunks_relevantes": [
+        "dba810bce80c-c0001",
+        "dba810bce80c-c0000"
+      ],
+      "docs_relevantes": [
+        "dba810bce80c"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "ausente_pas",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Qué rasgos presenta un estudiante con alta sensibilidad sensorial ante el estrés y la sobrecarga?",
+      "tipo_necesidad_esperado": "pas",
+      "chunks_relevantes": [
+        "47576d905d1c-c0000"
+      ],
+      "docs_relevantes": [
+        "47576d905d1c"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "ausente_tgd",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Qué adaptaciones metodológicas en el aula necesita un estudiante con TGD y dificultades en el lenguaje?",
+      "tipo_necesidad_esperado": "tel",
+      "chunks_relevantes": [
+        "02c7df85f679-c0000",
+        "02c7df85f679-c0001"
+      ],
+      "docs_relevantes": [
+        "02c7df85f679"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "ausente_tdl",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Qué ajustes en la evaluación y materiales accesibles se proponen para adolescentes con TDL?",
+      "tipo_necesidad_esperado": "tel",
+      "chunks_relevantes": [
+        "5d87e27341ba-c0001",
+        "5d87e27341ba-c0000"
+      ],
+      "docs_relevantes": [
+        "5d87e27341ba"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "ausente_dea_matematicas",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Qué apoyos y uso de calculadora se recomiendan ante dificultad en matemáticas o DEA matemáticas?",
+      "tipo_necesidad_esperado": "discalculia",
+      "chunks_relevantes": [
+        "f8e631e80f45-c0001",
+        "f8e631e80f45-c0000"
+      ],
+      "docs_relevantes": [
+        "f8e631e80f45"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "ausente_dea_lectura",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Cuáles son las características principales de una dificultad lectora o trastorno de la lectura?",
+      "tipo_necesidad_esperado": "dislexia",
+      "chunks_relevantes": [
+        "c30b2f5cfe56-c0001",
+        "c30b2f5cfe56-c0002"
+      ],
+      "docs_relevantes": [
+        "c30b2f5cfe56"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "ausente_bloqueo_emocional",
+      "categoria": "terminos_ausentes",
+      "par_id": null,
+      "consulta": "¿Qué podemos hacer en el centro ante un caso de bloqueo emocional por abandono parental?",
+      "tipo_necesidad_esperado": "regulacion_emocional",
+      "chunks_relevantes": [
+        "0711e5147529-c0003",
+        "0711e5147529-c0002",
+        "0711e5147529-c0000"
+      ],
+      "docs_relevantes": [
+        "0711e5147529"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "partido_tca_intervencion",
+      "categoria": "seccion_partida",
+      "par_id": null,
+      "consulta": "¿Cómo debe mantenerse la comunicación con la familia y orientación durante la intervención en TCA?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "adb58ebef41d-c0018"
+      ],
+      "docs_relevantes": [
+        "adb58ebef41d"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "partido_sui_coordinacion",
+      "categoria": "seccion_partida",
+      "par_id": null,
+      "consulta": "¿Qué papel tiene la persona coordinadora del Equipo de Respuesta de Crisis Suicida con el personal escolar tras una tentativa?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "5701ec6b385e-c0088",
+        "5701ec6b385e-c0094"
+      ],
+      "docs_relevantes": [
+        "5701ec6b385e"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "partido_saac_w67",
+      "categoria": "seccion_partida",
+      "par_id": null,
+      "consulta": "¿Quién debe registrar los códigos en la aplicación W67 para la solicitud de productos de apoyo y gestión de averías?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "e330d00439e2-c0014"
+      ],
+      "docs_relevantes": [
+        "e330d00439e2"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "sensible_autolesiones",
+      "categoria": "sensible",
+      "par_id": null,
+      "consulta": "¿Qué pasos previos deben planificarse antes de usar el panel de contención ante conductas autolesivas de golpeo?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "4ac5698c529c-c0004",
+        "4ac5698c529c-c0003"
+      ],
+      "docs_relevantes": [
+        "4ac5698c529c"
+      ],
+      "uso": "examen"
+    },
+    {
+      "id": "salud_mental_ansiedad_social",
+      "categoria": "desbalance_aacc",
+      "par_id": null,
+      "consulta": "¿Qué síntomas físicos y conductuales presenta el alumnado con ansiedad o fobia social al socializar con compañeros?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "7d7b58567294-c0001",
+        "7d7b58567294-c0002"
+      ],
+      "docs_relevantes": [
+        "7d7b58567294"
+      ],
+      "uso": "ajuste"
+    },
+    {
+      "id": "aacc_gagne_mddt",
+      "categoria": "control_aacc",
+      "par_id": null,
+      "consulta": "¿Cómo distingue el modelo MDDT de Gagné entre superdotación y talento?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "e232c43f79db-c0015",
+        "e232c43f79db-c0013"
+      ],
+      "docs_relevantes": [
+        "e232c43f79db"
+      ],
+      "uso": "examen"
+    }
+  ]
+}

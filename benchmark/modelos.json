@@ -1,0 +1,86 @@
+{
+  "_leeme": [
+    "Lista de modelos que comparan los benchmarks. Para probar uno nuevo, se añade aquí; no hay que tocar los scripts.",
+    "activo: false -> el modelo se queda en la lista pero no se ejecuta.",
+    "En embeddings, {consulta}, {texto} y {titulo} se sustituyen por la pregunta, el texto del chunk y el título del documento. Cada modelo pide un formato distinto: mirarlo en su ficha de Hugging Face.",
+    "En rerankers, tipo 'cross_encoder' sirve para la mayoría; 'qwen_si_no' es para los Qwen3-Reranker, que responden 'yes'/'no'.",
+    "En vision, respuestas y juez, 'tag' es el nombre del modelo en Ollama (ollama list).",
+    "PENDIENTE (8 dic): rellenar con los candidatos elegidos de la guía de modelos. Ahora solo hay los de referencia para probar que los scripts funcionan."
+  ],
+
+  "embeddings": [
+    {
+      "nombre": "bge-m3",
+      "repo": "BAAI/bge-m3",
+      "plantilla_consulta": "{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Referencia clásica multilingüe",
+      "activo": true
+    },
+    {
+      "nombre": "embeddinggemma-2",
+      "repo": "google/embeddinggemma-2",
+      "plantilla_consulta": "task: search result | query: {consulta}",
+      "plantilla_documento": "title: {titulo} | text: {texto}",
+      "por_que": "Referencia: ganó el benchmark anterior",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3-emb-0.6b",
+      "repo": "Qwen/Qwen3-Embedding-0.6B",
+      "plantilla_consulta": "Instruct: Dada la pregunta de un docente, recupera fragmentos de guías de atención a la diversidad que la respondan\nQuery:{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Referencia Qwen",
+      "activo": true
+    },
+    {
+      "nombre": "granite-emb-97m",
+      "repo": "ibm-granite/granite-embedding-97m-multilingual-r2",
+      "plantilla_consulta": "{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Granite pequeño, para comprobar que funciona un modelo nuevo",
+      "activo": true
+    }
+  ],
+
+  "rerankers": [
+    {
+      "nombre": "bge-reranker-v2-m3",
+      "repo": "BAAI/bge-reranker-v2-m3",
+      "tipo": "cross_encoder",
+      "por_que": "Referencia clásica",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3-reranker-0.6b",
+      "repo": "Qwen/Qwen3-Reranker-0.6B",
+      "tipo": "qwen_si_no",
+      "por_que": "Referencia Qwen",
+      "activo": true
+    }
+  ],
+
+  "vision": [
+    {"nombre": "qwen3.5-9b", "tag": "qwen3.5:9b", "por_que": "El que usa ahora el pipeline", "activo": true},
+    {"nombre": "qwen3.6-35b-a3b", "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL", "por_que": "Ganó el benchmark anterior", "activo": true},
+    {"nombre": "gemma4-31b", "tag": "gemma4:31b", "por_que": "Referencia Gemma", "activo": true}
+  ],
+
+  "respuestas": [
+    {"nombre": "qwen3.5-9b", "tag": "qwen3.5:9b", "por_que": "Referencia pequeña", "activo": true},
+    {"nombre": "qwen3.6-35b-a3b", "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL", "por_que": "Referencia Qwen", "activo": true},
+    {"nombre": "gemma4-31b", "tag": "gemma4:31b", "por_que": "Referencia Gemma", "activo": true}
+  ],
+
+  "juez": {
+    "tag": "gemma4:31b",
+    "_nota": "Modelo que pone nota a las salidas de visión y de respuestas. Debe ver la imagen. Si el juez es de la misma familia que el evaluado, su nota puede estar sesgada: el script lo marca."
+  },
+
+  "busqueda_para_respuestas": {
+    "embedding": "embeddinggemma-2",
+    "reranker": "qwen3-reranker-0.6b",
+    "chunks_al_llm": 5,
+    "_nota": "Qué buscador se usa en 4_respuestas.py para dar contexto a los LLM. Se cambia por los ganadores de 1 y 2."
+  }
+}
