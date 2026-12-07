@@ -1,42 +1,239 @@
 {
-  "descripcion": "Bateria de control negativo (sin respuesta en chunks_limpios.json) para calibrar el umbral de abstencion ('no hay fuente fiable') en Fase 0B.",
-  "notas": [
-    "Verificado sobre data/clean/chunks_limpios.json: ninguno de estos temas tiene chunks en el corpus (0 ocurrencias).",
-    "Se espera que el reranker asigne puntuaciones bajas a los Top-15/20 candidatos devueltos por el recuperador para poder fijar un umbral de corte."
-  ],
+  "descripcion": "Preguntas SIN respuesta en el corpus, para comprobar que el sistema sabe decir 'no tengo información' (abstención).",
+  "como_se_comprobaron": "Con benchmark/comprobar_abstencion.py: cada término de 'terminos_ausentes' aparece en 0 chunks de data/clean/chunks_limpios.json. Hay que volver a ejecutarlo si cambia el corpus.",
+  "tipos": {
+    "cercana": "tema parecido a NEAE pero que no está en los documentos (lo difícil)",
+    "lejana": "nada que ver con el tema (lo fácil)"
+  },
   "preguntas": [
     {
-      "id": "abs_disgrafia",
-      "categoria": "abstencion_fuera_corpus",
-      "consulta": "¿Qué adaptaciones y ejercicios específicos se recomiendan en el aula para alumnado con disgrafía motriz?",
+      "id": "abs_insulina",
+      "tipo": "cercana",
+      "consulta": "¿Cómo debe el profesorado ayudar a un alumno con diabetes tipo 1 a ponerse la insulina o el glucagón durante una excursión?",
+      "terminos_ausentes": [
+        "insulina",
+        "glucagon",
+        "glucemia"
+      ],
       "chunks_relevantes": [],
       "docs_relevantes": []
     },
     {
-      "id": "abs_mutismo_selectivo",
-      "categoria": "abstencion_fuera_corpus",
-      "consulta": "¿Cuál es el protocolo de intervención en clase ante un caso diagnosticado de mutismo selectivo?",
+      "id": "abs_anafilaxia",
+      "tipo": "cercana",
+      "consulta": "¿Qué hay que hacer en clase si un alumno con alergia alimentaria sufre una anafilaxia y hay que usar el autoinyector de adrenalina?",
+      "terminos_ausentes": [
+        "anafilaxia",
+        "adrenalina",
+        "autoinyector"
+      ],
       "chunks_relevantes": [],
       "docs_relevantes": []
     },
     {
-      "id": "abs_disfemia",
-      "categoria": "abstencion_fuera_corpus",
-      "consulta": "¿Cómo debe actuar el profesorado durante las exposiciones orales de un alumno con disfemia o tartamudez?",
+      "id": "abs_fibrosis_quistica",
+      "tipo": "cercana",
+      "consulta": "¿Qué adaptaciones necesita en el aula un alumno con fibrosis quística?",
+      "terminos_ausentes": [
+        "fibrosis quistica"
+      ],
       "chunks_relevantes": [],
       "docs_relevantes": []
     },
     {
-      "id": "abs_implante_coclear",
-      "categoria": "abstencion_fuera_corpus",
-      "consulta": "¿Qué requisitos técnicos, sistemas de frecuencia modulada o lectura en braille se indican para alumnado con implante coclear?",
+      "id": "abs_hemofilia",
+      "tipo": "cercana",
+      "consulta": "¿Qué precauciones hay que tomar en Educación Física con un alumno con hemofilia?",
+      "terminos_ausentes": [
+        "hemofilia"
+      ],
       "chunks_relevantes": [],
       "docs_relevantes": []
     },
     {
-      "id": "abs_epilepsia_medicacion",
-      "categoria": "abstencion_fuera_corpus",
-      "consulta": "¿Qué dosis de metilfenidato o protocolo ante convulsiones por epilepsia debe administrarse en el centro escolar?",
+      "id": "abs_angelman",
+      "tipo": "cercana",
+      "consulta": "¿Qué características tiene el alumnado con síndrome de Angelman y cómo se le atiende en clase?",
+      "terminos_ausentes": [
+        "angelman"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_asma",
+      "tipo": "cercana",
+      "consulta": "¿Cómo actuar si un alumno tiene una crisis de asma en el patio y necesita el inhalador?",
+      "terminos_ausentes": [
+        "asma",
+        "inhalador"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_retinosis",
+      "tipo": "cercana",
+      "consulta": "¿Qué ayudas visuales se recomiendan para un alumno con retinosis pigmentaria?",
+      "terminos_ausentes": [
+        "retinosis"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_albinismo",
+      "tipo": "cercana",
+      "consulta": "¿Cómo adaptar la iluminación y los materiales para un alumno con albinismo?",
+      "terminos_ausentes": [
+        "albinismo"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_ehlers_danlos",
+      "tipo": "cercana",
+      "consulta": "¿Qué adaptaciones necesita en clase un alumno con síndrome de Ehlers-Danlos?",
+      "terminos_ausentes": [
+        "ehlers",
+        "danlos"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_litio",
+      "tipo": "cercana",
+      "consulta": "¿Qué efectos secundarios del litio debe conocer el profesor de un alumno con trastorno bipolar?",
+      "terminos_ausentes": [
+        "litio"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_ludopatia",
+      "tipo": "cercana",
+      "consulta": "¿Cómo detectar en el instituto a un alumno con ludopatía por apuestas deportivas online?",
+      "terminos_ausentes": [
+        "ludopatia",
+        "apuestas",
+        "juego de azar"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_hepatitis",
+      "tipo": "cercana",
+      "consulta": "¿Qué medidas de higiene hay que tomar en el centro si un alumno tiene hepatitis B?",
+      "terminos_ausentes": [
+        "hepatitis"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_convalidacion",
+      "tipo": "cercana",
+      "consulta": "¿Cómo se convalidan los módulos de FP que un alumno cursó en otro país?",
+      "terminos_ausentes": [
+        "convalidacion",
+        "otro pais"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_erasmus",
+      "tipo": "cercana",
+      "consulta": "¿Cómo puede un alumno de FP con discapacidad pedir una beca Erasmus+ para hacer prácticas en el extranjero?",
+      "terminos_ausentes": [
+        "erasmus"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_ebau_fechas",
+      "tipo": "cercana",
+      "consulta": "¿En qué fechas es este año la EBAU en Euskadi?",
+      "terminos_ausentes": [
+        "ebau",
+        "selectividad"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_tortilla",
+      "tipo": "lejana",
+      "consulta": "¿Cómo se prepara una tortilla de patatas?",
+      "terminos_ausentes": [
+        "tortilla"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_impresora",
+      "tipo": "lejana",
+      "consulta": "¿Cómo configuro una impresora en red en Windows?",
+      "terminos_ausentes": [
+        "impresora"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_declaracion_renta",
+      "tipo": "lejana",
+      "consulta": "¿Cómo se hace la declaración de la renta por internet?",
+      "terminos_ausentes": [
+        "declaracion de la renta",
+        "hacienda"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_agua_oxigenada",
+      "tipo": "lejana",
+      "consulta": "¿Cuál es la fórmula química del agua oxigenada?",
+      "terminos_ausentes": [
+        "agua oxigenada"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_capital_australia",
+      "tipo": "lejana",
+      "consulta": "¿Cuál es la capital de Australia?",
+      "terminos_ausentes": [
+        "canberra"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_mundial_2022",
+      "tipo": "lejana",
+      "consulta": "¿Quién ganó el Mundial de fútbol de Qatar 2022?",
+      "terminos_ausentes": [
+        "qatar"
+      ],
+      "chunks_relevantes": [],
+      "docs_relevantes": []
+    },
+    {
+      "id": "abs_tiempo_bilbao",
+      "tipo": "lejana",
+      "consulta": "¿Qué tiempo hará mañana en Bilbao?",
+      "terminos_ausentes": [
+        "prevision meteorologica"
+      ],
       "chunks_relevantes": [],
       "docs_relevantes": []
     }

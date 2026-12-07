@@ -9,12 +9,13 @@ Convierte los scripts 01-04 en un flow de Prefect. Cada fase es una task:
   ├── clasificar_imagenes (02b) Clef-flash                         · reintentos
   ├── extraer_imagenes    (02c) qwen3.5                            · reintentos
   ├── trocear             (03)  HybridChunker
-  └── subflow limpieza    (04)  las 5 fases del enunciado
+  ├── subflow limpieza    (04)  las 5 fases del enunciado
       ├── carga
       ├── exploracion
       ├── transformacion
       ├── integracion
       └── dataset_final         si la validación falla, el flow falla
+  └── publicar_kafka      (05)  productor: eventos nuevo/modificado/borrado -> topic neae.eventos · reintentos
 
 Los scripts no cambian: las tasks llaman a sus funciones. Solo se procesan los documentos
 nuevos (02, 02b, 02c); el troceo y la limpieza se rehacen enteros porque son rápidos.
@@ -38,6 +39,7 @@ Uso (desde la raíz del repo):
   python pipeline/flujo_prefect.py --doc 47576d905d1c  reprocesar estos doc_id
   python pipeline/flujo_prefect.py --todo              reprocesar todo (lento)
   python pipeline/flujo_prefect.py --servir            ejecución programada cada noche
+  python pipeline/flujo_prefect.py --sin-kafka         sin publicar en Kafka (si no está arrancado)
 """
 from datetime import datetime
 from pathlib import Path
@@ -334,10 +336,36 @@ def limpieza(sin_tokenizador=False):
     return dataset_final(limpios, descartados, sin_tokenizador)
 
 
+# =================================================================== 05 Kafka
+def productor_kafka():
+    spec = importlib.util.spec_from_file_location("productor_eventos",
+                                                  RAIZ / "kafka" / "productor_eventos.py")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+@task(name="05 publicar en Kafka", retries=3, retry_delay_seconds=30)
+def publicar_kafka():
+    """
+    Si Kafka no responde o no confirma algún mensaje, la task falla y se reintenta. El dataset
+    de data/clean ya está guardado; como no se actualiza estado_kafka.json, la próxima
+    ejecución vuelve a publicar.
+    """
+    from prefect.runtime import flow_run
+    resumen = productor_kafka().publicar(ejecucion=flow_run.name)
+    if resumen["publicado"]:
+        create_table_artifact(key="kafka", description="Eventos publicados en Kafka",
+                              table=[{"evento": e, "documentos": resumen[e]}
+                                     for e in ("nuevo", "modificado", "borrado")])
+    return resumen
+
+
 # =================================================================== flow principal
 @flow(name="preparacion-datos-neae", log_prints=True,
       on_completion=[registrar], on_failure=[registrar], on_crashed=[registrar])
-def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador=False):
+def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador=False,
+                      kafka=True):
     log = get_run_logger()
     if desde not in PASOS:
         raise ValueError(f"--desde debe ser uno de {PASOS}")
@@ -349,6 +377,11 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
         ids = sorted(set(ids) | set(cambios["reconvertir"]))
         if not ids and not cambios["motivos"]:
             log.info("No hay documentos nuevos ni cambios: no se rehace nada.")
+            # una publicación anterior en Kafka pudo fallar: se reintenta aunque no haya cambios
+            if kafka and productor_kafka().hay_pendiente():
+                log.info("Hay una publicación en Kafka pendiente: se publica ahora.")
+                publicar_kafka()
+                return "sin cambios (Kafka publicado)"
             return "sin cambios"
         if ids:
             procesados = convertir(ids)
@@ -364,6 +397,8 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
     n_chunks = limpieza(sin_tokenizador)
     if desde in ("inventario", "trocear"):
         guardar_estado()              # solo si el troceo y la limpieza han ido bien
+    if kafka:
+        publicar_kafka()
 
     create_markdown_artifact(key="resumen-preparacion", markdown=(
         f"## Preparación de datos NEAE\n\n"
@@ -379,11 +414,14 @@ if __name__ == "__main__":
     parser.add_argument("--todo", action="store_true", help="reprocesar todos los documentos")
     parser.add_argument("--doc", nargs="+", help="reprocesar solo estos doc_id")
     parser.add_argument("--sin-tokenizador", action="store_true")
+    parser.add_argument("--sin-kafka", action="store_true", help="no publicar en Kafka")
     parser.add_argument("--servir", action="store_true",
                         help=f"dejar el flow programado ({CRON}) y esperando ejecuciones")
     a = parser.parse_args()
     if a.servir:
         preparacion_datos.serve(name="nocturno", cron=CRON,
-                                parameters={"sin_tokenizador": a.sin_tokenizador})
+                                parameters={"sin_tokenizador": a.sin_tokenizador,
+                                            "kafka": not a.sin_kafka})
     else:
-        preparacion_datos(desde=a.desde, todo=a.todo, docs=a.doc, sin_tokenizador=a.sin_tokenizador)
+        preparacion_datos(desde=a.desde, todo=a.todo, docs=a.doc, sin_tokenizador=a.sin_tokenizador,
+                          kafka=not a.sin_kafka)
