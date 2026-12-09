@@ -54,7 +54,7 @@ def conninfo():
     return (f"host={os.environ.get('POSTGRES_HOST', 'localhost')} "
             f"port={os.environ.get('POSTGRES_PORT', '5432')} "
             f"dbname={os.environ.get('POSTGRES_DB', 'neae')} "
-            f"user={os.environ.get('POSTGRES_USER', 'grupo2neae')} "
+            f"user={os.environ.get('POSTGRES_USER', 'neae')} "
             f"password={os.environ.get('POSTGRES_PASSWORD', '')}")
 
 
@@ -84,12 +84,17 @@ class Dataset:
     def _cargar(self):
         with open(self.ruta, encoding="utf-8") as f:
             chunks = pl.DataFrame(json.load(f), infer_schema_length=None)
+        for col in ("titulo_documento", "url"):          # datasets de antes de config/titulos.csv
+            if col not in chunks.columns:
+                chunks = chunks.with_columns(pl.lit(None, dtype=pl.String).alias(col))
         chunks = chunks.with_row_index("_orden").with_columns(
             pl.col("texto").str.count_matches(r"\w+").alias("_palabras"),
             pl.col("paginas").list.max().alias("_pagina_max"),
-            (pl.col("chunk_id") + "\n" + pl.col("texto")).alias("_para_checksum"),
+            (pl.col("chunk_id") + "\n" + pl.col("titulo_documento").cast(pl.String).fill_null("")
+             + "\n" + pl.col("url").cast(pl.String).fill_null("") + "\n" + pl.col("texto"))
+            .alias("_para_checksum"),
         )
-        meta = [c for c in ("documento", "titulo_documento", "tipo_necesidad", "nombre_necesidad",
+        meta = [c for c in ("documento", "titulo_documento", "url", "tipo_necesidad", "nombre_necesidad",
                             "tipo_documento", "organismo", "publico", "sensible")
                 if c in chunks.columns]
         docs = (chunks.sort("_orden")
@@ -172,15 +177,15 @@ def guardar(conn, dataset, evento):
 
         # upsert del documento. El WHERE evita reescribirlo si llega dos veces igual
         cur.execute("""
-            INSERT INTO documento (doc_id, fuente_id, ejecucion_id, ruta_origen, titulo,
+            INSERT INTO documento (doc_id, fuente_id, ejecucion_id, ruta_origen, titulo, url,
                                    tipo_documento, publico, sensible, texto, n_chunks, n_palabras,
                                    pagina_max, checksum, estado, procesado_en)
-            VALUES (%(doc_id)s, %(fuente_id)s, %(ejecucion_id)s, %(ruta)s, %(titulo)s,
+            VALUES (%(doc_id)s, %(fuente_id)s, %(ejecucion_id)s, %(ruta)s, %(titulo)s, %(url)s,
                     %(tipo_documento)s, %(publico)s, %(sensible)s, %(texto)s, %(n_chunks)s,
                     %(n_palabras)s, %(pagina_max)s, %(checksum)s, 'procesado', now())
             ON CONFLICT (doc_id) DO UPDATE SET
                 fuente_id = EXCLUDED.fuente_id, ejecucion_id = EXCLUDED.ejecucion_id,
-                ruta_origen = EXCLUDED.ruta_origen, titulo = EXCLUDED.titulo,
+                ruta_origen = EXCLUDED.ruta_origen, titulo = EXCLUDED.titulo, url = EXCLUDED.url,
                 tipo_documento = EXCLUDED.tipo_documento, publico = EXCLUDED.publico,
                 sensible = EXCLUDED.sensible, texto = EXCLUDED.texto,
                 n_chunks = EXCLUDED.n_chunks, n_palabras = EXCLUDED.n_palabras,
@@ -192,6 +197,7 @@ def guardar(conn, dataset, evento):
                 "doc_id": doc["doc_id"], "fuente_id": fuente_id, "ejecucion_id": ejecucion_id,
                 "ruta": doc.get("documento") or doc["doc_id"],
                 "titulo": doc.get("titulo_documento") or doc.get("documento") or doc["doc_id"],
+                "url": doc.get("url"),
                 "tipo_documento": doc.get("tipo_documento"), "publico": doc.get("publico"),
                 "sensible": a_booleano(doc.get("sensible")), "texto": doc["texto"],
                 "n_chunks": doc["n_chunks"], "n_palabras": doc["n_palabras"],
