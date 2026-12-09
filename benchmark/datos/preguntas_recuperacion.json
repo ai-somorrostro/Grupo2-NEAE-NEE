@@ -1,5 +1,5 @@
 {
-  "descripcion": "Preguntas CON respuesta en el corpus. Para cada una se indican los chunks y documentos que la responden.",
+  "descripcion": "Preguntas CON respuesta en el corpus. Para cada una se indican los chunks y documentos que la responden. Las 21 primeras las escribió Kerman; las 'nNNN' (9 dic) se escribieron a partir de un chunk 'semilla' y los demás chunks correctos los marcó marcar_relevantes.py.",
   "como_se_usan": {
     "ajuste": "solo para decidir cosas (por ejemplo, el umbral de abstención del reranker)",
     "examen": "solo para dar la nota final; nunca se miran para ajustar nada"
@@ -319,6 +319,1551 @@
       "docs_relevantes": [
         "e232c43f79db"
       ],
+      "uso": "examen"
+    },
+    {
+      "id": "n001",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué rasgos cognitivos suele mostrar un alumno con altas capacidades cuando algo le interesa mucho?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "1e4a6bd6df0f-c0001"
+      ],
+      "docs_relevantes": [
+        "1e4a6bd6df0f"
+      ],
+      "chunk_semilla": "1e4a6bd6df0f-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n002",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Por qué a veces no se detecta una dificultad en un alumno con altas capacidades y en quién es más habitual que pase?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "1fa3b3d43655-c0002"
+      ],
+      "docs_relevantes": [
+        "1fa3b3d43655"
+      ],
+      "chunk_semilla": "1fa3b3d43655-c0002",
+      "uso": "examen"
+    },
+    {
+      "id": "n003",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se manifiesta la creatividad en el alumnado con altas capacidades?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "1fe2f7e23b4f-c0000"
+      ],
+      "docs_relevantes": [
+        "1fe2f7e23b4f"
+      ],
+      "chunk_semilla": "1fe2f7e23b4f-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n004",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿En qué consiste la flexibilización de curso para un alumno con altas capacidades y cuándo se puede aplicar?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "2fc1720514f3-c0028"
+      ],
+      "docs_relevantes": [
+        "2fc1720514f3"
+      ],
+      "chunk_semilla": "2fc1720514f3-c0028",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n005",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué tiene que acreditar el equipo de profesores para pedir que un alumno adelante curso?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "2fc1720514f3-c0186"
+      ],
+      "docs_relevantes": [
+        "2fc1720514f3"
+      ],
+      "chunk_semilla": "2fc1720514f3-c0186",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n006",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Por qué cuesta más identificar a las chicas con altas capacidades?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "4fbaf1b2690d-c0000"
+      ],
+      "docs_relevantes": [
+        "4fbaf1b2690d"
+      ],
+      "chunk_semilla": "4fbaf1b2690d-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n007",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cuáles son las fases del protocolo para identificar altas capacidades y en qué cursos se aplican?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "723d6bbbb50e-c0000"
+      ],
+      "docs_relevantes": [
+        "723d6bbbb50e"
+      ],
+      "chunk_semilla": "723d6bbbb50e-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n008",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué necesidades emocionales y educativas puede tener un niño con altas capacidades?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "9c975b965b66-c0001"
+      ],
+      "docs_relevantes": [
+        "9c975b965b66"
+      ],
+      "chunk_semilla": "9c975b965b66-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n009",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "Mi hijo ha pasado la fase de cribado de altas capacidades, ¿qué tiene que hacer ahora la familia?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "de681948a7a7-c0014"
+      ],
+      "docs_relevantes": [
+        "de681948a7a7"
+      ],
+      "chunk_semilla": "de681948a7a7-c0014",
+      "uso": "examen"
+    },
+    {
+      "id": "n010",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué señales de atención e impulsividad pueden indicar doble excepcionalidad en un alumno con altas capacidades?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "e17084d41e77-c0007"
+      ],
+      "docs_relevantes": [
+        "e17084d41e77"
+      ],
+      "chunk_semilla": "e17084d41e77-c0007",
+      "uso": "examen"
+    },
+    {
+      "id": "n011",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué buenas prácticas en el aula ayudan al alumnado con altas capacidades sin dejar de lado al resto?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "e232c43f79db-c0092"
+      ],
+      "docs_relevantes": [
+        "e232c43f79db"
+      ],
+      "chunk_semilla": "e232c43f79db-c0092",
+      "uso": "examen"
+    },
+    {
+      "id": "n012",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué principios guían la atención al alumnado con altas capacidades en la escuela inclusiva?",
+      "tipo_necesidad_esperado": "altas_capacidades",
+      "chunks_relevantes": [
+        "f54fad3cf567-c0001"
+      ],
+      "docs_relevantes": [
+        "f54fad3cf567"
+      ],
+      "chunk_semilla": "f54fad3cf567-c0001",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n013",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué son las dificultades específicas de aprendizaje y qué porcentaje de alumnado las tiene?",
+      "tipo_necesidad_esperado": "dea",
+      "chunks_relevantes": [
+        "195cf5d6a199-c0000"
+      ],
+      "docs_relevantes": [
+        "195cf5d6a199"
+      ],
+      "chunk_semilla": "195cf5d6a199-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n014",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se pueden adaptar los dictados y los exámenes de idiomas a un alumno con un trastorno de aprendizaje?",
+      "tipo_necesidad_esperado": "dea",
+      "chunks_relevantes": [
+        "a4940f3479e9-c0037"
+      ],
+      "docs_relevantes": [
+        "a4940f3479e9"
+      ],
+      "chunk_semilla": "a4940f3479e9-c0037",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n015",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué señales tempranas avisan de que un niño puede tener un trastorno de aprendizaje de la lectura?",
+      "tipo_necesidad_esperado": "dea",
+      "chunks_relevantes": [
+        "a4940f3479e9-c0007"
+      ],
+      "docs_relevantes": [
+        "a4940f3479e9"
+      ],
+      "chunk_semilla": "a4940f3479e9-c0007",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n016",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se instala el lector digital en el navegador para un alumno con dificultades de lectura?",
+      "tipo_necesidad_esperado": "dea",
+      "chunks_relevantes": [
+        "cccf54ce51e0-c0001"
+      ],
+      "docs_relevantes": [
+        "cccf54ce51e0"
+      ],
+      "chunk_semilla": "cccf54ce51e0-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n017",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué formas de evaluación se recomiendan para alumnado con dificultades generalizadas del aprendizaje?",
+      "tipo_necesidad_esperado": "dga",
+      "chunks_relevantes": [
+        "c7184e81b5ce-c0005"
+      ],
+      "docs_relevantes": [
+        "c7184e81b5ce"
+      ],
+      "chunk_semilla": "c7184e81b5ce-c0005",
+      "uso": "examen"
+    },
+    {
+      "id": "n018",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "Mi hija se equivoca mucho con las tablas de multiplicar y las horas, ¿qué síntomas tiene la discalculia?",
+      "tipo_necesidad_esperado": "discalculia",
+      "chunks_relevantes": [
+        "8d1acabfa03e-c0002"
+      ],
+      "docs_relevantes": [
+        "8d1acabfa03e"
+      ],
+      "chunk_semilla": "8d1acabfa03e-c0002",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n019",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué productos de apoyo y adaptaciones curriculares hay para el alumnado sordo?",
+      "tipo_necesidad_esperado": "discapacidad_auditiva",
+      "chunks_relevantes": [
+        "5a4542712bc1-c0186"
+      ],
+      "docs_relevantes": [
+        "5a4542712bc1"
+      ],
+      "chunk_semilla": "5a4542712bc1-c0186",
+      "uso": "examen"
+    },
+    {
+      "id": "n020",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo afecta una hipoacusia a la comprensión del lenguaje oral en clase y qué ayuda a mejorarla?",
+      "tipo_necesidad_esperado": "discapacidad_auditiva",
+      "chunks_relevantes": [
+        "5a4542712bc1-c0019"
+      ],
+      "docs_relevantes": [
+        "5a4542712bc1"
+      ],
+      "chunk_semilla": "5a4542712bc1-c0019",
+      "uso": "examen"
+    },
+    {
+      "id": "n021",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es una sordera súbita, una fluctuante y una hipoacusia mixta?",
+      "tipo_necesidad_esperado": "discapacidad_auditiva",
+      "chunks_relevantes": [
+        "5a4542712bc1-c0022"
+      ],
+      "docs_relevantes": [
+        "5a4542712bc1"
+      ],
+      "chunk_semilla": "5a4542712bc1-c0022",
+      "uso": "examen"
+    },
+    {
+      "id": "n022",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué pasa con el desarrollo del lenguaje en niños con implante coclear puesto muy pronto?",
+      "tipo_necesidad_esperado": "discapacidad_auditiva",
+      "chunks_relevantes": [
+        "5a4542712bc1-c0083"
+      ],
+      "docs_relevantes": [
+        "5a4542712bc1"
+      ],
+      "chunk_semilla": "5a4542712bc1-c0083",
+      "uso": "examen"
+    },
+    {
+      "id": "n023",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué son los sistemas aumentativos y alternativos de comunicación y cuándo se usan?",
+      "tipo_necesidad_esperado": "discapacidad_intelectual",
+      "chunks_relevantes": [
+        "ed9003f5503e-c0000"
+      ],
+      "docs_relevantes": [
+        "ed9003f5503e"
+      ],
+      "chunk_semilla": "ed9003f5503e-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n024",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿A qué alumnado se considera con discapacidad motora?",
+      "tipo_necesidad_esperado": "discapacidad_motora",
+      "chunks_relevantes": [
+        "e1882d05dfdd-c0000"
+      ],
+      "docs_relevantes": [
+        "e1882d05dfdd"
+      ],
+      "chunk_semilla": "e1882d05dfdd-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n025",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿De qué depende el funcionamiento visual de un alumno con baja visión además de su patología?",
+      "tipo_necesidad_esperado": "discapacidad_visual",
+      "chunks_relevantes": [
+        "77353760f07a-c0001"
+      ],
+      "docs_relevantes": [
+        "77353760f07a"
+      ],
+      "chunk_semilla": "77353760f07a-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n026",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el libro hablado en formato Daisy para alumnado ciego?",
+      "tipo_necesidad_esperado": "discapacidad_visual",
+      "chunks_relevantes": [
+        "c46ced6f8af0-c0089"
+      ],
+      "docs_relevantes": [
+        "c46ced6f8af0"
+      ],
+      "chunk_semilla": "c46ced6f8af0-c0089",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n027",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo aprende a tocar un instrumento en clase de música un alumno ciego?",
+      "tipo_necesidad_esperado": "discapacidad_visual",
+      "chunks_relevantes": [
+        "c46ced6f8af0-c0078"
+      ],
+      "docs_relevantes": [
+        "c46ced6f8af0"
+      ],
+      "chunk_semilla": "c46ced6f8af0-c0078",
+      "uso": "examen"
+    },
+    {
+      "id": "n028",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué señales de alerta de dislexia puede notar un profesor en primaria?",
+      "tipo_necesidad_esperado": "dislexia",
+      "chunks_relevantes": [
+        "b1349654583a-c0016"
+      ],
+      "docs_relevantes": [
+        "b1349654583a"
+      ],
+      "chunk_semilla": "b1349654583a-c0016",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n029",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué errores de ortografía y de comprensión lectora son típicos de la dislexia?",
+      "tipo_necesidad_esperado": "dislexia",
+      "chunks_relevantes": [
+        "b1349654583a-c0020"
+      ],
+      "docs_relevantes": [
+        "b1349654583a"
+      ],
+      "chunk_semilla": "b1349654583a-c0020",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n030",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo debería ser la evaluación de un alumno con dislexia para que el examen no lo sea todo?",
+      "tipo_necesidad_esperado": "dislexia",
+      "chunks_relevantes": [
+        "c2ae21bfb2b1-c0007"
+      ],
+      "docs_relevantes": [
+        "c2ae21bfb2b1"
+      ],
+      "chunk_semilla": "c2ae21bfb2b1-c0007",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n031",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué errores al escribir hacen pensar en una disortografía?",
+      "tipo_necesidad_esperado": "disortografia",
+      "chunks_relevantes": [
+        "f0be6686f987-c0001"
+      ],
+      "docs_relevantes": [
+        "f0be6686f987"
+      ],
+      "chunk_semilla": "f0be6686f987-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n032",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el trastorno del desarrollo de la coordinación motora o dispraxia?",
+      "tipo_necesidad_esperado": "dispraxia",
+      "chunks_relevantes": [
+        "91c11b0e9a0a-c0000"
+      ],
+      "docs_relevantes": [
+        "91c11b0e9a0a"
+      ],
+      "chunk_semilla": "91c11b0e9a0a-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n033",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué secuelas puede dejar un tumor cerebral infantil en el aprendizaje?",
+      "tipo_necesidad_esperado": "enfermedad",
+      "chunks_relevantes": [
+        "10e3a4ec35dc-c0019"
+      ],
+      "docs_relevantes": [
+        "10e3a4ec35dc"
+      ],
+      "chunk_semilla": "10e3a4ec35dc-c0019",
+      "uso": "examen"
+    },
+    {
+      "id": "n034",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "Si un alumno tiene que quedarse en casa por una enfermedad larga, ¿qué es la atención educativa domiciliaria?",
+      "tipo_necesidad_esperado": "enfermedad",
+      "chunks_relevantes": [
+        "2b214eb69bb7-c0000"
+      ],
+      "docs_relevantes": [
+        "2b214eb69bb7"
+      ],
+      "chunk_semilla": "2b214eb69bb7-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n035",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué ofrece el servicio de atención educativa hospitalaria a un alumno ingresado?",
+      "tipo_necesidad_esperado": "enfermedad",
+      "chunks_relevantes": [
+        "2c7fbbca4e88-c0000"
+      ],
+      "docs_relevantes": [
+        "2c7fbbca4e88"
+      ],
+      "chunk_semilla": "2c7fbbca4e88-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n036",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué son las unidades terapéutico-educativas para alumnado con enfermedad mental?",
+      "tipo_necesidad_esperado": "enfermedad",
+      "chunks_relevantes": [
+        "d9fd22d62925-c0000"
+      ],
+      "docs_relevantes": [
+        "d9fd22d62925"
+      ],
+      "chunk_semilla": "d9fd22d62925-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n037",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿A qué edad suelen empezar los tics y cómo evolucionan?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "133593db61a0-c0219"
+      ],
+      "docs_relevantes": [
+        "133593db61a0"
+      ],
+      "chunk_semilla": "133593db61a0-c0219",
+      "uso": "examen"
+    },
+    {
+      "id": "n038",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se debe comunicar a una familia un diagnóstico difícil de su hijo?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "133593db61a0-c0165"
+      ],
+      "docs_relevantes": [
+        "133593db61a0"
+      ],
+      "chunk_semilla": "133593db61a0-c0165",
+      "uso": "examen"
+    },
+    {
+      "id": "n039",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo influyen las redes sociales y el móvil en el acoso escolar?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "18081a0d0938-c0043"
+      ],
+      "docs_relevantes": [
+        "18081a0d0938"
+      ],
+      "chunk_semilla": "18081a0d0938-c0043",
+      "uso": "examen"
+    },
+    {
+      "id": "n040",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué pueden hacer las familias para que sus hijos usen la tecnología de forma segura?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "18081a0d0938-c0008"
+      ],
+      "docs_relevantes": [
+        "18081a0d0938"
+      ],
+      "chunk_semilla": "18081a0d0938-c0008",
+      "uso": "examen"
+    },
+    {
+      "id": "n041",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Puede el equipo docente conocer el diagnóstico de dislexia de un alumno según la protección de datos?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "3258921f2c3e-c0029"
+      ],
+      "docs_relevantes": [
+        "3258921f2c3e"
+      ],
+      "chunk_semilla": "3258921f2c3e-c0029",
+      "uso": "examen"
+    },
+    {
+      "id": "n042",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué riesgos tiene un cribado en infantil y por qué se hicieron escalas de observación?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "36a0f7313ed6-c0000"
+      ],
+      "docs_relevantes": [
+        "36a0f7313ed6"
+      ],
+      "chunk_semilla": "36a0f7313ed6-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n043",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se comporta en lo social un alumno con autismo que quiere relacionarse pero no sabe cómo?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "3d7d2342ff97-c0079"
+      ],
+      "docs_relevantes": [
+        "3d7d2342ff97"
+      ],
+      "chunk_semilla": "3d7d2342ff97-c0079",
+      "uso": "examen"
+    },
+    {
+      "id": "n044",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo diseñar actividades en el aula pensando en alumnado con distintos ritmos de aprendizaje?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "3d7d2342ff97-c0035"
+      ],
+      "docs_relevantes": [
+        "3d7d2342ff97"
+      ],
+      "chunk_semilla": "3d7d2342ff97-c0035",
+      "uso": "examen"
+    },
+    {
+      "id": "n045",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué hay que tener en cuenta en el aula con un alumno con discapacidad visual que adopta posturas raras al leer?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "3d7d2342ff97-c0064"
+      ],
+      "docs_relevantes": [
+        "3d7d2342ff97"
+      ],
+      "chunk_semilla": "3d7d2342ff97-c0064",
+      "uso": "examen"
+    },
+    {
+      "id": "n046",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué dice el decreto sobre la coordinación del equipo docente para dar respuesta inclusiva?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "4fb14df9b155-c0017"
+      ],
+      "docs_relevantes": [
+        "4fb14df9b155"
+      ],
+      "chunk_semilla": "4fb14df9b155-c0017",
+      "uso": "examen"
+    },
+    {
+      "id": "n047",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué son los programas de tránsito a la vida adulta y hasta qué edad se puede estar en ellos?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "4fc9c2e9fbc7-c0000"
+      ],
+      "docs_relevantes": [
+        "4fc9c2e9fbc7"
+      ],
+      "chunk_semilla": "4fc9c2e9fbc7-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n048",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Hay algún protocolo para dar medicación a un alumno en el colegio?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "59e2b4613bdf-c0000"
+      ],
+      "docs_relevantes": [
+        "59e2b4613bdf"
+      ],
+      "chunk_semilla": "59e2b4613bdf-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n049",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "Si los padres están separados, ¿tiene el colegio que informar a los dos?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "6b73a536699a-c0032"
+      ],
+      "docs_relevantes": [
+        "6b73a536699a"
+      ],
+      "chunk_semilla": "6b73a536699a-c0032",
+      "uso": "examen"
+    },
+    {
+      "id": "n050",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué especialidades forman el área de apoyo específico a la inclusión?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "6e54e979d166-c0000"
+      ],
+      "docs_relevantes": [
+        "6e54e979d166"
+      ],
+      "chunk_semilla": "6e54e979d166-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n051",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué son los programas de diversificación curricular y a quién van dirigidos?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "7bec8382eab4-c0000"
+      ],
+      "docs_relevantes": [
+        "7bec8382eab4"
+      ],
+      "chunk_semilla": "7bec8382eab4-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n052",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "En el protocolo de acoso escolar, ¿qué se hace si tras consultar con inspección se decide que no hay acoso?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "8d2ef2e608cb-c0024"
+      ],
+      "docs_relevantes": [
+        "8d2ef2e608cb"
+      ],
+      "chunk_semilla": "8d2ef2e608cb-c0024",
+      "uso": "examen"
+    },
+    {
+      "id": "n053",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Se puede proponer una nueva ACI con el mismo nivel de referencia si el alumno no ha logrado los objetivos?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "938e4ea7b9e3-c0001"
+      ],
+      "docs_relevantes": [
+        "938e4ea7b9e3"
+      ],
+      "chunk_semilla": "938e4ea7b9e3-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n054",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el trastorno del procesamiento sensorial?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "9fbbd230660d-c0005"
+      ],
+      "docs_relevantes": [
+        "9fbbd230660d"
+      ],
+      "chunk_semilla": "9fbbd230660d-c0005",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n055",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es la atención temprana y a qué edades se dirige?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "b27fd77a9dc6-c0000"
+      ],
+      "docs_relevantes": [
+        "b27fd77a9dc6"
+      ],
+      "chunk_semilla": "b27fd77a9dc6-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n056",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿A qué alumnado se dirigen los ciclos formativos de grado básico?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "b3b636cbe349-c0000"
+      ],
+      "docs_relevantes": [
+        "b3b636cbe349"
+      ],
+      "chunk_semilla": "b3b636cbe349-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n057",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el Plan de Actuación Personalizado (PAP)?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "bc65b4dc465f-c0000"
+      ],
+      "docs_relevantes": [
+        "bc65b4dc465f"
+      ],
+      "chunk_semilla": "bc65b4dc465f-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n058",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el Programa de Apoyo Intensivo y hasta qué edad atiende al alumnado?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "c68a8bcea15e-c0000"
+      ],
+      "docs_relevantes": [
+        "c68a8bcea15e"
+      ],
+      "chunk_semilla": "c68a8bcea15e-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n059",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué son los programas de escolarización complementaria y para qué edad son?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "cbdf13926833-c0000"
+      ],
+      "docs_relevantes": [
+        "cbdf13926833"
+      ],
+      "chunk_semilla": "cbdf13926833-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n060",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo pueden las familias ayudar a sus hijos con necesidades educativas durante un confinamiento?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "d09f19ae1b28-c0004"
+      ],
+      "docs_relevantes": [
+        "d09f19ae1b28"
+      ],
+      "chunk_semilla": "d09f19ae1b28-c0004",
+      "uso": "examen"
+    },
+    {
+      "id": "n061",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué rutinas se pueden crear en casa para un niño con necesidades educativas?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "d1500f40e379-c0019"
+      ],
+      "docs_relevantes": [
+        "d1500f40e379"
+      ],
+      "chunk_semilla": "d1500f40e379-c0019",
+      "uso": "examen"
+    },
+    {
+      "id": "n062",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué profesionales de apoyo intervienen con el alumnado con necesidades educativas especiales?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "d1500f40e379-c0116"
+      ],
+      "docs_relevantes": [
+        "d1500f40e379"
+      ],
+      "chunk_semilla": "d1500f40e379-c0116",
+      "uso": "examen"
+    },
+    {
+      "id": "n063",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cuándo se puede poner \"Sin Calificación\" en una materia en el PAP de un alumno?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "e2e1ed5053d6-c0003"
+      ],
+      "docs_relevantes": [
+        "e2e1ed5053d6"
+      ],
+      "chunk_semilla": "e2e1ed5053d6-c0003",
+      "uso": "examen"
+    },
+    {
+      "id": "n064",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué se entiende por persona trans y por transfobia en el protocolo del centro?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "e607062f2f81-c0238"
+      ],
+      "docs_relevantes": [
+        "e607062f2f81"
+      ],
+      "chunk_semilla": "e607062f2f81-c0238",
+      "uso": "examen"
+    },
+    {
+      "id": "n065",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué aporta el voluntariado en el aula a la escuela inclusiva?",
+      "tipo_necesidad_esperado": "general",
+      "chunks_relevantes": [
+        "e8429bdd2a83-c0033"
+      ],
+      "docs_relevantes": [
+        "e8429bdd2a83"
+      ],
+      "chunk_semilla": "e8429bdd2a83-c0033",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n066",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué consecuencias emocionales puede tener un alumno que ha sufrido abandono por parte de sus padres?",
+      "tipo_necesidad_esperado": "regulacion_emocional",
+      "chunks_relevantes": [
+        "0711e5147529-c0001"
+      ],
+      "docs_relevantes": [
+        "0711e5147529"
+      ],
+      "chunk_semilla": "0711e5147529-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n067",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué hago si un adolescente está muy alterado en clase y no se calma?",
+      "tipo_necesidad_esperado": "regulacion_emocional",
+      "chunks_relevantes": [
+        "8f5e38e7a0bc-c0002"
+      ],
+      "docs_relevantes": [
+        "8f5e38e7a0bc"
+      ],
+      "chunk_semilla": "8f5e38e7a0bc-c0002",
+      "uso": "examen"
+    },
+    {
+      "id": "n068",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se manifiesta la baja tolerancia a la frustración en un alumno?",
+      "tipo_necesidad_esperado": "regulacion_emocional",
+      "chunks_relevantes": [
+        "d803c1e42e11-c0000"
+      ],
+      "docs_relevantes": [
+        "d803c1e42e11"
+      ],
+      "chunk_semilla": "d803c1e42e11-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n069",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el trastorno bipolar y cómo afecta al rendimiento según la fase?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "24b5cfc4ba9e-c0000"
+      ],
+      "docs_relevantes": [
+        "24b5cfc4ba9e"
+      ],
+      "chunk_semilla": "24b5cfc4ba9e-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n070",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo debo responder a un alumno con ansiedad generalizada que está preocupado por un examen?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "293bcbbf1428-c0005"
+      ],
+      "docs_relevantes": [
+        "293bcbbf1428"
+      ],
+      "chunk_semilla": "293bcbbf1428-c0005",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n071",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo actuar si sospecho que un alumno ha consumido drogas y se comporta de forma disruptiva en el taller?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "4d21771d46a4-c0002"
+      ],
+      "docs_relevantes": [
+        "4d21771d46a4"
+      ],
+      "chunk_semilla": "4d21771d46a4-c0002",
+      "uso": "examen"
+    },
+    {
+      "id": "n072",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "Después de un intento de suicidio, ¿cuánto tiempo hay más riesgo y cómo se coordina el seguimiento?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "5701ec6b385e-c0080"
+      ],
+      "docs_relevantes": [
+        "5701ec6b385e"
+      ],
+      "chunk_semilla": "5701ec6b385e-c0080",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n073",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué criterios debe tener el personal del centro para detectar señales de riesgo de suicidio?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "5701ec6b385e-c0065"
+      ],
+      "docs_relevantes": [
+        "5701ec6b385e"
+      ],
+      "chunk_semilla": "5701ec6b385e-c0065",
+      "uso": "examen"
+    },
+    {
+      "id": "n074",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo tratar en clase a un alumno con trastorno del vínculo cuando comete errores?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "66ac8ed489af-c0005"
+      ],
+      "docs_relevantes": [
+        "66ac8ed489af"
+      ],
+      "chunk_semilla": "66ac8ed489af-c0005",
+      "uso": "examen"
+    },
+    {
+      "id": "n075",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué papel tiene la familia en la atención a la salud mental de sus hijos según la guía?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "8b136d1b3a69-c0029"
+      ],
+      "docs_relevantes": [
+        "8b136d1b3a69"
+      ],
+      "chunk_semilla": "8b136d1b3a69-c0029",
+      "uso": "examen"
+    },
+    {
+      "id": "n076",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué hace el centro cuando un alumno con trastorno alimentario está en recuperación?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "adb58ebef41d-c0019"
+      ],
+      "docs_relevantes": [
+        "adb58ebef41d"
+      ],
+      "chunk_semilla": "adb58ebef41d-c0019",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n077",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el trastorno disocial y qué conductas incluye?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "b69a8c5e5aaa-c0000"
+      ],
+      "docs_relevantes": [
+        "b69a8c5e5aaa"
+      ],
+      "chunk_semilla": "b69a8c5e5aaa-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n078",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo trabajar en el taller con un alumno con disarmonía evolutiva psicótica?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "ca5ccc5d2d35-c0000"
+      ],
+      "docs_relevantes": [
+        "ca5ccc5d2d35"
+      ],
+      "chunk_semilla": "ca5ccc5d2d35-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n079",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el trastorno negativista desafiante y por qué no es mala educación?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "e1b6b0f84938-c0000"
+      ],
+      "docs_relevantes": [
+        "e1b6b0f84938"
+      ],
+      "chunk_semilla": "e1b6b0f84938-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n080",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se manifiesta el trastorno límite de la personalidad en un alumno de FP?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "e2981317937b-c0006"
+      ],
+      "docs_relevantes": [
+        "e2981317937b"
+      ],
+      "chunk_semilla": "e2981317937b-c0006",
+      "uso": "examen"
+    },
+    {
+      "id": "n081",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué adaptaciones académicas ayudan a un alumno con esquizofrenia?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "e4f894bd79aa-c0000"
+      ],
+      "docs_relevantes": [
+        "e4f894bd79aa"
+      ],
+      "chunk_semilla": "e4f894bd79aa-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n082",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "Mi hijo tiene síntomas de depresión, ¿cómo puedo ayudarle en el día a día?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "ec3c9a8b5e8b-c0011"
+      ],
+      "docs_relevantes": [
+        "ec3c9a8b5e8b"
+      ],
+      "chunk_semilla": "ec3c9a8b5e8b-c0011",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n083",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué pautas ayudan a regular el comportamiento de un alumno con un trastorno de la personalidad?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "f6c03bdffab1-c0000"
+      ],
+      "docs_relevantes": [
+        "f6c03bdffab1"
+      ],
+      "chunk_semilla": "f6c03bdffab1-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n084",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué pasos sigue el centro al detectar un posible trastorno de la conducta alimentaria?",
+      "tipo_necesidad_esperado": "salud_mental",
+      "chunks_relevantes": [
+        "f95f20ebbc2c-c0000"
+      ],
+      "docs_relevantes": [
+        "f95f20ebbc2c"
+      ],
+      "chunk_semilla": "f95f20ebbc2c-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n085",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es la sordoceguera y por qué no es solo sumar sordera y ceguera?",
+      "tipo_necesidad_esperado": "sordoceguera",
+      "chunks_relevantes": [
+        "8c3a4fd9b80e-c0000"
+      ],
+      "docs_relevantes": [
+        "8c3a4fd9b80e"
+      ],
+      "chunk_semilla": "8c3a4fd9b80e-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n086",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el síndrome de Tourette? ¿Afecta a la inteligencia?",
+      "tipo_necesidad_esperado": "tourette",
+      "chunks_relevantes": [
+        "413d6d18031a-c0000"
+      ],
+      "docs_relevantes": [
+        "413d6d18031a"
+      ],
+      "chunk_semilla": "413d6d18031a-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n087",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué adaptaciones necesita en el colegio un niño con síndrome de Tourette?",
+      "tipo_necesidad_esperado": "tourette",
+      "chunks_relevantes": [
+        "5ccfb822ae2b-c0017"
+      ],
+      "docs_relevantes": [
+        "5ccfb822ae2b"
+      ],
+      "chunk_semilla": "5ccfb822ae2b-c0017",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n088",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se trabaja la autonomía personal y académica con alumnado con autismo?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "0641a962f591-c0003"
+      ],
+      "docs_relevantes": [
+        "0641a962f591"
+      ],
+      "chunk_semilla": "0641a962f591-c0003",
+      "uso": "examen"
+    },
+    {
+      "id": "n089",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué salidas laborales hay para alumnado con autismo que termina FP en Euskadi?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "0a3211375485-c0013"
+      ],
+      "docs_relevantes": [
+        "0a3211375485"
+      ],
+      "chunk_semilla": "0a3211375485-c0013",
+      "uso": "examen"
+    },
+    {
+      "id": "n090",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el trastorno del espectro autista?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "23cd2b6a486e-c0000"
+      ],
+      "docs_relevantes": [
+        "23cd2b6a486e"
+      ],
+      "chunk_semilla": "23cd2b6a486e-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n091",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo se hacen los guiones sociales para enseñar habilidades sociales a alumnado con autismo?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "3e8bf521bf49-c0000"
+      ],
+      "docs_relevantes": [
+        "3e8bf521bf49"
+      ],
+      "chunk_semilla": "3e8bf521bf49-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n092",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo organizar las rutinas y la anticipación en el aula para alumnado con TEA?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "68fbba0e1a68-c0005"
+      ],
+      "docs_relevantes": [
+        "68fbba0e1a68"
+      ],
+      "chunk_semilla": "68fbba0e1a68-c0005",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n093",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cuáles son las causas del autismo? ¿Es genético?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "b85479c303d9-c0003"
+      ],
+      "docs_relevantes": [
+        "b85479c303d9"
+      ],
+      "chunk_semilla": "b85479c303d9-c0003",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n094",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Quién diagnostica el autismo y qué hace después el colegio?",
+      "tipo_necesidad_esperado": "tea",
+      "chunks_relevantes": [
+        "d9fd39101e2e-c0000"
+      ],
+      "docs_relevantes": [
+        "d9fd39101e2e"
+      ],
+      "chunk_semilla": "d9fd39101e2e-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n095",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué dificultades de lenguaje y comprensión de textos tiene un alumno con TDL en FP?",
+      "tipo_necesidad_esperado": "tel",
+      "chunks_relevantes": [
+        "908716630466-c0011"
+      ],
+      "docs_relevantes": [
+        "908716630466"
+      ],
+      "chunk_semilla": "908716630466-c0011",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n096",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué profesionales participan en la detección temprana del trastorno del desarrollo del lenguaje?",
+      "tipo_necesidad_esperado": "tel",
+      "chunks_relevantes": [
+        "a27b8a48e76c-c0000"
+      ],
+      "docs_relevantes": [
+        "a27b8a48e76c"
+      ],
+      "chunk_semilla": "a27b8a48e76c-c0000",
+      "uso": "examen"
+    },
+    {
+      "id": "n097",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Hay algún programa para estimular el lenguaje oral en infantil y primer ciclo de primaria?",
+      "tipo_necesidad_esperado": "tel",
+      "chunks_relevantes": [
+        "c88d4fdeb913-c0000"
+      ],
+      "docs_relevantes": [
+        "c88d4fdeb913"
+      ],
+      "chunk_semilla": "c88d4fdeb913-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n098",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo adaptar el formato de un examen para un alumno con TDAH?",
+      "tipo_necesidad_esperado": "tdah",
+      "chunks_relevantes": [
+        "6c25980887c6-c0033"
+      ],
+      "docs_relevantes": [
+        "6c25980887c6"
+      ],
+      "chunk_semilla": "6c25980887c6-c0033",
+      "uso": "examen"
+    },
+    {
+      "id": "n099",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué se hace si un alumno no responde a las medidas de aula y se sospecha que tiene TDAH?",
+      "tipo_necesidad_esperado": "tdah",
+      "chunks_relevantes": [
+        "79d7a2cfa102-c0004"
+      ],
+      "docs_relevantes": [
+        "79d7a2cfa102"
+      ],
+      "chunk_semilla": "79d7a2cfa102-c0004",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n100",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Cómo define la CIE-11 el TDAH?",
+      "tipo_necesidad_esperado": "tdah",
+      "chunks_relevantes": [
+        "a8dcd707ce9d-c0000"
+      ],
+      "docs_relevantes": [
+        "a8dcd707ce9d"
+      ],
+      "chunk_semilla": "a8dcd707ce9d-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n101",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué anexos se usan para intervenir con alumnado con dificultades graves de regulación del comportamiento?",
+      "tipo_necesidad_esperado": "conducta",
+      "chunks_relevantes": [
+        "38ab1e1bc032-c0000"
+      ],
+      "docs_relevantes": [
+        "38ab1e1bc032"
+      ],
+      "chunk_semilla": "38ab1e1bc032-c0000",
+      "uso": "ajuste"
+    },
+    {
+      "id": "n102",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué es el equipo BAT y de qué se encarga?",
+      "tipo_necesidad_esperado": "conducta",
+      "chunks_relevantes": [
+        "5a310115a173-c0001"
+      ],
+      "docs_relevantes": [
+        "5a310115a173"
+      ],
+      "chunk_semilla": "5a310115a173-c0001",
+      "uso": "examen"
+    },
+    {
+      "id": "n103",
+      "categoria": "general",
+      "par_id": null,
+      "consulta": "¿Qué recursos hay para intervenir con un alumno con problemas graves de conducta?",
+      "tipo_necesidad_esperado": "conducta",
+      "chunks_relevantes": [
+        "e048f63996e5-c0000"
+      ],
+      "docs_relevantes": [
+        "e048f63996e5"
+      ],
+      "chunk_semilla": "e048f63996e5-c0000",
       "uso": "examen"
     }
   ]

@@ -218,12 +218,63 @@ def cargar_embedding(cfg):
 
     dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"\n=== {cfg['nombre']}  ({cfg['repo']}) en {dispositivo}")
+    if cfg.get("tipo") == "contextual":
+        return EmbeddingContextual(cfg, dispositivo)
     return SentenceTransformer(
         cfg["repo"],
         device=dispositivo,
         trust_remote_code=True,                    # algunos modelos nuevos traen código propio
         model_kwargs={"dtype": torch.bfloat16} if dispositivo == "cuda" else {},
     )
+
+
+class EmbeddingContextual:
+    """
+    Embeddings "contextuales" (pplx-embed-context de Perplexity).
+    Un modelo normal convierte cada chunk por separado. Este lee varios chunks
+    seguidos del MISMO documento a la vez, así cada vector "sabe" de qué
+    documento viene aunque el chunk sea corto. Por eso necesita su propio código.
+    """
+
+    MAX_TOKENS_VENTANA = 6000   # los documentos largos se cortan en trozos de este tamaño
+
+    def __init__(self, cfg, dispositivo):
+        import torch
+        from transformers import AutoModel
+
+        self.modelo = AutoModel.from_pretrained(
+            cfg["repo"], trust_remote_code=True,
+            dtype=torch.bfloat16 if dispositivo == "cuda" else torch.float32,
+        ).to(dispositivo).eval()
+
+    def encode(self, textos, **_):
+        """Para las preguntas: cada pregunta es un "documento" de un solo trozo."""
+        import numpy as np
+        salidas = self.modelo.encode([[t] for t in textos], normalize_embeddings=True)
+        return np.vstack(salidas).astype("float32")
+
+    def encode_chunks(self, chunks, textos):
+        """Para los chunks: los agrupa por documento (en orden) y los codifica juntos."""
+        import numpy as np
+
+        ventanas, posiciones = [], []          # textos de cada ventana y su posición en `chunks`
+        doc_actual, tokens = None, 0
+        for i, (c, t) in enumerate(zip(chunks, textos)):
+            n = int(c.get("n_tokens") or 200)
+            if not ventanas or c["doc_id"] != doc_actual or tokens + n > self.MAX_TOKENS_VENTANA:
+                ventanas.append([])
+                posiciones.append([])
+                doc_actual, tokens = c["doc_id"], 0
+            ventanas[-1].append(t)
+            posiciones[-1].append(i)
+            tokens += n
+
+        salidas = self.modelo.encode(ventanas, batch_size=2, normalize_embeddings=True,
+                                     show_progress_bar=True)
+        vectores = np.zeros((len(chunks), salidas[0].shape[1]), dtype="float32")
+        for pos, vecs in zip(posiciones, salidas):
+            vectores[pos] = np.asarray(vecs, dtype="float32")
+        return vectores
 
 
 def texto_documento(chunk, cfg):
@@ -254,8 +305,11 @@ def vectores_documentos(modelo, cfg, chunks):
 
     inicio = time.perf_counter()
     textos = [texto_documento(c, cfg) for c in chunks]
-    vectores = modelo.encode(textos, batch_size=16, normalize_embeddings=True,
-                             show_progress_bar=True, convert_to_numpy=True)
+    if cfg.get("tipo") == "contextual":
+        vectores = modelo.encode_chunks(chunks, textos)
+    else:
+        vectores = modelo.encode(textos, batch_size=16, normalize_embeddings=True,
+                                 show_progress_bar=True, convert_to_numpy=True)
     segundos = time.perf_counter() - inicio
     DIR_CACHE.mkdir(parents=True, exist_ok=True)
     np.save(ruta, vectores.astype("float32"))

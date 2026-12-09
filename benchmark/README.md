@@ -112,4 +112,5 @@ lee los chunks. Si es de la misma familia que el modelo evaluado, la tabla lo ma
 - Ampliar `preguntas_recuperacion.json` a 50-100 preguntas y marcar **todos** los chunks que
   responden a cada una (ahora solo hay 1-3, y eso castiga a modelos que encuentran otros
   chunks igual de buenos).
-- Rellenar `modelos.json` con los candidatos elegidos.
+- Rellenar `modelos.json` con los candidatos elegidos: **una lista corta** (Nahia quiere menos
+  modelos que los ~45 de la guía inicial), sin modelos de euskera ni de relleno.
