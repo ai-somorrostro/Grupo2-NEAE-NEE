@@ -72,12 +72,16 @@ def crear_productor(bootstrap=BOOTSTRAP):
 
 # =================================================================== qué ha cambiado
 def checksums_dataset(ruta=LIMPIOS):
-    """{doc_id: sha256 del texto limpio del documento (sus chunks en orden)}."""
+    """{doc_id: sha256 del documento: título, url y texto limpio de sus chunks en orden}.
+    El título y la url entran para que un cambio solo de título (config/titulos.csv) también
+    llegue a PostgreSQL. Tiene que coincidir con el que calcula consumidor_postgres.py."""
     with open(ruta, encoding="utf-8") as f:
         chunks = json.load(f)
     textos = {}
     for c in chunks:
-        textos.setdefault(c["doc_id"], []).append(c["chunk_id"] + "\n" + c["texto"])
+        textos.setdefault(c["doc_id"], []).append(
+            c["chunk_id"] + "\n" + (c.get("titulo_documento") or "") + "\n"
+            + (c.get("url") or "") + "\n" + c["texto"])
     return {d: hashlib.sha256("\n\n".join(t).encode("utf-8")).hexdigest()
             for d, t in textos.items()}
 
