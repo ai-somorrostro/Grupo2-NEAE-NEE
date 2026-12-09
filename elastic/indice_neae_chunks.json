@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1,
+    "analysis": {
+      "filter": {
+        "es_stop": { "type": "stop", "stopwords": "_spanish_" },
+        "es_stemmer": { "type": "stemmer", "language": "light_spanish" }
+      },
+      "analyzer": {
+        "es_neae": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding", "es_stop", "es_stemmer"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "chunk_id":         { "type": "keyword" },
+      "doc_id":           { "type": "keyword" },
+      "documento":        { "type": "keyword" },
+      "titulo_documento": { "type": "text", "analyzer": "es_neae",
+                            "fields": { "raw": { "type": "keyword", "ignore_above": 512 } } },
+      "url":              { "type": "keyword" },
+      "origen":           { "type": "keyword" },
+      "tipo_necesidad":   { "type": "keyword" },
+      "nombre_necesidad": { "type": "text", "analyzer": "es_neae",
+                            "fields": { "raw": { "type": "keyword" } } },
+      "subtipo":          { "type": "keyword" },
+      "tipo_documento":   { "type": "keyword" },
+      "organismo":        { "type": "keyword" },
+      "publico":          { "type": "keyword" },
+      "sensible":         { "type": "keyword" },
+      "secciones":        { "type": "text", "analyzer": "es_neae" },
+      "paginas":          { "type": "integer" },
+      "texto":            { "type": "text", "analyzer": "es_neae" },
+      "texto_contexto":   { "type": "text", "analyzer": "es_neae" },
+      "n_tokens":         { "type": "integer" },
+      "imagen":           { "type": "keyword" },
+      "grupo":            { "type": "keyword" },
+      "parte":            { "type": "integer" },
+      "partes_total":     { "type": "integer" },
+      "anterior":         { "type": "keyword" },
+      "siguiente":        { "type": "keyword" },
+      "huella":           { "type": "keyword" },
+      "modelo":           { "type": "keyword" },
+      "dimensiones":      { "type": "integer" },
+      "cargado_en":       { "type": "date" },
+      "embedding": {
+        "type": "dense_vector",
+        "dims": 768,
+        "index": true,
+        "similarity": "cosine"
+      }
+    }
+  }
+}
