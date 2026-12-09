@@ -11,3 +11,4 @@ __pycache__/
 
 # Pesa mucho (158 MB) y GitHub no deja subirlo
 data/raw/pdfs_revision/DISLEXIA.pdf
+.env.*

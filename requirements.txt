@@ -51,3 +51,5 @@ ipykernel
 # --- Scraping de Inklusiogunea (00)
 requests
 beautifulsoup4
+# --- Elasticsearch: carga de los chunks con sus vectores (06). El clúster es 9.x
+elasticsearch>=9,<10
