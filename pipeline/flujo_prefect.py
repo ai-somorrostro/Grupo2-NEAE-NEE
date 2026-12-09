@@ -1,7 +1,7 @@
 """
 flujo_prefect.py · Pipeline de preparación de datos NEAE orquestado con Prefect
 ----------------------------------------------------------------------------------
-Convierte los scripts 01-04 en un flow de Prefect. Cada fase es una task:
+Convierte los scripts 01-06 en un flow de Prefect. Cada fase es una task:
 
   flow preparacion_datos
   ├── inventario          (01)  qué archivos     hay en data/raw y cuáles son nuevos
@@ -15,7 +15,13 @@ Convierte los scripts 01-04 en un flow de Prefect. Cada fase es una task:
       ├── transformacion
       ├── integracion
       └── dataset_final         si la validación falla, el flow falla
-  └── publicar_kafka      (05)  productor: eventos nuevo/modificado/borrado -> topic neae.eventos · reintentos
+  ├── embeddings          (05)  EmbeddingGemma 2, incremental      · reintentos
+  ├── cargar_elastic      (06)  índice neae-chunks, incremental    · reintentos
+  └── publicar_kafka      (07)  productor: eventos nuevo/modificado/borrado -> topic neae.eventos · reintentos
+
+Si falla Elasticsearch, Kafka se publica igualmente (PostgreSQL no depende de Elastic) y el flow
+termina como fallido al final. Los vectores ya están guardados en data/vectors: la próxima
+ejecución los sube aunque no haya cambios.
 
 Los scripts no cambian: las tasks llaman a sus funciones. Solo se procesan los documentos
 nuevos (02, 02b, 02c); el troceo y la limpieza se rehacen enteros porque son rápidos.
@@ -40,6 +46,9 @@ Uso (desde la raíz del repo):
   python pipeline/flujo_prefect.py --todo              reprocesar todo (lento)
   python pipeline/flujo_prefect.py --servir            ejecución programada cada noche
   python pipeline/flujo_prefect.py --sin-kafka         sin publicar en Kafka (si no está arrancado)
+  python pipeline/flujo_prefect.py --sin-elastic       sin cargar en Elasticsearch
+  python pipeline/flujo_prefect.py --sin-embeddings    sin vectores ni Elasticsearch
+  python pipeline/flujo_prefect.py --desde embeddings  solo vectores + Elasticsearch (p. ej. tras cambiar el modelo)
 """
 from datetime import datetime
 from pathlib import Path
@@ -65,9 +74,10 @@ CONFIG = RAIZ / "config"
 FORZAR_RUTA = CONFIG / "forzar_ruta.csv"
 DECISION_IMAGENES = CONFIG / "decision_imagenes.csv"
 LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
+VECTORES = RAIZ / "data" / "vectors" / "chunks_vectores.jsonl"
 ESTADO = REPORTS / "estado_pipeline.json"   # documentos con los que se hizo el último dataset
 
-PASOS = ["inventario", "trocear", "limpieza"]     # valores posibles de --desde
+PASOS = ["inventario", "trocear", "limpieza", "embeddings"]     # valores posibles de --desde
 CRON = "0 2 * * *"                                # ejecución programada: todos los días a las 2:00
 
 
@@ -336,7 +346,46 @@ def limpieza(sin_tokenizador=False):
     return dataset_final(limpios, descartados, sin_tokenizador)
 
 
-# =================================================================== 05 Kafka
+# =================================================================== 05 embeddings y 06 Elasticsearch
+def vectores_pendientes():
+    """Hay chunks limpios más nuevos que los vectores (p. ej. el 05 falló en una ejecución anterior)."""
+    return LIMPIOS.exists() and (not VECTORES.exists()
+                                 or VECTORES.stat().st_mtime < LIMPIOS.stat().st_mtime)
+
+
+@task(name="05 embeddings", retries=1, retry_delay_seconds=60, cache_policy=NO_CACHE)
+def embeddings():
+    """
+    Vectores de los chunks limpios. Es incremental: solo calcula los chunks nuevos o cambiados.
+    Si falla, data/vectors no se toca (el 05 escribe a un temporal y lo renombra al final).
+    """
+    resumen = script("05_embeddings").generar()
+    create_table_artifact(key="embeddings", description="Vectores de los chunks (EmbeddingGemma 2)",
+                          table=[{"dato": k, "valor": resumen[k]} for k in
+                                 ("modelo", "dimensiones", "chunks", "calculados", "reutilizados",
+                                  "eliminados", "segundos")])
+    return resumen
+
+
+@task(name="06 cargar en Elasticsearch", retries=2, retry_delay_seconds=60, cache_policy=NO_CACHE)
+def cargar_elastic():
+    """
+    Sincroniza el índice neae-chunks con data/vectors (incremental). El índice tiene que existir
+    (se crea en Kibana) y la conexión se configura en el .env (ES_URL, ES_API_KEY, ES_CA_CERT).
+    """
+    try:
+        resumen = script("06_cargar_elastic").cargar()
+    except SystemExit as e:
+        # el script para con SystemExit si no conecta o la carga no cuadra: para Prefect,
+        # un error normal (así se reintenta y se marca la task en rojo, sin tumbar el flow)
+        raise RuntimeError(str(e)) from None
+    create_table_artifact(key="elasticsearch", description="Carga en Elasticsearch",
+                          table=[{"dato": k, "valor": resumen[k]} for k in
+                                 ("indice", "chunks_indice", "indexados", "borrados", "segundos")])
+    return resumen
+
+
+# =================================================================== 07 Kafka
 def productor_kafka():
     spec = importlib.util.spec_from_file_location("productor_eventos",
                                                   RAIZ / "kafka" / "productor_eventos.py")
@@ -345,7 +394,7 @@ def productor_kafka():
     return modulo
 
 
-@task(name="05 publicar en Kafka", retries=3, retry_delay_seconds=30)
+@task(name="07 publicar en Kafka", retries=3, retry_delay_seconds=30)
 def publicar_kafka():
     """
     Si Kafka no responde o no confirma algún mensaje, la task falla y se reintenta. El dataset
@@ -365,10 +414,25 @@ def publicar_kafka():
 @flow(name="preparacion-datos-neae", log_prints=True,
       on_completion=[registrar], on_failure=[registrar], on_crashed=[registrar])
 def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador=False,
-                      kafka=True):
+                      kafka=True, vectores=True, elastic=True):
     log = get_run_logger()
     if desde not in PASOS:
         raise ValueError(f"--desde debe ser uno de {PASOS}")
+    elastic = elastic and vectores            # sin vectores no hay nada que cargar
+
+    def vectores_y_elastic(forzar=False):
+        """05 y 06. Devuelve el estado de la task de Elasticsearch (o None si no se ha ejecutado)."""
+        if vectores and (forzar or vectores_pendientes()):
+            embeddings()
+        if elastic:
+            # return_state: si Elastic falla, el flow sigue (Kafka no depende de Elastic)
+            return cargar_elastic(return_state=True)
+        return None
+
+    def comprobar_elastic(estado):
+        if estado is not None and estado.is_failed():
+            raise RuntimeError("La carga en Elasticsearch ha fallado (los vectores están guardados "
+                               "en data/vectors y se subirán en la próxima ejecución)")
 
     procesados = []
     if desde == "inventario":
@@ -377,11 +441,14 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
         ids = sorted(set(ids) | set(cambios["reconvertir"]))
         if not ids and not cambios["motivos"]:
             log.info("No hay documentos nuevos ni cambios: no se rehace nada.")
-            # una publicación anterior en Kafka pudo fallar: se reintenta aunque no haya cambios
+            # una ejecución anterior pudo fallar en el 05, el 06 o Kafka: se reintenta lo pendiente.
+            # El 05 solo se ejecuta si los vectores son más viejos que los chunks limpios; el 06
+            # siempre (es barato: si el índice ya está al día no envía nada).
+            estado_es = vectores_y_elastic()
             if kafka and productor_kafka().hay_pendiente():
                 log.info("Hay una publicación en Kafka pendiente: se publica ahora.")
                 publicar_kafka()
-                return "sin cambios (Kafka publicado)"
+            comprobar_elastic(estado_es)
             return "sin cambios"
         if ids:
             procesados = convertir(ids)
@@ -394,18 +461,25 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
     if desde in ("inventario", "trocear"):
         trocear()
 
-    n_chunks = limpieza(sin_tokenizador)
-    if desde in ("inventario", "trocear"):
-        guardar_estado()              # solo si el troceo y la limpieza han ido bien
+    n_chunks = None
+    if desde != "embeddings":
+        n_chunks = limpieza(sin_tokenizador)
+        if desde in ("inventario", "trocear"):
+            guardar_estado()          # solo si el troceo y la limpieza han ido bien
+
+    estado_es = vectores_y_elastic(forzar=True)
     if kafka:
         publicar_kafka()
+    comprobar_elastic(estado_es)
 
     create_markdown_artifact(key="resumen-preparacion", markdown=(
         f"## Preparación de datos NEAE\n\n"
         f"- Desde el paso: **{desde}**\n"
         f"- Documentos procesados en esta ejecución: **{len(procesados)}**\n"
-        f"- Chunks en `data/clean/chunks_limpios.json`: **{n_chunks}**\n"))
-    return f"{n_chunks} chunks"
+        f"- Chunks en `data/clean/chunks_limpios.json`: **{n_chunks if n_chunks is not None else '(sin cambios)'}**\n"
+        f"- Vectores: **{'sí' if vectores else 'no'}** · Elasticsearch: **{'sí' if elastic else 'no'}** · "
+        f"Kafka: **{'sí' if kafka else 'no'}**\n"))
+    return f"{n_chunks} chunks" if n_chunks is not None else "vectores actualizados"
 
 
 if __name__ == "__main__":
@@ -415,13 +489,19 @@ if __name__ == "__main__":
     parser.add_argument("--doc", nargs="+", help="reprocesar solo estos doc_id")
     parser.add_argument("--sin-tokenizador", action="store_true")
     parser.add_argument("--sin-kafka", action="store_true", help="no publicar en Kafka")
+    parser.add_argument("--sin-elastic", action="store_true", help="no cargar en Elasticsearch")
+    parser.add_argument("--sin-embeddings", action="store_true",
+                        help="no calcular vectores (tampoco carga en Elasticsearch)")
     parser.add_argument("--servir", action="store_true",
                         help=f"dejar el flow programado ({CRON}) y esperando ejecuciones")
     a = parser.parse_args()
     if a.servir:
         preparacion_datos.serve(name="nocturno", cron=CRON,
                                 parameters={"sin_tokenizador": a.sin_tokenizador,
-                                            "kafka": not a.sin_kafka})
+                                            "kafka": not a.sin_kafka,
+                                            "vectores": not a.sin_embeddings,
+                                            "elastic": not a.sin_elastic})
     else:
         preparacion_datos(desde=a.desde, todo=a.todo, docs=a.doc, sin_tokenizador=a.sin_tokenizador,
-                          kafka=not a.sin_kafka)
+                          kafka=not a.sin_kafka, vectores=not a.sin_embeddings,
+                          elastic=not a.sin_elastic)
