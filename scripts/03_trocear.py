@@ -9,7 +9,8 @@ de las imágenes (paso 02c). No limpia: eso es el paso 04.
   Imágenes:    .md de cada imagen -> un chunk por sección (si una sección se pasa
                del límite, se parte por párrafos, líneas o frases)
 
-Entrada:  data/reports/inventario.csv          (título y formato de cada documento)
+Entrada:  data/reports/inventario.csv          (ruta y formato de cada documento)
+          config/titulos.csv                   (título legible y url de cada documento, opcional)
           data/reports/conversion.csv          (qué documentos se convirtieron)
           data/interim/<titulo>__<doc_id>.json
           data/reports/imagenes_extraidas.csv  (paso 02c)
@@ -18,7 +19,7 @@ Salida:   data/chunks/chunks.json              (un objeto por chunk)
           data/reports/chunks_resumen.csv      (chunks y tokens por documento)
 
 Uso:      python scripts/03_trocear.py
-          python scripts/03_trocear.py --modelo intfloat/multilingual-e5-base --max-tokens 512
+          python scripts/03_trocear.py --modelo google/embeddinggemma-2 --max-tokens 512
 """
 from pathlib import Path
 import argparse
@@ -26,19 +27,12 @@ import json
 import re
 
 import polars as pl
-from docling_core.transforms.chunker.hierarchical_chunker import (
-    ChunkingDocSerializer,
-    ChunkingSerializerProvider,
-    TripletTableSerializer,
-)
 from docling_core.transforms.chunker.hybrid_chunker import HybridChunker
-from docling_core.transforms.serializer.common import create_ser_result
 from docling_core.transforms.chunker.tokenizer.huggingface import HuggingFaceTokenizer
 from docling_core.types.doc import DoclingDocument
 from transformers import AutoTokenizer
 
 RAIZ = Path(__file__).resolve().parent.parent
-RAW = RAIZ / "data" / "raw"
 INTERIM = RAIZ / "data" / "interim"
 RECORTES = INTERIM / "imagenes_pdf"
 INVENTARIO = RAIZ / "data" / "reports" / "inventario.csv"
@@ -46,67 +40,47 @@ CONVERSION = RAIZ / "data" / "reports" / "conversion.csv"
 IMAGENES = RAIZ / "data" / "reports" / "imagenes_extraidas.csv"
 SALIDA = RAIZ / "data" / "chunks" / "chunks.json"
 RESUMEN = RAIZ / "data" / "reports" / "chunks_resumen.csv"
+TITULOS = RAIZ / "config" / "titulos.csv"
 
 # Modelo de embeddings: su tokenizador decide cuántos tokens cabe en un chunk.
-# Si cambiáis de modelo de embeddings, cambiad esto y volved a trocear.
-MODELO_EMB = "intfloat/multilingual-e5-small"
+# Si cambiáis de modelo de embeddings, cambiad esto (también en el 04 y el 05) y volved a trocear.
+MODELO_EMB = "google/embeddinggemma-2"
 MAX_TOKENS = 512
 
 # En los .md de las imágenes, una línea "## ..." con más palabras que esto no es un
 # título sino un párrafo (a veces el modelo de visión marca bloques enteros como título)
 MAX_PALABRAS_TITULO = 20
 
-# Tablas que son cuestionarios o fichas sin rellenar ("Nunca / A veces / Siempre" con las
-# casillas vacías). Si menos de este % de las celdas de respuesta tiene texto, la tabla no se
-# escribe como "fila, columna = valor" (cientos de "= ." vacíos) sino como la lista de sus
-# preguntas, con las opciones de respuesta una sola vez.
-MIN_CELDAS_LLENAS = 0.25
-CELDA_VACIA = r"^[\s.·•□■☐_\-–—|]*$"
-
-
-# ----------------------------------------------------------------- tablas sin rellenar
-class SerializadorTablas(TripletTableSerializer):
-    """Como el serializador de Docling, salvo en cuestionarios vacíos: lista de preguntas."""
-
-    def serialize(self, *, item, doc_serializer, doc, **kwargs):
-        tabla = item.export_to_dataframe(doc=doc)
-        if tabla.shape[0] >= 2 and tabla.shape[1] >= 3:
-            respuestas = tabla.iloc[:, 1:].astype(str)
-            llenas = respuestas.apply(lambda col: ~col.str.match(CELDA_VACIA)).to_numpy().mean()
-            if llenas < MIN_CELDAS_LLENAS:
-                opciones = [str(c).strip() for c in tabla.columns[1:]
-                            if str(c).strip() and not str(c).strip().isdigit()]
-                preguntas = [str(v).strip() for v in tabla.iloc[:, 0]
-                             if not re.match(CELDA_VACIA, str(v))]
-                lineas = []
-                titulo = str(tabla.columns[0]).strip()
-                if titulo and not titulo.isdigit():
-                    lineas.append(titulo)
-                if opciones:
-                    lineas.append("Opciones: " + " / ".join(dict.fromkeys(opciones)))
-                lineas += [f"- {p}" for p in dict.fromkeys(preguntas)]
-                pie = doc_serializer.serialize_captions(item=item, **kwargs).text
-                texto = "\n".join(([pie] if pie else []) + lineas)
-                return create_ser_result(text=texto, span_source=item)
-        return super().serialize(item=item, doc_serializer=doc_serializer, doc=doc, **kwargs)
-
-
-class ProveedorSerializador(ChunkingSerializerProvider):
-    def get_serializer(self, doc):
-        return ChunkingDocSerializer(doc=doc, table_serializer=SerializadorTablas())
-
 
 # ----------------------------------------------------------------- utilidades
-def cabecera_web(ruta_limpia):
-    """Título y url de una página web del scraper (00), leídos de su cabecera '---'."""
-    ruta = RAW / ruta_limpia
-    if ruta.suffix != ".md" or not ruta.exists():
-        return {}
-    cabecera = re.match(r"---\r?\n(.*?)\r?\n---", ruta.read_text(encoding="utf-8"), re.DOTALL)
-    if not cabecera:
-        return {}
-    return {clave: valor.strip().strip('"') for clave, valor in
-            re.findall(r"^(titulo|url):\s*(.+)$", cabecera.group(1), re.MULTILINE)}
+def cargar_titulos(inventario):
+    """doc_id -> (título, url).
+
+    El título sale de config/titulos.csv (columna "titulo"). Se busca por doc_id y, si no está,
+    por la ruta del archivo (columna "documento"): el doc_id es el hash del contenido y cambia
+    si el archivo cambia, la ruta no. Si no se encuentra o la celda está vacía, se usa el nombre
+    del archivo, como antes. La url solo la tienen las páginas web (sale del índice del scraping).
+    """
+    por_id, por_ruta = {}, {}
+    if TITULOS.exists():
+        t = pl.read_csv(TITULOS, infer_schema_length=0)
+        for f in t.iter_rows(named=True):
+            valor = ((f.get("titulo") or "").strip(), (f.get("url") or "").strip() or None)
+            por_id[f["doc_id"]] = valor
+            if f.get("documento"):
+                por_ruta[f["documento"]] = valor
+    titulos, n_id, n_ruta = {}, 0, 0
+    for f in inventario.iter_rows(named=True):
+        if por_id.get(f["doc_id"], ("",))[0]:
+            titulo, url = por_id[f["doc_id"]]; n_id += 1
+        elif por_ruta.get(f["ruta_limpia"], ("",))[0]:
+            titulo, url = por_ruta[f["ruta_limpia"]]; n_ruta += 1
+        else:
+            titulo, url = "", None
+        titulos[f["doc_id"]] = (titulo or Path(f["ruta_limpia"]).stem, url)
+    print(f"Títulos: {n_id + n_ruta} de {len(titulos)} desde {TITULOS.name} "
+          f"({n_id} por doc_id, {n_ruta} por ruta), el resto del nombre del archivo")
+    return titulos
 
 
 def paginas_de(chunk):
@@ -208,8 +182,7 @@ def enlazar(chunks):
 def main(modelo, max_tokens):
     tokenizer = HuggingFaceTokenizer(
         tokenizer=AutoTokenizer.from_pretrained(modelo), max_tokens=max_tokens)
-    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True,
-                            serializer_provider=ProveedorSerializador())
+    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True)
 
     # Solo la fila incluida de cada documento. Un duplicado exacto tiene el mismo hash y por tanto
     # el mismo doc_id: sin esto, el join con conversion.csv trocearía ese documento dos veces.
@@ -221,12 +194,7 @@ def main(modelo, max_tokens):
             .filter(pl.col("estado") != "error")
             .select("doc_id", "archivo_interim", "ruta_conversion")
             .join(inventario, on="doc_id"))
-    titulos = {f["doc_id"]: Path(f["ruta_limpia"]).stem for f in inventario.iter_rows(named=True)}
-    # Páginas web: título real de la página y su url (para poder citar la fuente)
-    webs = {f["doc_id"]: cabecera_web(f["ruta_limpia"]) for f in inventario.iter_rows(named=True)
-            if f["formato"] == "md"}
-    urls = {doc_id: web.get("url") for doc_id, web in webs.items()}
-    titulos.update({doc_id: web["titulo"] for doc_id, web in webs.items() if web.get("titulo")})
+    titulos = cargar_titulos(inventario)
     chunks = []
 
     # ---------------- documentos (HybridChunker)
@@ -243,7 +211,8 @@ def main(modelo, max_tokens):
                 "chunk_id": f"{d['doc_id']}-c{n:04d}",
                 "doc_id": d["doc_id"],
                 "documento": d["ruta_limpia"],
-                "titulo_documento": titulos[d["doc_id"]],
+                "titulo_documento": titulos[d["doc_id"]][0],
+                "url": titulos[d["doc_id"]][1],
                 "origen": "documento",
                 "ruta_conversion": d["ruta_conversion"],
                 "secciones": " > ".join(chunk.meta.headings or []),
@@ -265,7 +234,7 @@ def main(modelo, max_tokens):
             if not md.exists():
                 print("   falta", md.name)
                 continue
-            titulo_doc = titulos.get(f["doc_id"], Path(f["documento"]).stem)
+            titulo_doc, url = titulos.get(f["doc_id"], (Path(f["documento"]).stem, None))
             cabecera = f"{titulo_doc} > Imagen (pág. {f['pagina']})"
             for k, (ruta, texto) in enumerate(trocear_markdown(md.read_text(encoding="utf-8"),
                                                               cabecera, tokenizer, max_tokens)):
@@ -276,6 +245,7 @@ def main(modelo, max_tokens):
                     "doc_id": f["doc_id"],
                     "documento": f["documento"],
                     "titulo_documento": titulo_doc,
+                    "url": url,
                     "origen": "imagen",
                     "ruta_conversion": "imagen_vlm",
                     "secciones": secciones,
@@ -288,8 +258,6 @@ def main(modelo, max_tokens):
                 })
 
     chunks = enlazar(chunks)
-    for c in chunks:
-        c["url"] = urls.get(c["doc_id"])
 
     # ---------------- guardar
     SALIDA.parent.mkdir(parents=True, exist_ok=True)

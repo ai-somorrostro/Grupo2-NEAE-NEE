@@ -21,7 +21,12 @@ huggingface_hub>=0.23
 #   python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
 torch>=2.2
 accelerate>=0.30
+einops                      # la necesita Clef (kernel mamba_ssm)
 pillow>=10.0
+
+# --- Embeddings con EmbeddingGemma 2 (05). Usa el mismo torch de arriba (GPU en el clúster)
+sentence-transformers>=5.0
+numpy
 
 # --- Modelo de visión qwen3.5 vía Ollama (02, 02c)
 # Esto es solo el cliente de Python: el servidor Ollama se instala aparte (curl ... | sh)
@@ -42,9 +47,6 @@ python-dotenv>=1.0          # lee la configuración del archivo .env
 # --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
 jupyter
 ipykernel
-
-# --- Casos de uso con Kafka y Prefect (casos_uso/)
-confluent-kafka>=2.6
 
 # --- Scraping de Inklusiogunea (00)
 requests

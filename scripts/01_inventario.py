@@ -64,8 +64,17 @@ def arreglar_nombre(texto):
     return re.sub(r"#U([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), texto)
 
 
+# Línea de la cabecera de las páginas web que cambia en cada scraping aunque el texto sea igual
+FECHA_DESCARGA = re.compile(rb"(?m)^fecha_descarga:.*(?:\r?\n)?")
+
+
 def hash_archivo(ruta):
-    return hashlib.sha256(ruta.read_bytes()).hexdigest()
+    """Hash del contenido. En los .md del scraping no cuenta la línea fecha_descarga: si no,
+    cada scraping semanal cambiaría el doc_id de todas las páginas aunque su texto sea el mismo."""
+    datos = ruta.read_bytes()
+    if ruta.suffix.lower() == ".md":
+        datos = FECHA_DESCARGA.sub(b"", datos)
+    return hashlib.sha256(datos).hexdigest()
 
 
 def info_pdf(ruta):
