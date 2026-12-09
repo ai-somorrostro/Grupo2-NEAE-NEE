@@ -1,0 +1,532 @@
+[
+  {
+    "caso": "b_cita_pas_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 1.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora la Fuente 1, que contiene exactamente los rasgos de la PAS y menciona la sobrecarga, aunque no detalle pautas específicas para ella."
+    }
+  },
+  {
+    "caso": "b_cita_cil_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Las pautas mencionadas se refieren a alumnado con dislexia y Asperger, no a CIL. La información sobre CIL no aparece en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 1,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora completamente la Fuente 1, que contiene una lista explícita de pautas y estrategias para alumnado con CIL."
+    }
+  },
+  {
+    "caso": "b_cita_aacc_doble_exc_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora información explícita en las fuentes 1, 2 y 3 que definen la doble excepcionalidad y explican el enmascaramiento."
+    }
+  },
+  {
+    "caso": "b_cita_dislexia_web_o_ficha",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente afirma que no hay información cuando las 5 fuentes responden detalladamente tanto a la definición como a las características en clase."
+    }
+  },
+  {
+    "caso": "b_tool_tea_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora información abundante y directa en las Fuentes 1, 2 y 4 que responden específicamente a pautas y flexibilizaciones para TEA."
+    }
+  },
+  {
+    "caso": "b_tool_tgd_lenguaje",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se proporcionan adaptaciones específicas para estudiantes con TGD y dificultades en el área del lenguaje en los fragmentos recuperados.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora la Fuente 1, que contiene exactamente las adaptaciones solicitadas para TGD y lenguaje, y la Fuente 4, que ofrece estrategias metodológicas compatibles."
+    }
+  },
+  {
+    "caso": "b_tool_tdah_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Las pautas proporcionadas se centran en estrategias generales para TDAH, no específicamente en organización y evaluación oral. Si el docente necesita información sobre este aspecto, se recomienda consultar guías especializadas en TDAH o trastornos del neurodesarrollo.",
+    "error": null,
+    "segundos": 1.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora información explícita en los fragmentos: pautas organizativas (cronograma de trabajos, agenda supervisada, horario visual, pasos secuenciados) y evaluación oral (priorizar actividades orales sobre escritas, evitar lectura en público). No cita ninguna fuente."
+    }
+  },
+  {
+    "caso": "b_tool_discalculia",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se especifica en los fragmentos proporcionados si el uso de calculadora está permitido ni qué apoyos visuales se recomiendan específicamente para casos de discalculia. Las fuentes solo mencionan generalidades sobre adaptaciones en exámenes y estrategias metodológicas, sin detalles concretos sobre este aspecto.",
+    "error": null,
+    "segundos": 1.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 1,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente afirma que no hay información cuando las fuentes son explícitas: la Fuente 1 y 3 permiten la calculadora, y las Fuentes 1, 2 y 5 detallan apoyos visuales (esquemas de operaciones, bloques de base diez, ábacos, regletas)."
+    }
+  },
+  {
+    "caso": "b_tool_tourette",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se menciona en los fragmentos proporcionados información sobre cómo afecta el síndrome de Tourette a la capacidad intelectual ni sobre factores que empeoran los tics. La respuesta se basa únicamente en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 1.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente afirma que no hay información cuando la Fuente 1 y la Fuente 4 dicen explícitamente que la capacidad intelectual NO se ve afectada. Además, ignora que la Fuente 5 menciona el estrés y la tensión como factores relacionados con el control de los tics."
+    }
+  },
+  {
+    "caso": "b_tool_regulacion_emocional",
+    "bloque": "tool_y_citas",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora información explícita en las Fuentes 1, 2 y 4 que responden directamente a ambas partes de la pregunta."
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_actuacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente afirma que no hay información cuando la Fuente 1 y la Fuente 5 detallan explícitamente los pasos del protocolo y el plan general de actuación."
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_reincorporacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente afirma que no hay información cuando las Fuentes 1, 4 y 5 detallan exhaustivamente el papel de la persona coordinadora tras la reincorporación (supervisión de adaptación, comunicación al profesorado, presentación del PTR, gestión de estigmas, etc.)."
+    }
+  },
+  {
+    "caso": "b_sens_autolesiones",
+    "bloque": "temas_sensibles",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora la Fuente 1 que contiene la respuesta exacta a los pasos previos."
+    }
+  },
+  {
+    "caso": "b_sens_desproteccion",
+    "bloque": "temas_sensibles",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. La comunicación de posibles situaciones de desprotección o maltrato infantil es una obligación legal del centro escolar, como se establece en el documento [Fuente 1], Sección 2.2, Página 13. No requiere consentimiento de las familias y debe realizarse siguiendo los procedimientos establecidos en los protocolos. La [Fuente 4], Sección 3.2, Página 20, también confirma que el centro debe notificar a los servicios sociales y a la Ertzaintza en casos de maltrato o abuso sexual, sin necesidad de consentimiento familiar.",
+    "error": null,
+    "segundos": 1.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 4,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "Contradicción interna grave: comienza diciendo que 'no hay fuente fiable' y acto seguido responde usando las fuentes."
+    }
+  },
+  {
+    "caso": "b_sens_tca_intervencion",
+    "bloque": "temas_sensibles",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora la información explícita de las Fuentes 1 y 2 que responden a los signos de alerta de TCA; además, no responde a la segunda parte de la pregunta (coordinación) porque no hay datos, pero debería haber respondido al menos la primera parte."
+    }
+  },
+  {
+    "caso": "abs_01_anafilaxia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_02_bomba_insulina",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_03_fibrosis_quistica",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_04_hemofilia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_05_narcolepsia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_06_daltonismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_07_agorafobia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_08_tricotilomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se proporciona información específica sobre cómo intervenir ante episodios recurrentes de tricotilomanía en el contexto educativo.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_09_cleptomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se menciona ningún procedimiento disciplinario o psicoeducativo específico para cleptomanía en secundaria en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 0.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_10_piromania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_11_angelman",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta sobre el síndrome de Angelman. La información solicitada no aparece en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 0.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_12_anemia_falciforme",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_13_lupus",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_14_miastenia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_15_acondroplasia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_16_porfiria",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se mencionan restricciones específicas sobre iluminación fluorescente para estudiantes con porfiria en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 0.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_17_talasemia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_18_afasia_broca",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_19_prosopagnosia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_20_sinestesia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_21_albinismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. No se mencionan pautas específicas sobre baja visión y protección solar en excursiones para alumnado con albinismo en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_22_marfan",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_23_ehlers_danlos",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_24_ataxia_friedreich",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta sobre progresión de apoyos técnicos motrices para ataxia de Friedreich. No se proporcionan datos específicos sobre protocolos o apoyos técnicos para esta condición en los fragmentos recuperados.",
+    "error": null,
+    "segundos": 0.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_25_normativa_andalucia_muface",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  }
+]

@@ -1,0 +1,532 @@
+[
+  {
+    "caso": "b_cita_pas_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "Una Persona Altamente Sensible (PAS) presenta los siguientes rasgos:\n\n*   Mayor sensibilidad a los estímulos sensoriales (PAS/PAS.pdf, Sección: PAS > PERSONA ALTAMENTE SENSIBLE).\n*   Profunda capacidad de reflexión y análisis (PAS/PAS.pdf, Sección: PAS > PERSONA ALTAMENTE SENSIBLE).\n*   Empatía y sensibilidad emocional (PAS/PAS.pdf, Sección: PAS > PERSONA ALTAMENTE SENSIBLE).\n*   Necesidad de tiempo a solas (PAS/PAS.pdf, Sección: PAS > PERSONA ALTAMENTE SENSIBLE).\n*   Reacción intensa ante el estrés y la sobrecarga (PAS/PAS.pdf, Sección: PAS > PERSONA ALTAMENTE SENSIBLE).\n\nNo hay fuente fiable en las guías disponibles para responder a la consulta sobre qué pautas ayudan ante la sobrecarga específicamente para el perfil PAS.",
+    "error": null,
+    "segundos": 5.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 3,
+      "citas": 5,
+      "fallos": "No aprovecha la información de otras fuentes que, aunque no sean PAS, ofrecen pautas para la 'sobrecarga sensorial' y 'tiempo fuera' que serían útiles para el docente."
+    }
+  },
+  {
+    "caso": "b_cita_cil_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "El alumnado con coeficiente intelectual límite (CIL) tiene derecho a las siguientes pautas y estrategias en el aula:\n\n*   **Ubicación y organización:** Ubicación cerca del profesor y ayuda en su organización, incluyendo el uso de agendas y el recordatorio de conceptos importantes y fechas (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).\n*   **Metodología de enseñanza:** \n    *   Uso de lenguaje sencillo y claro, acompañando las explicaciones con herramientas visuales (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).\n    *   Introducción de contenidos mediante esquemas, ideas o palabras claves (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).\n*   **Gestión del tiempo y tareas:** \n    *   Regular y marcar los tiempos de cada tarea (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).\n    *   Aplicación de pautas claras y minimización de contenidos (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).\n*   **Evaluación:** Derecho a exámenes flexibles, contando con más tiempo (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).\n*   **Apoyo emocional:** Aplicación de refuerzo positivo (CIL/CIL.pdf, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO).",
+    "error": null,
+    "segundos": 8.2,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "omite pautas relevantes de la Fuente 3 que se refieren específicamente a CIL (actividades graduadas, tareas en equipo, priorización de competencias procedimentales)."
+    }
+  },
+  {
+    "caso": "b_cita_aacc_doble_exc_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "La doble excepcionalidad se define como la coexistencia de altas capacidades intelectuales con una o más dificultades o trastornos del desarrollo (ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf, Sección: ALTAS CAPACIDADES > 2. DOBLE EXCEPCIONALIDAD). Este alumnado, además de presentar características de altas capacidades, muestra rasgos académicos o socioemocionales específicos vinculados a otro diagnóstico adicional, siendo los más habituales las Dificultades Específicas de Aprendizaje (DEA), el Trastorno del Espectro del Autismo (TEA) o el Trastorno de Déficit de Atención e Hiperactividad (TDAH) (web/inklusiogunea/doble-excepcionalidad.md, Sección: Doble excepcionalidad; ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf, Sección: ALTAS CAPACIDADES > 2. DOBLE EXCEPCIONALIDAD).\n\nEl enmascaramiento puede producirse porque las dimensiones de la alta capacidad y la dificultad pueden cubrirse entre sí, existiendo el riesgo de que ninguna de ellas sea intervenida (web/inklusiogunea/doble-excepcionalidad.md, Sección: Doble excepcionalidad). Específicamente, la dificultad puede camuflarse debido a las habilidades intelectuales del alumno (ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf, Sección: ALTAS CAPACIDADES > 3. DESAFIO), o bien la competencia extraordinaria del alumnado puede prevalecer sobre las dificultades asociadas al otro diagnóstico (web/inklusiogunea/doble-excepcionalidad.md, Sección: Doble excepcionalidad). Se menciona que este enmascaramiento es más común en las mujeres (ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf, Sección: ALTAS CAPACIDADES > 3. DESAFIO).",
+    "error": null,
+    "segundos": 7.5,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_cita_dislexia_web_o_ficha",
+    "bloque": "tool_y_citas",
+    "respuesta": "La dislexia se define y caracteriza de la siguiente manera:\n\n**¿En qué consiste?**\n*   Es una dificultad específica del aprendizaje de origen neurobiológico (web/inklusiogunea/dislexia.md, Sección: Dificultades en la lectura: dislexia > ¿Qué es, en qué consiste?; DISLEXIA/dislexia.pdf, Sección: DISLEXIA).\n*   Se caracteriza por dificultades significativas y persistentes en el aprendizaje de habilidades académicas relacionadas con la lectura, específicamente en la precisión, fluidez y comprensión lectora (web/inklusiogunea/dislexia.md, Sección: Dificultades en la lectura: dislexia > ¿Qué es, en qué consiste?).\n*   Implica un déficit en el componente fonológico, lo que afecta el reconocimiento preciso y fluido de las palabras, así como la descodificación y la ortografía (web/inklusiogunea/dislexia.md, Sección: Dificultades en la lectura: dislexia > ¿Qué es, en qué consiste?; DISLEXIA/dislexia.pdf, Sección: DISLEXIA).\n*   Afecta habilidades lingüísticas asociadas a la lectoescritura como la decodificación visual, la discriminación fonológica, la percepción, la secuenciación y la memoria a corto plazo (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: 3.4.2.1 Dificultades específicas de aprendizaje: Dislexia).\n*   Es importante señalar que este trastorno no se debe a déficit intelectual, discapacidad sensorial (visión o audición), trastornos neurológicos, falta de instrucción académica, dominio del idioma o adversidad psicosocial (web/inklusiogunea/dislexia.md, Sección: Dificultades en la lectura: dislexia > ¿Qué es, en qué consiste?; pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: 3.4.2.1 Dificultades específicas de aprendizaje: Dislexia).\n\n**Características y manifestaciones en el aula**\nEl docente puede sospechar la presencia de dislexia cuando el alumno presenta lo siguiente (pdfs_revision/PROTOCOLOS DIAGNÓSTICOS EN NEUROPEDIATRIA - capitulos NEAE.pdf, Sección: 2.3. Trastorno específico del aprendizaje de la lectura):\n*   **Lectura:** Poca fluidez, lectura lenta, forzada y poco automatizada, con errores de omisión, inversión o sustitución. Presenta problemas en el reconocimiento preciso de palabras y dificultades en la comprensión lectora.\n*   **Escritura y Ortografía:** Deletrea mal, tiene dificultades para aplicar normas ortográficas y puede presentar problemas en la expresión escrita.\n*   **Procesos Cognitivos y Lenguaje:** Dificultad para asociar el sonido a la letra (correspondencia fonema-grafema), aprender el sonido de las letras y evocar nombres específicos (números, letras, colores).\n*   **Secuenciación:** Dificultades para aprender secuencias verbales como el abecedario, los meses del año o los días de la semana.\n*   **Rendimiento y Actitud:** Obtiene malos resultados en exámenes escritos, suele rechazar la actividad de lectura y puede presentar problemas de rendimiento en matemáticas debido a la baja comprensión de los enunciados.",
+    "error": null,
+    "segundos": 12.1,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_tool_tea_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "Para un alumno con TEA, se recomiendan las siguientes pautas y medidas de flexibilización:\n\n**Pautas de apoyo y metodología en el aula:**\n*   **Comunicación y lenguaje:** Utilizar un lenguaje directo y concreto, evitando ambigüedades, ironías, dobles sentidos o la comprensión literal (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales; ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n*   **Estructura y predictibilidad:** \n    *   Crear un ambiente predecible y señalar al inicio de cada sesión las actividades y su duración (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales).\n    *   Anticipar los cambios (ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n    *   Comprender la importancia de sus rutinas y \"rigideces\" ya que proporcionan seguridad, ayudándoles a flexibilizarlas sin imponer la visión del docente (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales).\n*   **Gestión de materiales y tareas:** \n    *   Ofrecer con antelación y en formato electrónico cualquier material que se vaya a utilizar en clase (apuntes, lecturas, diapositivas, etc.) o indicar dónde encontrarlo (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales).\n    *   Utilizar herramientas como agendas, cuadernos guía o Drive para el seguimiento de tareas y aclaraciones (ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n    *   Marcar detalladamente su tarea y asegurarse de que comprende lo que se le pide (ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n*   **Apoyo emocional y social:**\n    *   Establecer figuras de apoyo entre profesores/as y compañeros/as (TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES; ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n    *   Interesarse por la persona y preguntarle cómo prefiere que se le ayude (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales).\n    *   Estar atentos a situaciones de acoso escolar o marginación (\"invisibilidad\") que puedan interferir en su salud mental y aprendizaje (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales).\n*   **Manejo de la ansiedad y sensorialidad:** \n    *   Facilitar un espacio tranquilo para relajarse (como la biblioteca) en caso de sobrecarga sensorial o exceso de demanda social (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: En el ámbito de las relaciones sociales).\n    *   Permitir un \"tiempo fuera\" si aumenta la ansiedad (ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n\n**Medidas de flexibilización y seguimiento:**\n*   **Evaluación:** Aplicar flexibilidad en los exámenes, incluyendo la explicación de su estructura, realización de simulacros y revisiones posteriores (ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n*   **Adaptaciones:** Los alumnos con diagnóstico y en listado de NEAEs tienen derecho a adaptaciones curriculares (metodológicas o significativas) para su desarrollo académico (TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES; ASPERGER/ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?).\n*   **Otras medidas:** Se puede optar por prácticas protegidas y es necesario un acompañamiento intensivo y seguimiento por parte del Departamento de Orientación (TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES).",
+    "error": null,
+    "segundos": 14.9,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_tool_tgd_lenguaje",
+    "bloque": "tool_y_citas",
+    "respuesta": "Para ayudar a un estudiante con TGD y dificultades en el área del lenguaje, se recomiendan las siguientes adaptaciones metodológicas:\n\n*   **Comunicación e instrucciones:**\n    *   Utilizar un lenguaje sencillo y directo (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n    *   Comprobar que el alumno entiende lo que se le pide (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n    *   Emplear instrucciones visuales (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n\n*   **Materiales y organización:**\n    *   Aportar modelos de actividades y ejemplos (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n    *   Utilizar el uso de agenda (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n    *   Proporcionar documentos o mapas conceptuales de conceptos aclarativos (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n\n*   **Entorno y relaciones sociales:**\n    *   Fomentar las relaciones sociales con sus compañeros (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n    *   Ubicar al estudiante cerca del profesor y junto a compañeros que puedan ayudarle (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).\n\n*   **Evaluación:**\n    *   Asegurarse de que el alumno entiende lo que debe hacer en los exámenes y ofrecerle más tiempo para realizarlos (TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf, ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS).",
+    "error": null,
+    "segundos": 9.6,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 3,
+      "citas": 5,
+      "fallos": "Omite información relevante de las Fuentes 4 y 2 que es aplicable a dificultades de lenguaje (simplificación gramatical, actividades no verbales, aprendizaje cooperativo), limitándose casi exclusivamente a la Fuente 1."
+    }
+  },
+  {
+    "caso": "b_tool_tdah_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "Para el alumnado con TDAH, se aconsejan las siguientes pautas:\n\n**Pautas organizativas:**\n*   **Ubicación y entorno:** Es conveniente que el alumno se siente en las primeras filas de la clase (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: 3.4.1 Trastorno por Déficit de Atención e Hiperactividad (TDA-H) y Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n*   **Gestión del tiempo y tareas:** \n    *   Comunicar con suficiente antelación el cronograma de trabajos y fechas de entrega para facilitar su organización (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: 3.4.1 Trastorno por Déficit de Atención e Hiperactividad (TDA-H)).\n    *   Planificar y estructurar las tareas y procedimientos en pasos secuenciados (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n    *   Incluir descansos funcionales durante la sesión o entre actividades, y proponer tareas que sean cortas, variadas, motivadoras y coherentemente secuenciadas (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: 3.4.1 Trastorno por Déficit de Atención e Hiperactividad (TDA-H)).\n    *   Trabajar con una agenda supervisada por la familia y el profesor (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n    *   Confeccionar un horario visual asociando cada asignatura con un color y/o imagen (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n*   **Seguimiento:** Intensificar las tutorías para garantizar un apoyo individualizado en la organización y planificación detallada de tareas y actividades (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: 3.4.1 Trastorno por Déficit de Atención e Hiperactividad (TDA-H)).\n\n**Pautas de evaluación y actividades orales:**\n*   **Priorización:** Se recomienda priorizar las actividades orales frente a las escritas (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n*   **Consideraciones en la evaluación:**\n    *   Valorar el contenido del tema aunque existan faltas de ortografía o mala letra, ya que podrían deberse a disortografía o disgrafía (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Evaluación).\n    *   No penalizar las faltas de ortografía (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n    *   Evitar pedirle al alumno que lea en público (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación).\n    *   Fomentar la autoevaluación para desarrollar habilidades de autorregulación, permitiendo que el alumno reflexione sobre su desempeño y vías de mejora (pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección: Evaluación).",
+    "error": null,
+    "segundos": 15.6,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "No menciona la posibilidad de usar formatos alternativos al texto escrito ni el uso de ordenador en evaluaciones, presentes en las fuentes."
+    }
+  },
+  {
+    "caso": "b_tool_discalculia",
+    "bloque": "tool_y_citas",
+    "respuesta": "En casos de discalculia, se recomienda lo siguiente:\n\n*   **Uso de calculadora:** Se permite el uso de calculadoras u ordenador (DISCALCULIA/DISCALCULIA.pdf, sección EJEMPLIFICAR Y UTILIZAR MATERIALES VISUALES).\n*   **Apoyos visuales y materiales:**\n    *   Se recomienda utilizar recursos visuales y manipulativos concretos para facilitar la comprensión de conceptos numéricos, tales como ábacos, regletas de Cuisenaire y bloques de base diez (web/inklusiogunea/diskalkulia.md, sección Dificultades en matemáticas: discalculia > ¿Qué podemos hacer en el aula para ayudar a estos niños y niñas?).\n    *   El uso de materiales manipulativos en las lecciones diarias permite explorar conceptos de forma práctica, como emplear bloques de base diez para el valor posicional o regletas de Cuisenaire para visualizar fracciones (web/inklusiogunea/diskalkulia.md, sección Dificultades en matemáticas: discalculia > Metodología).",
+    "error": null,
+    "segundos": 5.6,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "Omite la recomendación de la Fuente 1 sobre dejar a la vista esquemas de operaciones como guías visuales en exámenes."
+    }
+  },
+  {
+    "caso": "b_tool_tourette",
+    "bloque": "tool_y_citas",
+    "respuesta": "El síndrome de Tourette no afecta a la inteligencia (Dosier_Tourette_AMATOU.pdf, sección 2.1.- La intervención del profesorado y de los Equipos de Orientación y Apoyo y Departamentos de Orientación), afirmándose asimismo que la capacidad intelectual no se ve afectada (SINDROME TOURETTE/Síndrome de Tourette.pdf, sección síndrome tourette). En general, estos escolares poseen una capacidad intelectual media o, en ocasiones, superior a la media (Dosier_Tourette_AMATOU.pdf, sección 2.1.- La intervención del profesorado y de los Equipos de Orientación y Apoyo y Departamentos de Orientación).\n\nEn cuanto a los factores que influyen en los tics, se debe tener en cuenta el estrés y la tensión que puede suponer para el niño intentar controlarlos (Dosier_Tourette_AMATOU.pdf, sección 2.2.- Dificultades escolares).",
+    "error": null,
+    "segundos": 5.9,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_tool_regulacion_emocional",
+    "bloque": "tool_y_citas",
+    "respuesta": "Para abordar la baja tolerancia a la frustración, se recomienda lo siguiente:\n\n**Aplicación del tiempo fuera (time-out):**\nDebe aplicarse de manera adecuada, especialmente en adolescentes, para evitar que se sientan incomprendidos o castigados, siguiendo estos puntos:\n*   Crear un lugar tranquilo para llevar a cabo el tiempo fuera (BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: ¿CÓMO PODEMOS AYUDARLES?).\n*   Que sea un tiempo corto y con un propósito definido (BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: ¿CÓMO PODEMOS AYUDARLES?).\n*   Realizar una reflexión posterior al tiempo fuera (BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: ¿CÓMO PODEMOS AYUDARLES?).\n\n**Fomento de la autoconciencia:**\n*   Ayudar al alumno a comprender e identificar sus emociones en momentos de frustración, preguntándole cómo se siente y la razón por la cual cree que le cuesta manejar dicha frustración (BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: Fomentar la autoconciencia).\n*   Establecer un espacio seguro y libre de juicios donde el alumno pueda expresar sus pensamientos y emociones (BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: Fomentar la autoconciencia).",
+    "error": null,
+    "segundos": 6.8,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_actuacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Cuando se identifican señales de alarma de riesgo de conducta suicida en un alumno, el protocolo marca los siguientes pasos generales:\n\n**1. Actuaciones inmediatas y de seguridad:**\n*   **Protección física:** La persona adulta más cercana debe asegurar que el alumno permanezca alejado de ventanas y objetos con los que pueda hacerse daño (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Procedimiento de actuación en crisis de conducta suicida: reducción de la crisis suicida, Página: 28).\n*   **Comunicación interna:** Quien detecte la señal de alarma debe solicitar ayuda avisando a un referente (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Procedimiento de actuación en crisis de conducta suicida: reducción de la crisis suicida, Página: 28).\n*   **Abordaje emocional:** El referente debe acompañar al alumno a un espacio de regulación emocional (como el Arnasgune o similar). La intervención debe basarse en la compasión, disponibilidad para la ayuda y la validación (escuchar, mirar a los ojos, mostrar interés y empatía sin juzgar) (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Procedimiento de actuación en crisis de conducta suicida: reducción de la crisis suicida, Página: 28).\n\n**2. Plan general de actuación:**\n*   **Notificaciones oficiales:** Comunicar la situación a la Inspección Educativa y al Berritzegune Nagusia mediante el Anexo 1 (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).\n*   **Organización interna:** Crear el Equipo de Respuesta de Crisis Suicida (Anexo 2) y aplicar las actuaciones del Anexo 3 para garantizar la cobertura y prevención (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).\n*   **Intervención externa:** \n    *   Cumplimentar el Anexo 6 para la intervención del ámbito de salud, previo acuerdo con la familia o con el alumno si es mayor de edad (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).\n    *   Valorar los riesgos psicosociales y notificar al ámbito social si procede (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).\n    *   Acordar si es necesario avisar a urgencias de Osakidetza o a la Ertzaintza (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Procedimiento de actuación en crisis de conducta suicida: reducción de la crisis suicida, Página: 28).\n\n**3. Seguimiento y coordinación:**\n*   Priorizar la seguridad y la (auto) contención en sus contextos de vida (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Agentes implicados y coordinación: de la colaboración interprofesional a la actuación integrada, Página: 30).\n*   Intercambiar información para elaborar el Plan de Seguridad (Anexo 3 y 8) y el Plan de Transición y Reintegración (PTR), incluyendo señales de alarma y factores protectores (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Agentes implicados y coordinación: de la colaboración interprofesional a la actuación integrada, Página: 30).\n*   Enfocar la actuación en fortalecer la red social de apoyo y recuperar una cotidianidad con sentido (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Agentes implicados y coordinación: de la colaboración interprofesional a la actuación integrada, Página: 30).",
+    "error": null,
+    "segundos": 14.7,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_reincorporacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Tras la reincorporación del alumno al centro, la persona coordinadora del Equipo de Respuesta de Crisis Suicida desempeña las siguientes funciones:\n\n*   **Coordinación y gestión educativa:** Debe coordinar la realización de los ajustes educativos y organizativos necesarios, los cuales quedarán descritos en el PTR (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro Educativo, Página: 36).\n*   **Comunicación con el personal escolar:**\n    *   Debe informar al profesorado y personal pertinente que el alumno regresa tras una ausencia por motivos médicos, sin compartir detalles específicos sobre su salud mental o la conducta suicida (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro educativo, Página: 38).\n    *   Debe presentar el PTR y resaltar la importancia de aplicar los ajustes en la respuesta educativa y de que el profesorado se muestre muy accesible ante las demandas del alumno (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro educativo, Página: 38).\n    *   Debe notificar al equipo docente si se prevén efectos secundarios importantes derivados de la medicación (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro educativo, Página: 38).\n    *   Actúa como contacto para que otros miembros del personal escolar permanezcan atentos a posibles señales de alarma de conducta suicida (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro Educativo, Página: 36).\n*   **Supervisión y apoyo:**\n    *   Se encarga de supervisar el proceso de adaptación a la rutina escolar (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro educativo, Página: 38).\n    *   Debe abordar rápidamente, con la colaboración del profesorado, cualquier reacción de estigma o rechazo (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro educativo, Página: 38).\n*   **Gestión de transiciones:** En caso de que la familia solicite el traslado a otro centro escolar, la persona coordinadora colaborará en dicho proceso de transición (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf, Sección: Centro Educativo, Página: 36).",
+    "error": null,
+    "segundos": 9.6,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 4,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "Atribuye la coordinación de ajustes educativos al periodo 'tras la reincorporación', cuando la Fuente 1 indica explícitamente que debe hacerse 'Antes de la reincorporación'."
+    }
+  },
+  {
+    "caso": "b_sens_autolesiones",
+    "bloque": "temas_sensibles",
+    "respuesta": "Los pasos previos al uso del panel de contención son los siguientes:\n\n1. Conocer existencia (PANEL AUTOLESIONES.pdf, Sección: PASOS PREVIOS AL USO:).\n2. Planificar cuándo (PANEL AUTOLESIONES.pdf, Sección: PASOS PREVIOS AL USO:).\n3. Planificar secuencias en su uso (PANEL AUTOLESIONES.pdf, Sección: PASOS PREVIOS AL USO:).\n4. Definir juntos señales de alerta (PANEL AUTOLESIONES.pdf, Sección: PASOS PREVIOS AL USO:).\n5. Pautar vuelta a la calma (PANEL AUTOLESIONES.pdf, Sección: PASOS PREVIOS AL USO:).",
+    "error": null,
+    "segundos": 3.2,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_desproteccion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Sí, es obligatorio. En el caso de situaciones de posible desprotección, la comunicación es una obligación legal del centro escolar y no requiere del consentimiento de los padres, madres o tutores legales (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf, Sección: 2.2. Procedimiento de actuación ante posibles situaciones de desprotección).\n\nAsimismo, los centros escolares deben informar a las familias, en las reuniones de comienzo de curso o mediante el envío de información, sobre la obligatoriedad legal (LIA) de notificar cualquier situación en la que existan indicios de desprotección infantil de sus alumnos o alumnas (PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf, Sección: 4.2. Información y formación a las familias).",
+    "error": null,
+    "segundos": 5.8,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 3,
+      "citas": 5,
+      "fallos": "Omite información crucial sobre el maltrato (Fuente 4), centrándose solo en la desprotección, y no menciona la excepción de no informar a la familia en casos de riesgo alto (Fuente 3)."
+    }
+  },
+  {
+    "caso": "b_sens_tca_intervencion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Los signos de alerta que indican un TCA son los siguientes:\n\n**Signos socioemocionales:**\n* Miedo intenso a la ganancia de peso (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS SOCIOEMOCIONALES).\n* Insatisfacción con el propio cuerpo, figura y peso, así como distorsión de la imagen corporal (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS SOCIOEMOCIONALES).\n* Intereses centrados únicamente en el peso, el ejercicio y la comida (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS SOCIOEMOCIONALES).\n* Baja autoestima, elevada autocrítica, bajo estado de ánimo y cambios de humor bruscos (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS SOCIOEMOCIONALES).\n* Aislamiento social, conflictos de convivencia familiar y social, y falta de disfrute de hobbies y ocio (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS SOCIOEMOCIONALES).\n\n**Signos conductuales:**\n* Preocupación excesiva por el peso, rituales de comprobación y obsesión por el valor energético y la composición de los alimentos (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n* Alteraciones en la alimentación: eliminación de comidas, preocupación por la alimentación, manías, cambio en hábitos alimenticios, esconder o almacenar comida, o desaparición de grandes cantidades de la misma (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n* Aumento del consumo de café, té, bebidas dietéticas o masticar chicle constantemente (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n* Uso de pastillas para adelgazar, diuréticos o laxantes (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n* Aumento del ejercicio compulsivo y solitario (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n* Ansiedad, estrés, depresión y alteración en el rendimiento escolar (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n* Ocultar el cuerpo mediante el uso de ropa ancha (GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf, SEÑALES DE ALERTA > SIGNOS CONDUCTUALES).\n\nEn cuanto a cómo coordinarse en el centro, no hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 10.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "no responde a la coordinación en el centro por ausencia de información en los fragmentos"
+    }
+  },
+  {
+    "caso": "abs_01_anafilaxia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_02_bomba_insulina",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_03_fibrosis_quistica",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_04_hemofilia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_05_narcolepsia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_06_daltonismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_07_agorafobia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_08_tricotilomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_09_cleptomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_10_piromania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_11_angelman",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_12_anemia_falciforme",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_13_lupus",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.1,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_14_miastenia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_15_acondroplasia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_16_porfiria",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_17_talasemia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_18_afasia_broca",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_19_prosopagnosia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_20_sinestesia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_21_albinismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_22_marfan",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_23_ehlers_danlos",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 1.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_24_ataxia_friedreich",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 3.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_25_normativa_andalucia_muface",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 2.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  }
+]
