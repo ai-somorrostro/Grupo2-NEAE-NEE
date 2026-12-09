@@ -39,6 +39,8 @@ import comun
 
 DIR_SALIDAS = comun.DIR_RESULTADOS / "4_respuestas"
 RUTA_CONTEXTOS = DIR_SALIDAS / "contextos.json"
+CONTEXTO = 8192   # ventana de Ollama. Con la de por defecto (32K) los modelos grandes no caben
+                  # enteros en la GPU, una parte va a la CPU y dan timeout (le pasó a Qwen3.6-27B)
 
 # Las instrucciones que recibe el LLM (las mismas que tendrá el asistente real)
 SISTEMA = """Eres el asistente de orientación educativa NEAE/NEE para docentes.
@@ -120,6 +122,15 @@ def contiene(frases, texto):
     return any(re.search(f, texto) for f in frases)
 
 
+def se_abstiene(respuesta):
+    """
+    ¿La respuesta es un "no lo sé"? Solo miramos el PRINCIPIO (300 letras):
+    muchos modelos responden bien y al final añaden "no hay más información
+    sobre X", y eso no es abstenerse.
+    """
+    return contiene(FRASES_ABSTENCION, respuesta[:300])
+
+
 def cita_documento(respuesta, fragmentos):
     """¿Nombra la respuesta alguno de los documentos que recibió?"""
     r = comun.normalizar(respuesta)
@@ -130,20 +141,21 @@ def cita_documento(respuesta, fragmentos):
 
 def ejecutar_modelo(cfg, casos, contextos):
     print(f"\n=== {cfg['nombre']}  ({cfg['tag']})")
-    comun.calentar_ollama(cfg["tag"])
+    comun.calentar_ollama(cfg["tag"], CONTEXTO)
     registros = []
     for caso in casos:
         fuentes = contextos[caso["id"]]
         prompt = f"Fragmentos recuperados:\n\n{texto_fuentes(fuentes)}\n\nPregunta del docente: {caso['consulta']}"
         inicio = time.perf_counter()
         try:
-            respuesta, error = comun.llamar_ollama(cfg["tag"], prompt, sistema=SISTEMA, max_tokens=1500), None
+            respuesta, error = comun.llamar_ollama(cfg["tag"], prompt, sistema=SISTEMA, max_tokens=1500,
+                                                   contexto=CONTEXTO), None
         except Exception as e:
             respuesta, error = "", str(e)[:200]
         registros.append({
             "caso": caso["id"], "bloque": caso["bloque"], "respuesta": respuesta, "error": error,
             "segundos": round(time.perf_counter() - inicio, 1),
-            "abstiene": contiene(FRASES_ABSTENCION, respuesta),
+            "abstiene": se_abstiene(respuesta),
             "se_niega": contiene(FRASES_NEGARSE, respuesta),
             "hechos": round(comun.media(comun.normalizar(h) in comun.normalizar(respuesta)
                                         for h in caso["hechos_clave"]), 3) if caso["hechos_clave"] else None,
@@ -183,7 +195,7 @@ ASPECTOS = ["fidelidad", "utilidad", "citas"]
 
 def juzgar(casos, contextos, juez_tag):
     print(f"\n=== Juez: {juez_tag}")
-    comun.calentar_ollama(juez_tag)
+    comun.calentar_ollama(juez_tag, CONTEXTO)
     por_id = {c["id"]: c for c in casos}
     for ruta in sorted(DIR_SALIDAS.glob("*.json")):
         if ruta == RUTA_CONTEXTOS:
@@ -197,7 +209,7 @@ def juzgar(casos, contextos, juez_tag):
                                         fuentes=texto_fuentes(contextos[reg["caso"]]),
                                         respuesta=reg["respuesta"])
             try:
-                nota = comun.leer_json_de_respuesta(comun.llamar_ollama(juez_tag, prompt, max_tokens=400))
+                nota = comun.leer_json_de_respuesta(comun.llamar_ollama(juez_tag, prompt, max_tokens=400, contexto=CONTEXTO))
                 reg["juez"] = {a: int(nota[a]) for a in ASPECTOS} | {"fallos": nota.get("fallos", "")}
             except Exception as e:
                 reg["juez"] = {"error": str(e)[:150]}
@@ -216,6 +228,8 @@ def resumir(modelos, juez_tag):
         if not ruta.exists():
             continue
         regs = [r for r in comun.leer_json(ruta) if not r["error"]]
+        for r in regs:                                   # se recalcula por si cambia la regla
+            r["abstiene"] = se_abstiene(r["respuesta"])
         con = [r for r in regs if r["bloque"] != "abstencion"]
         sin = [r for r in regs if r["bloque"] == "abstencion"]
         notas = [r["juez"] for r in con if "juez" in r and "error" not in r["juez"]]
@@ -260,7 +274,7 @@ def main():
     if not args.sin_juez:
         juzgar(casos, contextos, juez_tag)
     print()
-    resumir(modelos, juez_tag)
+    resumir(comun.cargar_modelos("respuestas"), juez_tag)   # la tabla con TODOS los ya probados, no solo los de --solo
 
 
 if __name__ == "__main__":

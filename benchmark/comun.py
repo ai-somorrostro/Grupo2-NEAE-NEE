@@ -402,11 +402,14 @@ TIMEOUT_S = 600     # segundos máximos por llamada
 REINTENTOS = 2      # si una llamada falla, se repite hasta 2 veces más
 
 
-def llamar_ollama(tag, prompt, imagenes=None, sistema=None, max_tokens=3000):
+def llamar_ollama(tag, prompt, imagenes=None, sistema=None, max_tokens=3000, contexto=None):
     """
     Manda un mensaje a un modelo de Ollama y devuelve su respuesta en texto.
     temperature=0 -> siempre responde lo mismo (resultados repetibles).
     think=False   -> sin "pensar en voz alta" (más rápido, como en el pipeline).
+    contexto      -> tamaño de la ventana (num_ctx). Si se deja en None, Ollama usa
+                     la suya (32K), que en los modelos grandes puede no caber entera
+                     en la GPU: una parte pasa a la CPU y todo va MUY lento.
     Si falla (p. ej. timeout), lo reintenta; si sigue fallando, lanza el error.
     """
     import ollama
@@ -417,11 +420,14 @@ def llamar_ollama(tag, prompt, imagenes=None, sistema=None, max_tokens=3000):
         usuario["images"] = [str(RAIZ / ruta) for ruta in imagenes]
     mensajes.append(usuario)
 
+    opciones = {"temperature": 0, "num_predict": max_tokens}
+    if contexto:
+        opciones["num_ctx"] = contexto
     cliente = ollama.Client(timeout=TIMEOUT_S)
     for intento in range(REINTENTOS + 1):
         try:
             respuesta = cliente.chat(model=tag, messages=mensajes, think=False,
-                                     options={"temperature": 0, "num_predict": max_tokens})
+                                     options=opciones)
             return respuesta["message"]["content"].strip()
         except Exception as error:
             print(f"    fallo (intento {intento + 1}): {str(error)[:120]}")
@@ -429,13 +435,13 @@ def llamar_ollama(tag, prompt, imagenes=None, sistema=None, max_tokens=3000):
                 raise
 
 
-def calentar_ollama(tag):
+def calentar_ollama(tag, contexto=None):
     """
     Primera llamada que NO se cronometra: carga el modelo en la GPU.
     Sin esto, los primeros casos tardan mucho y pueden dar timeout.
     """
     print("  calentando (cargar el modelo en la GPU)...")
-    llamar_ollama(tag, "Responde solo: ok", max_tokens=5)
+    llamar_ollama(tag, "Responde solo: ok", max_tokens=5, contexto=contexto)
 
 
 def descargar_ollama(tag):

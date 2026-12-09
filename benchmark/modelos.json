@@ -119,13 +119,13 @@
     {
       "nombre": "qwen4-35b-a3b",
       "tag": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
-      "por_que": "Referencia Qwen más nueva",
-      "activo": true
+      "por_que": "Referencia Qwen más nueva. Desactivado: su Q4 ocupa 36 GB y no cabe bien en los 40 GB de la GPU",
+      "activo": false
     },
     {
       "nombre": "qwen3.6-35b-a3b",
       "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL",
-      "por_que": "Referencia: ganó la visión con Kerman",
+      "por_que": "Referencia Qwen (ganó con Kerman); sustituye a Qwen4, que no cabe",
       "activo": true
     },
     {
@@ -163,8 +163,8 @@
     {
       "nombre": "qwen4-35b-a3b",
       "tag": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
-      "por_que": "Referencia Qwen más nueva (3 dic 2026)",
-      "activo": true
+      "por_que": "Referencia Qwen más nueva (3 dic 2026). Desactivado: su Q4 ocupa 36 GB y no cabe bien en los 40 GB de la GPU",
+      "activo": false
     },
     {
       "nombre": "gemma4-31b",
@@ -175,8 +175,8 @@
     {
       "nombre": "qwen3.6-35b-a3b",
       "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL",
-      "por_que": "Referencia antigua (ganó con Kerman); fuera de la lista corta",
-      "activo": false
+      "por_que": "Referencia Qwen (ganó con Kerman); sustituye a Qwen4, que no cabe",
+      "activo": true
     }
   ],
   "juez": {
@@ -184,7 +184,7 @@
     "_nota": "Modelo que pone nota a las salidas de visión y de respuestas. Debe ver la imagen. Si el juez es de la misma familia que el evaluado, su nota puede estar sesgada: el script lo marca."
   },
   "busqueda_para_respuestas": {
-    "embedding": "embeddinggemma-2",
+    "embedding": "pplx-context-0.6b",
     "reranker": "qwen3-reranker-0.6b",
     "chunks_al_llm": 5,
     "_nota": "Qué buscador se usa en 4_respuestas.py para dar contexto a los LLM. Se cambia por los ganadores de 1 y 2."
