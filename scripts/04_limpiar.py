@@ -37,7 +37,7 @@ SALIDA = RAIZ / "data" / "clean" / "chunks_limpios.json"
 DESCARTADOS = RAIZ / "data" / "reports" / "chunks_descartados.json"
 RESUMEN = RAIZ / "data" / "reports" / "limpieza_resumen.csv"
 
-MODELO_EMB = "intfloat/multilingual-e5-small"
+MODELO_EMB = "google/embeddinggemma-2"   # el mismo que en el 03 y el 05
 MAX_TOKENS = 512
 
 # ---- Umbrales (ajustables; cada uno es una decisión que se justifica en el informe)
@@ -83,7 +83,10 @@ def cargar(ruta=CHUNKS):
     # deja que Polars mire TODAS las filas (infer_schema_length=None).
     with open(ruta, encoding="utf-8") as f:
         df = pl.DataFrame(json.load(f), infer_schema_length=None)
+    if "url" not in df.columns:                      # chunks.json de antes de config/titulos.csv
+        df = df.with_columns(pl.lit(None, dtype=pl.String).alias("url"))
     return df.with_columns(pl.col("texto").alias("texto_original"),
+                           pl.col("url").cast(pl.String),
                            pl.col("secciones").fill_null("").alias("secciones"))
 
 
@@ -238,7 +241,7 @@ def marcar_descartes(df):
         (pl.col("texto_norm") == "").alias("_vacio"),
         (pl.col("pct_alfanumerico") < MIN_ALFANUMERICO).alias("_sin_texto"),
         _es_indice().alias("_indice"),
-        pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©|acrobat reader|internet explorer").alias("_creditos"),
+        pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©").alias("_creditos"),
         pl.col("secciones").str.contains(r"(?i)bibliograf|referencias bibl|webgraf").alias("_bibliografia"),
         ((pl.col("n_euskera") > pl.col("n_castellano")) & (pl.col("n_euskera") >= 2)).alias("_euskera"),
         ((pl.col("n_docs_mismo_texto") >= MIN_DOCS_MEMBRETE)
@@ -373,8 +376,31 @@ def unir_pequenos(df, contar_tokens):
                         schema=esquema)
 
 
+def deshacer_si_se_pasa(df, contar_tokens, max_tokens=MAX_TOKENS):
+    """
+    Si al corregir el texto un chunk pasa de max_tokens, vuelve a su texto original.
+    Pasa en tablas que el 03 dejó justo en el límite: la corrección (p. ej. juntar
+    "artístico- figurativo" en "artísticofigurativo") crea palabras raras que el tokenizador
+    parte en más trozos. El original ya cabía, así que es mejor que pasarse.
+    Los chunks unidos no se tocan: su texto original es solo el del primero.
+    """
+    def contexto(sec, txt):
+        return (sec.replace(" > ", "\n") + "\n" + txt) if sec else txt
+
+    filas = df.select("chunk_id", "secciones", "texto", "texto_original", "chunks_unidos").to_dicts()
+    deshacer = {f["chunk_id"] for f in filas
+                if f["texto"] != f["texto_original"] and len(f["chunks_unidos"] or []) == 1
+                and contar_tokens(contexto(f["secciones"], f["texto"])) > max_tokens}
+    if deshacer:
+        print(f"   corrección deshecha en {len(deshacer)} chunks que se pasaban de {max_tokens} tokens")
+    return df.with_columns(
+        pl.when(pl.col("chunk_id").is_in(list(deshacer)))
+          .then(pl.col("texto_original")).otherwise(pl.col("texto")).alias("texto"))
+
+
 def finalizar(df, contar_tokens):
     """Rehace texto_contexto, tokens, grupos/partes y enlaces anterior/siguiente."""
+    df = deshacer_si_se_pasa(df, contar_tokens)
     df = df.with_columns(
         pl.when(pl.col("secciones") != "")
           .then(pl.col("secciones").str.replace_all(" > ", "\n") + pl.lit("\n") + pl.col("texto"))

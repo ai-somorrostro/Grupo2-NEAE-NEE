@@ -38,7 +38,7 @@ BATCH = 16               # chunks por lote; si la GPU se queda sin memoria, baja
 DECIMALES = 6            # redondeo de cada número del vector (el archivo pesa menos)
 
 # Metadatos que viajan con el vector hasta Elasticsearch (sirven para filtrar y para citar la fuente)
-METADATOS = ["chunk_id", "doc_id", "documento", "titulo_documento", "origen",
+METADATOS = ["chunk_id", "doc_id", "documento", "titulo_documento", "url", "origen",
              "tipo_necesidad", "nombre_necesidad", "subtipo", "tipo_documento", "organismo",
              "publico", "sensible", "secciones", "paginas", "texto", "texto_contexto", "n_tokens",
              "imagen", "grupo", "parte", "partes_total", "anterior", "siguiente"]
