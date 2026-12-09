@@ -21,7 +21,12 @@ huggingface_hub>=0.23
 #   python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
 torch>=2.2
 accelerate>=0.30
+einops                      # la necesita Clef (kernel mamba_ssm)
 pillow>=10.0
+
+# --- Embeddings con EmbeddingGemma 2 (05). Usa el mismo torch de arriba (GPU en el clúster)
+sentence-transformers>=5.0
+numpy
 
 # --- Modelo de visión qwen3.5 vía Ollama (02, 02c)
 # Esto es solo el cliente de Python: el servidor Ollama se instala aparte (curl ... | sh)
@@ -32,7 +37,7 @@ prefect>=3.0
 
 # --- Kafka: productor de eventos del pipeline (kafka/)
 # Esto es solo el cliente de Python: Kafka se levanta con docker compose
-confluent-kafka>=2.3
+confluent-kafka>=2.6         # 2.6 la pide casos_uso/
 
 # --- PostgreSQL: consumidor que guarda los documentos (kafka/consumidor_postgres.py)
 # Esto es solo el cliente de Python: PostgreSQL se levanta con docker compose
@@ -43,16 +48,12 @@ python-dotenv>=1.0          # lee la configuración del archivo .env
 jupyter
 ipykernel
 
-# --- Benchmark de embeddings y recuperación (benchmark/embedding)
-sentence-transformers>=3.0    # Qwen3-Embedding, bge-m3, EmbeddingGemma 2
-chromadb>=0.6                 # Base vectorial local persistente en benchmark/chroma_db
-rank-bm25>=0.2.2              # Línea base léxica (BM25) para búsqueda híbrida
-snowballstemmer>=2.2          # Raíces de palabras en español para BM25
-httpx>=0.27                   # Llamadas HTTP a Ollama/vLLM en los benchmarks de LLM
-
-# --- Casos de uso con Kafka y Prefect (casos_uso/)
-confluent-kafka>=2.6
+# --- Benchmarks (benchmark/). Usan también sentence-transformers, transformers y ollama de arriba
+rank-bm25>=0.2.2              # Línea base de palabras clave (BM25)
 
 # --- Scraping de Inklusiogunea (00)
 requests
 beautifulsoup4
+
+# --- Elasticsearch: carga de los chunks con sus vectores (06). El clúster es 9.x
+elasticsearch>=9,<10
