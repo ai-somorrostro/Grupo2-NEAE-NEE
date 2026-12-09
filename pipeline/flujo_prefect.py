@@ -4,7 +4,7 @@ flujo_prefect.py · Pipeline de preparación de datos NEAE orquestado con Prefec
 Convierte los scripts 01-04 en un flow de Prefect. Cada fase es una task:
 
   flow preparacion_datos
-  ├── inventario          (01)  qué archivos hay en data/raw y cuáles son nuevos
+  ├── inventario          (01)  qué archivos     hay en data/raw y cuáles son nuevos
   ├── convertir           (02)  Docling / OCR / qwen3.5            · reintentos
   ├── clasificar_imagenes (02b) Clef-flash                         · reintentos
   ├── extraer_imagenes    (02c) qwen3.5                            · reintentos
