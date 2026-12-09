@@ -1,13 +1,13 @@
 {
-  "fecha": "2026-12-09T08:08:55+00:00",
+  "fecha": "2026-12-09T08:34:18+00:00",
   "modelo": "google/embeddinggemma-2",
   "dimensiones": 768,
   "formato_documento": "title: {titulo_documento} | text: {texto_contexto}",
   "formato_consulta": "prompt_name='SearchQuery'",
-  "chunks": 2913,
-  "documentos": 129,
-  "calculados": 3,
-  "reutilizados": 2910,
-  "eliminados": 0,
-  "segundos": 11.0
+  "chunks": 2863,
+  "documentos": 128,
+  "calculados": 125,
+  "reutilizados": 2738,
+  "eliminados": 175,
+  "segundos": 48.4
 }

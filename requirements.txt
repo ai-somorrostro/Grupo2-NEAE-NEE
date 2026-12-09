@@ -21,6 +21,7 @@ huggingface_hub>=0.23
 #   python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
 torch>=2.2
 accelerate>=0.30
+einops                      # la necesita Clef (kernel mamba_ssm)
 pillow>=10.0
 
 # --- Embeddings con EmbeddingGemma 2 (05). Usa el mismo torch de arriba (GPU en el clúster)

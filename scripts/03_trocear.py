@@ -56,23 +56,30 @@ MAX_PALABRAS_TITULO = 20
 def cargar_titulos(inventario):
     """doc_id -> (título, url).
 
-    El título sale de config/titulos.csv (columna "titulo"); si un documento no está ahí o la
-    celda está vacía, se usa el nombre del archivo, como antes. La url solo la tienen las
-    páginas web (sale del índice del scraping).
+    El título sale de config/titulos.csv (columna "titulo"). Se busca por doc_id y, si no está,
+    por la ruta del archivo (columna "documento"): el doc_id es el hash del contenido y cambia
+    si el archivo cambia, la ruta no. Si no se encuentra o la celda está vacía, se usa el nombre
+    del archivo, como antes. La url solo la tienen las páginas web (sale del índice del scraping).
     """
-    manuales = {}
+    por_id, por_ruta = {}, {}
     if TITULOS.exists():
         t = pl.read_csv(TITULOS, infer_schema_length=0)
         for f in t.iter_rows(named=True):
-            titulo = (f.get("titulo") or "").strip()
-            url = (f.get("url") or "").strip() or None
-            manuales[f["doc_id"]] = (titulo, url)
-    titulos = {}
+            valor = ((f.get("titulo") or "").strip(), (f.get("url") or "").strip() or None)
+            por_id[f["doc_id"]] = valor
+            if f.get("documento"):
+                por_ruta[f["documento"]] = valor
+    titulos, n_id, n_ruta = {}, 0, 0
     for f in inventario.iter_rows(named=True):
-        titulo, url = manuales.get(f["doc_id"], ("", None))
+        if por_id.get(f["doc_id"], ("",))[0]:
+            titulo, url = por_id[f["doc_id"]]; n_id += 1
+        elif por_ruta.get(f["ruta_limpia"], ("",))[0]:
+            titulo, url = por_ruta[f["ruta_limpia"]]; n_ruta += 1
+        else:
+            titulo, url = "", None
         titulos[f["doc_id"]] = (titulo or Path(f["ruta_limpia"]).stem, url)
-    print(f"Títulos: {sum(1 for d in titulos if manuales.get(d, ('',))[0])} de {len(titulos)} "
-          f"desde {TITULOS.name}, el resto del nombre del archivo")
+    print(f"Títulos: {n_id + n_ruta} de {len(titulos)} desde {TITULOS.name} "
+          f"({n_id} por doc_id, {n_ruta} por ruta), el resto del nombre del archivo")
     return titulos
 
 
