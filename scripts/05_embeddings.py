@@ -37,6 +37,9 @@ SALIDA = RAIZ / "data" / "vectors" / "chunks_vectores.jsonl"
 RESUMEN = RAIZ / "data" / "reports" / "embeddings_resumen.json"
 
 MODELO = "perplexity-ai/pplx-embed-context-v1-0.6b"
+# Versión fija del repositorio: el modelo ejecuta código propio (trust_remote_code), así
+# que se fija el commit revisado para que un cambio en Hugging Face no entre sin darnos cuenta.
+REVISION = "b42df969d4d78d1840769e45c68c4e4ce763768b"
 DIMENSIONES = 1024       # tamaño nativo del modelo
 PLANTILLA = "{texto}"    # texto que se codifica; debe coincidir con plantilla_documento de benchmark/modelos.json
 MAX_TOKENS_VENTANA = 6000  # los documentos largos se parten en ventanas de este tamaño (como el benchmark)
@@ -100,11 +103,29 @@ def cargar_modelo(nombre=MODELO, dimensiones=DIMENSIONES):
     import torch
     from transformers import AutoModel
 
+    from transformers import AutoTokenizer
+
     dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.bfloat16 if dispositivo == "cuda" else torch.float32
     print(f"Cargando {nombre} en {dispositivo} ({str(dtype).replace('torch.', '')})...")
-    return AutoModel.from_pretrained(nombre, trust_remote_code=True,
-                                     dtype=dtype).to(dispositivo).eval()
+
+    # El código del modelo carga su tokenizador con AutoTokenizer.from_pretrained(ruta) sin
+    # trust_remote_code, y transformers pregunta "[y/N]" por la terminal: en Prefect se quedaría
+    # esperando. Mientras se carga, se añade trust_remote_code=True (y la misma revisión).
+    original = vars(AutoTokenizer)["from_pretrained"]
+
+    def tokenizador_con_confianza(ruta, *args, **kwargs):
+        kwargs.setdefault("trust_remote_code", True)
+        kwargs.setdefault("revision", REVISION)
+        return original.__func__(AutoTokenizer, ruta, *args, **kwargs)
+
+    AutoTokenizer.from_pretrained = tokenizador_con_confianza
+    try:
+        modelo = AutoModel.from_pretrained(nombre, trust_remote_code=True, revision=REVISION,
+                                           dtype=dtype)
+    finally:
+        AutoTokenizer.from_pretrained = original
+    return modelo.to(dispositivo).eval()
 
 
 def codificar(modelo, ventanas, batch=BATCH):
@@ -265,4 +286,4 @@ if __name__ == "__main__":
     if a.probar:
         probar(a.probar, a.k)
     else:
-        generar(todo=a.todo, batch=a.batch)
+        generar(todo=a.todo, batch=a.batch) 
