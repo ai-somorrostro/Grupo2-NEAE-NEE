@@ -1,13 +1,17 @@
 {
-  "fecha": "2026-12-09T08:34:18+00:00",
-  "modelo": "google/embeddinggemma-2",
-  "dimensiones": 768,
-  "formato_documento": "title: {titulo_documento} | text: {texto_contexto}",
-  "formato_consulta": "prompt_name='SearchQuery'",
+  "fecha": "2026-12-10T09:45:59+00:00",
+  "modelo": "perplexity-ai/pplx-embed-context-v1-0.6b",
+  "dimensiones": 1024,
+  "tipo": "contextual (chunks de un mismo documento codificados juntos)",
+  "plantilla_documento": "{texto}",
+  "max_tokens_ventana": 6000,
+  "formato_consulta": "documento de un solo chunk, sin prefijo",
   "chunks": 2863,
   "documentos": 128,
-  "calculados": 125,
-  "reutilizados": 2738,
-  "eliminados": 175,
-  "segundos": 48.4
+  "ventanas": 228,
+  "documentos_calculados": 128,
+  "calculados": 2863,
+  "reutilizados": 0,
+  "eliminados": 0,
+  "segundos": 87.7
 }
