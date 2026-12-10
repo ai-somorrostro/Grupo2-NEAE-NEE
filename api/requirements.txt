@@ -1,0 +1,10 @@
+# Dependencias de la API (solo lo que necesita la imagen de Docker).
+# Versiones fijadas a las del venv del clúster para que se comporte igual.
+torch==2.15.0
+transformers==5.25.0
+numpy
+einops
+fastapi>=0.115
+uvicorn[standard]>=0.30
+elasticsearch>=9,<10
+python-dotenv>=1.0

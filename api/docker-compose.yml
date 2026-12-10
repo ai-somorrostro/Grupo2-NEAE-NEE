@@ -1,0 +1,35 @@
+# API de búsqueda NEAE en Docker, en el clúster g2.
+#   docker compose -f api/docker-compose.yml up -d --build
+#   docker compose -f api/docker-compose.yml logs -f
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+      args:
+        UID: ${UID:-1000}
+    image: neae-api
+    container_name: neae-api
+    env_file: ../.env                      # ES_*, API_CLAVE, API_ORIGENES... (nunca dentro de la imagen)
+    environment:
+      HF_HOME: /hf
+      HF_HUB_OFFLINE: "1"                  # usa los modelos ya descargados, sin ir a internet
+    volumes:
+      - ${HOME}/.cache/huggingface:/hf     # caché de modelos del clúster (pplx y reranker)
+      - ${ES_CA_CERT_HOST:-/home/g2/certs/http_ca.crt}:/home/g2/certs/http_ca.crt:ro
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s                   # cargar los modelos tarda
+      retries: 3

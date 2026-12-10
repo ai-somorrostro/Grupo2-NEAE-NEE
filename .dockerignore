@@ -1,0 +1,6 @@
+# Solo entra en la imagen lo que necesita la API: nada de datos, secretos ni entornos
+*
+!api/
+!scripts/05_embeddings.py
+api/__pycache__
+api/test_api.py
