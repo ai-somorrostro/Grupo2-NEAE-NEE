@@ -2,7 +2,8 @@
 config.py · Configuración de la API (se lee del .env de la raíz del repo).
 
 Variables:
-  ES_URL, ES_API_KEY, ES_CA_CERT, ES_INDICE   las mismas que usa el 06
+  ES_URL, ES_CA_CERT, ES_INDICE   las mismas que usa el 06
+  ES_API_KEY_API     API key de SOLO LECTURA para la API (si no está, usa ES_API_KEY, la del 06)
   API_CLAVE          clave que deben mandar los clientes en la cabecera X-API-Key (obligatoria)
   API_ORIGENES       orígenes permitidos para CORS, separados por comas (el dominio del frontend)
   RERANKER_MODELO    repo de Hugging Face del reranker (por defecto Qwen/Qwen3-Reranker-0.6B)
@@ -42,7 +43,7 @@ class Config:
 def cargar_config():
     return Config(
         es_nodos=tuple(_lista(os.getenv("ES_URL", "http://localhost:9200"))),
-        es_api_key=os.getenv("ES_API_KEY", ""),
+        es_api_key=os.getenv("ES_API_KEY_API") or os.getenv("ES_API_KEY", ""),
         es_ca_cert=os.getenv("ES_CA_CERT", ""),
         es_indice=os.getenv("ES_INDICE", "neae-chunks"),
         api_clave=os.getenv("API_CLAVE", ""),

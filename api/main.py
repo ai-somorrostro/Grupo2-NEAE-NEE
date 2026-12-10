@@ -28,6 +28,17 @@ from config import cargar_config
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("api")
+# Menos ruido: cada petición a Elastic y cada /salud del healthcheck (cada 30 s) dejaban una línea
+logging.getLogger("elastic_transport").setLevel(logging.WARNING)
+
+
+class SinSalud(logging.Filter):
+    """Quita del log de accesos las llamadas a /salud (las hace el healthcheck de Docker)."""
+    def filter(self, registro):
+        return "/salud" not in registro.getMessage()
+
+
+logging.getLogger("uvicorn.access").addFilter(SinSalud())
 
 
 # ---------------------------------------------------------------- modelos de datos
@@ -133,4 +144,3 @@ def crear_app(buscador=None, cfg=None):
             raise elastic_caido(e)
 
     return app
-

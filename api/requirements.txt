@@ -2,6 +2,7 @@
 # Versiones fijadas a las del venv del clúster para que se comporte igual.
 torch==2.15.0
 transformers==5.25.0
+sentence-transformers==6.3.0
 numpy
 einops
 fastapi>=0.115
