@@ -1,0 +1,10 @@
+output {
+  if "scraping_logs" in [tags] {
+    elasticsearch {
+      hosts => ["https://192.168.136.232:9200", "https://192.168.136.254:9200", "https://192.168.136.247:9200"]
+      api_key => "TU_ID_API_KEY:TU_SECRETO_API_KEY"
+      ssl_verification_mode => "none"
+      index => "scraping-neae-%{+YYYY.MM.dd}"
+    }
+  }
+}
