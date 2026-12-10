@@ -1,0 +1,192 @@
+{
+  "_leeme": [
+    "Lista de modelos que comparan los benchmarks. Para probar uno nuevo, se añade aquí; no hay que tocar los scripts.",
+    "activo: false -> el modelo se queda en la lista pero no se ejecuta.",
+    "En embeddings, {consulta}, {texto} y {titulo} se sustituyen por la pregunta, el texto del chunk y el título del documento. Cada modelo pide un formato distinto: mirarlo en su ficha de Hugging Face.",
+    "En rerankers, tipo 'cross_encoder' sirve para la mayoría; 'qwen_si_no' es para los Qwen3-Reranker, que responden 'yes'/'no'.",
+    "En vision, respuestas y juez, 'tag' es el nombre del modelo en Ollama (ollama list).",
+    "En embeddings, tipo 'contextual' es para pplx-embed-context, que lee juntos los chunks de un mismo documento (ver EmbeddingContextual en comun.py).",
+    "Lista corta elegida el 9 dic (guía 'Cómo elegir modelos para los benchmarks'). Los que tienen activo false ya se probaron y quedan solo como referencia."
+  ],
+  "embeddings": [
+    {
+      "nombre": "granite-emb-311m",
+      "repo": "ibm-granite/granite-embedding-311m-multilingual-r2",
+      "plantilla_consulta": "{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Granite (lo recomendó el profesor), abril 2026, 52 idiomas. Sin prefijos según su ficha",
+      "activo": true
+    },
+    {
+      "nombre": "harrier-0.6b",
+      "repo": "microsoft/harrier-oss-v1-0.6b",
+      "plantilla_consulta": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: {consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "De los primeros del MTEB multilingüe. Instrucción oficial 'web_search_query' de su ficha",
+      "activo": true
+    },
+    {
+      "nombre": "pplx-context-0.6b",
+      "repo": "perplexity-ai/pplx-embed-context-v1-0.6b",
+      "tipo": "contextual",
+      "plantilla_consulta": "{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Apuesta: embedding contextual, lee el documento entero al codificar cada chunk. Sin prefijos según su ficha",
+      "activo": true
+    },
+    {
+      "nombre": "embeddinggemma-2",
+      "repo": "google/embeddinggemma-2",
+      "plantilla_consulta": "task: search result | query: {consulta}",
+      "plantilla_documento": "title: {titulo} | text: {texto}",
+      "por_que": "Referencia: ganó el benchmark anterior",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3-emb-0.6b",
+      "repo": "Qwen/Qwen3-Embedding-0.6B",
+      "plantilla_consulta": "Instruct: Dada la pregunta de un docente, recupera fragmentos de guías de atención a la diversidad que la respondan\nQuery:{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Referencia Qwen",
+      "activo": true
+    },
+    {
+      "nombre": "bge-m3",
+      "repo": "BAAI/bge-m3",
+      "plantilla_consulta": "{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Referencia clásica multilingüe (probado el 7 dic: 0,41 de nDCG@10; fuera de la lista corta)",
+      "activo": false
+    },
+    {
+      "nombre": "granite-emb-97m",
+      "repo": "ibm-granite/granite-embedding-97m-multilingual-r2",
+      "plantilla_consulta": "{consulta}",
+      "plantilla_documento": "{texto}",
+      "por_que": "Granite mini (probado el 7 dic: 0,44 de nDCG@10; fuera de la lista corta)",
+      "activo": false
+    }
+  ],
+  "rerankers": [
+    {
+      "nombre": "mxbai-rerank-base-v2",
+      "repo": "mixedbread-ai/mxbai-rerank-base-v2",
+      "tipo": "cross_encoder",
+      "por_que": "De los mejores rerankers abiertos, más de 100 idiomas",
+      "activo": true
+    },
+    {
+      "nombre": "hs-rerank-1",
+      "repo": "hindsight-ai/hs-rerank-1",
+      "tipo": "cross_encoder",
+      "por_que": "Apuesta: diminuto (110M) y muy descargado",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3-reranker-0.6b",
+      "repo": "Qwen/Qwen3-Reranker-0.6B",
+      "tipo": "qwen_si_no",
+      "por_que": "Referencia Qwen",
+      "activo": true
+    },
+    {
+      "nombre": "bge-reranker-v2-m3",
+      "repo": "BAAI/bge-reranker-v2-m3",
+      "tipo": "cross_encoder",
+      "por_que": "Referencia clásica",
+      "activo": true
+    }
+  ],
+  "vision": [
+    {
+      "nombre": "qwen3.5-9b",
+      "tag": "qwen3.5:9b",
+      "por_que": "Línea base: el que usa ahora el pipeline",
+      "activo": true
+    },
+    {
+      "nombre": "granite-vision-5.0-4b",
+      "tag": "hf.co/ibm-granite/granite-vision-5.0-4b-GGUF:Q4_K_M",
+      "por_que": "Granite visión más reciente, GGUF oficial",
+      "activo": true
+    },
+    {
+      "nombre": "minicpm-v-4.7-35b-a3b",
+      "tag": "hf.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q4_K_M",
+      "por_que": "Apuesta: muy fuerte leyendo documentos, GGUF oficial",
+      "activo": true
+    },
+    {
+      "nombre": "qwen4-35b-a3b",
+      "tag": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+      "por_que": "Referencia Qwen más nueva. Desactivado: su Q4 ocupa 36 GB y no cabe bien en los 40 GB de la GPU",
+      "activo": false
+    },
+    {
+      "nombre": "qwen3.6-35b-a3b",
+      "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL",
+      "por_que": "Referencia Qwen (ganó con Kerman); sustituye a Qwen4, que no cabe",
+      "activo": true
+    },
+    {
+      "nombre": "gemma4-31b",
+      "tag": "gemma4:31b",
+      "por_que": "Referencia Gemma",
+      "activo": true
+    }
+  ],
+  "respuestas": [
+    {
+      "nombre": "qwen3.5-9b",
+      "tag": "qwen3.5:9b",
+      "por_que": "Línea base: el que usa ahora el pipeline",
+      "activo": true
+    },
+    {
+      "nombre": "granite-4.2-30b",
+      "tag": "hf.co/ibm-granite/granite-4.2-30b-GGUF:Q4_K_M",
+      "por_que": "Granite (lo recomendó el profesor). GGUF oficial de IBM, 17,7 GB",
+      "activo": true
+    },
+    {
+      "nombre": "salamandra-7b",
+      "tag": "hf.co/mradermacher/salamandra-7b-instruct-2606-GGUF:Q4_K_M",
+      "por_que": "Apuesta: hecho en España (BSC), entrenado a fondo en español. 4,9 GB",
+      "activo": true
+    },
+    {
+      "nombre": "alia-40b",
+      "tag": "hf.co/mradermacher/ALIA-40b-instruct-2606-GGUF:Q4_K_M",
+      "por_que": "Apuesta: el modelo público español grande (BSC). 24,6 GB, cabe justo",
+      "activo": true
+    },
+    {
+      "nombre": "qwen4-35b-a3b",
+      "tag": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+      "por_que": "Referencia Qwen más nueva (3 dic 2026). Desactivado: su Q4 ocupa 36 GB y no cabe bien en los 40 GB de la GPU",
+      "activo": false
+    },
+    {
+      "nombre": "gemma4-31b",
+      "tag": "gemma4:31b",
+      "por_que": "Referencia Gemma",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3.6-35b-a3b",
+      "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL",
+      "por_que": "Referencia Qwen (ganó con Kerman); sustituye a Qwen4, que no cabe",
+      "activo": true
+    }
+  ],
+  "juez": {
+    "tag": "gemma4:31b",
+    "_nota": "Modelo que pone nota a las salidas de visión y de respuestas. Debe ver la imagen. Si el juez es de la misma familia que el evaluado, su nota puede estar sesgada: el script lo marca."
+  },
+  "busqueda_para_respuestas": {
+    "embedding": "pplx-context-0.6b",
+    "reranker": "qwen3-reranker-0.6b",
+    "chunks_al_llm": 5,
+    "_nota": "Qué buscador se usa en 4_respuestas.py para dar contexto a los LLM. Se cambia por los ganadores de 1 y 2."
+  }
+}
