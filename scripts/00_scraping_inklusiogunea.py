@@ -236,23 +236,37 @@ def extraer(html, url):
 
 
 def guardar(destino, slug, titulo, texto, url, fecha, tipo, ruta):
+    """
+    Guarda la página y devuelve (archivo, fecha_descarga).
+    Si el .md ya existe y la página no ha cambiado, NO se reescribe y se mantiene su fecha:
+    así el archivo es idéntico, el 01 le da el mismo hash y el pipeline no lo vuelve a procesar.
+    """
     nombre = re.sub(r"[^a-z0-9_-]+", "_", slug.lower()).strip("_") or "pagina"
     archivo = destino / f"{nombre}.md"
-    cabecera = "\n".join([
-        "---",
-        f"titulo: \"{titulo}\"",
-        f"fuente: \"{FUENTE}\"",
-        f"url: {url}",
-        f"ruta_menu: \"{' > '.join(ruta)}\"",
-        f"tipo_necesidad: {tipo}",
-        "idioma: es",
-        f"fecha_descarga: {fecha}",
-        f"licencia: {LICENCIA}",
-        "---",
-        "",
-    ])
-    archivo.write_text(cabecera + texto + "\n", encoding="utf-8")
-    return archivo
+
+    def contenido(fecha):
+        cabecera = "\n".join([
+            "---",
+            f"titulo: \"{titulo}\"",
+            f"fuente: \"{FUENTE}\"",
+            f"url: {url}",
+            f"ruta_menu: \"{' > '.join(ruta)}\"",
+            f"tipo_necesidad: {tipo}",
+            "idioma: es",
+            f"fecha_descarga: {fecha}",
+            f"licencia: {LICENCIA}",
+            "---",
+            "",
+        ])
+        return cabecera + texto + "\n"
+
+    if archivo.exists():
+        anterior = archivo.read_text(encoding="utf-8")
+        fecha_anterior = re.search(r"^fecha_descarga: (.+)$", anterior, re.MULTILINE)
+        if fecha_anterior and anterior == contenido(fecha_anterior.group(1)):
+            return archivo, fecha_anterior.group(1)      # sin cambios: no se toca
+    archivo.write_text(contenido(fecha), encoding="utf-8")
+    return archivo, fecha
 
 
 # =================================================================== flujo
@@ -292,7 +306,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
         fecha = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         tipo = tipo_necesidad(ruta)
         slug = slug_de(final)
-        archivo = guardar(destino, slug, titulo, texto, final, fecha, tipo, ruta)
+        archivo, fecha = guardar(destino, slug, titulo, texto, final, fecha, tipo, ruta)
         filas.append({
             "slug": slug, "titulo": titulo, "seccion": seccion, "ruta_menu": " > ".join(ruta),
             "tipo_necesidad": tipo, "url": final, "archivo": archivo.name,
@@ -302,7 +316,9 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
         })
         print(f"  [{i}] {tipo:<24} {titulo[:60]}")
 
-    # 3. índice
+    # 3. índice (si no se ha descargado nada, p. ej. la web está caída, se deja el anterior)
+    if not filas:
+        raise RuntimeError("No se ha podido descargar ninguna página: el índice no se toca")
     with open(destino / "_indice.csv", "w", newline="", encoding="utf-8") as f:
         escritor = csv.DictWriter(f, fieldnames=COLUMNAS)
         escritor.writeheader()

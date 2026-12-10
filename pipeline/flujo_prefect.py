@@ -4,7 +4,12 @@ flujo_prefect.py · Pipeline de preparación de datos NEAE orquestado con Prefec
 Convierte los scripts 01-06 en un flow de Prefect. Cada fase es una task:
 
   flow preparacion_datos
+<<<<<<< HEAD
+  ├── scraping            (00)  vuelve a descargar Inklusiogunea cada SCRAPING_CADA días · reintentos
+  ├── inventario          (01)  qué archivos hay en data/raw y cuáles son nuevos
+=======
   ├── inventario          (01)  qué archivos     hay en data/raw y cuáles son nuevos
+>>>>>>> origin/develop
   ├── convertir           (02)  Docling / OCR / qwen3.5            · reintentos
   ├── clasificar_imagenes (02b) Clef-flash                         · reintentos
   ├── extraer_imagenes    (02c) qwen3.5                            · reintentos
@@ -39,6 +44,12 @@ cada ejecución detecta:
 Si no hay nada de eso, termina sin hacer nada.
 Cada ejecución queda registrada en data/reports/ejecuciones_pipeline.csv.
 
+Scraping (00): la web de Inklusiogunea cambia poco, así que no se descarga cada noche, sino
+cuando han pasado SCRAPING_CADA días desde el último scraping (la fecha de _indice.csv).
+Las páginas que no han cambiado no se reescriben; las nuevas o cambiadas las detecta el 01
+como documentos nuevos y siguen el pipeline normal. Si la web no responde, se avisa y el
+pipeline sigue con lo que ya había. Para cambiar la frecuencia, cambia SCRAPING_CADA.
+
 Uso (desde la raíz del repo):
   python pipeline/flujo_prefect.py                     una ejecución
   python pipeline/flujo_prefect.py --desde trocear     sin convertir (p. ej. tras cambiar umbrales)
@@ -46,9 +57,13 @@ Uso (desde la raíz del repo):
   python pipeline/flujo_prefect.py --todo              reprocesar todo (lento)
   python pipeline/flujo_prefect.py --servir            ejecución programada cada noche
   python pipeline/flujo_prefect.py --sin-kafka         sin publicar en Kafka (si no está arrancado)
+<<<<<<< HEAD
+  python pipeline/flujo_prefect.py --scraping          hacer el scraping ahora, aunque no toque
+=======
   python pipeline/flujo_prefect.py --sin-elastic       sin cargar en Elasticsearch
   python pipeline/flujo_prefect.py --sin-embeddings    sin vectores ni Elasticsearch
   python pipeline/flujo_prefect.py --desde embeddings  solo vectores + Elasticsearch (p. ej. tras cambiar el modelo)
+>>>>>>> origin/develop
 """
 from datetime import datetime
 from pathlib import Path
@@ -56,6 +71,7 @@ import argparse
 import importlib.util
 import json
 import sys
+import time
 
 import polars as pl
 from prefect import flow, task, get_run_logger
@@ -76,9 +92,11 @@ DECISION_IMAGENES = CONFIG / "decision_imagenes.csv"
 LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
 VECTORES = RAIZ / "data" / "vectors" / "chunks_vectores.jsonl"
 ESTADO = REPORTS / "estado_pipeline.json"   # documentos con los que se hizo el último dataset
+INDICE_WEB = RAIZ / "data" / "raw" / "web" / "inklusiogunea" / "_indice.csv"   # lo escribe el 00
 
 PASOS = ["inventario", "trocear", "limpieza", "embeddings"]     # valores posibles de --desde
 CRON = "0 2 * * *"                                # ejecución programada: todos los días a las 2:00
+SCRAPING_CADA = 7                                 # días entre scrapings de Inklusiogunea
 
 
 # =================================================================== utilidades
@@ -157,6 +175,22 @@ def registrar(flow, flow_run, state):
         fila = pl.concat([pl.read_csv(EJECUCIONES, infer_schema_length=None), fila],
                          how="diagonal_relaxed")
     fila.write_csv(EJECUCIONES)
+
+
+# =================================================================== task 00
+def toca_scraping():
+    """True si nunca se ha hecho el scraping o han pasado SCRAPING_CADA días desde el último."""
+    if not INDICE_WEB.exists():
+        return True
+    dias = (time.time() - INDICE_WEB.stat().st_mtime) / 86400
+    return dias >= SCRAPING_CADA
+
+
+@task(name="00 scraping", retries=2, retry_delay_seconds=300)
+def scraping():
+    """Si la web no responde, el 00 lanza un error y Prefect lo reintenta."""
+    filas = script("00_scraping_inklusiogunea").scrapear()
+    return len(filas)
 
 
 # =================================================================== tasks 01-03
@@ -414,7 +448,11 @@ def publicar_kafka():
 @flow(name="preparacion-datos-neae", log_prints=True,
       on_completion=[registrar], on_failure=[registrar], on_crashed=[registrar])
 def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador=False,
+<<<<<<< HEAD
+                      kafka=True, forzar_scraping=False):
+=======
                       kafka=True, vectores=True, elastic=True):
+>>>>>>> origin/develop
     log = get_run_logger()
     if desde not in PASOS:
         raise ValueError(f"--desde debe ser uno de {PASOS}")
@@ -436,6 +474,12 @@ def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador
 
     procesados = []
     if desde == "inventario":
+        if forzar_scraping or toca_scraping():
+            try:
+                scraping()
+            except Exception as e:
+                # sin la web no se para el pipeline: se sigue con las páginas que ya había
+                log.warning("El scraping de Inklusiogunea ha fallado (%s): se usa lo ya descargado", e)
         ids = inventario(todo, docs)
         cambios = detectar_cambios()
         ids = sorted(set(ids) | set(cambios["reconvertir"]))
@@ -489,9 +533,14 @@ if __name__ == "__main__":
     parser.add_argument("--doc", nargs="+", help="reprocesar solo estos doc_id")
     parser.add_argument("--sin-tokenizador", action="store_true")
     parser.add_argument("--sin-kafka", action="store_true", help="no publicar en Kafka")
+<<<<<<< HEAD
+    parser.add_argument("--scraping", action="store_true",
+                        help="hacer el scraping de Inklusiogunea ahora, aunque no toque")
+=======
     parser.add_argument("--sin-elastic", action="store_true", help="no cargar en Elasticsearch")
     parser.add_argument("--sin-embeddings", action="store_true",
                         help="no calcular vectores (tampoco carga en Elasticsearch)")
+>>>>>>> origin/develop
     parser.add_argument("--servir", action="store_true",
                         help=f"dejar el flow programado ({CRON}) y esperando ejecuciones")
     a = parser.parse_args()
@@ -503,5 +552,9 @@ if __name__ == "__main__":
                                             "elastic": not a.sin_elastic})
     else:
         preparacion_datos(desde=a.desde, todo=a.todo, docs=a.doc, sin_tokenizador=a.sin_tokenizador,
+<<<<<<< HEAD
+                          kafka=not a.sin_kafka, forzar_scraping=a.scraping)
+=======
                           kafka=not a.sin_kafka, vectores=not a.sin_embeddings,
                           elastic=not a.sin_elastic)
+>>>>>>> origin/develop
