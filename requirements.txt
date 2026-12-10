@@ -57,3 +57,9 @@ beautifulsoup4
 
 # --- Elasticsearch: carga de los chunks con sus vectores (06). El clúster es 9.x
 elasticsearch>=9,<10
+
+# Api
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pytest>=8                    # pruebas
+httpx>=0.27                  # lo usa el cliente de pruebas de FastAPI
