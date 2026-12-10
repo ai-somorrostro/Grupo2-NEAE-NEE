@@ -40,7 +40,27 @@ Usa las mismas variables de Elasticsearch que el 06 (`ES_URL`, `ES_API_KEY`, `ES
 | `RERANKER_UMBRAL` | `0.988` | Umbral para `hay_respuesta` |
 | `CANDIDATOS` | `20` | Fragmentos que trae Elasticsearch antes del reranker |
 
-## Arrancar (en el clúster)
+## Certificado de Elastic
+
+Los compose leen el certificado de `certs/http_ca.crt`, en la raíz del repo, en cualquier
+máquina. La carpeta `certs/` está en `.gitignore`: cada uno pone allí su copia.
+
+```bash
+mkdir -p certs && cp /home/g2/certs/http_ca.crt certs/      # en el clúster
+```
+
+En un portátil, se copia del clúster con `scp` a `certs\http_ca.crt` dentro del repo.
+
+## Arrancar con Docker
+
+```bash
+# Clúster (GPU por CDI)
+docker compose -f api/docker-compose.yml up -d --build
+# Portátil con Docker Desktop y GPU NVIDIA
+docker compose -f api/docker-compose.yml -f api/docker-compose.local.yml up -d --build
+```
+
+## Arrancar sin Docker (en el clúster)
 
 ```bash
 source .venv/bin/activate

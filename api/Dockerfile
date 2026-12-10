@@ -17,8 +17,9 @@ COPY scripts/05_embeddings.py scripts/05_embeddings.py
 COPY api/*.py api/
 
 # Sin root dentro del contenedor (mismo UID que el usuario g2, para leer la caché de modelos)
-ARG UID=1000
-RUN useradd --uid ${UID} --create-home api
+ARG UID=1001
+RUN useradd --uid ${UID} --create-home api \
+    && mkdir -p /hf && chown api /hf      # caché de modelos (volumen) escribible por el usuario api
 USER api
 
 EXPOSE 8000
