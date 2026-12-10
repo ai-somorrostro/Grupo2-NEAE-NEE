@@ -1,0 +1,62 @@
+"""
+contexto.py · Prepara lo que le enviamos al LLM
+===============================================
+1. SISTEMA: las instrucciones fijas (quién es y cómo debe responder).
+2. construir_contexto: junta los fragmentos numerados [1], [2]... para que pueda citarlos.
+3. construir_prompt: la pregunta + el contexto, en un solo mensaje.
+"""
+from chatbot import config
+ 
+SISTEMA = """Eres un asistente para docentes y orientadores sobre alumnado con NEAE y NEE
+(necesidades específicas de apoyo educativo y necesidades educativas especiales).
+ 
+Quien pregunta es un profesor o profesora con una duda práctica del aula.
+ 
+Cómo responder, en este orden:
+1. Si los fragmentos tienen información específica de la necesidad que se pregunta, úsala.
+2. Si no la tienen, pero hay pautas generales (para alumnado con NEAE, para la evaluación,
+   para el aula...) que sirvan para resolver la duda, dalas igualmente y empieza avisando:
+   "No hay pautas específicas para [necesidad] en los documentos, pero estas pautas generales sirven:".
+   Una respuesta útil con pautas generales es MEJOR que no responder.
+3. Solo si nada de los fragmentos ayuda a resolver la duda, di exactamente:
+   "No encuentro esa información en los documentos disponibles."
+ 
+Reglas:
+- Usa SOLO la información de los fragmentos. No inventes nada.
+- Cita cada dato con el número del fragmento entre corchetes: [1], [2][3]...
+- No atribuyas a una necesidad datos que el fragmento da para otra distinta.
+- No inventes apartados ni clasificaciones que no estén en los fragmentos.
+- No comentes qué otros fragmentos o documentos te han llegado.
+- Responde en castellano, claro y práctico, en pocos párrafos o en una lista."""
+ 
+ 
+def construir_contexto(fragmentos, max_caracteres=config.MAX_CARACTERES_CONTEXTO):
+    """Convierte la lista de fragmentos en un texto numerado. Para si se pasa del tope."""
+    bloques = []
+    usados = 0
+    for numero, f in enumerate(fragmentos, start=1):
+        bloque = f"[{numero}] {f['titulo_documento']}\n{f['texto']}"
+        if usados + len(bloque) > max_caracteres:
+            break
+        bloques.append(bloque)
+        usados += len(bloque)
+    return "\n\n".join(bloques)
+ 
+ 
+def construir_prompt(pregunta, contexto):
+    return f"FRAGMENTOS:\n{contexto}\n\nPREGUNTA: {pregunta}"
+ 
+ 
+REFORMULAR = """Un profesor ha escrito esta duda para buscar en guías de atención a la diversidad (NEAE/NEE):
+ 
+"{pregunta}"
+ 
+Escribe 3 búsquedas cortas para encontrar la respuesta en las guías:
+1. La duda reescrita de forma clara y completa, con los términos técnicos (por ejemplo,
+   "amoldar un examen" -> "adaptación de la evaluación y de los exámenes").
+2. La misma búsqueda centrada en la necesidad concreta, con sus siglas y sinónimos (TEA, autismo...).
+3. Una búsqueda general que sirva aunque no haya nada específico de esa necesidad
+   (por ejemplo, "adaptaciones de exámenes para alumnado con NEAE").
+ 
+Responde SOLO con un JSON: {{"busquedas": ["...", "...", "..."]}}"""
+ 

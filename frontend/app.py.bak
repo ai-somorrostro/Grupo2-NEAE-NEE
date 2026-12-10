@@ -1,0 +1,152 @@
+"""
+app.py · Frontend del chatbot NEAE con Streamlit
+================================================
+Arrancar (desde la raíz del repo, con el .venv activado):
+    streamlit run frontend/app.py
+ 
+- Los colores y letras generales están en .streamlit/config.toml (el "tema").
+- Los retoques finos están en frontend/estilo.css.
+- Streamlit vuelve a ejecutar este archivo entero cada vez que haces algo en la página.
+  Por eso lo que hay que recordar (los mensajes del chat) se guarda en st.session_state.
+"""
+import html
+import sys
+from pathlib import Path
+ 
+import streamlit as st
+ 
+CARPETA = Path(__file__).resolve().parent
+sys.path.insert(0, str(CARPETA.parent))          # para que Python encuentre chatbot/
+ 
+from chatbot import config  # noqa: E402
+from chatbot.asistente import precargar, responder  # noqa: E402
+ 
+EJEMPLOS = [
+    "¿Qué es la dislexia?",
+    "¿Qué signos de alerta indican un posible TCA?",
+    "¿Qué pautas se recomiendan en el aula para alumnado con TEA?",
+    "¿Cómo puedo adaptar un examen a un alumno con discapacidad intelectual?",
+]
+ 
+st.set_page_config(page_title="Asistente NEAE", page_icon=":material/school:", layout="centered",
+                   initial_sidebar_state="collapsed")
+# Colores según el tema (claro u oscuro). estilo.css usa estas variables: var(--tarjeta)...
+COLORES = {
+    "light": {"tarjeta": "#ffffff", "borde": "#ddd7ca", "texto": "#2b2b2b", "texto-suave": "#7a7468",
+              "acento": "#3f5373", "sobre-acento": "#ffffff", "burbuja": "#ece6d9", "aviso": "#f1ede4",
+              "nota-fondo": "#e8edf5", "nota-baja-fondo": "#f5e9e6", "nota-baja-texto": "#8a4b3c",
+              "sombra": "rgba(0,0,0,.04)", "titulo": "#2b2b2b"},
+    "dark": {"tarjeta": "#26272c", "borde": "#3a3b42", "texto": "#e8e4da", "texto-suave": "#a29d92",
+             "acento": "#9fb3d1", "sobre-acento": "#1c1d21", "burbuja": "#30323a", "aviso": "#2a2b31",
+             "nota-fondo": "#2f3a4d", "nota-baja-fondo": "#4a2f2a", "nota-baja-texto": "#e2b3a6",
+             "sombra": "rgba(0,0,0,.35)", "titulo": "#f1ede4"},
+}
+tema = st.context.theme.type if st.context.theme.type in COLORES else "light"
+variables = "".join(f"--{k}: {v};" for k, v in COLORES[tema].items())
+st.markdown(f"<style>:root {{{variables}}}\n{(CARPETA / 'estilo.css').read_text(encoding='utf-8')}</style>",
+            unsafe_allow_html=True)
+ 
+if "mensajes" not in st.session_state:
+    st.session_state.mensajes = []          # lista de {"rol": "user"/"assistant", ...}
+ 
+ 
+@st.cache_resource(show_spinner="Cargando los modelos (solo la primera vez)…")
+def cargar_modelos():
+    """st.cache_resource: se ejecuta UNA vez por servidor, no en cada recarga de la página."""
+    precargar()
+    return True
+ 
+ 
+cargar_modelos()
+ 
+ 
+# ------------------------------------------------------------------ piezas
+def barra_ajustes():
+    """Botón 'Ajustes' con la información del sistema y borrar la conversación."""
+    with st.popover("Ajustes", icon=":material/tune:"):
+        st.markdown("**Modelos**")
+        st.caption(f"LLM: {config.MODELO_LLM}")
+        st.caption("Búsqueda: híbrida (BM25 + pplx-embed-context)")
+        st.caption("Reranker: Qwen3-Reranker-0.6B")
+        st.caption(f"Umbral para responder: {config.UMBRAL_RESPONDER}")
+        if st.button("Borrar conversación", icon=":material/delete:", use_container_width=True):
+            st.session_state.mensajes = []
+            st.rerun()
+ 
+ 
+def mostrar_fuentes(resultado):
+    """Debajo de cada respuesta: de dónde ha sacado la información (explicabilidad)."""
+    tiempos = " · ".join(f"{k.replace('_s', '')} {v} s" for k, v in resultado.get("tiempos", {}).items())
+    st.markdown(f"<div class='info-respuesta'>{resultado['tiempo_s']} s ({tiempos}) · "
+                f"confianza del reranker: {resultado.get('mejor_nota_reranker')}</div>",
+                unsafe_allow_html=True)
+    if resultado.get("abstencion"):
+        st.info(icon=":material/info:", body="Ningún fragmento llega al umbral de confianza, así que el asistente prefiere "
+                "no responder. Abajo están los fragmentos más cercanos que encontró.")
+    titulo = "Fragmentos más cercanos (descartados)" if resultado.get("abstencion") \
+        else f"Fuentes utilizadas ({len(resultado['fragmentos'])})"
+    with st.expander(titulo):
+        for numero, f in enumerate(resultado["fragmentos"], start=1):
+            nota = f.get("puntuacion_reranker")
+            clase = "nota" if (nota or 0) >= config.UMBRAL_FRAGMENTO else "nota nota-baja"
+            etiqueta = f"<span class='{clase}'>reranker {nota}</span>" if nota is not None else ""
+            texto = f["texto"][:600] + ("…" if len(f["texto"]) > 600 else "")
+            st.markdown(
+                f"<div class='fuente'>"
+                f"<div class='fuente-titulo'>[{numero}] {html.escape(f['titulo_documento'])}{etiqueta}</div>"
+                f"<div class='fuente-doc'>{html.escape(f['documento'])}</div>"
+                f"<div class='fuente-texto'>{html.escape(texto)}</div></div>",
+                unsafe_allow_html=True)
+ 
+ 
+# ------------------------------------------------------------------ cabecera
+if not st.session_state.mensajes:
+    # Portada: título grande y preguntas de ejemplo
+    st.markdown("<div class='titulo-portada'>¿En qué te puedo ayudar con tu alumnado?</div>"
+                "<div class='subtitulo-portada'>Pregunta sobre NEAE y NEE. Respondo solo con las "
+                "guías del proyecto y te enseño de dónde sale cada dato.</div>",
+                unsafe_allow_html=True)
+    columnas = st.columns(2)
+    for i, ejemplo in enumerate(EJEMPLOS):
+        if columnas[i % 2].button(ejemplo, use_container_width=True, key=f"ej{i}"):
+            st.session_state.pregunta_pendiente = ejemplo
+    st.write("")
+    _, centro, _ = st.columns([2, 1, 2])
+    with centro:
+        barra_ajustes()
+else:
+    izquierda, derecha = st.columns([4, 1])
+    izquierda.markdown("<div class='titulo-chat'>Asistente NEAE</div>", unsafe_allow_html=True)
+    with derecha:
+        barra_ajustes()
+ 
+# ------------------------------------------------------------------ el chat
+# 1. Pintar los mensajes que ya hay
+for mensaje in st.session_state.mensajes:
+    with st.chat_message(mensaje["rol"], avatar=":material/person:" if mensaje["rol"] == "user" else ":material/school:"):
+        if mensaje["rol"] == "user":
+            st.markdown(f"<div class='burbuja-usuario'>{html.escape(mensaje['texto'])}</div>",
+                        unsafe_allow_html=True)
+        else:
+            st.markdown(mensaje["texto"])
+            mostrar_fuentes(mensaje["resultado"])
+ 
+# 2. Recoger una pregunta nueva (escrita o de un botón de ejemplo)
+pregunta = st.chat_input("Escribe tu pregunta (por ejemplo: ¿qué adaptaciones necesita un alumno con TDAH?)",
+                         max_chars=1000)
+if not pregunta:
+    pregunta = st.session_state.pop("pregunta_pendiente", None)
+ 
+# 3. Responderla
+if pregunta:
+    st.session_state.mensajes.append({"rol": "user", "texto": pregunta})
+    with st.spinner("Buscando en las guías y redactando la respuesta…"):
+        try:
+            resultado = responder(pregunta)
+        except Exception as error:
+            st.error(f"Algo ha fallado: {error}")
+            st.stop()
+    st.session_state.mensajes.append(
+        {"rol": "assistant", "texto": resultado["respuesta"], "resultado": resultado})
+    st.rerun()      # vuelve a pintar la página ya en modo chat
+ 

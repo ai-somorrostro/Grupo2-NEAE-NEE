@@ -1,0 +1,49 @@
+"""
+generador.py · Pide la respuesta al LLM (qwen3.5:9b en Ollama)
+==============================================================
+Ollama es el programa del clúster que tiene los modelos cargados en la GPU.
+Desde Python le hablamos con la librería `ollama`.
+"""
+import json
+import re
+ 
+import ollama
+ 
+from chatbot import config
+from chatbot.contexto import REFORMULAR, SISTEMA, construir_contexto, construir_prompt
+ 
+ 
+def generar_respuesta(pregunta, fragmentos):
+    """Devuelve el texto de la respuesta escrita por el LLM a partir de los fragmentos."""
+    contexto = construir_contexto(fragmentos)
+    mensajes = [
+        {"role": "system", "content": SISTEMA},
+        {"role": "user", "content": construir_prompt(pregunta, contexto)},
+    ]
+    respuesta = ollama.chat(
+        model=config.MODELO_LLM,
+        messages=mensajes,
+        think=False,                       # sin "pensar en voz alta": más rápido
+        options={"temperature": config.TEMPERATURA, "num_ctx": config.VENTANA_LLM},
+    )
+    return respuesta["message"]["content"].strip()
+ 
+ 
+def reformular(pregunta):
+    """
+    Convierte la duda del profesor (a veces ambigua o con palabras coloquiales) en 3 búsquedas.
+    Si el LLM falla o no devuelve un JSON válido, se busca solo con la pregunta original.
+    """
+    try:
+        respuesta = ollama.chat(
+            model=config.MODELO_LLM,
+            messages=[{"role": "user", "content": REFORMULAR.format(pregunta=pregunta)}],
+            think=False,
+            options={"temperature": 0, "num_ctx": 2048},
+        )
+        texto = respuesta["message"]["content"]
+        busquedas = json.loads(re.search(r"\{.*\}", texto, re.DOTALL).group(0))["busquedas"]
+        return [pregunta] + [b for b in busquedas if isinstance(b, str) and b.strip()][:3]
+    except Exception:
+        return [pregunta]
+ 
