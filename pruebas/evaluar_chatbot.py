@@ -28,7 +28,7 @@ import unicodedata
 from datetime import datetime
 from pathlib import Path
  
-from chatbot.asistente import precargar, responder
+from chatbot.asistente import NO_ENCONTRADO, precargar, responder
  
 CASOS = Path("benchmark/datos/casos_respuestas.json")
 SALIDA = Path("pruebas/resultados")
@@ -52,8 +52,8 @@ def normalizar(texto):
  
 def evaluar(caso, debe_responder):
     r = responder(caso["consulta"])
-    respondio = not r["abstencion"] and not r["respuesta"].startswith("No encuentro")
-    docs_fuentes = {f["chunk_id"].split("-")[0] for f in r["fragmentos"]}
+    respondio = not r["abstencion"] and not r["respuesta"].strip().startswith(NO_ENCONTRADO)
+    docs_fuentes = {f.get("doc_id") or f["chunk_id"].split("-")[0] for f in r["fragmentos"]}
     hechos = caso.get("hechos_clave") or []
     texto = normalizar(r["respuesta"])
     return {
