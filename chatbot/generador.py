@@ -46,4 +46,14 @@ def reformular(pregunta):
         return [pregunta] + [b for b in busquedas if isinstance(b, str) and b.strip()][:3]
     except Exception:
         return [pregunta]
+
+
+def calentar_llm():
+    """Carga el modelo en Ollama para que la primera pregunta no pague el arranque."""
+    ollama.chat(
+        model=config.MODELO_LLM,
+        messages=[{"role": "user", "content": "hola"}],
+        think=False,
+        options={"temperature": 0, "num_ctx": 512},
+    )
  

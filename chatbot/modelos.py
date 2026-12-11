@@ -15,6 +15,7 @@ from chatbot import config
  
 DISPOSITIVO = "cuda" if torch.cuda.is_available() else "cpu"
 PRECISION = torch.bfloat16 if DISPOSITIVO == "cuda" else torch.float32
+REVISION = "b42df969d4d78d1840769e45c68c4e4ce763768b"   # commit revisado (igual que scripts/05)
  
  
 class Embedding:
@@ -25,9 +26,22 @@ class Embedding:
     MAX_TOKENS_VENTANA = 6000
  
     def __init__(self, repo=config.MODELO_EMBEDDING):
-        self.modelo = AutoModel.from_pretrained(
-            repo, trust_remote_code=True, dtype=PRECISION
-        ).to(DISPOSITIVO).eval()
+        # El código del modelo carga su tokenizador sin trust_remote_code y transformers
+        # pregunta "[y/N]" por la terminal. Se parchea mientras dura la carga.
+        original = vars(AutoTokenizer)["from_pretrained"]
+
+        def tokenizador_con_confianza(ruta, *args, **kwargs):
+            kwargs.setdefault("trust_remote_code", True)
+            kwargs.setdefault("revision", REVISION)
+            return original.__func__(AutoTokenizer, ruta, *args, **kwargs)
+
+        AutoTokenizer.from_pretrained = tokenizador_con_confianza
+        try:
+            self.modelo = AutoModel.from_pretrained(
+                repo, trust_remote_code=True, revision=REVISION, dtype=PRECISION
+            ).to(DISPOSITIVO).eval()
+        finally:
+            AutoTokenizer.from_pretrained = original
  
     def codificar_pregunta(self, pregunta):
         """Una pregunta = un "documento" de un solo trozo. Devuelve un vector."""
