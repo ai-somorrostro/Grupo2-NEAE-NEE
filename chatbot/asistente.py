@@ -1,78 +1,157 @@
 """
 asistente.py · La función principal del chatbot
 ===============================================
-responder(pregunta) une todas las piezas. El frontend (Streamlit) y la API solo
-llaman a esta función, así que no necesitan saber cómo funciona por dentro.
- 
-Versión 2: búsqueda híbrida (30 candidatos) -> reranker (los 5 mejores) -> LLM.
-Más adelante (paso 5) el agente decidirá qué búsqueda hacer.
+responder(pregunta) une todas las piezas. El frontend (Streamlit) solo llama a
+esta función, así que no necesita saber cómo funciona por dentro.
+
+Modo API (por defecto): la búsqueda la hace la API de Elasticsearch
+(pplx + kNN + reranker). El chatbot solo redacta la respuesta con Ollama.
+Modo local (fallback): si la API falla y USAR_FALLBACK_LOCAL está activo,
+busca en data/clean/chunks_limpios.json con BM25 + embeddings + reranker.
 """
 import time
- 
-from chatbot import buscador, config, reranker
-from chatbot.generador import generar_respuesta, reformular
- 
+
+from chatbot import cliente_api, config
+from chatbot.generador import generar_respuesta
+
 NO_ENCONTRADO = "No encuentro esa información en los documentos disponibles."
- 
- 
-def precargar():
+
+
+def _buscar_api(pregunta):
+    """Pide los fragmentos a la API (Elasticsearch + pplx + reranker).
+
+    Si la primera búsqueda no llega al umbral pero la nota está cerca, reintenta
+    con las reformulaciones de la pregunta. Así una pregunta coloquial ("no para
+    quieto") puede encontrar el tema técnico ("TDAH") sin bajar el umbral.
+    Hacen falta al menos 2 reformulaciones con respuesta para aceptar el reintento.
     """
-    Carga los modelos (pplx, vectores y reranker) y hace una consulta de calentamiento.
-    Sin esto, la PRIMERA pregunta tarda ~50 s porque carga todo en ese momento.
-    El frontend la llama una sola vez al arrancar.
-    """
-    buscador.buscar_semantica("calentamiento", k=1)
-    reranker.reordenar("calentamiento", buscador.buscar_palabras_clave("calentamiento", k=1))
- 
- 
-def responder(pregunta):
-    inicio = time.time()
-    tiempos = {}
- 
-    t = time.time()
-    busquedas = reformular(pregunta)            # la pregunta original + 3 reformulaciones
-    tiempos["reformular_s"] = round(time.time() - t, 2)
- 
-    t = time.time()
-    candidatos = {}                             # chunk_id -> fragmento (sin repetidos)
+    resultado = cliente_api.buscar(pregunta, k=config.NUM_RESULTADOS)
+    busquedas = [pregunta]
+    nota = resultado.get("puntuacion_max") or 0
+    if config.MULTICONSULTA and not resultado["hay_respuesta"] and nota >= config.REINTENTO_MIN:
+        from chatbot.generador import reformular
+        buenas = []
+        for alternativa in reformular(pregunta)[1:]:
+            otro = cliente_api.buscar(alternativa, k=config.NUM_RESULTADOS)
+            busquedas.append(alternativa)
+            if otro["hay_respuesta"]:
+                buenas.append(otro)
+        # Al menos 2 de las 3 reformulaciones deben encontrar respuesta: así no
+        # colamos una pregunta que no está en el corpus por una sola coincidencia.
+        if len(buenas) >= 2:
+            resultado = max(buenas, key=lambda r: r.get("puntuacion_max") or 0)
+    return resultado, busquedas
+
+
+def _buscar_local(pregunta):
+    """Buscador de respaldo: BM25 + embeddings + reranker sobre el JSON local."""
+    from chatbot import buscador, reranker
+    from chatbot.generador import reformular
+
+    busquedas = reformular(pregunta)
+    candidatos = {}
     for busqueda in busquedas:
         for f in buscador.buscar_hibrida(busqueda, k=config.CANDIDATOS // 2):
             candidatos.setdefault(f["chunk_id"], f)
-    candidatos = list(candidatos.values())
-    tiempos["busqueda_s"] = round(time.time() - t, 2)
- 
-    t = time.time()
-    ordenados = reranker.reordenar(pregunta, candidatos)
-    tiempos["reranker_s"] = round(time.time() - t, 2)
- 
-    if reranker.hay_respuesta(ordenados):
-        fragmentos = reranker.elegir(ordenados)
+    ordenados = reranker.reordenar(pregunta, list(candidatos.values()))
+    hay = reranker.hay_respuesta(ordenados)
+    return {
+        "hay_respuesta": hay,
+        "puntuacion_max": ordenados[0]["puntuacion_reranker"] if ordenados else None,
+        "umbral": config.UMBRAL_RESPONDER,
+        "fragmentos": reranker.elegir(ordenados) if hay else ordenados[:3],
+        "busquedas": busquedas,
+        "ms": {},
+    }
+
+
+def _precargar_local():
+    from chatbot import buscador, reranker
+
+    buscador.buscar_semantica("calentamiento", k=1)
+    reranker.reordenar("calentamiento", buscador.buscar_palabras_clave("calentamiento", k=1))
+
+
+def precargar():
+    """
+    Comprueba la API y calienta el LLM. En modo API no se cargan modelos locales.
+    El frontend la llama una sola vez al arrancar.
+    """
+    if config.USAR_API:
+        try:
+            datos = cliente_api.salud()
+            print(f"API OK · índice {datos.get('indice')} · {datos.get('chunks')} chunks · "
+                  f"umbral {datos.get('umbral')}")
+        except cliente_api.ErrorAPI as e:
+            if not config.USAR_FALLBACK_LOCAL:
+                raise
+            print(f"AVISO: {e}. Se usará el buscador local.")
+            _precargar_local()
+    else:
+        _precargar_local()
+
+    try:
+        from chatbot.generador import calentar_llm
+        calentar_llm()
+    except Exception as e:
+        print(f"AVISO: no se pudo calentar el LLM: {e}")
+
+
+def responder(pregunta):
+    inicio = time.time()
+    tiempos = {}
+    busquedas = [pregunta]
+
+    if config.USAR_API:
+        try:
+            t = time.time()
+            resultado, busquedas = _buscar_api(pregunta)
+            tiempos["api_s"] = round(time.time() - t, 2)
+        except Exception as e:
+            if not config.USAR_FALLBACK_LOCAL:
+                raise
+            print(f"AVISO: API no disponible ({e}). Uso el buscador local.")
+            t = time.time()
+            resultado = _buscar_local(pregunta)
+            tiempos["busqueda_local_s"] = round(time.time() - t, 2)
+            busquedas = resultado.get("busquedas", busquedas)
+    else:
+        t = time.time()
+        resultado = _buscar_local(pregunta)
+        tiempos["busqueda_local_s"] = round(time.time() - t, 2)
+        busquedas = resultado.get("busquedas", busquedas)
+
+    ordenados = resultado["fragmentos"]
+    abstencion = not resultado["hay_respuesta"]
+    if abstencion:
+        respuesta = NO_ENCONTRADO
+        fragmentos = ordenados[:3]          # se enseñan igual, para ver por qué
+    else:
+        fragmentos = ordenados[:config.NUM_RESULTADOS]
         t = time.time()
         respuesta = generar_respuesta(pregunta, fragmentos)
         tiempos["llm_s"] = round(time.time() - t, 2)
-        abstencion = False
-    else:
-        # Ni el mejor fragmento responde: no llamamos al LLM (más rápido y no se inventa nada)
-        fragmentos = ordenados[:3]          # los enseñamos igual, para que se vea por qué
-        respuesta = NO_ENCONTRADO
-        abstencion = True
- 
+
+    for nombre, ms in (resultado.get("ms") or {}).items():
+        tiempos[f"api_{nombre}_ms"] = ms
+
     return {
         "pregunta": pregunta,
         "busquedas": busquedas,
         "respuesta": respuesta,
         "abstencion": abstencion,
-        "mejor_nota_reranker": ordenados[0]["puntuacion_reranker"] if ordenados else None,
+        "mejor_nota_reranker": resultado.get("puntuacion_max"),
+        "umbral": resultado.get("umbral"),
         "fragmentos": fragmentos,
         "tiempos": tiempos,
         "tiempo_s": round(time.time() - inicio, 2),
     }
- 
- 
+
+
 # Para probarlo desde la terminal:  python -m chatbot.asistente "tu pregunta"
 if __name__ == "__main__":
     import sys
- 
+
     pregunta = " ".join(sys.argv[1:]) or "¿Qué es la dislexia?"
     resultado = responder(pregunta)
     print(resultado["respuesta"])
@@ -83,4 +162,3 @@ if __name__ == "__main__":
     for numero, f in enumerate(resultado["fragmentos"], start=1):
         print(f"  [{numero}] {f['titulo_documento']}  (reranker {f['puntuacion_reranker']})")
     print(f"\nTiempos: {resultado['tiempos']}  · total {resultado['tiempo_s']} s")
- 

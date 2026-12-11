@@ -55,19 +55,37 @@ def boton_nueva():
         st.rerun()
  
  
+def _pintar_fragmentos(fragmentos):
+    for numero, f in enumerate(fragmentos, start=1):
+        nota = f.get("puntuacion_reranker")
+        nota_texto = f" · reranker {nota}" if nota is not None else ""
+        texto = f["texto"][:600] + ("…" if len(f["texto"]) > 600 else "")
+        st.markdown(
+            f"<div class='fuente'>"
+            f"<div class='fuente-titulo'>[{numero}] "
+            f"{html.escape(f.get('titulo_documento') or '')}{nota_texto}</div>"
+            f"<div class='fuente-doc'>{html.escape(f.get('documento') or '')}</div>"
+            f"<div class='fuente-texto'>{html.escape(texto)}</div></div>",
+            unsafe_allow_html=True)
+
+
 def mostrar_fuentes(resultado):
-    """Debajo de cada respuesta: los documentos de donde sale la información."""
-    if resultado.get("abstencion") or not resultado["fragmentos"]:
+    """Debajo de cada respuesta: las fuentes o el motivo de la abstención."""
+    fragmentos = resultado.get("fragmentos") or []
+    if resultado.get("abstencion"):
+        nota = resultado.get("mejor_nota_reranker")
+        umbral = resultado.get("umbral")
+        if nota is not None and umbral is not None:
+            st.info(f"No hay respuesta fiable: la mejor nota del reranker es {nota}, "
+                    f"por debajo del umbral {umbral}.")
+        if fragmentos:
+            with st.expander(f"Fragmentos descartados ({len(fragmentos)})"):
+                _pintar_fragmentos(fragmentos)
         return
-    with st.expander(f"Fuentes ({len(resultado['fragmentos'])})"):
-        for numero, f in enumerate(resultado["fragmentos"], start=1):
-            texto = f["texto"][:600] + ("…" if len(f["texto"]) > 600 else "")
-            st.markdown(
-                f"<div class='fuente'>"
-                f"<div class='fuente-titulo'>[{numero}] {html.escape(f['titulo_documento'])}</div>"
-                f"<div class='fuente-doc'>{html.escape(f['documento'])}</div>"
-                f"<div class='fuente-texto'>{html.escape(texto)}</div></div>",
-                unsafe_allow_html=True)
+    if not fragmentos:
+        return
+    with st.expander(f"Fuentes ({len(fragmentos)})"):
+        _pintar_fragmentos(fragmentos)
  
  
 # ------------------------------------------------------------------ cabecera
