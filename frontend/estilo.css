@@ -1,0 +1,32 @@
+/* estilo.css · Retoques visuales. Sin colores fijos de fondo ni de texto:
+   así se ve bien tanto en modo claro como en oscuro (los colores los pone el tema). */
+
+header[data-testid="stHeader"] { background: transparent; }
+footer { visibility: hidden; }
+
+.block-container { max-width: 860px; padding-top: 2.5rem; padding-bottom: 7rem; }
+
+/* Títulos con serifa */
+.titulo-portada {
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+  font-size: 2.6rem; line-height: 1.2; text-align: center; margin: 22vh 0 .4rem 0;
+}
+.subtitulo-portada { text-align: center; opacity: .65; margin-bottom: 1.8rem; }
+.titulo-chat { font-family: Georgia, serif; font-weight: 700; font-size: 1.5rem; }
+
+/* Gris semitransparente: se adapta solo al fondo claro u oscuro */
+.burbuja-usuario {
+  display: inline-block; background: rgba(128,128,128,.14);
+  border-radius: 14px; padding: .5rem 1rem; font-weight: 500;
+}
+.fuente {
+  border: 1px solid rgba(128,128,128,.25); border-radius: 12px;
+  padding: .8rem 1rem; margin-bottom: .6rem;
+}
+.fuente-titulo { font-weight: 600; }
+.fuente-doc { font-size: .8rem; opacity: .6; margin-bottom: .4rem; }
+.fuente-texto { font-size: .88rem; opacity: .85; white-space: pre-wrap; }
+
+[data-testid="stChatMessage"] { background: transparent; padding: .6rem 0; }
+[data-testid="stChatInput"] > div { border-radius: 14px; }
+.stButton > button { border-radius: 10px; }

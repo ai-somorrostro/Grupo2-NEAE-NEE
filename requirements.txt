@@ -24,7 +24,8 @@ accelerate>=0.30
 einops                      # la necesita Clef (kernel mamba_ssm)
 pillow>=10.0
 
-# --- Embeddings con EmbeddingGemma 2 (05). Usa el mismo torch de arriba (GPU en el clúster)
+# --- Embeddings con pplx-embed-context-v1-0.6b (05). Usa el mismo torch de arriba (GPU en el clúster)
+# El modelo ejecuta código propio: se carga con trust_remote_code (ver scripts/05)
 sentence-transformers>=5.0
 numpy
 
@@ -57,3 +58,6 @@ beautifulsoup4
 
 # --- Elasticsearch: carga de los chunks con sus vectores (06). El clúster es 9.x
 elasticsearch>=9,<10
+
+# --- Frontend del chatbot (Streamlit)
+streamlit>=1.30
