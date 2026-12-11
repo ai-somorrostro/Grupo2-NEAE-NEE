@@ -1,18 +1,22 @@
 """
-05 · Embeddings de los chunks limpios con EmbeddingGemma 2.
+05 · Embeddings de los chunks limpios con pplx-embed-context-v1-0.6b (Perplexity).
 
 Entrada : data/clean/chunks_limpios.json        (salida del 04)
 Salida  : data/vectors/chunks_vectores.jsonl    (1 línea = 1 chunk con sus metadatos + su vector)
           data/reports/embeddings_resumen.json  (modelo, nº de chunks, cuántos se recalcularon...)
 
-Cómo se codifica cada chunk (formato de documento de EmbeddingGemma):
-    "title: {titulo_documento} | text: {texto_contexto}"
-Las preguntas del usuario (parte del RAG) se codifican con otro formato, el de consulta:
-    model.encode(pregunta, prompt_name="SearchQuery")
-Si una parte usa un formato y la otra otro, la búsqueda funciona peor: hay que respetar los dos.
+Es un modelo "contextual": no codifica cada chunk por separado, sino varios chunks
+seguidos del MISMO documento a la vez. Así el vector de un chunk corto también
+"sabe" de qué documento viene. Por eso:
+  - los chunks se agrupan por documento, en orden, en ventanas de hasta 6000 tokens
+    (la misma regla que el benchmark, benchmark/comun.py · EmbeddingContextual);
+  - si cambia un chunk, cambian los vectores de todo su documento, así que lo
+    incremental va por documento: si un documento no ha cambiado (mismos chunks,
+    mismos textos, mismo modelo) se reutilizan sus vectores.
 
-Es incremental: si un chunk no ha cambiado (mismo texto, mismo título, mismo modelo y mismas
-dimensiones) se reutiliza su vector anterior y no se vuelve a calcular.
+Sin prefijos: el modelo no usa "title: ... | text: ..." ni prompt de consulta.
+Las preguntas del usuario (parte del RAG) se codifican como un documento de un solo
+chunk, igual que en el benchmark:  codificar_consulta(modelo, pregunta)
 
 Uso:
     python scripts/05_embeddings.py                 # incremental
@@ -32,9 +36,14 @@ ENTRADA = RAIZ / "data" / "clean" / "chunks_limpios.json"
 SALIDA = RAIZ / "data" / "vectors" / "chunks_vectores.jsonl"
 RESUMEN = RAIZ / "data" / "reports" / "embeddings_resumen.json"
 
-MODELO = "google/embeddinggemma-2"
-DIMENSIONES = 768        # EmbeddingGemma permite recortar a 512/256/128 (MRL); 768 = calidad máxima
-BATCH = 16               # chunks por lote; si la GPU se queda sin memoria, bajarlo
+MODELO = "perplexity-ai/pplx-embed-context-v1-0.6b"
+# Versión fija del repositorio: el modelo ejecuta código propio (trust_remote_code), así
+# que se fija el commit revisado para que un cambio en Hugging Face no entre sin darnos cuenta.
+REVISION = "b42df969d4d78d1840769e45c68c4e4ce763768b"
+DIMENSIONES = 1024       # tamaño nativo del modelo
+PLANTILLA = "{texto}"    # texto que se codifica; debe coincidir con plantilla_documento de benchmark/modelos.json
+MAX_TOKENS_VENTANA = 6000  # los documentos largos se parten en ventanas de este tamaño (como el benchmark)
+BATCH = 2                # ventanas por lote; si la GPU se queda sin memoria, bajarlo a 1
 DECIMALES = 6            # redondeo de cada número del vector (el archivo pesa menos)
 
 # Metadatos que viajan con el vector hasta Elasticsearch (sirven para filtrar y para citar la fuente)
@@ -46,55 +55,99 @@ METADATOS = ["chunk_id", "doc_id", "documento", "titulo_documento", "url", "orig
 
 # ---------------------------------------------------------------- texto que se codifica
 def texto_documento(chunk):
-    """Formato de documento de EmbeddingGemma. Sin título se pone 'none' (lo que usa el modelo)."""
-    titulo = (chunk.get("titulo_documento") or "").strip() or "none"
-    return f"title: {titulo} | text: {chunk['texto_contexto']}"
+    """Texto de un chunk tal como se le pasa al modelo."""
+    return PLANTILLA.format(texto=chunk["texto_contexto"],
+                            titulo=(chunk.get("titulo_documento") or "none").strip())
 
 
-def huella(texto, modelo, dimensiones):
-    """Hash que cambia si cambia el texto codificado, el modelo o las dimensiones."""
-    return hashlib.sha256(f"{modelo}|{dimensiones}|{texto}".encode("utf-8")).hexdigest()[:16]
+def huella_documento(chunks_doc, modelo, dimensiones):
+    """Hash de un documento entero: cambia si cambia cualquiera de sus chunks, su orden o el modelo."""
+    partes = [f"{modelo}|{dimensiones}|{MAX_TOKENS_VENTANA}"]
+    partes += [f"{c['chunk_id']}|{c.get('n_tokens')}|{texto_documento(c)}" for c in chunks_doc]
+    return hashlib.sha256("\n".join(partes).encode("utf-8")).hexdigest()[:16]
+
+
+def huella(huella_doc, chunk_id):
+    """Huella de cada chunk (la usa el 06): cambia cuando cambia su documento."""
+    return hashlib.sha256(f"{huella_doc}|{chunk_id}".encode("utf-8")).hexdigest()[:16]
+
+
+def por_documento(chunks):
+    """{doc_id: [chunks en orden]}. Se respeta el orden de chunks_limpios.json."""
+    docs = {}
+    for c in chunks:
+        docs.setdefault(c["doc_id"], []).append(c)
+    return docs
+
+
+def ventanas_de(chunks_doc, max_tokens=MAX_TOKENS_VENTANA):
+    """Parte los chunks de UN documento en ventanas de hasta max_tokens (n_tokens del 04)."""
+    ventanas, tokens = [], 0
+    for c in chunks_doc:
+        n = int(c.get("n_tokens") or 200)
+        if not ventanas or tokens + n > max_tokens:
+            ventanas.append([])
+            tokens = 0
+        ventanas[-1].append(c)
+        tokens += n
+    return ventanas
 
 
 # ---------------------------------------------------------------- modelo
 def cargar_modelo(nombre=MODELO, dimensiones=DIMENSIONES):
-    """Carga EmbeddingGemma 2 con sentence-transformers.
+    """Carga el modelo con transformers (trae su propio código: trust_remote_code).
 
-    Precisión: bfloat16 si la GPU lo admite, si no float32.
-    NUNCA float16: con EmbeddingGemma da vectores con NaN.
+    Precisión: bfloat16 en GPU, float32 en CPU (como en el benchmark).
+    `dimensiones` se mantiene por compatibilidad con el 06; el modelo da siempre 1024.
     """
     import torch
-    from sentence_transformers import SentenceTransformer
+    from transformers import AutoModel
 
-    if torch.cuda.is_available():
-        dispositivo = "cuda"
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float32
-    else:
-        dispositivo, dtype = "cpu", torch.float32
+    from transformers import AutoTokenizer
+
+    dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.bfloat16 if dispositivo == "cuda" else torch.float32
     print(f"Cargando {nombre} en {dispositivo} ({str(dtype).replace('torch.', '')})...")
-    modelo = SentenceTransformer(nombre, device=dispositivo,
-                                 truncate_dim=dimensiones,
-                                 model_kwargs={"torch_dtype": dtype})
-    return modelo
+
+    # El código del modelo carga su tokenizador con AutoTokenizer.from_pretrained(ruta) sin
+    # trust_remote_code, y transformers pregunta "[y/N]" por la terminal: en Prefect se quedaría
+    # esperando. Mientras se carga, se añade trust_remote_code=True (y la misma revisión).
+    original = vars(AutoTokenizer)["from_pretrained"]
+
+    def tokenizador_con_confianza(ruta, *args, **kwargs):
+        kwargs.setdefault("trust_remote_code", True)
+        kwargs.setdefault("revision", REVISION)
+        return original.__func__(AutoTokenizer, ruta, *args, **kwargs)
+
+    AutoTokenizer.from_pretrained = tokenizador_con_confianza
+    try:
+        modelo = AutoModel.from_pretrained(nombre, trust_remote_code=True, revision=REVISION,
+                                           dtype=dtype)
+    finally:
+        AutoTokenizer.from_pretrained = original
+    return modelo.to(dispositivo).eval()
 
 
-def codificar(modelo, textos, batch=BATCH):
-    """Textos de documento -> lista de vectores normalizados (longitud 1, para similitud coseno)."""
-    vectores = modelo.encode(textos, batch_size=batch, normalize_embeddings=True,
-                             convert_to_numpy=True, show_progress_bar=True)
-    return [v.astype("float32").tolist() for v in vectores]
+def codificar(modelo, ventanas, batch=BATCH):
+    """Lista de ventanas (cada una, lista de textos de un documento) -> lista de matrices."""
+    import numpy as np
+    salidas = modelo.encode(ventanas, batch_size=batch, normalize_embeddings=True,
+                            show_progress_bar=True)
+    return [np.asarray(s, dtype="float32") for s in salidas]
 
 
 def codificar_consulta(modelo, pregunta):
-    """Cómo debe codificar las preguntas el RAG (parte PIA): con el prompt de consulta."""
-    v = modelo.encode(pregunta, prompt_name="SearchQuery", normalize_embeddings=True,
-                      convert_to_numpy=True)
-    return v.astype("float32").tolist()
+    """Cómo debe codificar las preguntas el RAG (parte PIA): un documento de un solo chunk."""
+    import numpy as np
+    salida = modelo.encode([[pregunta]], normalize_embeddings=True)
+    return np.asarray(salida[0], dtype="float32")[0].tolist()
 
 
 # ---------------------------------------------------------------- comprobaciones
 def comprobar_vector(v, dimensiones=DIMENSIONES):
     """Devuelve el problema del vector, o None si está bien."""
+    if v is None:
+        return "no tiene vector"
     if len(v) != dimensiones:
         return f"tiene {len(v)} dimensiones en vez de {dimensiones}"
     if any(math.isnan(x) or math.isinf(x) for x in v):
@@ -141,31 +194,43 @@ def generar(todo=False, modelo=None, nombre_modelo=MODELO, dimensiones=DIMENSION
     inicio = time.time()
     chunks = cargar_chunks()
     anteriores = {} if todo else cargar_anteriores()
-    print(f"{len(chunks)} chunks en {ENTRADA.relative_to(RAIZ)}")
+    docs = por_documento(chunks)
+    print(f"{len(chunks)} chunks de {len(docs)} documentos en {ENTRADA.relative_to(RAIZ)}")
 
-    filas, pendientes = [], []                 # pendientes = posiciones de filas sin vector
-    for chunk in chunks:
-        texto = texto_documento(chunk)
-        h = huella(texto, nombre_modelo, dimensiones)
-        fila = {k: chunk.get(k) for k in METADATOS}
-        fila.update(texto_embedding=texto, huella=h, modelo=nombre_modelo, dimensiones=dimensiones)
-        previo = anteriores.get(chunk["chunk_id"])
-        if previo and previo.get("huella") == h:
-            fila["embedding"] = previo["embedding"]
-        else:
-            fila["embedding"] = None
-            pendientes.append(len(filas))
-        filas.append(fila)
+    filas = {}                                  # chunk_id -> fila
+    docs_pendientes = []                        # documentos que hay que codificar
+    for doc_id, chunks_doc in docs.items():
+        h_doc = huella_documento(chunks_doc, nombre_modelo, dimensiones)
+        reutilizable = all((anteriores.get(c["chunk_id"]) or {}).get("huella_documento") == h_doc
+                           for c in chunks_doc)
+        for c in chunks_doc:
+            fila = {k: c.get(k) for k in METADATOS}
+            fila.update(texto_embedding=texto_documento(c), huella_documento=h_doc,
+                        huella=huella(h_doc, c["chunk_id"]), modelo=nombre_modelo,
+                        dimensiones=dimensiones,
+                        embedding=anteriores[c["chunk_id"]]["embedding"] if reutilizable else None)
+            filas[c["chunk_id"]] = fila
+        if not reutilizable:
+            docs_pendientes.append(doc_id)
 
-    reutilizados = len(filas) - len(pendientes)
-    print(f"  reutilizados: {reutilizados} · a calcular: {len(pendientes)}")
+    a_calcular = sum(len(docs[d]) for d in docs_pendientes)
+    print(f"  documentos reutilizados: {len(docs) - len(docs_pendientes)} · "
+          f"a calcular: {len(docs_pendientes)} ({a_calcular} chunks)")
 
-    if pendientes:
+    ventanas = [v for d in docs_pendientes for v in ventanas_de(docs[d])]
+    if ventanas:
+        print(f"  {len(ventanas)} ventanas de hasta {MAX_TOKENS_VENTANA} tokens")
         modelo = modelo or cargar_modelo(nombre_modelo, dimensiones)
-        vectores = codificar(modelo, [filas[i]["texto_embedding"] for i in pendientes], batch)
-        for i, v in zip(pendientes, vectores):
-            filas[i]["embedding"] = [round(x, DECIMALES) for x in v]
+        matrices = codificar(modelo, [[filas[c["chunk_id"]]["texto_embedding"] for c in v]
+                                      for v in ventanas], batch)
+        for v, matriz in zip(ventanas, matrices):
+            if len(matriz) != len(v):
+                raise ValueError(f"la ventana de {v[0]['doc_id']} tiene {len(v)} chunks "
+                                 f"pero el modelo devolvió {len(matriz)} vectores")
+            for c, vec in zip(v, matriz):
+                filas[c["chunk_id"]]["embedding"] = [round(float(x), DECIMALES) for x in vec]
 
+    filas = [filas[c["chunk_id"]] for c in chunks]      # mismo orden que chunks_limpios.json
     problemas = [(f["chunk_id"], p) for f in filas
                  if (p := comprobar_vector(f["embedding"], dimensiones))]
     if problemas:
@@ -178,10 +243,12 @@ def generar(todo=False, modelo=None, nombre_modelo=MODELO, dimensiones=DIMENSION
     resumen = {
         "fecha": datetime.now().astimezone().isoformat(timespec="seconds"),
         "modelo": nombre_modelo, "dimensiones": dimensiones,
-        "formato_documento": "title: {titulo_documento} | text: {texto_contexto}",
-        "formato_consulta": "prompt_name='SearchQuery'",
-        "chunks": len(filas), "documentos": len({f["doc_id"] for f in filas}),
-        "calculados": len(pendientes), "reutilizados": reutilizados, "eliminados": eliminados,
+        "tipo": "contextual (chunks de un mismo documento codificados juntos)",
+        "plantilla_documento": PLANTILLA, "max_tokens_ventana": MAX_TOKENS_VENTANA,
+        "formato_consulta": "documento de un solo chunk, sin prefijo",
+        "chunks": len(filas), "documentos": len(docs), "ventanas": len(ventanas),
+        "documentos_calculados": len(docs_pendientes), "calculados": a_calcular,
+        "reutilizados": len(filas) - a_calcular, "eliminados": eliminados,
         "segundos": round(time.time() - inicio, 1),
     }
     RESUMEN.parent.mkdir(parents=True, exist_ok=True)
@@ -210,13 +277,13 @@ def probar(pregunta, k=5):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description="Embeddings de los chunks limpios con EmbeddingGemma 2")
+    p = argparse.ArgumentParser(description="Embeddings de los chunks limpios con pplx-embed-context")
     p.add_argument("--todo", action="store_true", help="recalcula todos los vectores")
-    p.add_argument("--batch", type=int, default=BATCH, help=f"chunks por lote (por defecto {BATCH})")
+    p.add_argument("--batch", type=int, default=BATCH, help=f"ventanas por lote (por defecto {BATCH})")
     p.add_argument("--probar", metavar="PREGUNTA", help="búsqueda de prueba con los vectores guardados")
     p.add_argument("-k", type=int, default=5, help="resultados de --probar")
     a = p.parse_args()
     if a.probar:
         probar(a.probar, a.k)
     else:
-        generar(todo=a.todo, batch=a.batch)
+        generar(todo=a.todo, batch=a.batch) 
