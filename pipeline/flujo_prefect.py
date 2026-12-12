@@ -4,12 +4,8 @@ flujo_prefect.py · Pipeline de preparación de datos NEAE orquestado con Prefec
 Convierte los scripts 01-06 en un flow de Prefect. Cada fase es una task:
 
   flow preparacion_datos
-<<<<<<< HEAD
   ├── scraping            (00)  vuelve a descargar Inklusiogunea cada SCRAPING_CADA días · reintentos
   ├── inventario          (01)  qué archivos hay en data/raw y cuáles son nuevos
-=======
-  ├── inventario          (01)  qué archivos     hay en data/raw y cuáles son nuevos
->>>>>>> origin/develop
   ├── convertir           (02)  Docling / OCR / qwen3.5            · reintentos
   ├── clasificar_imagenes (02b) Clef-flash                         · reintentos
   ├── extraer_imagenes    (02c) qwen3.5                            · reintentos
@@ -57,13 +53,10 @@ Uso (desde la raíz del repo):
   python pipeline/flujo_prefect.py --todo              reprocesar todo (lento)
   python pipeline/flujo_prefect.py --servir            ejecución programada cada noche
   python pipeline/flujo_prefect.py --sin-kafka         sin publicar en Kafka (si no está arrancado)
-<<<<<<< HEAD
   python pipeline/flujo_prefect.py --scraping          hacer el scraping ahora, aunque no toque
-=======
   python pipeline/flujo_prefect.py --sin-elastic       sin cargar en Elasticsearch
   python pipeline/flujo_prefect.py --sin-embeddings    sin vectores ni Elasticsearch
   python pipeline/flujo_prefect.py --desde embeddings  solo vectores + Elasticsearch (p. ej. tras cambiar el modelo)
->>>>>>> origin/develop
 """
 from datetime import datetime
 from pathlib import Path
@@ -448,11 +441,7 @@ def publicar_kafka():
 @flow(name="preparacion-datos-neae", log_prints=True,
       on_completion=[registrar], on_failure=[registrar], on_crashed=[registrar])
 def preparacion_datos(desde="inventario", todo=False, docs=None, sin_tokenizador=False,
-<<<<<<< HEAD
-                      kafka=True, forzar_scraping=False):
-=======
-                      kafka=True, vectores=True, elastic=True):
->>>>>>> origin/develop
+                      kafka=True, vectores=True, elastic=True, forzar_scraping=False):
     log = get_run_logger()
     if desde not in PASOS:
         raise ValueError(f"--desde debe ser uno de {PASOS}")
@@ -533,14 +522,11 @@ if __name__ == "__main__":
     parser.add_argument("--doc", nargs="+", help="reprocesar solo estos doc_id")
     parser.add_argument("--sin-tokenizador", action="store_true")
     parser.add_argument("--sin-kafka", action="store_true", help="no publicar en Kafka")
-<<<<<<< HEAD
     parser.add_argument("--scraping", action="store_true",
                         help="hacer el scraping de Inklusiogunea ahora, aunque no toque")
-=======
     parser.add_argument("--sin-elastic", action="store_true", help="no cargar en Elasticsearch")
     parser.add_argument("--sin-embeddings", action="store_true",
                         help="no calcular vectores (tampoco carga en Elasticsearch)")
->>>>>>> origin/develop
     parser.add_argument("--servir", action="store_true",
                         help=f"dejar el flow programado ({CRON}) y esperando ejecuciones")
     a = parser.parse_args()
@@ -552,9 +538,5 @@ if __name__ == "__main__":
                                             "elastic": not a.sin_elastic})
     else:
         preparacion_datos(desde=a.desde, todo=a.todo, docs=a.doc, sin_tokenizador=a.sin_tokenizador,
-<<<<<<< HEAD
-                          kafka=not a.sin_kafka, forzar_scraping=a.scraping)
-=======
                           kafka=not a.sin_kafka, vectores=not a.sin_embeddings,
-                          elastic=not a.sin_elastic)
->>>>>>> origin/develop
+                          elastic=not a.sin_elastic, forzar_scraping=a.scraping)
