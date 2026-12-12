@@ -1,0 +1,19 @@
+# Tema de la página (Streamlit lo lee si arrancas desde la carpeta fronted/)
+#   cd fronted
+#   streamlit run app.py
+
+[theme]
+base = "light"
+primaryColor = "#2f5d50"              # verde pino: botones, foco, enlaces
+backgroundColor = "#eef1ec"           # papel gris verdoso
+secondaryBackgroundColor = "#e3e8e1"  # cajas: entrada de texto, margen en móvil
+textColor = "#1d2b26"                 # tinta
+borderColor = "#cbd3ca"
+font = "sans-serif"
+baseRadius = "0.6rem"
+
+[client]
+toolbarMode = "minimal"               # sin botón "Deploy"
+
+[browser]
+gatherUsageStats = false
