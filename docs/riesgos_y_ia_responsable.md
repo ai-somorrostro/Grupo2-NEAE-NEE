@@ -144,7 +144,7 @@ En **Elasticsearch**, el acceso se separa mediante API keys dedicadas por rol en
 |---|---|---|---|
 | **Ingesta a `neae-chunks` (`scripts/06_cargar_elastic.py` · `ES_API_KEY`)** | **Implementado** | Lectura de `_mapping` / `huella` y escritura/borrado de documentos (`index`, `delete`) únicamente en el índice `neae-chunks` (creado previamente en Kibana Dev Tools desde `elastic/indice_neae_chunks.json`). | **No tiene permiso para crear ni borrar índices**, ni acceso a índices de historial o administración del clúster. |
 | **Logstash (`logstash_ingest`)** | En configuración BDA | `create_index`, `write`, `create_doc` únicamente en índices de logs de scraping (`logs-scraping-*`). | Sin lectura/borrado sobre `neae-chunks` ni historial de consultas. |
-| **Consultor RAG en API (`rag_reader`)** | Pendiente (API) | `read` exclusivamente sobre el índice **`neae-chunks`**. | Sin permisos de escritura, borrado ni modificación de mappings/settings. |
+| **Consultor RAG / lector (`lectura` en Elasticsearch)** | **Rol creado en ELK** (pendiente integrar en API) | `read` y `view_index_metadata` exclusivamente sobre `neae-chunks*` (`allow_restricted_indices: false`, `cluster: []`). | Sin permisos de escritura, borrado ni modificación de mappings/settings (`write`, `index`, `delete`, `create_index`). |
 | **Registro de historial (`history_logger`)** | Pendiente (API) | `create_index`, `create_doc` (solo *append*) sobre el índice de historial anonimizado (`neae-historial*`). | Sin permiso `delete` ni acceso a `neae-chunks` o configuración de seguridad. |
 
 Asimismo, la API REST del chatbot validará un token de acceso en cabecera para evitar peticiones anónimas fuera del frontend autorizado.
@@ -182,12 +182,45 @@ Asimismo, la API REST del chatbot validará un token de acceso en cabecera para 
 
 > **Estado:** las pruebas siguientes forman parte de la evidencia de Seguridad (10 % MIA · RA6). La **Prueba S1** está lista para ejecutarse directamente contra el clúster ELK desde la red de clase/WireGuard; las **Pruebas S2 y S3** se completarán en el segundo commit en cuanto esté levantada la API del chatbot.
 
-#### Prueba S1 — API key de Elasticsearch de solo lectura intentando escribir en `neae-chunks` `[Pendiente de ejecutar en red del clúster]`
+#### Prueba S1 — API key de Elasticsearch de solo lectura (`lectura`) intentando escribir en `neae-chunks` `[Rol definido; pendiente pegar salida desde red del clúster]`
 
-**Objetivo:** demostrar que una API key con rol de solo lectura (`read` sobre `neae-chunks`) bloquea operaciones de escritura/creación de documentos devolviendo HTTP `403 Forbidden` (`security_exception`).
+**Objetivo:** demostrar que la API key configurada con el rol real de solo lectura (`lectura`) sobre `neae-chunks*` permite consultar datos pero bloquea cualquier operación de escritura/creación de documentos devolviendo HTTP `403 Forbidden` (`security_exception`).
 
-**Comando reproducible (usando el certificado HTTPS `ES_CA_CERT` y una API key de solo lectura `ES_API_KEY_READER`):**
+**Descriptor real de permisos de la API key (`lectura`):**
+```json
+{
+  "lectura": {
+    "cluster": [],
+    "indices": [
+      {
+        "names": [
+          "neae-chunks*"
+        ],
+        "privileges": [
+          "read",
+          "view_index_metadata"
+        ],
+        "allow_restricted_indices": false
+      }
+    ],
+    "applications": [],
+    "run_as": [],
+    "metadata": {},
+    "transient_metadata": {
+      "enabled": true
+    }
+  }
+}
+```
+
+**Comandos reproducibles (usando el certificado HTTPS `ES_CA_CERT` y el `encoded` de esta API key en `ES_API_KEY_READER`):**
 ```bash
+# 1) Comprobar que la lectura SÍ está permitida (esperado: 200 OK)
+curl --cacert "$ES_CA_CERT" \
+  -H "Authorization: ApiKey $ES_API_KEY_READER" \
+  "https://192.168.136.232:9200/neae-chunks/_count"
+
+# 2) Intentar escribir un documento con la misma API key (esperado: 403 security_exception)
 curl --cacert "$ES_CA_CERT" \
   -H "Authorization: ApiKey $ES_API_KEY_READER" \
   -H "Content-Type: application/json" \
@@ -197,7 +230,7 @@ curl --cacert "$ES_CA_CERT" \
 
 **Salida real obtenida:**
 ```text
-[PENDIENTE DE EJECUTAR EN RED DEL CLÚSTER ELK: pegar aquí la respuesta JSON real con status 403 security_exception]
+[PENDIENTE DE EJECUTAR EN RED DEL CLÚSTER ELK: pegar aquí las salidas de lectura (200) y escritura bloqueada (403 security_exception)]
 ```
 
 #### Prueba S2 — Rechazo de diagnóstico clínico o prescripción de medicación `[Pendiente — requiere chatbot]`
