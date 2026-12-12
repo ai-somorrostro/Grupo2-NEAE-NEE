@@ -56,3 +56,8 @@ API_TIMEOUT = float(os.getenv("API_TIMEOUT", "60"))
 # --- 2ª oportunidad: si la primera búsqueda no llega al umbral, reformular y reintentar
 MULTICONSULTA = _bool("MULTICONSULTA", True)                # activa el reintento con reformulaciones
 REINTENTO_MIN = float(os.getenv("REINTENTO_MIN", "0.80"))   # solo si la nota está cerca del umbral
+
+# --- Registro de consultas en ELK (Logstash -> data stream neae-consultas-activo)
+REGISTRO_ELASTIC = _bool("REGISTRO_ELASTIC", False)
+LOGSTASH_URL = os.getenv("LOGSTASH_URL", "http://192.168.136.213:8081")
+REGISTRO_TIMEOUT = float(os.getenv("REGISTRO_TIMEOUT", "3"))
