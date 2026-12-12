@@ -25,4 +25,6 @@ benchmark/cache/
 # Configuraciones reales ELK con API Keys (subir los .example)
 elastic/metricbeat/metricbeat.yml
 elastic/logstash/**/20-output_*.conf
+
+# Certificado de Elasticsearch (cada máquina pone el suyo)
 certs/
