@@ -1,0 +1,25 @@
+# Ajustes para probar la API con Docker Desktop en un PC (Windows) con GPU NVIDIA.
+# Se usa JUNTO al docker-compose.yml de la API:
+#   docker compose -f api/docker-compose.yml -f api/docker-compose.local.yml up -d --build
+#
+# Cambia respecto al del clúster:
+#   - los modelos se descargan la primera vez en un volumen de Docker (hf-cache)
+#   - la GPU se pide con el modo normal de Docker Desktop, no con CDI
+services:
+  api:
+    environment:
+      HF_HUB_OFFLINE: "0"                  # la primera vez hay que descargar los modelos
+    volumes: !override
+      - hf-cache:/hf
+      - ../certs/http_ca.crt:/certs/http_ca.crt:ro   # mismo sitio que en el clúster: certs/ del repo
+    devices: !reset []                     # Docker Desktop no usa CDI: la GPU se pide como siempre
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  hf-cache:
