@@ -1,0 +1,260 @@
+/* estilo.css · Asistente NEAE (Streamlit)
+   ----------------------------------------------------------------
+   Idea: una guía de consulta en la que las citas se marcan con
+   fosforito y las fuentes viven en el margen, como las notas que
+   toma un profesor al leer.
+   - Atkinson Hyperlegible Next: interfaz y preguntas. Letra diseñada
+     para personas con baja visión (encaja con el tema).
+   - Literata: el texto de las respuestas, pensada para leer largo.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap");
+
+:root {
+  --papel: #eef1ec;
+  --papel-hondo: #e3e8e1;
+  --tinta: #1d2b26;
+  --tinta-suave: #5d6963;
+  --pino: #2f5d50;
+  --pino-hondo: #234639;
+  --fosforito: #f5dc5b;
+  --fosforito-suave: #f8e999;
+  --raya: #cbd3ca;
+  --aviso: #8a4b14;
+  --letra-ui: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --letra-texto: "Literata", Georgia, "Times New Roman", serif;
+}
+
+/* ---------------------------------------------------------------- piezas de Streamlit */
+header[data-testid="stHeader"] { background: transparent; height: 0; }
+[data-testid="stToolbar"], [data-testid="stDecoration"], footer { display: none; }
+
+.stApp, .stApp p, .stApp li, .stApp button, .stApp textarea, .stApp summary {
+  font-family: var(--letra-ui);
+}
+
+.block-container {
+  max-width: 64rem;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 6rem;
+}
+
+/* ---------------------------------------------------------------- cabecera */
+.cabecera {
+  display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+  padding: 1.2rem 0 1.1rem;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font: 700 1.05rem var(--letra-ui); color: var(--tinta);
+}
+/* el icono: un libro abierto con una línea marcada con fosforito */
+.marca::before {
+  content: ""; width: 1.75rem; height: 1.75rem; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232f5d50' d='M5 7h9a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H5z'/%3E%3Cpath fill='%232f5d50' d='M27 7h-9a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h10z'/%3E%3Crect fill='%23f5dc5b' x='19' y='13' width='6' height='3' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.estado { font-size: .9rem; color: var(--aviso); }
+.modo-prueba {
+  font-size: .85rem; font-weight: 600; color: #2a2608;
+  background: var(--fosforito); padding: .15rem .6rem; border-radius: 999px;
+}
+
+.st-key-cabecera { border-bottom: 1px solid var(--raya); padding-bottom: .4rem; }
+/* en móvil Streamlit apila las columnas: la cabecera se queda en una sola línea */
+.st-key-cabecera [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
+.st-key-cabecera [data-testid="stColumn"] { min-width: 0; width: auto; flex: 1 1 auto; }
+
+.st-key-nueva { align-items: flex-end; }
+.st-key-nueva button {
+  width: auto; min-height: 0;
+  padding: .35rem 1rem;
+  font-weight: 600; color: var(--pino);
+  background: transparent;
+  border: 1px solid var(--pino);
+  border-radius: 999px;
+}
+.st-key-nueva button:hover { background: var(--pino); color: var(--papel); border-color: var(--pino); }
+.st-key-nueva button p { font-weight: 600; }
+
+/* ---------------------------------------------------------------- portada */
+.portada { padding: clamp(2rem, 8vh, 5rem) 0 0; max-width: 40rem; }
+.portada h1 {
+  margin: 0 0 1.25rem; padding: 0;
+  font: 700 clamp(2.1rem, 5.2vw, 3.4rem)/1.08 var(--letra-ui);
+  letter-spacing: -.02em; color: var(--tinta);
+  text-wrap: balance;
+}
+.portada .entradilla {
+  margin: 0 0 2.75rem;
+  font: 400 1.15rem/1.6 var(--letra-texto);
+  color: var(--tinta-suave);
+  max-width: 36rem;
+}
+.ejemplos-titulo { margin: 0; font-weight: 600; color: var(--tinta-suave); }
+
+/* las preguntas de ejemplo: una lista con rayas, no botones */
+.st-key-ejemplos { max-width: 40rem; gap: 0; border-top: 1px solid var(--raya); }
+.st-key-ejemplos button {
+  justify-content: flex-start;
+  min-height: 0;
+  padding: .85rem .25rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--raya);
+  border-radius: 0;
+  color: var(--tinta);
+}
+.st-key-ejemplos button > div,
+.st-key-ejemplos button [data-testid="stMarkdownContainer"] {
+  width: 100%; justify-content: flex-start; text-align: left;
+}
+.st-key-ejemplos button p {
+  font: 400 1.1rem/1.4 var(--letra-ui);
+  text-align: left;
+}
+.st-key-ejemplos button:hover, .st-key-ejemplos button:focus:not(:active) {
+  background: transparent; color: var(--pino-hondo); border-color: var(--raya);
+}
+.st-key-ejemplos button:hover p {
+  text-decoration: underline;
+  text-decoration-color: var(--fosforito);
+  text-decoration-thickness: .35em;
+  text-underline-offset: -.12em;
+  text-decoration-skip-ink: none;
+}
+
+/* ---------------------------------------------------------------- turnos */
+[class*="st-key-turno_"] { padding: 2.25rem 0 1.25rem; border-top: 1px solid var(--raya); }
+.st-key-turno_1 { border-top: 0; }
+
+.turno-pregunta {
+  margin: 0; max-width: 40rem;
+  font: 700 1.45rem/1.3 var(--letra-ui);
+  letter-spacing: -.01em; color: var(--tinta);
+  white-space: pre-wrap;
+}
+
+/* texto de la respuesta */
+[class*="st-key-respuesta_"] p,
+[class*="st-key-respuesta_"] li {
+  font: 400 1.075rem/1.72 var(--letra-texto);
+  color: var(--tinta);
+}
+[class*="st-key-respuesta_"] li::marker { color: var(--pino); }
+[class*="st-key-respuesta_"] strong { font-weight: 600; }
+[class*="st-key-respuesta_"] h1,
+[class*="st-key-respuesta_"] h2,
+[class*="st-key-respuesta_"] h3,
+[class*="st-key-respuesta_"] h4 {
+  font: 700 1.15rem/1.3 var(--letra-ui); padding: 1rem 0 .25rem;
+}
+
+/* la cita: el número marcado con fosforito */
+a.cita, .stMarkdown a.cita {
+  display: inline-block;
+  min-width: 1.35em;
+  margin: 0 .08em;
+  padding: 0 .3em;
+  font: 700 .72em/1.45 var(--letra-ui);
+  vertical-align: .32em;
+  text-align: center;
+  color: #2a2608;
+  background: var(--fosforito);
+  border-radius: .25em .5em .3em .45em;
+  text-decoration: none;
+}
+a.cita:hover { background: var(--tinta); color: var(--papel); }
+
+/* al pasar por una cita se ilumina su guía en el margen (solo CSS, con :has) */
+[class*="st-key-turno_"]:has(.c1:hover) .n1,
+[class*="st-key-turno_"]:has(.c2:hover) .n2,
+[class*="st-key-turno_"]:has(.c3:hover) .n3,
+[class*="st-key-turno_"]:has(.c4:hover) .n4,
+[class*="st-key-turno_"]:has(.c5:hover) .n5,
+[class*="st-key-turno_"]:has(.c6:hover) .n6,
+[class*="st-key-turno_"]:has(.c7:hover) .n7,
+[class*="st-key-turno_"]:has(.c8:hover) .n8,
+.nota:target {
+  background: linear-gradient(90deg, var(--fosforito-suave), transparent 85%);
+}
+
+/* esperando la respuesta: el fosforito va y viene */
+.esperando { margin: 0; color: var(--tinta-suave); }
+.esperando span {
+  background-image: linear-gradient(var(--fosforito-suave), var(--fosforito-suave));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: marcar 2.4s ease-in-out infinite;
+}
+@keyframes marcar {
+  0%   { background-size: 0% 100%;   background-position: left; }
+  50%  { background-size: 100% 100%; background-position: left; }
+  51%  { background-position: right; }
+  100% { background-size: 0% 100%;   background-position: right; }
+}
+
+/* sin respuesta fiable y errores */
+[class*="st-key-respuesta_"] .sin-respuesta {
+  margin: 0 0 .75rem; font: 600 1.1rem/1.5 var(--letra-texto); color: var(--tinta);
+}
+[class*="st-key-respuesta_"] .sin-respuesta-detalle {
+  margin: 0; font: 400 1rem/1.6 var(--letra-ui); color: var(--tinta-suave);
+}
+.error {
+  margin: 0; padding-left: 1rem;
+  border-left: 3px solid var(--aviso);
+  color: var(--aviso);
+}
+
+/* ---------------------------------------------------------------- margen */
+.margen { font-size: .9rem; line-height: 1.45; color: var(--tinta); }
+.margen-titulo { margin: .3rem 0 .75rem; font-weight: 600; color: var(--tinta-suave); cursor: default; }
+details.margen > summary.margen-titulo { cursor: pointer; }
+
+.nota {
+  position: relative;
+  padding: .55rem 0 .8rem 2rem;
+  border-top: 1px solid var(--raya);
+  transition: background-color .2s;
+  scroll-margin-top: 2rem;
+}
+.nota-numero { position: absolute; left: .1rem; top: .58rem; font-weight: 700; color: var(--pino); }
+.nota-titulo { margin: 0; font-weight: 600; }
+.nota-titulo a { color: inherit; text-decoration-color: var(--raya); text-underline-offset: .15em; }
+.nota-titulo a:hover { text-decoration-color: var(--pino); }
+.nota details { margin-top: .3rem; }
+.nota summary { cursor: pointer; color: var(--pino); font-weight: 600; width: fit-content; }
+.nota-texto {
+  margin: .4rem 0 0;
+  font: 400 .88rem/1.55 var(--letra-texto);
+  color: var(--tinta-suave);
+  white-space: pre-line;
+}
+
+/* ---------------------------------------------------------------- caja de pregunta */
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] { background: var(--papel); }
+[data-testid="stBottom"] { border-top: 1px solid var(--raya); }
+[data-testid="stBottomBlockContainer"] {
+  max-width: 64rem;
+  padding: .9rem clamp(1.25rem, 4vw, 3rem) 1.2rem;
+}
+[data-testid="stChatInput"] { max-width: 46rem; }
+[data-testid="stChatInput"] > div { border-radius: .6rem; }
+[data-testid="stChatInput"] textarea { font-size: 1.05rem; }
+[data-testid="stChatInputSubmitButton"] { background: var(--pino); color: var(--papel); border-radius: .45rem; }
+[data-testid="stChatInputSubmitButton"]:disabled { background: transparent; color: var(--tinta-suave); }
+
+/* ---------------------------------------------------------------- pantallas pequeñas */
+@media (max-width: 640px) {
+  .margen {
+    margin-top: .25rem;
+    padding: 1rem 1rem .25rem;
+    background: var(--papel-hondo);
+    border-radius: .5rem;
+  }
+  .turno-pregunta { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esperando span { animation: none; background-size: 100% 100%; }
+  .nota { transition: none; }
+}
