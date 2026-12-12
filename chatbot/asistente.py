@@ -12,27 +12,29 @@ busca en data/clean/chunks_limpios.json con BM25 + embeddings + reranker.
 import time
 
 from chatbot import cliente_api, config
-from chatbot.generador import generar_respuesta
+from chatbot.generador import generar_respuesta, pregunta_completa
 
 NO_ENCONTRADO = "No encuentro esa información en los documentos disponibles."
 
 
-def _buscar_api(pregunta):
+def _buscar_api(pregunta, tipo_necesidad=None):
     """Pide los fragmentos a la API (Elasticsearch + pplx + reranker).
 
     Si la primera búsqueda no llega al umbral pero la nota está cerca, reintenta
     con las reformulaciones de la pregunta. Así una pregunta coloquial ("no para
     quieto") puede encontrar el tema técnico ("TDAH") sin bajar el umbral.
     Hacen falta al menos 2 reformulaciones con respuesta para aceptar el reintento.
+    Con tipo_necesidad (p. ej. "tdah") la API solo busca en las guías de esa necesidad.
     """
-    resultado = cliente_api.buscar(pregunta, k=config.NUM_RESULTADOS)
+    resultado = cliente_api.buscar(pregunta, k=config.NUM_RESULTADOS, tipo_necesidad=tipo_necesidad)
     busquedas = [pregunta]
     nota = resultado.get("puntuacion_max") or 0
     if config.MULTICONSULTA and not resultado["hay_respuesta"] and nota >= config.REINTENTO_MIN:
         from chatbot.generador import reformular
         buenas = []
         for alternativa in reformular(pregunta)[1:]:
-            otro = cliente_api.buscar(alternativa, k=config.NUM_RESULTADOS)
+            otro = cliente_api.buscar(alternativa, k=config.NUM_RESULTADOS,
+                                      tipo_necesidad=tipo_necesidad)
             busquedas.append(alternativa)
             if otro["hay_respuesta"]:
                 buenas.append(otro)
@@ -97,20 +99,31 @@ def precargar():
         print(f"AVISO: no se pudo calentar el LLM: {e}")
 
 
-def responder(pregunta):
+def responder(pregunta, tipo_necesidad=None, historial=None):
+    """tipo_necesidad (opcional): busca solo en las guías de esa necesidad. Solo lo
+    aplica la API; el buscador local de respaldo no tiene ese dato y lo ignora.
+    historial (opcional): [(pregunta, respuesta), ...] de la conversación, para entender
+    preguntas de seguimiento («¿y en secundaria?»)."""
     inicio = time.time()
-    tiempos = {}
+    original = pregunta
+    if historial:
+        t = time.time()
+        pregunta = pregunta_completa(pregunta, historial)
+        tiempos_memoria = round(time.time() - t, 2)
+    filtro = tipo_necesidad if config.USAR_API else None
+    tiempos = {"memoria_s": tiempos_memoria} if historial else {}
     busquedas = [pregunta]
 
     if config.USAR_API:
         try:
             t = time.time()
-            resultado, busquedas = _buscar_api(pregunta)
+            resultado, busquedas = _buscar_api(pregunta, tipo_necesidad)
             tiempos["api_s"] = round(time.time() - t, 2)
         except Exception as e:
             if not config.USAR_FALLBACK_LOCAL:
                 raise
             print(f"AVISO: API no disponible ({e}). Uso el buscador local.")
+            filtro = None
             t = time.time()
             resultado = _buscar_local(pregunta)
             tiempos["busqueda_local_s"] = round(time.time() - t, 2)
@@ -136,12 +149,14 @@ def responder(pregunta):
         tiempos[f"api_{nombre}_ms"] = ms
 
     return {
-        "pregunta": pregunta,
+        "pregunta": original,
+        "pregunta_entendida": pregunta if pregunta != original else None,   # memoria
         "busquedas": busquedas,
         "respuesta": respuesta,
         "abstencion": abstencion,
         "mejor_nota_reranker": resultado.get("puntuacion_max"),
         "umbral": resultado.get("umbral"),
+        "tipo_necesidad": filtro,         # filtro aplicado de verdad (None = todas)
         "fragmentos": fragmentos,
         "tiempos": tiempos,
         "tiempo_s": round(time.time() - inicio, 2),

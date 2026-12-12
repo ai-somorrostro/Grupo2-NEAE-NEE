@@ -40,6 +40,7 @@ def _frag(titulo, texto):
 # Cada tema: palabras que lo activan, fragmentos que "devuelve la API" y respuesta del "LLM".
 TEMAS = [
     {
+        "tipo": "dislexia",
         "claves": ["dislexia"],
         "fragmentos": [
             _frag("Guía sobre dificultades específicas de aprendizaje",
@@ -65,6 +66,7 @@ TEMAS = [
             "orientación para que valore el caso [2]."),
     },
     {
+        "tipo": "salud_mental",
         "claves": ["tca", "alimentari", "anorexia", "bulimia"],
         "fragmentos": [
             _frag("Guía de prevención de trastornos de la conducta alimentaria",
@@ -88,6 +90,7 @@ TEMAS = [
             "orientación, que se pondrá en contacto con la familia [2]."),
     },
     {
+        "tipo": "tea",
         "claves": ["tea", "autis"],
         "fragmentos": [
             _frag("Guía de respuesta educativa al alumnado con TEA",
@@ -108,6 +111,7 @@ TEMAS = [
             "También ayuda trabajar con todo el grupo la comprensión de las diferencias [2]."),
     },
     {
+        "tipo": "discapacidad_intelectual",
         "claves": ["examen", "evaluaci", "discapacidad intelectual"],
         "fragmentos": [
             _frag("Guía de adaptaciones en la evaluación",
@@ -128,6 +132,7 @@ TEMAS = [
             "según los del grupo [2]."),
     },
     {
+        "tipo": "tdah",
         "claves": ["tdah", "hiperactiv", "atencion", "atención", "quieto"],
         "fragmentos": [
             _frag("Guía de intervención con alumnado con TDAH",
@@ -162,6 +167,8 @@ def buscar(pregunta, k=5, tipo_necesidad=None):
     """Sustituye a la API de búsqueda."""
     time.sleep(ESPERA / 2)
     tema = _tema(pregunta)
+    if tema is not None and tipo_necesidad and tema["tipo"] != tipo_necesidad:
+        tema = None             # con el filtro de otra necesidad, la API no lo encontraría
     if tema is None:
         return {"hay_respuesta": False, "puntuacion_max": 0.42, "umbral": config.UMBRAL_RESPONDER,
                 "fragmentos": NADA, "ms": {}}
@@ -173,6 +180,13 @@ def chat(model, messages, **opciones):
     """Sustituye a Ollama: devuelve la respuesta de ejemplo del tema de la pregunta."""
     time.sleep(ESPERA / 2)
     mensaje = messages[-1]["content"]
+    if "PREGUNTA NUEVA:" in mensaje:          # memoria: completar la pregunta de seguimiento
+        antes, nueva = mensaje.split("PREGUNTA NUEVA:", 1)
+        nueva = nueva.split('"')[1] if nueva.count('"') >= 2 else nueva.strip()
+        tema = _tema(antes)
+        if _tema(nueva) or tema is None:
+            return {"message": {"content": nueva}}
+        return {"message": {"content": f"{nueva.rstrip('?¿ ')} en el caso de {tema['claves'][0].upper()}?"}}
     pregunta = mensaje.rsplit("PREGUNTA:", 1)[-1]
     tema = _tema(pregunta)
     texto = tema["respuesta"] if tema else "No encuentro esa información en los documentos disponibles."
@@ -180,6 +194,12 @@ def chat(model, messages, **opciones):
 
 
 cliente_api.buscar = buscar
+def necesidades(timeout=5):
+    """Sin API: la página lee la lista de config/diccionario_necesidades.csv."""
+    raise cliente_api.ErrorAPI("modo de prueba")
+
+
+cliente_api.necesidades = necesidades
 cliente_api.salud = lambda timeout=5: {"indice": "ejemplo", "chunks": 0, "umbral": config.UMBRAL_RESPONDER}
 ollama.chat = chat
 config.API_CLAVE = config.API_CLAVE or "modo-prueba"     # no se envía a ningún sitio
