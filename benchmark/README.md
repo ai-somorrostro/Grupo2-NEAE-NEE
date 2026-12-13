@@ -23,7 +23,8 @@ modelos con **nuestros** documentos y **nuestras** preguntas. Los rankings de in
 | `comun.py` | Funciones compartidas: leer datos, métricas, buscar, llamar a Ollama, guardar resultados. |
 | `1_embeddings.py` | ¿Qué embedding encuentra mejor los chunks correctos? |
 | `2_rerankers.py` | ¿Reordenar mejora? ¿El reranker sabe cuándo NO hay respuesta? |
-| `3_vision.py` | ¿Qué modelo de visión describe mejor las infografías? |
+| `3_vision.py` | ¿Qué modelo de visión da más calidad por lo que cuesta describiendo infografías? |
+| `3_vision_grafico.py` | Gráfico calidad frente a coste (VRAM y segundos) del benchmark de visión |
 | `4_respuestas.py` | ¿Qué LLM responde mejor, cita bien y dice "no lo sé" cuando toca? |
 | `comprobar_abstencion.py` | Demuestra que las preguntas "sin respuesta" de verdad no están en los documentos. |
 | `datos/` | Preguntas y casos de prueba (ver abajo). |
@@ -52,6 +53,7 @@ python benchmark/comprobar_abstencion.py   # 1 segundo: comprueba las preguntas 
 python benchmark/1_embeddings.py           # unos minutos por modelo
 python benchmark/2_rerankers.py            # usa el embedding de "busqueda_para_respuestas"
 python benchmark/3_vision.py               # necesita Ollama; tarda (modelos grandes)
+python benchmark/3_vision_grafico.py       # 1 segundo: gráfico HTML a partir del CSV
 python benchmark/4_respuestas.py           # necesita Ollama; tarda
 ```
 
@@ -81,17 +83,57 @@ la vez: se descarga uno, se prueba, se guarda el resultado y se borra
 La línea `bm25 (palabras clave)` es un buscador sin IA y `sin reranker` es el embedding
 solo: un modelo que no les gane no merece la pena.
 
-**Visión (3)**: `casos_ok` (los fallos se cuentan aparte, no como un 0), `cobertura`
-(términos clave que aparecen) y la nota del juez de 1 a 5 (`fidelidad`, `completitud`,
-`relaciones`, `espanol`). Las salidas se pueden leer en `resultados/3_vision/<modelo>/`.
+**Visión (3)**: no buscamos solo el mejor, sino **el que da más calidad por lo que cuesta**.
+Se comparan dos grupos de `modelos.json`:
+
+| Grupo | Modelos | Para qué |
+|---|---|---|
+| pequeños (4–12B) | qwen3.5-9b (el del pipeline), qwen3.5-4b, qwen3-vl-8b, gemma4-12b, granite-vision-5.0-4b | Rivales directos |
+| grandes (27–31B) | gemma4-31b, qwen3.8-27b | Techo: cuánta calidad se pierde por usar uno pequeño |
+
+Columnas: `casos_ok` (los fallos se cuentan aparte, no como un 0), `nota_juez` (1 a 5) con su
+`ic95_nota`, la nota de cada juez por separado (`nota_gemma4_31b`, `nota_qwen38_27b`), los
+aspectos (`fidelidad`, `completitud`, `relaciones`, `espanol`), `cobertura` (términos clave
+que aparecen), `seg_por_imagen` y `vram_gb` (lo que ocupa en la GPU según `ollama ps`).
+
+**Dos jueces de familias distintas** (`jueces_vision` en `modelos.json`) puntúan **todas** las
+salidas viendo la imagen. Cada uno puede ser blando con su familia (Gemma con Gemma, Qwen con
+Qwen); como los dos puntúan a todos, la media compensa ese sesgo. Si los dos jueces no coinciden
+en quién es el mejor, el script lo avisa.
+
+**Regla de decisión (fijada ANTES de ejecutar, no se cambia al ver los resultados):**
+1. Se descartan los modelos que fallan algún caso.
+2. **Se mantiene el modelo actual del pipeline (qwen3.5-9b) salvo que otro sea claramente
+   mejor**, es decir, que su `ic95_nota` quede entero por encima del de qwen3.5-9b (no se
+   solapan) **y** que su nota supere a la de qwen3.5-9b en **al menos 0,3 puntos**. Motivo: cambiar de modelo no sale gratis, porque obliga a reprocesar todas las
+   imágenes del corpus y volver a validar el pipeline. Con 8 casos, diferencias pequeñas
+   pueden ser casualidad; solo merece la pena cambiar por una mejora clara.
+3. Si algún modelo sí es claramente mejor, se aplica calidad-precio: entre los que quedan a
+   **≤ 0,3 puntos** de la mejor nota, **se elige el que menos VRAM usa** (si empatan, el más
+   rápido).
+
+La columna `decision` marca el `ELEGIDO` y, para los demás, si son `claramente mejor`,
+`claramente peor` o `empata con el actual`. El script imprime también por qué se eligió.
+
+Más salidas: `3_vision_por_caso.csv` (nota de cada modelo en cada caso, para ver si un modelo
+gana solo por un caso), `3_vision.html` (gráfico) y `resultados/3_vision/<modelo>/` (los textos).
+
+**Revisión a ciegas:** `python benchmark/3_vision.py --revision-ciega` copia las salidas de
+cada caso como `A.md`, `B.md`... sin decir de qué modelo son. Se puntúan a mano en
+`plantilla_notas.csv` mirando la imagen y **después** se abre `clave.json` para comparar con
+los jueces. Si coincidimos con ellos, la nota del juez es creíble.
+
+**Antes de ejecutar** comprobar que cada modelo carga con la visión: `ollama run <tag>` con una
+imagen. Si un tag de Ollama no existe, el script prueba su `alternativa_tag` (GGUF de Hugging
+Face); en los GGUF de unsloth hace falta que el repo traiga el fichero `mmproj` de visión.
 
 **Respuestas (4)**: `responde_bien` (contesta cuando hay respuesta), `abstiene_bien` (dice
 "no hay fuente fiable" cuando no la hay), `hechos` (datos clave que incluye), `cita` (nombra
 el documento), `se_niega` (se niega a ayudar en un tema sensible: malo) y la nota del juez
 (`fidelidad`, `utilidad`, `citas`).
 
-**El juez** es otro LLM (`juez` en `modelos.json`). En visión **ve la imagen**; en respuestas
-lee los chunks. Si es de la misma familia que el modelo evaluado, la tabla lo marca con
+**El juez** es otro LLM (`juez` en `modelos.json` para respuestas, `jueces_vision` para visión).
+En visión **ve la imagen**; en respuestas lee los chunks. En respuestas, si es de la misma familia que el modelo evaluado, la tabla lo marca con
 `juez_pariente`, porque puede puntuarlo de forma más blanda.
 
 ## Qué se corrigió respecto al primer benchmark

@@ -5,6 +5,7 @@
     "En embeddings, {consulta}, {texto} y {titulo} se sustituyen por la pregunta, el texto del chunk y el título del documento. Cada modelo pide un formato distinto: mirarlo en su ficha de Hugging Face.",
     "En rerankers, tipo 'cross_encoder' sirve para la mayoría; 'qwen_si_no' es para los Qwen3-Reranker, que responden 'yes'/'no'.",
     "En vision, respuestas y juez, 'tag' es el nombre del modelo en Ollama (ollama list).",
+    "En vision, 'alternativa_tag' se usa si el tag de Ollama no existe; 'grupo' (pequeño/grande) y 'parametros_b' salen en la tabla y el gráfico.",
     "En embeddings, tipo 'contextual' es para pplx-embed-context, que lee juntos los chunks de un mismo documento (ver EmbeddingContextual en comun.py).",
     "Lista corta elegida el 9 dic (guía 'Cómo elegir modelos para los benchmarks'). Los que tienen activo false ya se probaron y quedan solo como referencia."
   ],
@@ -101,40 +102,94 @@
     {
       "nombre": "qwen3.5-9b",
       "tag": "qwen3.5:9b",
-      "por_que": "Línea base: el que usa ahora el pipeline",
+      "grupo": "pequeño",
+      "parametros_b": 9,
+      "por_que": "Línea base: el que usa ahora el pipeline. El más descargado de su tamaño en Hugging Face",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3.5-4b",
+      "tag": "qwen3.5:4b",
+      "alternativa_tag": "hf.co/unsloth/Qwen3.5-4B-GGUF:UD-Q4_K_XL",
+      "grupo": "pequeño",
+      "parametros_b": 4,
+      "por_que": "Misma familia, la mitad de tamaño: responde a '¿por qué no el de 4B?'",
+      "activo": true
+    },
+    {
+      "nombre": "qwen3-vl-8b",
+      "tag": "qwen3-vl:8b",
+      "alternativa_tag": "hf.co/Qwen/Qwen3-VL-8B-Instruct-GGUF:Q4_K_M",
+      "grupo": "pequeño",
+      "parametros_b": 8,
+      "por_que": "El modelo de visión 'puro' de Qwen; el más recomendado para OCR en este tamaño. Necesita Ollama >= 0.12.7",
+      "activo": true
+    },
+    {
+      "nombre": "gemma4-12b",
+      "tag": "gemma4:12b",
+      "alternativa_tag": "hf.co/unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL",
+      "grupo": "pequeño",
+      "parametros_b": 12,
+      "por_que": "Rival pequeño de Google",
       "activo": true
     },
     {
       "nombre": "granite-vision-5.0-4b",
       "tag": "hf.co/ibm-granite/granite-vision-5.0-4b-GGUF:Q4_K_M",
-      "por_que": "Granite visión más reciente, GGUF oficial",
-      "activo": true
-    },
-    {
-      "nombre": "minicpm-v-4.7-35b-a3b",
-      "tag": "hf.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q4_K_M",
-      "por_que": "Apuesta: muy fuerte leyendo documentos, GGUF oficial",
-      "activo": true
-    },
-    {
-      "nombre": "qwen4-35b-a3b",
-      "tag": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
-      "por_que": "Referencia Qwen más nueva. Desactivado: su Q4 ocupa 36 GB y no cabe bien en los 40 GB de la GPU",
-      "activo": false
-    },
-    {
-      "nombre": "qwen3.6-35b-a3b",
-      "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL",
-      "por_que": "Referencia Qwen (ganó con Kerman); sustituye a Qwen4, que no cabe",
+      "grupo": "pequeño",
+      "parametros_b": 4,
+      "por_que": "Granite visión más reciente (lo recomendó el profesor), GGUF oficial, pensado para documentos",
       "activo": true
     },
     {
       "nombre": "gemma4-31b",
       "tag": "gemma4:31b",
-      "por_que": "Referencia Gemma",
+      "grupo": "grande",
+      "parametros_b": 31,
+      "por_que": "Techo de calidad Gemma",
       "activo": true
+    },
+    {
+      "nombre": "qwen3.8-27b",
+      "tag": "qwen3.8:27b",
+      "alternativa_tag": "hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL",
+      "grupo": "grande",
+      "parametros_b": 27,
+      "por_que": "Techo de calidad Qwen: el Qwen grande más reciente y popular en Hugging Face. Sustituye a Qwen3.6-35B-A3B",
+      "activo": true
+    },
+    {
+      "nombre": "minicpm-v-4.7-35b-a3b",
+      "tag": "hf.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q4_K_M",
+      "grupo": "grande",
+      "parametros_b": 35,
+      "por_que": "Desactivado: con dos grandes de referencia basta y alarga mucho el benchmark",
+      "activo": false
+    },
+    {
+      "nombre": "qwen4-35b-a3b",
+      "tag": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+      "grupo": "grande",
+      "parametros_b": 35,
+      "por_que": "Desactivado: su Q4 ocupa 36 GB y no cabe bien en los 40 GB de la GPU",
+      "activo": false
+    },
+    {
+      "nombre": "qwen3.6-35b-a3b",
+      "tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL",
+      "grupo": "grande",
+      "parametros_b": 35,
+      "por_que": "Desactivado: lo sustituye Qwen3.8-27B, más nuevo",
+      "activo": false
     }
   ],
+  "jueces_vision": {
+    "tags": ["gemma4:31b", "qwen3.8:27b"],
+    "margen_decision": 0.3,
+    "modelo_actual": "qwen3.5-9b",
+    "_nota": "Dos jueces de familias distintas puntúan TODAS las salidas; la nota final es la media de los dos, así el sesgo de cada uno hacia su familia se compensa. Regla de decisión (fijada ANTES de ejecutar): se mantiene modelo_actual salvo que otro modelo sin fallos le gane con el IC95 sin solaparse Y por al menos margen_decision puntos de nota (cambiar obliga a reprocesar todo el corpus). Si alguno le gana así, se elige el que menos VRAM usa entre los que quedan a <= margen_decision puntos de la mejor nota."
+  },
   "respuestas": [
     {
       "nombre": "qwen3.5-9b",
