@@ -60,6 +60,8 @@ services:
         kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists \
           --topic neae.errores --partitions 1 --replication-factor 1 \
           --config retention.ms=2592000000
+        kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists \
+          --topic casos_uso --partitions 1 --replication-factor 1
         echo "Topics:"
         kafka-topics --bootstrap-server kafka:29092 --list
 
