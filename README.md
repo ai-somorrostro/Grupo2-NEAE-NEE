@@ -139,6 +139,7 @@ La evaluación del chatbot está en
 
 ## Documentación
 
+- [`docs/GUIA_COMPLETA.md`](docs/GUIA_COMPLETA.md): guía funcional de todo el proyecto.
 - [`docs/README.md`](docs/README.md): índice de documentación y mapa de evidencias.
 - [`docs/diseno_postgresql.md`](docs/diseno_postgresql.md): diseño de PostgreSQL.
 - [`docs/riesgos_y_ia_responsable.md`](docs/riesgos_y_ia_responsable.md): riesgos,
