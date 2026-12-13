@@ -416,16 +416,17 @@ details.margen > summary.margen-titulo { cursor: pointer; }
    app.py pinta un contenedor vacío con la clave «tema_oscuro» cuando el interruptor está
    activo; con :has() se cambian aquí los colores sin JavaScript. */
 :root:has(.st-key-tema_oscuro) {
-  --papel: #151c19;
-  --papel-hondo: #1b2420;
-  --tarjeta: #212c28;
-  --tinta: #e4ebe7;
-  --tinta-suave: #a3b0aa;
-  --pino: #86c6ae;
-  --pino-hondo: #b0dccb;
-  --raya: #33413b;
-  --aviso: #f0a868;
-  --fosforito-suave: #5a5121;
+  /* gris verdoso oscuro, no negro: más descansado y con más contraste entre capas */
+  --papel: #1e2724;
+  --papel-hondo: #252f2b;
+  --tarjeta: #2b3632;
+  --tinta: #edf2ee;
+  --tinta-suave: #b9c4be;
+  --pino: #8fd0b7;
+  --pino-hondo: #bfe5d6;
+  --raya: #42504a;
+  --aviso: #f3b27a;
+  --fosforito-suave: #6b6127;
   color-scheme: dark;
 }
 .st-key-tema_oscuro { display: none; }
@@ -454,9 +455,10 @@ details.margen > summary.margen-titulo { cursor: pointer; }
 :root:has(.st-key-tema_oscuro) .st-key-nueva button,
 :root:has(.st-key-tema_oscuro) [data-testid="stFormSubmitButton"] button { color: var(--papel); }
 :root:has(.st-key-tema_oscuro) [data-testid="stChatInputSubmitButton"] { color: var(--papel); }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInputSubmitButton"]:disabled { color: var(--tinta-suave); }
 :root:has(.st-key-tema_oscuro) .estado-lateral dd.aviso { color: var(--fosforito); }
 :root:has(.st-key-tema_oscuro) .portada h1 mark {
-  background: linear-gradient(transparent 62%, #8a7a1c 62%, #8a7a1c 92%, transparent 92%);
+  background: linear-gradient(transparent 62%, rgba(245, 220, 91, .55) 62%, rgba(245, 220, 91, .55) 92%, transparent 92%);
 }
 :root:has(.st-key-tema_oscuro) [data-testid="stDialog"] [role="dialog"] { background: var(--papel); color: var(--tinta); }
 :root:has(.st-key-tema_oscuro) [data-testid="stCaptionContainer"] { color: var(--tinta-suave); }
@@ -466,8 +468,42 @@ details.margen > summary.margen-titulo { cursor: pointer; }
 }
 :root:has(.st-key-tema_oscuro) [role="option"]:hover,
 :root:has(.st-key-tema_oscuro) [role="option"][aria-selected="true"] { background: var(--raya); }
-:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button,
-:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button p { color: var(--papel) !important; }
 :root:has(.st-key-tema_oscuro) :is([data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"]) {
   background: var(--tarjeta) !important; border-color: var(--raya) !important;
 }
+
+/* barra lateral: un poco más clara que el fondo y con el texto claro */
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] {
+  background: var(--papel-hondo); color: var(--tinta); border-right-color: var(--raya);
+}
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] :is(p, span, label, dt, dd:not(.aviso)) { color: var(--tinta); }
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .lateral-titulo { color: var(--pino); }
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] dt { color: var(--tinta-suave); }
+:root:has(.st-key-tema_oscuro) .st-key-conversaciones button[kind="primary"] { background: var(--tarjeta); }
+:root:has(.st-key-tema_oscuro) .st-key-conversaciones button small { color: var(--tinta-suave); }
+/* tarjetas, fichas y caja de pregunta: un borde que se vea y una sombra suave */
+:root:has(.st-key-tema_oscuro) :is([class*="st-key-respuesta_"], .st-key-ejemplos button, .nota) {
+  border-color: var(--raya); box-shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 6px 18px rgba(0, 0, 0, .18);
+}
+:root:has(.st-key-tema_oscuro) .nota { background: var(--papel-hondo); }
+:root:has(.st-key-tema_oscuro) .st-key-ejemplos button:hover { border-color: var(--pino); }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInput"] > div { border: 1px solid var(--raya) !important; }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInput"] > div:focus-within { border-color: var(--pino) !important; }
+:root:has(.st-key-tema_oscuro) .st-key-compartir button { border-color: var(--pino); color: var(--pino-hondo); }
+:root:has(.st-key-tema_oscuro) .st-key-compartir button:hover { background: var(--tarjeta); }
+:root:has(.st-key-tema_oscuro) .nota-texto,
+:root:has(.st-key-tema_oscuro) [class*="st-key-respuesta_"] .pie-respuesta { color: var(--tinta-suave); }
+/* botón principal: verde medio con letra blanca, menos chillón que el verde claro */
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button {
+  background: #3d7a66 !important; border-color: #3d7a66 !important; color: #fff !important;
+}
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button:hover { background: #46896f !important; }
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button :is(p, span) { color: #fff !important; }
+/* ventana de «Compartir un caso»: fondo oscuro detrás y un borde para separarla */
+:root:has(.st-key-tema_oscuro) body { background: var(--papel); }
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] { background: rgba(8, 12, 10, .6); }
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] > div { background: transparent; }
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] [role="dialog"] { border: 1px solid var(--raya); }
+/* los ejemplos de los campos, más apagados para que no parezcan texto escrito */
+:root:has(.st-key-tema_oscuro) :is(input, textarea)::placeholder { color: #85928c !important; -webkit-text-fill-color: #85928c; }
+:root:has(.st-key-tema_oscuro) [data-baseweb="select"] svg { color: var(--tinta-suave); fill: var(--tinta-suave); }
