@@ -85,6 +85,9 @@ if "mensajes" not in st.session_state:
     st.session_state.mensajes = []      # lista de {"pregunta", "resultado"} o {"pregunta", "error"}
     st.session_state.conversacion = None  # id de la conversación guardada (None = nueva)
 
+if "sesion_id" not in st.session_state:
+    st.session_state.sesion_id = str(uuid.uuid4())
+
 
 @st.cache_resource(show_spinner="Preparando el modelo (solo la primera vez)…")
 def cargar_modelos():
@@ -271,6 +274,7 @@ def abrir_conversacion(id_conv):
 def nueva_conversacion():
     st.session_state.mensajes = []
     st.session_state.conversacion = None
+    st.session_state.sesion_id = str(uuid.uuid4())
 
 
 def fecha_corta(iso):
@@ -605,7 +609,8 @@ if pregunta and pregunta.strip():
                      for m in st.session_state.mensajes
                      if "resultado" in m and not m["resultado"].get("abstencion")]
         mensaje["resultado"] = responder(pregunta, tipo_necesidad=tipo_necesidad,
-                                         historial=historial)
+                                         historial=historial,
+                                         sesion_id=st.session_state.sesion_id)
         # el buscador local de respaldo no filtra: solo se marca si el filtro se aplicó
         if mensaje["resultado"].get("tipo_necesidad"):
             mensaje["filtro"] = nombre_necesidad

@@ -11,7 +11,7 @@ busca en data/clean/chunks_limpios.json con BM25 + embeddings + reranker.
 """
 import time
 
-from chatbot import cliente_api, config
+from chatbot import cliente_api, config, registro_elastic
 from chatbot.generador import generar_respuesta, pregunta_completa
 
 NO_ENCONTRADO = "No encuentro esa información en los documentos disponibles."
@@ -99,7 +99,7 @@ def precargar():
         print(f"AVISO: no se pudo calentar el LLM: {e}")
 
 
-def responder(pregunta, tipo_necesidad=None, historial=None):
+def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
     """tipo_necesidad (opcional): busca solo en las guías de esa necesidad. Solo lo
     aplica la API; el buscador local de respaldo no tiene ese dato y lo ignora.
     historial (opcional): [(pregunta, respuesta), ...] de la conversación, para entender
@@ -148,7 +148,7 @@ def responder(pregunta, tipo_necesidad=None, historial=None):
     for nombre, ms in (resultado.get("ms") or {}).items():
         tiempos[f"api_{nombre}_ms"] = ms
 
-    return {
+    resultado_final = {
         "pregunta": original,
         "pregunta_entendida": pregunta if pregunta != original else None,   # memoria
         "busquedas": busquedas,
@@ -161,6 +161,8 @@ def responder(pregunta, tipo_necesidad=None, historial=None):
         "tiempos": tiempos,
         "tiempo_s": round(time.time() - inicio, 2),
     }
+    registro_elastic.registrar(resultado_final, sesion_id)
+    return resultado_final
 
 
 # Para probarlo desde la terminal:  python -m chatbot.asistente "tu pregunta"

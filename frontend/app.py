@@ -11,6 +11,7 @@ Arrancar (desde la raíz del repo, con el .venv activado):
 """
 import html
 import sys
+import uuid
 from pathlib import Path
  
 import streamlit as st
@@ -35,6 +36,9 @@ st.markdown(f"<style>{(CARPETA / 'estilo.css').read_text(encoding='utf-8')}</sty
  
 if "mensajes" not in st.session_state:
     st.session_state.mensajes = []          # lista de {"rol": "user"/"assistant", ...}
+
+if "sesion_id" not in st.session_state:
+    st.session_state.sesion_id = str(uuid.uuid4())
  
  
 @st.cache_resource(show_spinner="Cargando los modelos (solo la primera vez)…")
@@ -52,6 +56,7 @@ def boton_nueva():
     """Empieza una conversación nueva."""
     if st.button("Nueva conversación", icon=":material/add:"):
         st.session_state.mensajes = []
+        st.session_state.sesion_id = str(uuid.uuid4())
         st.rerun()
  
  
@@ -127,7 +132,7 @@ if pregunta:
     st.session_state.mensajes.append({"rol": "user", "texto": pregunta})
     with st.spinner("Buscando en las guías y redactando la respuesta…"):
         try:
-            resultado = responder(pregunta)
+            resultado = responder(pregunta, sesion_id=st.session_state.sesion_id)
         except Exception as error:
             st.error(f"Algo ha fallado: {error}")
             st.stop()

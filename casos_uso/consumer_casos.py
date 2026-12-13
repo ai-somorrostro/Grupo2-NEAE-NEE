@@ -12,7 +12,10 @@ from confluent_kafka import Consumer
 
 import importlib.util
 import json
+import os
 from pathlib import Path
+
+import requests
 
 
 # Configuración
@@ -23,11 +26,24 @@ TOPIC = "casos_uso"
 
 GROUP_ID = "guardar_casos"
 
+# Logstash recibe el caso en JSON y lo indexa en neae-casos-g2
+LOGSTASH_URL = os.getenv("LOGSTASH_CASOS_URL", "http://192.168.136.213:8080")
+
 # Cargamos scripts/05_generar_casos.py (ahí están las funciones para comprobar y guardar)
 RUTA_05 = Path(__file__).resolve().parents[1] / "scripts" / "05_generar_casos.py"
 spec = importlib.util.spec_from_file_location("generador", RUTA_05)
 generador = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generador)
+
+
+def enviar_a_logstash(caso):
+    """Manda el caso ya validado a Logstash. Devuelve None o el error."""
+    try:
+        respuesta = requests.post(LOGSTASH_URL, json=caso, timeout=5)
+        respuesta.raise_for_status()
+        return None
+    except requests.RequestException as error:
+        return str(error)
 
 
 # Consumer
@@ -91,6 +107,11 @@ try:
             print(f"Necesidad: {casos[-1]['nombre_necesidad']}")
             print(f"Curso: {casos[-1]['curso']}")
             print(f"Título: {casos[-1]['titulo']}")
+            error_logstash = enviar_a_logstash(casos[-1])
+            if error_logstash:
+                print(f"AVISO: no se pudo enviar a Logstash ({error_logstash})")
+            else:
+                print("Caso enviado a Logstash")
             print("=" * 50)
 
         # Ya está guardado (o descartado): avisamos a Kafka
