@@ -1,0 +1,220 @@
+# Consultas a Elasticsearch del proyecto
+
+Todas las consultas que hace el proyecto, en el formato de la consola de Kibana
+(*Dev Tools*), para poder probarlas a mano. Las de búsqueda son las mismas que
+construye la API en [`api/buscador.py`](../api/buscador.py); las de historial y scraping
+son las que usan los dashboards.
+
+Índices:
+
+| Índice | Qué guarda | Quién escribe |
+|---|---|---|
+| `neae-chunks` | Fragmentos de las guías con su embedding (1024 dimensiones, pplx-embed) | `scripts/06_indexar_elastic.py` y el flujo de Prefect |
+| `neae-consultas-activo` | Historial de preguntas del chatbot (sin datos personales) | chatbot → Logstash :8081 |
+| `neae-casos-*` | Casos de uso que envían los docentes | Kafka → Logstash :8080 |
+| `scraping-neae` (alias, un índice por día) | Logs del scraping diario | Prefect → Logstash :8082 |
+
+---
+
+## 1. Búsquedas del chatbot (`neae-chunks`)
+
+### 1.1 Semántica (kNN)
+
+La pregunta se convierte en vector con el mismo modelo que los fragmentos y se buscan los
+más cercanos. `num_candidates` es 10 veces `k`; después el reranker reordena.
+
+```json
+POST neae-chunks/_search
+{
+  "knn": {
+    "field": "embedding",
+    "query_vector": [0.012, -0.034, "... 1024 números ..."],
+    "k": 20,
+    "num_candidates": 200,
+    "filter": [ { "term": { "tipo_necesidad": "tdah" } } ]
+  },
+  "_source": { "excludes": ["embedding"] },
+  "size": 20
+}
+```
+
+### 1.2 Por palabras clave (BM25, con erratas)
+
+Para siglas y nombres exactos (SAAC, PTI, nombres de protocolos). El título y el nombre de la
+necesidad pesan el doble. `fuzziness: AUTO` acepta una o dos letras cambiadas.
+
+```json
+POST neae-chunks/_search
+{
+  "query": {
+    "bool": {
+      "must": [{
+        "multi_match": {
+          "query": "protocolo SAAC",
+          "fields": ["texto", "titulo_documento^2", "secciones^1.5", "nombre_necesidad^2"],
+          "fuzziness": "AUTO",
+          "prefix_length": 2
+        }
+      }],
+      "filter": [ { "term": { "tipo_documento": "protocolo" } } ]
+    }
+  },
+  "_source": { "excludes": ["embedding"] },
+  "size": 20
+}
+```
+
+### 1.3 Híbrida
+
+La API hace las dos anteriores, junta los resultados sin repetir (por `chunk_id`) y el
+reranker los ordena todos con la misma escala (`"modo": "hibrida"` en `POST /buscar`).
+
+### 1.4 Filtros disponibles
+
+Se pueden combinar en las búsquedas (`filter` de 1.1 y 1.2):
+
+```json
+"filter": [
+  { "term":  { "tipo_necesidad": "tea" } },
+  { "term":  { "tipo_documento": "guia" } },
+  { "term":  { "organismo": "gobierno_vasco" } },
+  { "range": { "cargado_en": { "gte": "2026-12-01", "lte": "2026-12-31" } } }
+]
+```
+
+### 1.5 Conteos del corpus (agregaciones)
+
+Lo que usa la herramienta `contar_documentos` del agente (`GET /estadisticas` en la API):
+fragmentos y documentos distintos por necesidad, tipo de documento, fuente o público.
+
+```json
+POST neae-chunks/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": { "bool": { "filter": [ { "term": { "tipo_necesidad": "tdah" } } ] } },
+  "aggs": {
+    "documentos": { "cardinality": { "field": "doc_id" } },
+    "grupos": {
+      "terms": { "field": "tipo_necesidad", "size": 60 },
+      "aggs": { "documentos": { "cardinality": { "field": "doc_id" } } }
+    }
+  }
+}
+```
+
+### 1.6 Necesidades con guías (para el desplegable del frontend)
+
+```json
+POST neae-chunks/_search
+{
+  "size": 0,
+  "aggs": { "necesidades": { "terms": { "field": "tipo_necesidad", "size": 100 } } }
+}
+```
+
+### 1.7 Un fragmento y sus vecinos
+
+Cada fragmento guarda `anterior` y `siguiente`, para leer el texto seguido.
+
+```json
+GET neae-chunks/_search
+{ "query": { "ids": { "values": ["<chunk_id>", "<anterior>", "<siguiente>"] } },
+  "_source": { "excludes": ["embedding"] } }
+```
+
+---
+
+## 2. Historial del chatbot (`neae-consultas-activo`)
+
+### 2.1 Preguntas sin respuesta (para ver qué falta en el corpus)
+
+```json
+POST neae-consultas-activo/_search
+{
+  "size": 20,
+  "sort": [ { "@timestamp": "desc" } ],
+  "query": { "bool": { "filter": [
+    { "term": { "abstencion": true } },
+    { "range": { "@timestamp": { "gte": "now-7d" } } }
+  ] } },
+  "_source": ["@timestamp", "pregunta", "mejor_nota_reranker"]
+}
+```
+
+### 2.2 Tiempo de respuesta por día (media y percentil 95)
+
+```json
+POST neae-consultas-activo/_search
+{
+  "size": 0,
+  "aggs": { "por_dia": {
+    "date_histogram": { "field": "@timestamp", "calendar_interval": "day" },
+    "aggs": {
+      "media_ms": { "avg": { "field": "tiempo_respuesta_ms" } },
+      "p95_ms": { "percentiles": { "field": "tiempo_respuesta_ms", "percents": [95] } },
+      "abstenciones": { "filter": { "term": { "abstencion": true } } }
+    }
+  } }
+}
+```
+
+### 2.3 Qué herramientas usa el agente
+
+```json
+POST neae-consultas-activo/_search
+{
+  "size": 0,
+  "aggs": { "herramientas": { "terms": { "field": "herramientas.keyword", "size": 10 } } }
+}
+```
+
+### 2.4 Guías más consultadas
+
+```json
+POST neae-consultas-activo/_search
+{
+  "size": 0,
+  "aggs": { "guias": { "terms": { "field": "fuentes.titulo_documento.keyword", "size": 10 } } }
+}
+```
+
+---
+
+## 3. Scraping diario (`scraping-neae`)
+
+### 3.1 Errores del último día
+
+```json
+POST scraping-neae/_search
+{
+  "size": 50,
+  "sort": [ { "@timestamp": "desc" } ],
+  "query": { "bool": { "filter": [
+    { "terms": { "nivel": ["ERROR", "WARNING"] } },
+    { "range": { "@timestamp": { "gte": "now-1d" } } }
+  ] } }
+}
+```
+
+### 3.2 Un índice por día
+
+El alias `scraping-neae` apunta al índice de escritura del día. La política
+`politica-scraping-neae-g2` lo rota cada día (`max_age: 1d`) y borra los de más de 90 días
+(cómo aplicarlo, en [`ilm/README.md`](ilm/README.md)). Para ver los índices:
+
+```
+GET _cat/indices/scraping-neae-*?v&s=index
+GET scraping-neae-*/_ilm/explain
+```
+
+---
+
+## 4. Estado del clúster
+
+```
+GET _cluster/health
+GET _cat/nodes?v
+GET _cat/shards/neae-*?v
+GET _cat/indices/neae-*?v
+```

@@ -11,6 +11,10 @@ revisar junto al código.
 | [`diseno_postgresql.md`](./diseno_postgresql.md) | Modelo relacional, decisiones de diseño, carga desde Kafka y consultas de seguimiento. |
 | [`riesgos_y_ia_responsable.md`](./riesgos_y_ia_responsable.md) | Matriz de riesgos, RGPD, AI Act, seguridad, sesgos y estado de las evidencias. |
 | [`preguntas_sesgo.json`](./preguntas_sesgo.json) | Batería de 10 parejas contrafactuales para evaluar sesgo de género. |
+| [`memoria_mia.md`](./memoria_mia.md) | Memoria MIA (5 páginas): problema, diseño, evaluación, riesgos e IA responsable. |
+| [`benchmarks.md`](./benchmarks.md) | Benchmarks explicados: qué modelos se probaron, resultados y por qué se eligieron. |
+| [`../elastic/consultas.md`](../elastic/consultas.md) | Todas las consultas a Elasticsearch del proyecto, listas para Dev Tools. |
+| [`../elastic/config/README.md`](../elastic/config/README.md) | Configuración de los 3 nodos, Kibana y Logstash, y la prueba de caída de nodo. |
 | [`../elastic/ilm/README.md`](../elastic/ilm/README.md) | Políticas ILM, index templates, alias, data stream e índices históricos. |
 | [`../api/README_api.md`](../api/README_api.md) | API FastAPI de recuperación y filtros. |
 | [`../benchmark/README.md`](../benchmark/README.md) | Metodología y resultados de los benchmarks. |
@@ -31,7 +35,8 @@ revisar junto al código.
 ### MIA · Modelos de IA
 
 - Benchmark de embeddings, reranker, visión y respuestas en `benchmark/`.
-- Chatbot RAG en `chatbot/`.
+- Chatbot RAG en `chatbot/`, con agente de herramientas (`chatbot/agente.py`).
+- Memoria del módulo en `docs/memoria_mia.md`.
 - Evaluación final en `pruebas/resultados/evaluacion.md`.
 - Riesgos, sesgos, RGPD y AI Act en `docs/riesgos_y_ia_responsable.md`.
 - Banco de pruebas de sesgo en `docs/preguntas_sesgo.json`.
