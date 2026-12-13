@@ -58,3 +58,43 @@ son inventadas para la prueba y no salen de los documentos del proyecto.
 - El texto del modelo se escapa antes de mostrarlo: si el LLM escribe HTML, se ve como
   texto y no se ejecuta.
 - En móvil, el margen pasa debajo de la respuesta.
+- **Filtro por necesidad**: el desplegable «Buscar en las guías sobre» de la barra lateral manda `tipo_necesidad`
+  a la API, que solo busca en las guías de esa necesidad. La lista se pide a la API
+  (`GET /necesidades`, así solo salen las que tienen guías en el índice); si no responde, se
+  lee de `config/diccionario_necesidades.csv`. Debajo de cada pregunta se ve qué filtro se usó
+  y, si no encuentra nada, sugiere volver a «Todas las necesidades». El buscador local de
+  respaldo no tiene ese dato y lo ignora.
+- **Barra lateral** (en móvil se abre con el botón de arriba a la izquierda):
+  - **Nueva conversación**.
+  - *Buscar en*: el selector de necesidad.
+  - *Conversaciones*: las conversaciones guardadas (un JSON cada una en `data/conversaciones/`,
+    que está en `.gitignore`; las del modo de prueba van a `data/conversaciones_prueba/`).
+    Al pulsar una se abre entera. Debajo, **Descargar** (Markdown con las respuestas y las
+    guías de cada una) y **Borrar**. Ojo: se guardan en el servidor, así que cualquiera que
+    abra la página ve la misma lista.
+  - *Estado*: si la API responde y cuántos fragmentos hay en el índice.
+  - **Modo oscuro**: cambia los colores con CSS (`:root:has(.st-key-tema_oscuro)` en
+    `estilo.css`) y se recuerda en la dirección (`?tema=oscuro`).
+- **Memoria**: cada pregunta se manda a `responder()` con las anteriores. Si es de
+  seguimiento («¿y en secundaria?»), el LLM la completa antes de buscar
+  (`pregunta_completa()` en `chatbot/generador.py`) y la página enseña «Entendida como: …».
+- **Compartir un caso de aula** (botón arriba a la derecha): una ventana con el mismo
+  esquema que los casos de `casos_uso/` (necesidad, etapa, curso, problema, solución,
+  medidas y resultado). Se comprueba con las mismas reglas que `scripts/05_generar_casos.py`
+  (campos, castellano, no repetido) y se manda al topic `casos_uso` de Kafka con
+  `origen: caso_real` y `simulado: false`; el `consumer_casos.py` lo guarda en
+  `data/casos/casos_simulados.json` con un id `caso-real-...`. Si Kafka no está arrancado,
+  se guarda directamente con las mismas reglas. Hay que marcar que no lleva datos personales.
+  En el modo de prueba solo se comprueba, no se guarda.
+- Los saltos dentro de la página (citas) se hacen con un pequeño script, porque
+  Streamlit mantiene la conversación pegada al final y los enlaces `#...` no bajaban solos.
+  Necesita Streamlit 1.50 o más nuevo (`st.html(..., unsafe_allow_javascript=True)`).
+- **Maquetación centrada**: la portada y la caja de pregunta van centradas, y la portada
+  cabe entera en pantalla sin bajar.
+- **Portada**: la palabra «alumnado» del titular va subrayada con fosforito y las preguntas
+  de ejemplo son tarjetas en dos columnas con el tema encima (`EJEMPLOS` en `app.py`).
+- La respuesta va en una hoja algo más clara que el fondo, para separarla de la pregunta y del margen.
+- Debajo de cada respuesta hay un aviso de que está generada con IA (y el tiempo que ha
+  tardado), para que se compruebe en la guía citada.
+- En el modo de prueba el filtro también funciona: con «TDAH» elegido, una pregunta sobre
+  dislexia no encuentra nada.
