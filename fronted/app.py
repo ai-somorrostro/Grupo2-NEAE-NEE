@@ -204,6 +204,34 @@ def html_abstencion(resultado, nombre_filtro=None):
             f"con suficiente seguridad, así que prefiero no inventar.{detalle}{consejo}</p>")
 
 
+NOMBRES_HERRAMIENTA = {"buscar_semantica": "Búsqueda por significado",
+                       "buscar_palabras_clave": "Búsqueda por palabras clave",
+                       "contar_documentos": "Conteo de documentos",
+                       "agente": "Agente"}
+
+
+def html_traza(resultado):
+    """Explicabilidad: qué herramientas ha usado el agente, con qué y qué ha encontrado."""
+    traza = resultado.get("traza") or []
+    if not traza:
+        return ""
+    pasos = []
+    for paso in traza:
+        nombre = NOMBRES_HERRAMIENTA.get(paso["herramienta"], paso["herramienta"])
+        args = paso.get("argumentos") or {}
+        detalle = ", ".join(f"{k}: {v}" for k, v in args.items() if v)
+        resultado_paso = paso.get("resumen") or paso.get("error") or ""
+        extra = " (la pregunta tal cual)" if paso.get("inicial") else ""
+        pasos.append(f"<li><b>{html.escape(nombre)}</b>{extra}"
+                     f"{' · ' + html.escape(detalle) if detalle else ''}"
+                     f"<br><span class='traza-resultado'>{html.escape(resultado_paso)}"
+                     f" · {paso.get('ms', 0)} ms</span></li>")
+    # estilos en línea: así no se toca estilo.css (y se ve igual en modo claro y oscuro)
+    return (f"<details class='traza' style='font-size:0.85rem;opacity:0.8;margin-top:0.4rem'>"
+            f"<summary style='cursor:pointer'>Cómo lo he buscado ({len(traza)} "
+            f"paso{'s' if len(traza) != 1 else ''})</summary><ol>{''.join(pasos)}</ol></details>")
+
+
 def html_pie(resultado):
     """Debajo de cada respuesta: aviso de IA y tiempo que ha tardado."""
     tiempo = resultado.get("tiempo_s")
@@ -569,6 +597,9 @@ def pintar_mensaje(numero, mensaje):
                 st.markdown(con_citas(resultado["respuesta"], id_turno, total),
                             unsafe_allow_html=True)
                 st.html(html_pie(resultado))
+            traza = html_traza(resultado)
+            if traza:
+                st.html(traza)
         margen = html_margen(resultado, id_turno)
         if margen:
             derecha.html(margen)
@@ -587,7 +618,12 @@ if not st.session_state.mensajes:
 for numero, mensaje in enumerate(st.session_state.mensajes, start=1):
     pintar_mensaje(numero, mensaje)
 
-pregunta = st.chat_input("Escribe tu pregunta", max_chars=1000)
+# Aviso de privacidad y de IA justo encima de la caja de pregunta (riesgo R1, AI Act art. 50)
+st.html("<p style='font-size:0.78rem;opacity:0.7;text-align:center;margin:0'>"
+        "Hablas con un asistente de IA que responde solo con las guías del proyecto. "
+        "<b>No escribas nombres, apellidos ni otros datos personales del alumnado</b>: "
+        "las consultas se guardan sin datos personales para mejorar el servicio.</p>")
+pregunta = st.chat_input("Escribe tu pregunta (sin datos personales)", max_chars=1000)
 if not pregunta:
     pregunta = st.session_state.pop("pregunta_pendiente", None)
 
