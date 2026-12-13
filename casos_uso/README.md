@@ -100,11 +100,13 @@ Datos de prueba que hay que tener en cuenta:
 - El documento `XEf9QKIB1JCJHK4VbYRA` (etapa "2 FP") es una prueba antigua sin campo `simulado`; se excluye con `simulado : *` y no debe borrarse sin avisar.
 - El caso de altas capacidades se reenvió corregido después de detectar que mezclaba texto de otro caso. Logstash usa `chunk_id` como `document_id`, así que el documento nuevo sobrescribió al anterior.
 
-Para exportar el dashboard y compartirlo con el resto del equipo:
+El repo incluye `Dashboards_ELK/neae-casos-consultas.ndjson`, una exportación real de Kibana con las data views `neae-casos-g2` y `neae-consultas-activo`, las búsquedas guardadas `Casos simulados` / `Casos reales` y los dashboards `NEAE · Casos` y `NEAE - Consultas`. Para importarlos en otra instalación de Kibana:
 
-1. En Kibana, abre **Dashboards → NEAE · Casos**.
-2. Usa **Share → Export** o **Stack Management → Saved Objects → Export**.
-3. Guarda el NDJSON en `Dashboards_ELK/` (por ejemplo, `Dashboards_ELK/neae-casos-dashboard.ndjson`) y añádelo al repo.
+1. Ve a **Stack Management → Saved Objects → Import**.
+2. Selecciona `Dashboards_ELK/neae-casos-consultas.ndjson` y marca **Automatically overwrite conflicts** solo si quieres reemplazar una versión anterior.
+3. Abre **Dashboards → NEAE · Casos** o **NEAE - Consultas** y ajusta el rango de fechas si tus datos no están entre el 1 y el 31 de diciembre de 2026.
+
+Si modificas cualquiera de los dashboards en Kibana, vuelve a exportarlo con **Share → Export** o **Stack Management → Saved Objects → Export** y actualiza este NDJSON del repo.
 
 ## Problemas habituales
 
