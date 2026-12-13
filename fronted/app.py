@@ -179,9 +179,11 @@ def html_margen(resultado, id_turno):
     notas = "".join(html_nota(f, i, id_turno) for i, f in enumerate(fragmentos, start=1))
     if resultado.get("abstencion"):
         return (f"<details class='margen descartados'><summary class='margen-titulo'>"
-                f"Lo más parecido que he encontrado ({len(fragmentos)})</summary>{notas}</details>")
+                f"Lo más parecido que he encontrado ({len(fragmentos)})</summary>"
+                f"<div class='notas'>{notas}</div></details>")
     titulo = "Guía consultada" if len(fragmentos) == 1 else f"Guías consultadas ({len(fragmentos)})"
-    return f"<div class='margen'><p class='margen-titulo'>{titulo}</p>{notas}</div>"
+    return (f"<div class='margen'><p class='margen-titulo'>{titulo}</p>"
+            f"<div class='notas'>{notas}</div></div>")
 
 
 def html_abstencion(resultado, nombre_filtro=None):
@@ -539,8 +541,10 @@ def turno(numero, pregunta, cuerpo, nombre_filtro=None, entendida=None):
             etiqueta += (f"<p class='turno-entendida'>Entendida como: "
                          f"{html.escape(entendida)}</p>")
         st.html(f"<p class='turno-pregunta' id='t{numero}'>{html.escape(pregunta)}</p>{etiqueta}")
-        izquierda, derecha = st.columns([2.35, 1], gap="large")
-        cuerpo(izquierda, derecha)
+        # una sola columna centrada, del ancho de la caja de pregunta: la respuesta y,
+        # debajo, las guías consultadas
+        columna = st.container()
+        cuerpo(columna, columna)
 
 
 def pintar_mensaje(numero, mensaje):

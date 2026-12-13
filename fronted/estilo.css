@@ -238,11 +238,14 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 }
 
 /* ---------------------------------------------------------------- turnos */
-[class*="st-key-turno_"] { padding: 2.25rem 0 1.25rem; border-top: 1px solid var(--raya); }
+[class*="st-key-turno_"] {
+  width: 100%; max-width: 46rem; margin: 0 auto;   /* mismo ancho que la caja de pregunta */
+  padding: 2.25rem 0 1.25rem; border-top: 1px solid var(--raya);
+}
 .st-key-turno_1 { border-top: 0; }
 
 .turno-pregunta {
-  margin: 0; max-width: 40rem; scroll-margin-top: 1.5rem;
+  margin: 0; scroll-margin-top: 1.5rem;
   font: 700 1.45rem/1.3 var(--letra-ui);
   letter-spacing: -.01em; color: var(--tinta);
   white-space: pre-wrap;
@@ -351,19 +354,25 @@ a.cita:hover { background: var(--tinta); color: var(--papel); }
   color: var(--aviso);
 }
 
-/* ---------------------------------------------------------------- margen */
-.margen { font-size: .9rem; line-height: 1.45; color: var(--tinta); }
-.margen-titulo { margin: .3rem 0 .75rem; font-weight: 600; color: var(--tinta-suave); cursor: default; }
+/* ---------------------------------------------------------------- guías consultadas
+   debajo de la respuesta, como fichas en dos columnas */
+.margen { margin-top: .35rem; font-size: .9rem; line-height: 1.45; color: var(--tinta); }
+.margen-titulo {
+  margin: 0 0 .6rem; cursor: default;
+  font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--pino);
+}
+.notas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem; align-items: start; }
 details.margen > summary.margen-titulo { cursor: pointer; }
 
 .nota {
   position: relative;
-  padding: .55rem 0 .8rem 2rem;
-  border-top: 1px solid var(--raya);
+  padding: .65rem .9rem .75rem 2.2rem;
+  border: 1px solid var(--raya); border-radius: .6rem;
   transition: background-color .2s;
   scroll-margin-top: 2rem;
 }
-.nota-numero { position: absolute; left: .1rem; top: .58rem; font-weight: 700; color: var(--pino); }
+.nota-numero { position: absolute; left: .85rem; top: .68rem; font-weight: 700; color: var(--pino); }
 .nota-titulo { margin: 0; font-weight: 600; }
 .nota-titulo a { color: inherit; text-decoration-color: var(--raya); text-underline-offset: .15em; }
 .nota-titulo a:hover { text-decoration-color: var(--pino); }
@@ -393,12 +402,6 @@ details.margen > summary.margen-titulo { cursor: pointer; }
 /* ---------------------------------------------------------------- pantallas pequeñas */
 @media (max-width: 640px) {
   .cabecera { padding-left: 2.75rem; }
-  .margen {
-    margin-top: .25rem;
-    padding: 1rem 1rem .25rem;
-    background: var(--papel-hondo);
-    border-radius: .5rem;
-  }
   .turno-pregunta { font-size: 1.25rem; }
   [class*="st-key-respuesta_"] { padding: 1rem 1.1rem; }
 }
