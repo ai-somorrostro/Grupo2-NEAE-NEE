@@ -63,4 +63,16 @@ Escribe 3 búsquedas cortas para encontrar la respuesta en las guías:
    (por ejemplo, "adaptaciones de exámenes para alumnado con NEAE").
  
 Responde SOLO con un JSON: {{"busquedas": ["...", "...", "..."]}}"""
- 
+
+
+# Memoria de la conversación: convierte una pregunta de seguimiento en una pregunta completa
+CONTEXTUALIZAR = """Esta es la conversación previa entre un profesor y el asistente de NEAE:
+
+{historial}
+
+PREGUNTA NUEVA: "{pregunta}"
+
+Si la pregunta nueva depende de la conversación (por ejemplo «¿y en secundaria?», «¿qué más
+puedo hacer?», «explícame mejor lo segundo»), reescríbela como una pregunta completa que se
+entienda sola, con la necesidad y el tema concretos. Si ya se entiende sola, devuélvela igual.
+Responde SOLO con la pregunta, sin comillas ni explicaciones."""

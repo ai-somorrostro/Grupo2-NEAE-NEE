@@ -28,3 +28,7 @@ elastic/logstash/**/20-output_*.conf
 
 # Certificado de Elasticsearch (cada máquina pone el suyo)
 certs/
+
+# Conversaciones guardadas por el frontend del chatbot (preguntas del profesorado)
+data/conversaciones/
+data/conversaciones_prueba/

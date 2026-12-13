@@ -39,6 +39,19 @@ def salud(timeout=5):
         raise ErrorAPI(f"No puedo conectar con la API en {config.API_URL}: {e}") from e
 
 
+def necesidades(timeout=5):
+    """Lista de necesidades que hay en el índice: [{tipo_necesidad, nombre, chunks}, ...]."""
+    if not config.API_CLAVE:
+        raise ErrorAPI("Falta API_CLAVE en el .env: la API rechazaría la petición")
+    try:
+        r = requests.get(f"{config.API_URL}/necesidades",
+                         headers={"X-API-Key": config.API_CLAVE}, timeout=timeout)
+        r.raise_for_status()
+        return r.json()
+    except requests.RequestException as e:
+        raise ErrorAPI(f"No puedo pedir la lista de necesidades a la API: {e}") from e
+
+
 def buscar(pregunta, k=5, tipo_necesidad=None):
     """Pregunta a la API y devuelve hay_respuesta, puntuacion_max, umbral, fragmentos y ms."""
     if not config.API_CLAVE:

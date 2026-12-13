@@ -10,7 +10,8 @@ import re
 import ollama
  
 from chatbot import config
-from chatbot.contexto import REFORMULAR, SISTEMA, construir_contexto, construir_prompt
+from chatbot.contexto import (CONTEXTUALIZAR, REFORMULAR, SISTEMA, construir_contexto,
+                              construir_prompt)
  
  
 def generar_respuesta(pregunta, fragmentos):
@@ -46,6 +47,30 @@ def reformular(pregunta):
         return [pregunta] + [b for b in busquedas if isinstance(b, str) and b.strip()][:3]
     except Exception:
         return [pregunta]
+
+
+def pregunta_completa(pregunta, historial):
+    """
+    Memoria de la conversación. historial = [(pregunta, respuesta), ...] de los turnos anteriores.
+    Si la pregunta nueva es de seguimiento («¿y en secundaria?»), el LLM la reescribe para que
+    se entienda sola; así la búsqueda sabe de qué se habla. Si falla, se usa la pregunta tal cual.
+    """
+    if not historial:
+        return pregunta
+    turnos = "\n\n".join(f"Profesor: {p}\nAsistente: {(r or '')[:600]}"
+                         for p, r in historial[-3:])          # los 3 últimos turnos bastan
+    try:
+        respuesta = ollama.chat(
+            model=config.MODELO_LLM,
+            messages=[{"role": "user",
+                       "content": CONTEXTUALIZAR.format(historial=turnos, pregunta=pregunta)}],
+            think=False,
+            options={"temperature": 0, "num_ctx": 4096},
+        )
+        nueva = respuesta["message"]["content"].strip().strip('"«»').strip()
+        return nueva if 0 < len(nueva) <= 400 else pregunta
+    except Exception:
+        return pregunta
 
 
 def calentar_llm():
