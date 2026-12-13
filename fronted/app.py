@@ -16,6 +16,7 @@ import html
 import os
 import re
 import sys
+import uuid
 from pathlib import Path
 
 import streamlit as st
@@ -40,6 +41,9 @@ st.html(f"<style>{(CARPETA / 'estilo.css').read_text(encoding='utf-8')}</style>"
 
 if "mensajes" not in st.session_state:
     st.session_state.mensajes = []      # lista de {"pregunta", "resultado"} o {"pregunta", "error"}
+
+if "sesion_id" not in st.session_state:
+    st.session_state.sesion_id = str(uuid.uuid4())
 
 
 @st.cache_resource(show_spinner="Preparando el modelo (solo la primera vez)…")
@@ -123,6 +127,7 @@ def cabecera():
         with boton.container(key="nueva"):
             if st.button("Empezar de nuevo"):
                 st.session_state.mensajes = []
+                st.session_state.sesion_id = str(uuid.uuid4())
                 st.rerun()
 
 
@@ -198,7 +203,8 @@ if pregunta:
         st.html("<style>.portada, .st-key-ejemplos { display: none; }</style>")
     turno(numero, pregunta, esperando)
     try:
-        st.session_state.mensajes.append({"pregunta": pregunta, "resultado": responder(pregunta)})
+        resultado = responder(pregunta, sesion_id=st.session_state.sesion_id)
+        st.session_state.mensajes.append({"pregunta": pregunta, "resultado": resultado})
     except Exception as error:
         st.session_state.mensajes.append({"pregunta": pregunta, "error": str(error).rstrip(".")})
     st.rerun()
