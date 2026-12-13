@@ -28,6 +28,12 @@ class ElasticFalso:
 
     def search(self, index, **cuerpo):
         self.ultima = cuerpo
+        self.todas = getattr(self, "todas", []) + [cuerpo]
+        if "aggs" in cuerpo and "grupos" in cuerpo["aggs"]:
+            return {"hits": {"total": {"value": 120}},
+                    "aggregations": {"documentos": {"value": 9}, "grupos": {"buckets": [
+                        {"key": "tdah", "doc_count": 80, "documentos": {"value": 6}},
+                        {"key": "tea", "doc_count": 40, "documentos": {"value": 3}}]}}}
         if "aggs" in cuerpo:
             return {"aggregations": {"tipos": {"buckets": [
                 {"key": "tdah", "doc_count": 37, "nombre": {"buckets": [{"key": "TDAH"}]}}]}}}
@@ -99,6 +105,56 @@ def test_necesidades():
     with cliente()[0] as c:
         r = c.get("/necesidades", headers={"X-API-Key": CLAVE})
     assert r.json() == [{"tipo_necesidad": "tdah", "chunks": 37, "nombre": "TDAH"}]
+
+
+def test_palabras_clave_usa_bm25_con_filtros():
+    c, es = cliente()
+    with c:
+        r = c.post("/buscar", json={"pregunta": "protocolo SAAC", "modo": "palabras_clave",
+                                    "tipo_documento": "protocolo", "organismo": "gobierno_vasco"},
+                   headers={"X-API-Key": CLAVE})
+    assert r.status_code == 200
+    consulta = es.ultima["query"]["bool"]
+    assert consulta["must"][0]["multi_match"]["fuzziness"] == "AUTO"
+    assert {"term": {"tipo_documento": "protocolo"}} in consulta["filter"]
+    assert {"term": {"organismo": "gobierno_vasco"}} in consulta["filter"]
+    assert "knn" not in es.ultima                       # sin embedding en este modo
+
+
+def test_hibrida_junta_las_dos_busquedas_sin_repetir():
+    c, es = cliente(notas=(0.9, 0.8, 0.7))
+    with c:
+        d = c.post("/buscar", json={"pregunta": "pautas TDAH aula", "modo": "hibrida", "k": 10},
+                   headers={"X-API-Key": CLAVE}).json()
+    assert {"knn" in b for b in es.todas} == {True, False}     # una kNN y una BM25
+    ids = [f["chunk_id"] for f in d["fragmentos"]]
+    assert len(ids) == len(set(ids)) == 3               # los mismos 3 chunks, sin repetir
+
+
+def test_filtro_por_fecha():
+    c, es = cliente()
+    with c:
+        c.post("/buscar", json={"pregunta": "pautas TDAH", "desde": "2026-12-01"},
+               headers={"X-API-Key": CLAVE})
+    assert {"range": {"cargado_en": {"gte": "2026-12-01"}}} in es.ultima["knn"]["filter"]
+
+
+def test_estadisticas():
+    c, es = cliente()
+    with c:
+        r = c.get("/estadisticas", params={"campo": "tipo_necesidad"},
+                  headers={"X-API-Key": CLAVE})
+        malo = c.get("/estadisticas", params={"campo": "texto"}, headers={"X-API-Key": CLAVE})
+    d = r.json()
+    assert d["total_documentos"] == 9 and d["grupos"][0] == {"valor": "tdah", "fragmentos": 80,
+                                                              "documentos": 6}
+    assert es.ultima["aggs"]["grupos"]["aggs"]["documentos"] == {"cardinality": {"field": "doc_id"}}
+    assert malo.status_code == 422                       # solo campos permitidos
+
+
+def test_preguntar_exige_clave():
+    with cliente()[0] as c:
+        assert c.post("/preguntar", json={"pregunta": "¿qué es la dislexia?"}).status_code == 401
 
 
 def test_no_arranca_sin_clave():

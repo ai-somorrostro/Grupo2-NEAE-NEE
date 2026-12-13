@@ -113,23 +113,54 @@ class Buscador:
         return cls(cfg, conectar_elastic(cfg),
                    lambda pregunta: emb.codificar_consulta(modelo, pregunta), reranker)
 
-    def buscar(self, pregunta, k=5, tipo_necesidad=None):
+    def buscar(self, pregunta, k=5, tipo_necesidad=None, modo="semantica", tipo_documento=None,
+               organismo=None, desde=None, hasta=None):
+        """
+        modo  semantica       kNN con el embedding (entiende sinónimos y paráfrasis)
+              palabras_clave  BM25 sobre texto, título y secciones (siglas, nombres exactos),
+                              con fuzziness para erratas
+              hibrida         las dos: se juntan los candidatos antes del reranker
+        Filtros (opcionales): tipo_necesidad, tipo_documento, organismo (la fuente) y
+        desde/hasta (fecha de carga en el índice, campo cargado_en).
+        Sea cual sea el modo, el reranker puntúa todos los candidatos con la misma escala,
+        así que el umbral de "hay respuesta" vale igual.
+        """
         ms = {}
-        t = time.perf_counter()
-        with self._gpu:
-            vector = self.codificar(pregunta)
-        ms["embedding"] = _ms(t)
+        filtro = filtros(tipo_necesidad, tipo_documento, organismo, desde, hasta)
+        hits = {}
 
-        t = time.perf_counter()
-        filtro = [{"term": {"tipo_necesidad": tipo_necesidad}}] if tipo_necesidad else []
-        r = self.es.search(
-            index=self.cfg.es_indice,
-            knn={"field": "embedding", "query_vector": vector, "k": self.cfg.candidatos,
-                 "num_candidates": max(100, self.cfg.candidatos * 5), "filter": filtro},
-            size=self.cfg.candidatos, source=CAMPOS)
-        candidatos = r["hits"]["hits"]
-        ms["elastic"] = _ms(t)
+        if modo in ("semantica", "hibrida"):
+            t = time.perf_counter()
+            with self._gpu:
+                vector = self.codificar(pregunta)
+            ms["embedding"] = _ms(t)
+            t = time.perf_counter()
+            r = self.es.search(
+                index=self.cfg.es_indice,
+                knn={"field": "embedding", "query_vector": vector, "k": self.cfg.candidatos,
+                     "num_candidates": max(100, self.cfg.candidatos * 5), "filter": filtro},
+                size=self.cfg.candidatos, source=CAMPOS)
+            ms["elastic"] = _ms(t)
+            for h in r["hits"]["hits"]:
+                hits.setdefault(h["_source"]["chunk_id"], h)
 
+        if modo in ("palabras_clave", "hibrida"):
+            t = time.perf_counter()
+            r = self.es.search(
+                index=self.cfg.es_indice,
+                query={"bool": {
+                    "must": [{"multi_match": {
+                        "query": pregunta,
+                        "fields": ["texto", "titulo_documento^2", "secciones^1.5",
+                                   "nombre_necesidad^2"],
+                        "fuzziness": "AUTO", "prefix_length": 2}}],
+                    "filter": filtro}},
+                size=self.cfg.candidatos, source=CAMPOS)
+            ms["elastic_bm25"] = _ms(t)
+            for h in r["hits"]["hits"]:
+                hits.setdefault(h["_source"]["chunk_id"], h)
+
+        candidatos = list(hits.values())
         if not candidatos:
             return {"hay_respuesta": False, "puntuacion_max": None,
                     "umbral": self.cfg.reranker_umbral, "fragmentos": [], "ms": ms}
@@ -157,8 +188,54 @@ class Buscador:
                  "nombre": (b["nombre"]["buckets"] or [{"key": None}])[0]["key"]}
                 for b in r["aggregations"]["tipos"]["buckets"]]
 
+    def estadisticas(self, campo="tipo_necesidad", tipo_necesidad=None, tipo_documento=None,
+                     organismo=None):
+        """
+        Agregación para preguntas de "cuántos": cuántos fragmentos y cuántos documentos
+        distintos hay por cada valor de `campo` (necesidad, tipo de documento, fuente o
+        público), con los filtros que se pidan. Sub-agregación: documentos distintos.
+        """
+        if campo not in CAMPOS_ESTADISTICAS:
+            raise ValueError(f"campo no permitido: {campo}")
+        r = self.es.search(
+            index=self.cfg.es_indice, size=0,
+            query={"bool": {"filter": filtros(tipo_necesidad, tipo_documento, organismo)}},
+            aggs={"grupos": {"terms": {"field": campo, "size": 60},
+                             "aggs": {"documentos": {"cardinality": {"field": "doc_id"}}}},
+                  "documentos": {"cardinality": {"field": "doc_id"}}})
+        a = r["aggregations"]
+        return {"campo": campo,
+                "total_fragmentos": r["hits"]["total"]["value"],
+                "total_documentos": a["documentos"]["value"],
+                "grupos": [{"valor": b["key"], "fragmentos": b["doc_count"],
+                            "documentos": b["documentos"]["value"]}
+                           for b in a["grupos"]["buckets"]]}
+
     def documentos_en_indice(self):
         return self.es.count(index=self.cfg.es_indice)["count"]
+
+
+# Campos por los que se puede agrupar en /estadisticas (todos keyword en el índice)
+CAMPOS_ESTADISTICAS = ("tipo_necesidad", "tipo_documento", "organismo", "publico", "origen")
+
+
+def filtros(tipo_necesidad=None, tipo_documento=None, organismo=None, desde=None, hasta=None):
+    """Filtros de Elasticsearch (van en `filter`: no puntúan y se cachean)."""
+    f = []
+    if tipo_necesidad:
+        f.append({"term": {"tipo_necesidad": tipo_necesidad}})
+    if tipo_documento:
+        f.append({"term": {"tipo_documento": tipo_documento}})
+    if organismo:
+        f.append({"term": {"organismo": organismo}})
+    if desde or hasta:
+        rango = {}
+        if desde:
+            rango["gte"] = desde
+        if hasta:
+            rango["lte"] = hasta
+        f.append({"range": {"cargado_en": rango}})
+    return f
 
 
 def _ms(inicio):

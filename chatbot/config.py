@@ -31,7 +31,8 @@ MODELO_RERANKER = "Qwen/Qwen3-Reranker-0.6B"
 
 # --- Límites
 NUM_RESULTADOS = 5      # cuántos fragmentos devuelve cada búsqueda
-MAX_PASOS = 4           # cuántas búsquedas puede hacer el agente como máximo
+MAX_PASOS = 4           # cuántas veces puede el agente pedir herramientas al LLM como máximo
+AGENTE = _bool("AGENTE", True)   # el LLM elige cómo buscar (chatbot/agente.py); False = búsqueda fija
 
 # --- Generación de la respuesta
 MAX_CARACTERES_CONTEXTO = 12000   # tope de texto que le pasamos al LLM (~3.000 tokens)

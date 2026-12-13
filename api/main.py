@@ -2,13 +2,16 @@
 main.py · API de búsqueda del RAG NEAE (FastAPI).
 
 Recibe la pregunta de un docente y devuelve los fragmentos que la responden y si hay
-respuesta en el corpus. NO genera la respuesta: eso lo hace el modelo de respuesta,
-que recibe estos fragmentos.
+respuesta en el corpus (/buscar), o la respuesta completa del asistente (/preguntar).
 
 Endpoints:
   GET  /salud         modelos cargados, Elasticsearch accesible y nº de chunks (sin clave)
   POST /buscar        pregunta -> fragmentos + hay_respuesta            (X-API-Key)
+                      modo semantica / palabras_clave / hibrida y filtros
   GET  /necesidades   tipos de necesidad del índice y sus chunks         (X-API-Key)
+  GET  /estadisticas  conteos por necesidad, tipo de documento o fuente  (X-API-Key)
+  POST /preguntar     el asistente completo: agente + LLM -> respuesta,  (X-API-Key)
+                      fuentes y traza de las herramientas usadas
   GET  /docs          documentación interactiva (la genera FastAPI)
 
 Arranque (en el clúster, con el venv activo, desde la raíz del repo):
@@ -17,9 +20,10 @@ Arranque (en el clúster, con el venv activo, desde la raíz del repo):
 import logging
 import secrets
 from contextlib import asynccontextmanager
-from typing import Optional
+from datetime import date
+from typing import Literal, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Security
+from fastapi import Depends, FastAPI, HTTPException, Query, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
@@ -48,6 +52,21 @@ class Pregunta(BaseModel):
     k: int = Field(5, ge=1, le=20, description="cuántos fragmentos devolver")
     tipo_necesidad: Optional[str] = Field(None, pattern=r"^[a-z0-9_]{1,40}$",
                                           description="filtra por necesidad (ver /necesidades)")
+    modo: Literal["semantica", "palabras_clave", "hibrida"] = Field(
+        "semantica", description="semantica (kNN), palabras_clave (BM25) o hibrida (las dos)")
+    tipo_documento: Optional[str] = Field(None, pattern=r"^[a-z0-9_]{1,40}$",
+                                          description="filtra por tipo: guia, protocolo, ficha...")
+    organismo: Optional[str] = Field(None, pattern=r"^[a-z0-9_]{1,40}$",
+                                     description="filtra por la fuente (organismo que la publica)")
+    desde: Optional[date] = Field(None, description="cargados en el índice desde esta fecha")
+    hasta: Optional[date] = Field(None, description="cargados en el índice hasta esta fecha")
+
+
+class PreguntaAsistente(BaseModel):
+    pregunta: str = Field(..., min_length=3, max_length=1000,
+                          examples=["¿Cuántas guías hay sobre TDAH y qué pautas dan para el aula?"])
+    tipo_necesidad: Optional[str] = Field(None, pattern=r"^[a-z0-9_]{1,40}$",
+                                          description="limita la búsqueda a una necesidad")
 
 
 class Fragmento(BaseModel):
@@ -128,7 +147,11 @@ def crear_app(buscador=None, cfg=None):
     @app.post("/buscar", response_model=Resultado, dependencies=[Depends(comprobar_clave)])
     def buscar(p: Pregunta):
         try:
-            return app.state.buscador.buscar(p.pregunta.strip(), p.k, p.tipo_necesidad)
+            return app.state.buscador.buscar(
+                p.pregunta.strip(), p.k, p.tipo_necesidad, modo=p.modo,
+                tipo_documento=p.tipo_documento, organismo=p.organismo,
+                desde=p.desde.isoformat() if p.desde else None,
+                hasta=p.hasta.isoformat() if p.hasta else None)
         except HTTPException:
             raise
         except Exception as e:
@@ -142,5 +165,42 @@ def crear_app(buscador=None, cfg=None):
             return app.state.buscador.necesidades()
         except Exception as e:
             raise elastic_caido(e)
+
+    @app.get("/estadisticas", dependencies=[Depends(comprobar_clave)])
+    def estadisticas(
+            campo: Literal["tipo_necesidad", "tipo_documento", "organismo", "publico",
+                           "origen"] = "tipo_necesidad",
+            tipo_necesidad: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
+            tipo_documento: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
+            organismo: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$")):
+        """Agregación: fragmentos y documentos distintos por cada valor de `campo`."""
+        try:
+            return app.state.buscador.estadisticas(campo, tipo_necesidad, tipo_documento,
+                                                   organismo)
+        except Exception as e:
+            raise elastic_caido(e)
+
+    @app.post("/preguntar", dependencies=[Depends(comprobar_clave)])
+    def preguntar(p: PreguntaAsistente):
+        """
+        El asistente completo. El agente (LLM local en Ollama) decide qué herramientas usar
+        (búsqueda semántica, por palabras clave, con filtros o conteos), con un máximo de
+        pasos; después redacta la respuesta citando las fuentes. Devuelve la respuesta, si
+        se abstiene, las fuentes con sus puntuaciones y la traza de cada herramienta usada.
+        """
+        from asistente_api import responder_con_buscador
+        try:
+            r = responder_con_buscador(app.state.buscador, p.pregunta.strip(), p.tipo_necesidad)
+        except Exception as e:
+            if type(e).__module__.startswith(("elasticsearch", "elastic_transport")):
+                raise elastic_caido(e)
+            if type(e).__module__.startswith(("ollama", "httpx")):
+                log.exception("Error del LLM: %s", e)
+                raise HTTPException(status_code=503, detail="El modelo de lenguaje no responde")
+            raise
+        log.info("preguntar · %s pasos · abstencion=%s · %.1f s · %s",
+                 len(r["traza"]), r["abstencion"], r["tiempo_s"],
+                 [t["herramienta"] for t in r["traza"]])
+        return r
 
     return app

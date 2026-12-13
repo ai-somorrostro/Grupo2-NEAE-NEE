@@ -15,11 +15,13 @@ services:
       HF_HOME: /hf
       HF_HUB_OFFLINE: "1"                  # usa los modelos ya descargados, sin ir a internet
       ES_CA_CERT: /certs/http_ca.crt       # ruta DENTRO del contenedor (manda sobre el .env)
+      OLLAMA_HOST: http://localhost:11434  # /preguntar: Ollama del clúster (con network_mode host)
     volumes:
       - ${HOME}/.cache/huggingface:/hf     # caché de modelos del clúster (pplx y reranker)
       - ../certs/http_ca.crt:/certs/http_ca.crt:ro   # certificado de Elastic en certs/ del repo (no se sube a git)
-    ports:
-      - "8000:8000"
+    # Red del anfitrión: así el contenedor llega a Ollama, que en el clúster solo escucha en
+    # 127.0.0.1:11434. La API sigue en el puerto 8000 del clúster.
+    network_mode: host
     # GPU por CDI: el clúster es un contenedor LXC y el modo clásico (--gpus) no funciona.
     # La descripción de la GPU se genera con: sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
     devices:

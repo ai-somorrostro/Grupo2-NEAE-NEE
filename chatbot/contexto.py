@@ -28,6 +28,8 @@ Cómo responder, en este orden:
 Reglas:
 - Usa SOLO la información de los fragmentos. No inventes nada.
 - Cita cada dato con el número del fragmento entre corchetes: [1], [2][3]...
+- Si te llegan DATOS DEL ÍNDICE (conteos de documentos), úsalos para las preguntas de
+  cantidad y cítalos como [datos]. No inventes cifras que no estén ahí.
 - No atribuyas a una necesidad datos que el fragmento da para otra distinta.
 - No inventes apartados ni clasificaciones que no estén en los fragmentos.
 - No comentes qué otros fragmentos o documentos te han llegado.
@@ -47,8 +49,11 @@ def construir_contexto(fragmentos, max_caracteres=config.MAX_CARACTERES_CONTEXTO
     return "\n\n".join(bloques)
  
  
-def construir_prompt(pregunta, contexto):
-    return f"FRAGMENTOS:\n{contexto}\n\nPREGUNTA: {pregunta}"
+def construir_prompt(pregunta, contexto, datos=None):
+    """datos (opcional): conteos del índice que ha pedido el agente (preguntas de cantidad)."""
+    bloque = (f"DATOS DEL ÍNDICE (conteos de las guías del proyecto; cítalos como [datos]):\n"
+              f"{datos}\n\n") if datos else ""
+    return f"{bloque}FRAGMENTOS:\n{contexto or '(ninguno)'}\n\nPREGUNTA: {pregunta}"
  
  
 REFORMULAR = """Un profesor ha escrito esta duda para buscar en guías de atención a la diversidad (NEAE/NEE):
