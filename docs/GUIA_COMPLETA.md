@@ -300,7 +300,7 @@ paneles debajo de los que ya había (los originales no cambian):
 | Dashboard | Paneles añadidos |
 |---|---|
 | `NEAE · Casos` | Casos por necesidad (simulados y de docentes), cobertura necesidad × etapa, casos nuevos por día y casos por etapa. |
-| `NEAE - Consultas` | Preguntas más frecuentes, sobre qué necesidad preguntan, tiempo de respuesta por día (media y percentil 95), en qué se va el tiempo, nota del reranker, guías más citadas y herramientas del agente. |
+| `NEAE - Consultas` | Preguntas más frecuentes, a qué hora se usa el chatbot, tiempo de respuesta por día (media y percentil 95), en qué se va el tiempo, nota del reranker, guías más citadas y herramientas del agente. |
 | `Monitorizacion Infraestructura G2` | Tráfico de red saliente por nodo (junto al entrante, es el ancho de banda) y tabla con el estado de cada nodo. |
 | `Actividad Scraping Inklusiogunea G2` | Lo que acaba en el índice del chatbot (`neae-chunks`): fragmentos, documentos por necesidad, tipo, organismo y público, y tamaño de los fragmentos. |
 
