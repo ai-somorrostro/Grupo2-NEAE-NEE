@@ -1,0 +1,15 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "con_clave": false,
+    "json": {
+      "pregunta": "¿Qué es la dislexia?"
+    }
+  },
+  "codigo_http": 401,
+  "esperado": 401,
+  "respuesta": {
+    "detail": "Falta la cabecera X-API-Key o no es válida"
+  }
+}
