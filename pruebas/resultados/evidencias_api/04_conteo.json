@@ -7,11 +7,11 @@
     }
   },
   "codigo_http": 200,
-  "segundos": 2.88,
+  "segundos": 2.78,
   "esperado": "contar_documentos",
   "respuesta": {
     "pregunta": "¿Cuántas guías hay sobre TDAH en el corpus?",
-    "respuesta": "Según los datos del índice, hay **4 documentos** relacionados con el TDAH [datos]. Estos documentos incluyen guías, protocolos, fichas y otros tipos de recursos (como webs o presentaciones) que se han dividido en un total de 37 fragmentos [datos].",
+    "respuesta": "Según los datos del índice, hay **4 documentos** relacionados con el TDAH [datos]. Estos documentos incluyen guías, protocolos, fichas y otros tipos de recursos (como presentaciones o webs) que se han dividido en un total de 37 fragmentos [datos].",
     "abstencion": false,
     "mejor_nota_reranker": 0.9526,
     "umbral": 0.95,
@@ -81,7 +81,7 @@
           "tipo_necesidad": null
         },
         "resumen": "Mejor nota del reranker: 0.9526 (hay respuesta fiable).",
-        "ms": 481
+        "ms": 483
       },
       {
         "paso": 1,
@@ -91,14 +91,14 @@
           "tipo_necesidad": "tdah"
         },
         "resumen": "Total: 4 documentos y 37 fragmentos («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen). Por tipo_necesidad, de más a menos documentos: tdah (Trastorno por déficit de atención e hiperactividad): 4 documentos (37 fragmentos)",
-        "ms": 3,
-        "ms_llm": 885
+        "ms": 4,
+        "ms_llm": 900
       }
     ],
     "tiempos": {
-      "agente_s": 1.56,
-      "llm_s": 1.32
+      "agente_s": 1.58,
+      "llm_s": 1.19
     },
-    "tiempo_s": 2.88
+    "tiempo_s": 2.78
   }
 }

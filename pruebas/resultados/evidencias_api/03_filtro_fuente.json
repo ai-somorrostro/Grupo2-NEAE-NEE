@@ -7,54 +7,54 @@
     }
   },
   "codigo_http": 200,
-  "segundos": 9.54,
+  "segundos": 9.18,
   "esperado": "buscar_semantica o buscar_palabras_clave con `organismo`",
   "respuesta": {
     "pregunta": "Según los documentos del Gobierno Vasco, ¿qué es el PTI?",
-    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nLos fragmentos proporcionados mencionan conceptos como \"Atención Temprana\", \"Equipos de Valoración de Atención Temprana (EVAT)\" y \"Equipos de Intervención de Atención Temprana (EIAT)\", pero no contienen ninguna referencia al acrónimo **PTI** ni a su definición.",
+    "respuesta": "No encuentro esa información en los documentos disponibles. Los fragmentos proporcionados definen detalladamente la **Atención Temprana**, describen sus objetivos, población destinataria (0-6 años), equipos implicados (EVAT, EIAT) y normativa relacionada, pero no contienen ninguna mención al acrónimo \"PTI\" ni a su definición o función.",
     "abstencion": false,
-    "mejor_nota_reranker": 0.9991,
+    "mejor_nota_reranker": 0.9909,
     "umbral": 0.95,
     "fuentes": [
       {
         "numero": 1,
-        "titulo_documento": "Atención temprana · Protocolo",
-        "documento": "https://inklusiogunea.euskadi.eus/es/ag_protokoloa",
-        "chunk_id": "7640c87673de-c0000",
-        "puntuacion_reranker": 0.9991,
-        "fragmento": "Esquema del protocolo\nEl Gobierno Vasco, a través del Decreto 13/2016, de 2 de febrero, estableció las normas básicas de organización y coordinación de las intervenciones de Atención Temprana en los ámbitos de la salud, la educación y los servicios sociales en la CAPV, con el objetivo de garantizar un modelo integral y eficaz en el que se coordinen adecuadamente las actuaciones en los sistemas sanitario, educativo y de servicios sociales directamente implicados.\nEn la actualidad, la evidencia científica pone de manifiesto que algunos de los trastornos en el desarrollo infantil son evitables, q"
+        "titulo_documento": "Respuesta educativa al alumnado con discapacidad auditiva de la CAV",
+        "documento": "5a4542712bc1",
+        "chunk_id": "5a4542712bc1-c0201",
+        "puntuacion_reranker": 0.9909,
+        "fragmento": "Conjunto de intervenciones dirigidas a la población infantil de 0-6 años, a la familia y al entorno, que tienen por objetivo prevenir y dar respuesta, lo más pronto posible, a las necesidades transitorias o permanentes que presentan los niños y niñas con trastornos en su desarrollo o que presentan riesgo de padecerlos."
       },
       {
         "numero": 2,
-        "titulo_documento": "Respuesta educativa al alumnado con discapacidad auditiva de la CAV",
-        "documento": "5a4542712bc1",
-        "chunk_id": "5a4542712bc1-c0064",
-        "puntuacion_reranker": 0.9988,
-        "fragmento": "El Gobierno Vasco pretende establecer las normas básicas para la organización y coordinación del conjunto de intervenciones en el campo de la Atención Temprana que se desarrollan desde los ámbitos de la Salud, la Educación y los Servicios Sociales en la Comunidad Autónoma del País Vasco, con el fin de garantizar un modelo integral y eficaz 27 .\nActualmente, la evidencia científica pone de manifiesto que algunas alteraciones son evitables, que otras son total o parcialmente corregibles, y que las consecuencias negativas de la mayoría de éstas se paliarían con un abordaje adecuado, que será más "
+        "titulo_documento": "La atención temprana en el ámbito educativo",
+        "documento": "https://inklusiogunea.euskadi.eus/es/arreta_goiztiarra_definicion",
+        "chunk_id": "d2e96749df4c-c0000",
+        "puntuacion_reranker": 0.989,
+        "fragmento": "La atención temprana es una declaración de esperanza en el desarrollo humano. Es también una acción compleja que ayuda a rediseñar el futuro para que el presente no lo limite, no lo haga previsible. Es un conjunto de actuaciones que pueden arrancar con el comienzo de la vida y finalizar tras un recorrido por la primera infancia.\nEs una respuesta a necesidades perentorias de un niño, una niña y de una familia sorprendida por la adversidad. Nos referimos al conjunto de intervenciones, dirigidas a la población infantil de 0 a 6 años, a sus familias y al entorno, que, desde una perspectiva interdi"
       },
       {
         "numero": 3,
-        "titulo_documento": "Estrategia de prevención, intervención y posvención de la conducta suicida en el ámbito educativo",
-        "documento": "5701ec6b385e",
-        "chunk_id": "5701ec6b385e-c0000",
-        "puntuacion_reranker": 0.9954,
-        "fragmento": "El presente documento obedece a la Medida 22 de la Estrategia de prevención del Suicidio en Euskadi: Protocolizar la actuación ante los casos de riesgo de suicidio identificados en centros educativos en el Marco de Colaboración Educación-Salud Mental del Gobierno Vasco.\nGrupo de trabajo\nDepartamento de Educación del Gobierno Vasco"
+        "titulo_documento": "Respuesta educativa al alumnado con discapacidad auditiva de la CAV",
+        "documento": "5a4542712bc1",
+        "chunk_id": "5a4542712bc1-c0069",
+        "puntuacion_reranker": 0.9831,
+        "fragmento": "Definida la Atención Temprana como el acompañamiento profesional y como el conjunto de intervenciones, dirigidas a la población infantil de 0 a 6 años, a la familia y al entorno, tiene por objetivo, según marca el Decreto prevenir y dar respuesta, lo más pronto posible, a las necesidades transitorias o"
       },
       {
         "numero": 4,
-        "titulo_documento": "Atención temprana · Normativa e instrucciones",
-        "documento": "https://inklusiogunea.euskadi.eus/es/arreta_goiztiarra_arautegia",
-        "chunk_id": "fe05352a42bf-c0001",
-        "puntuacion_reranker": 0.9944,
-        "fragmento": "- Se organiza el marco teórico-práctico y conceptual de la intervención integral en Atención Temprana de la Comunidad Autónoma del País Vasco, en el que se determina el objeto de la norma y se define la Atención Temprana y sus objetivos específicos…\n- Se establece cuál es el ámbito subjetivo de la Atención Temprana o población destinataria.\n- Se explican los niveles de intervención.\n- Se desarrollan los principios rectores de la intervención integral. CAPÍTULO II establece…\n- Las normas básicas del modelo de intervención integral y de coordinación de los recursos de los tres sistemas.\n- El obj"
+        "titulo_documento": "Plan marco para el desarrollo de una escuela inclusiva 2019-2022",
+        "documento": "cac8be4b5ec8",
+        "chunk_id": "cac8be4b5ec8-c0067",
+        "puntuacion_reranker": 0.9466,
+        "fragmento": "La Atención Temprana se define como el conjunto de intervenciones, dirigidas a la población infantil de 0 a 6 años, a la familia y al entorno, que tienen por objetivo prevenir y dar respuesta, lo más pronto posible, a las necesidades transitorias o permanentes que presentan los niños y niñas con trastornos en su desarrollo o que presentan riesgo de padecerlos."
       },
       {
         "numero": 5,
-        "titulo_documento": "Guía para la detección temprana del trastorno del desarrollo del lenguaje (TDL)",
-        "documento": "https://inklusiogunea.euskadi.eus/es/guia_deteccion_tdl",
-        "chunk_id": "6af83a2680db-c0001",
-        "puntuacion_reranker": 0.9903,
-        "fragmento": "- Garantizar que la comunidad educativa conozca el Trastorno del Desarrollo del Lenguaje (TDL).\n- Concienciar a la comunidad educativa de la importancia de instaurar procesos de detección e intervención temprana en los centros educativos y su inclusión en la práctica habitual docente.\n- Promover la reflexión sobre la importancia de la detección precoz del Trastorno del Desarrollo del Lenguaje para planificar una intervención temprana en el desarrollo de la competencia en comunicación lingüística de este alumnado.\n- Establecer un proceso de detección e identificación temprana del Trastorno del "
+        "titulo_documento": "Atención temprana · Normativa e instrucciones",
+        "documento": "https://inklusiogunea.euskadi.eus/es/arreta_goiztiarra_arautegia",
+        "chunk_id": "fe05352a42bf-c0001",
+        "puntuacion_reranker": 0.9433,
+        "fragmento": "- Se organiza el marco teórico-práctico y conceptual de la intervención integral en Atención Temprana de la Comunidad Autónoma del País Vasco, en el que se determina el objeto de la norma y se define la Atención Temprana y sus objetivos específicos…\n- Se establece cuál es el ámbito subjetivo de la Atención Temprana o población destinataria.\n- Se explican los niveles de intervención.\n- Se desarrollan los principios rectores de la intervención integral. CAPÍTULO II establece…\n- Las normas básicas del modelo de intervención integral y de coordinación de los recursos de los tres sistemas.\n- El obj"
       }
     ],
     "estadisticas": [],
@@ -68,7 +68,7 @@
           "tipo_necesidad": null
         },
         "resumen": "Mejor nota del reranker: 0.2942 (NO hay respuesta fiable).",
-        "ms": 442
+        "ms": 444
       },
       {
         "paso": 1,
@@ -78,46 +78,47 @@
           "organismo": "gobierno_vasco"
         },
         "resumen": "Mejor nota del reranker: 0.3923 (NO hay respuesta fiable).",
-        "ms": 435,
-        "ms_llm": 917
+        "ms": 437,
+        "ms_llm": 954
       },
       {
         "paso": 2,
         "herramienta": "buscar_semantica",
         "argumentos": {
-          "consulta": "qué es PTI programa intervención temprana",
+          "consulta": "PTI definición programa intervención temprana",
           "organismo": "gobierno_vasco"
         },
-        "resumen": "Mejor nota del reranker: 0.8355 (NO hay respuesta fiable).",
-        "ms": 522,
-        "ms_llm": 1333
+        "resumen": "Mejor nota del reranker: 0.9325 (NO hay respuesta fiable).",
+        "ms": 506,
+        "ms_llm": 1401
       },
       {
         "paso": 3,
         "herramienta": "buscar_palabras_clave",
         "argumentos": {
-          "consulta": "PTI intervención temprana",
+          "consulta": "PTI atención temprana intervención",
           "organismo": "gobierno_vasco"
         },
-        "resumen": "Mejor nota del reranker: 0.9903 (hay respuesta fiable).",
-        "ms": 486,
-        "ms_llm": 1869
+        "resumen": "Mejor nota del reranker: 0.989 (hay respuesta fiable).",
+        "ms": 489,
+        "ms_llm": 1472
       },
       {
         "paso": 4,
         "herramienta": "buscar_semantica",
         "argumentos": {
-          "consulta": "PTI programa intervención temprana infantil gobierno vasco"
+          "consulta": "qué es PTI programa intervención temprana infantil",
+          "organismo": "gobierno_vasco"
         },
-        "resumen": "Mejor nota del reranker: 0.9991 (hay respuesta fiable).",
-        "ms": 505,
-        "ms_llm": 1499
+        "resumen": "Mejor nota del reranker: 0.9909 (hay respuesta fiable).",
+        "ms": 528,
+        "ms_llm": 1575
       }
     ],
     "tiempos": {
-      "agente_s": 8.01,
-      "llm_s": 1.53
+      "agente_s": 7.81,
+      "llm_s": 1.37
     },
-    "tiempo_s": 9.54
+    "tiempo_s": 9.17
   }
 }
