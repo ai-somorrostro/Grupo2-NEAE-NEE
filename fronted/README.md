@@ -45,19 +45,20 @@ son inventadas para la prueba y no salen de los documentos del proyecto.
 ## Decisiones de diseño
 
 - **Idea**: una guía de consulta. Cada cita `[n]` de la respuesta se marca como un
-  subrayado de fosforito y las guías de las que sale aparecen en el margen derecho, como
-  las notas que toma un profesor al leer.
+  subrayado de fosforito y las guías de las que sale aparecen debajo, como fichas numeradas.
 - **Letras**: Atkinson Hyperlegible Next en la interfaz (diseñada para personas con baja
   visión) y Literata en las respuestas, pensada para leer textos largos.
 - **Colores**: verde pino sobre un papel gris verdoso, con el amarillo fosforito reservado
   para las citas.
-- Al pasar el ratón por una cita se ilumina su guía en el margen; al pulsarla, la página
+- Al pasar el ratón por una cita se ilumina su guía; al pulsarla, la página
   salta a ella. Se hace solo con CSS (`:has`), sin JavaScript.
 - Cuando el reranker no llega al umbral, la página explica por qué no responde y deja
   plegados los fragmentos más parecidos.
 - El texto del modelo se escapa antes de mostrarlo: si el LLM escribe HTML, se ve como
   texto y no se ejecuta.
-- En móvil, el margen pasa debajo de la respuesta.
+- **Una sola columna centrada**: la pregunta, la respuesta y las guías consultadas van en
+  una columna del mismo ancho que la caja de pregunta (46rem). Las guías salen debajo de la
+  respuesta como fichas en dos columnas (en móvil, una).
 - **Filtro por necesidad**: el desplegable «Buscar en las guías sobre» de la barra lateral manda `tipo_necesidad`
   a la API, que solo busca en las guías de esa necesidad. La lista se pide a la API
   (`GET /necesidades`, así solo salen las que tienen guías en el índice); si no responde, se
