@@ -184,6 +184,24 @@ parcial empiece con "No encuentro…" a que una abstención correcta se conviert
 pauta. La lección: una corrección para un caso puede romper otro, y por eso cada cambio se
 vuelve a pasar por la batería completa antes de darlo por bueno.
 
+Resultado final (14/12/2026, [`evidencias_api/resumen.md`](../pruebas/resultados/evidencias_api/resumen.md)
+y [`evaluacion_agente.md`](../pruebas/resultados/evaluacion_agente.md)):
+
+| | Antes de las mejoras | Final |
+|---|---|---|
+| Consultas de evidencias que hacen lo esperado | 7/9 | 9/9 |
+| Validaciones de la API (401/422) | 4/4 | 4/4 |
+| Evaluación: decisión correcta (48 preguntas) | 98 % | 98 % |
+| Evaluación: documento correcto / cita | 93 % / 100 % | 93 % / 100 % |
+| Evaluación: hechos clave | 80 % | 77 % |
+| Tiempo medio por pregunta | 4,8 s | 5,3 s |
+
+Las mejoras arreglan las consultas que usan filtros, conteos y preguntas compuestas sin
+empeorar las decisiones de responder o abstenerse. El único fallo que queda (prosopagnosia,
+nota 0,988) es del umbral del reranker, no del agente; la bajada de "hechos clave" es de
+redacción (la métrica busca palabras exactas) y el medio segundo más se debe a las búsquedas
+extra que piden las pistas.
+
 ## 4. Riesgos, privacidad, seguridad y sesgos
 
 Matriz completa (probabilidad × impacto) en [riesgos_y_ia_responsable.md](riesgos_y_ia_responsable.md).
