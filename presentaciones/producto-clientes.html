@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataMind · Producto para equipos educativos</title>
+<style>
+  :root {
+    --ink: #173f35;
+    --green: #2f5d50;
+    --green-2: #3e6d5e;
+    --mint: #dcebe3;
+    --mint-2: #edf4ef;
+    --paper: #f4f3ec;
+    --paper-2: #fffdf7;
+    --line: #d4d4c6;
+    --yellow: #f5dc5b;
+    --yellow-2: #fff6c7;
+    --clay: #b46b4e;
+    --muted: #68756b;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --serif: "Literata", "Iowan Old Style", Georgia, serif;
+    --mono: "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #10211b; }
+  body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; }
+  .deck { position: relative; width: 100vw; height: 100vh; background: var(--paper); }
+  .slide {
+    position: absolute; inset: 0; display: none; overflow: hidden;
+    padding: 8.2vh 6.4vw 8.8vh;
+    background:
+      radial-gradient(circle at 93% 8%, rgba(245,220,91,.22), transparent 23%),
+      linear-gradient(145deg, #fbfaf4 0%, var(--paper) 56%, #e9eee7 100%);
+  }
+  .slide.active { display: flex; animation: enter .4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .slide::after { content: ""; position: absolute; right: -9vw; bottom: -19vh; width: 34vw; height: 34vw; border: .8px solid rgba(47,93,80,.11); border-radius: 50%; pointer-events: none; }
+  .slide.dark {
+    color: #fbfdf8;
+    background:
+      radial-gradient(circle at 82% 14%, rgba(245,220,91,.22), transparent 26%),
+      linear-gradient(135deg, #173b31 0%, #285345 55%, #1b3c33 100%);
+  }
+  .slide.dark::after { border-color: rgba(255,255,255,.13); }
+  .inner { position: relative; z-index: 2; width: 100%; max-width: 1260px; margin: auto; min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .hud {
+    position: fixed; z-index: 20; top: 3.1vh; left: 3.2vw; right: 3.2vw;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--ink); font-size: clamp(10px, .82vw, 13px); letter-spacing: .1em;
+    text-transform: uppercase; transition: color .25s ease;
+  }
+  body.dark-slide .hud { color: #dfece4; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 780; }
+  .mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: var(--green); color: #fffdf6; font-family: var(--serif); font-size: 15px; letter-spacing: 0; }
+  body.dark-slide .mark { background: var(--yellow); color: var(--ink); }
+  .hud-right { display: flex; align-items: center; gap: 18px; color: var(--muted); }
+  body.dark-slide .hud-right { color: #bcd2c5; }
+  .progress { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(47,93,80,.14); }
+  .progress span { display: block; height: 100%; width: 8%; background: var(--yellow); transition: width .3s ease; }
+  .nav { position: fixed; z-index: 20; bottom: 2.2vh; right: 3.2vw; display: flex; gap: 7px; }
+  .nav button { width: 34px; height: 30px; border: 1px solid rgba(47,93,80,.26); border-radius: 8px; background: rgba(255,253,247,.85); color: var(--ink); cursor: pointer; }
+  body.dark-slide .nav button { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.23); color: #f8fbf6; }
+  .nav button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .hint { position: fixed; z-index: 20; bottom: 2.2vh; left: 3.2vw; color: var(--muted); font-size: clamp(9px, .72vw, 11px); letter-spacing: .04em; }
+  body.dark-slide .hint { color: #9fb9ab; }
+  .eyebrow { color: var(--green); font-size: clamp(10px, .86vw, 13px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 2.2vh; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 24px; height: 4px; border-radius: 2px; background: var(--yellow); }
+  .dark .eyebrow { color: #d9e9df; }
+  h1, h2, h3, p { margin: 0; }
+  h1.display { font-family: var(--serif); font-size: clamp(45px, 5.8vw, 86px); line-height: .98; letter-spacing: -.04em; font-weight: 700; max-width: 1090px; }
+  h1.display em { color: var(--yellow); font-style: normal; }
+  h2 { font-family: var(--serif); font-size: clamp(28px, 3.15vw, 49px); line-height: 1.08; letter-spacing: -.025em; max-width: 1010px; }
+  h3 { font-size: clamp(13px, 1.16vw, 18px); line-height: 1.22; }
+  .lede { font-size: clamp(14px, 1.32vw, 20px); line-height: 1.52; color: #50645a; max-width: 840px; margin-top: 2.2vh; }
+  .dark .lede { color: #d5e5db; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(47,93,80,.1); color: var(--green); font-size: clamp(9px, .7vw, 11px); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; background: var(--yellow-2); border: 1px solid #ead778; color: #61531b; font-size: clamp(9px, .72vw, 11px); font-weight: 700; }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: #c69321; }
+  .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 15px; padding: clamp(15px, 1.4vw, 22px); }
+  .card.soft { background: var(--mint-2); }
+  .card h3 { margin-bottom: 7px; }
+  .card p { color: var(--muted); font-size: clamp(10px, .88vw, 14px); line-height: 1.48; }
+  .callout { border-left: 5px solid var(--yellow); border-radius: 0 12px 12px 0; background: var(--yellow-2); padding: 14px 18px; color: #51471d; font-size: clamp(11px, .93vw, 15px); line-height: 1.45; }
+  .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(28px, 4.2vw, 70px); align-items: center; margin-top: 4vh; }
+  .split.wide-left { grid-template-columns: 1.15fr .85fr; }
+  .split.wide-right { grid-template-columns: .84fr 1.16fr; }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4.2vh; }
+  .pain { min-height: 224px; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper-2); }
+  .pain:nth-child(2) { background: #fff6c7; border-color: #ead778; }
+  .pain:nth-child(3) { background: #f4e8e2; border-color: #ddc5b7; }
+  .pain .quote-mark { font-family: var(--serif); color: var(--green); font-size: 31px; line-height: 1; margin-bottom: 12px; }
+  .pain h3 { font-family: var(--serif); font-size: clamp(19px, 1.75vw, 27px); line-height: 1.12; margin-bottom: 11px; }
+  .pain p { color: #58695f; font-size: clamp(11px, .9vw, 14px); line-height: 1.48; }
+  .pain .tag { margin-top: 14px; }
+  .product-statement { font-family: var(--serif); font-size: clamp(29px, 3.3vw, 51px); line-height: 1.07; letter-spacing: -.03em; max-width: 1000px; }
+  .product-statement em { color: var(--green); font-style: normal; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4vh; }
+  .pillar { padding: 20px; border-radius: 15px; border: 1px solid var(--line); background: var(--paper-2); }
+  .pillar:nth-child(2) { background: var(--mint); border-color: #b8cfbe; }
+  .pillar:nth-child(3) { background: var(--yellow-2); border-color: #ead778; }
+  .pillar b { display: block; font-family: var(--serif); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.08; margin-bottom: 10px; }
+  .pillar p { color: var(--muted); font-size: clamp(10px, .86vw, 13px); line-height: 1.45; }
+  .pillar .num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--yellow); font-family: var(--serif); font-size: 15px; margin-bottom: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4.2vh; }
+  .step { position: relative; padding: 22px; border-radius: 15px; border: 1px solid var(--line); background: var(--paper-2); min-height: 195px; }
+  .step:nth-child(2) { background: var(--mint-2); }
+  .step:nth-child(3) { background: #fff6c7; border-color: #ead778; }
+  .step + .step::before { content: "→"; position: absolute; left: -15px; top: 50%; transform: translateY(-50%); color: var(--green); font-size: 20px; }
+  .step b { display: block; font-family: var(--serif); font-size: clamp(22px, 2vw, 31px); line-height: 1; color: var(--green); margin-bottom: 13px; }
+  .step h3 { margin-bottom: 7px; }
+  .step p { color: var(--muted); font-size: clamp(10px, .85vw, 13px); line-height: 1.45; }
+  .step .tag { margin-top: 12px; }
+  .app { display: grid; grid-template-columns: 188px 1fr; border-radius: 17px; overflow: hidden; border: 1px solid #afc4b7; background: #f9faf5; min-height: 390px; box-shadow: 0 18px 38px rgba(23,63,53,.11); }
+  .app-side { background: #214a3f; color: #eaf3ed; padding: 18px 14px; }
+  .app-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+  .app-logo span { width: 25px; height: 25px; border-radius: 7px; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-family: var(--serif); }
+  .app-side > p { color: #b9d0c3; font-size: 9px; line-height: 1.45; margin-bottom: 15px; }
+  .app-filter { margin-top: 9px; padding: 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; font-size: 9px; color: #ecf5ef; }
+  .app-filter b { display: block; margin-bottom: 4px; color: var(--yellow); font-size: 8px; text-transform: uppercase; letter-spacing: .08em; }
+  .app-filter span { color: #b9d0c3; }
+  .app-main { padding: 17px 20px; display: flex; flex-direction: column; min-width: 0; }
+  .app-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d6e0d8; padding-bottom: 11px; color: #486154; font-size: 10px; gap: 10px; }
+  .app-top b { color: var(--ink); }
+  .app-top .badge { padding: 4px 8px; font-size: 8px; }
+  .app-user { margin: 15px 0 9px auto; max-width: 82%; padding: 11px 13px; border-radius: 12px 12px 3px 12px; background: var(--green); color: #fff; font-size: 10px; line-height: 1.45; }
+  .app-answer { padding: 13px 14px; border-radius: 3px 12px 12px 12px; background: #e7f0ea; border: 1px solid #c7d9ce; color: #304b3f; font-size: 10px; line-height: 1.58; }
+  .cite { display: inline-flex; min-width: 17px; height: 17px; padding: 0 4px; margin: 0 2px; justify-content: center; align-items: center; border-radius: 4px; background: var(--yellow); color: #4b3f13; font-size: 8px; font-weight: 800; }
+  .app-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+  .app-source { padding: 9px 10px; border-radius: 8px; background: #fff; border: 1px solid #d8e2da; color: #5d7166; font-size: 8.5px; line-height: 1.35; }
+  .app-source b { display: block; color: var(--green); margin-bottom: 3px; }
+  .app-source span { color: #7a8a80; }
+  .app-bar { margin-top: auto; display: flex; gap: 7px; align-items: center; padding-top: 13px; }
+  .app-bar span { height: 28px; border-radius: 8px; border: 1px solid #d3ded6; background: #fff; flex: 1; color: #9aa79f; font-size: 8px; display: flex; align-items: center; padding: 0 9px; }
+  .app-bar i { width: 34px; height: 28px; border-radius: 8px; background: var(--yellow); display: grid; place-items: center; color: var(--ink); font-size: 10px; font-style: normal; font-weight: 800; }
+  .mock-note { color: var(--muted); font-size: clamp(9px, .75vw, 11px); line-height: 1.4; }
+  .source-showcase { display: grid; grid-template-columns: 1.08fr .92fr; gap: 28px; align-items: stretch; margin-top: 3.8vh; }
+  .answer-zoom { padding: 22px; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
+  .answer-zoom .label { color: var(--green); font-size: clamp(9px, .75vw, 11px); font-weight: 800; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 15px; }
+  .answer-zoom .question { align-self: flex-end; max-width: 83%; padding: 11px 14px; border-radius: 12px 12px 3px 12px; background: var(--green); color: #fff; font-size: clamp(10px, .86vw, 13px); line-height: 1.45; margin-bottom: 11px; }
+  .answer-zoom .answer { padding: 17px; border-radius: 4px 13px 13px 13px; background: var(--mint-2); border: 1px solid #c7d9ce; color: #2f4c3f; font-size: clamp(14px, 1.25vw, 19px); line-height: 1.56; }
+  .doc-card { padding: 22px; border-radius: 16px; background: #173f35; color: #eaf3ed; display: flex; flex-direction: column; justify-content: space-between; }
+  .doc-card .doc-type { color: var(--yellow); font-size: clamp(9px, .75vw, 11px); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+  .doc-card h3 { font-family: var(--serif); font-size: clamp(20px, 1.85vw, 28px); line-height: 1.12; margin-bottom: 8px; }
+  .doc-card .meta { color: #b9d2c4; font-size: clamp(9px, .76vw, 11px); margin-bottom: 14px; }
+  .doc-card .excerpt { padding: 13px 14px; border-left: 4px solid var(--yellow); background: rgba(255,255,255,.07); border-radius: 0 9px 9px 0; color: #d7e8dd; font-size: clamp(10px, .84vw, 13px); line-height: 1.5; }
+  .doc-card .link { margin-top: 16px; color: var(--yellow); font-size: clamp(10px, .82vw, 12px); font-weight: 800; }
+  .filter-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 28px; align-items: stretch; margin-top: 3.8vh; }
+  .filter-panel { padding: 20px; border-radius: 16px; background: #214a3f; color: #eaf3ed; }
+  .filter-panel h3 { color: var(--yellow); font-size: clamp(12px, 1vw, 15px); margin-bottom: 12px; }
+  .filter-row { padding: 11px 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .filter-row small { display: block; color: #a9c4b5; font-size: clamp(8px, .7vw, 10px); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .filter-chip { padding: 5px 8px; border-radius: 7px; border: 1px solid rgba(255,255,255,.2); color: #dcebe2; font-size: clamp(8px, .7vw, 10px); }
+  .filter-chip.on { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 800; }
+  .filter-results { display: flex; flex-direction: column; gap: 9px; }
+  .filter-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 2px; }
+  .filter-top strong { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 27px); }
+  .result-row { display: grid; grid-template-columns: 48px 1fr auto; gap: 11px; align-items: center; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper-2); }
+  .result-row.hot { background: var(--mint-2); border-color: #bfd4c6; }
+  .result-ico { display: grid; place-items: center; height: 40px; border-radius: 9px; background: var(--mint); color: var(--green); font-family: var(--serif); font-size: 19px; }
+  .result-row strong { display: block; font-size: clamp(10px, .84vw, 13px); }
+  .result-row small { display: block; margin-top: 3px; color: var(--muted); font-size: clamp(8px, .7vw, 10px); }
+  .result-row .tag { font-size: clamp(7px, .62vw, 9px); }
+  .history-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 28px; margin-top: 3.8vh; align-items: stretch; }
+  .history-panel { padding: 20px; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); }
+  .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+  .history-head strong { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 24px); }
+  .history-item { display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: start; padding: 11px 0; border-top: 1px solid #e0e5de; }
+  .history-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-top: 4px; }
+  .history-item strong { display: block; font-size: clamp(10px, .82vw, 12px); line-height: 1.3; }
+  .history-item small { display: block; color: var(--muted); font-size: clamp(8px, .69vw, 10px); margin-top: 3px; }
+  .history-time { color: var(--muted); font-size: clamp(8px, .68vw, 10px); white-space: nowrap; }
+  .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .case-card { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--mint-2); display: flex; flex-direction: column; gap: 8px; }
+  .case-card:nth-child(2) { background: var(--yellow-2); border-color: #ead778; }
+  .case-card:nth-child(3) { background: #f4e8e2; border-color: #ddc5b7; }
+  .case-card:nth-child(4) { background: var(--paper-2); }
+  .case-card b { font-family: var(--serif); font-size: clamp(16px, 1.4vw, 22px); line-height: 1.1; }
+  .case-card p { color: var(--muted); font-size: clamp(9px, .75vw, 11px); line-height: 1.4; }
+  .case-card .tag { align-self: flex-start; margin-top: auto; }
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4vh; }
+  .trust { min-height: 225px; padding: 22px; border-radius: 15px; border: 1px solid var(--line); background: var(--paper-2); }
+  .trust:nth-child(2) { background: var(--mint); border-color: #b8cfbe; }
+  .trust:nth-child(3) { background: #fff6c7; border-color: #ead778; }
+  .trust .big { display: block; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); line-height: 1; color: var(--green); margin-bottom: 17px; }
+  .trust h3 { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 26px); line-height: 1.1; margin-bottom: 10px; }
+  .trust p { color: #58695f; font-size: clamp(10px, .86vw, 13px); line-height: 1.48; }
+  .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4.2vh; }
+  .value { padding: 21px; border-radius: 15px; border: 1px solid var(--line); background: var(--paper-2); }
+  .value:nth-child(2) { background: var(--mint-2); }
+  .value .who { color: var(--green); font-size: clamp(9px, .75vw, 11px); font-weight: 800; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 11px; }
+  .value h3 { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 26px); line-height: 1.1; margin-bottom: 10px; }
+  .value p { color: var(--muted); font-size: clamp(10px, .86vw, 13px); line-height: 1.48; }
+  .pilot-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; margin-top: 3.8vh; align-items: stretch; }
+  .pilot-card { padding: 24px; border-radius: 16px; background: #173f35; color: #eaf3ed; }
+  .pilot-card .tag { background: rgba(255,255,255,.1); color: var(--yellow); }
+  .pilot-card h3 { font-family: var(--serif); font-size: clamp(24px, 2.3vw, 36px); line-height: 1.08; margin: 15px 0 11px; }
+  .pilot-card p { color: #c2d9cc; font-size: clamp(10px, .86vw, 13px); line-height: 1.5; }
+  .pilot-list { display: flex; flex-direction: column; gap: 9px; }
+  .pilot-row { display: grid; grid-template-columns: 32px 1fr; gap: 11px; align-items: start; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
+  .pilot-no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--mint); color: var(--green); font-weight: 800; font-size: 11px; }
+  .pilot-row strong { display: block; font-size: clamp(10px, .86vw, 13px); margin-bottom: 3px; }
+  .pilot-row p { color: var(--muted); font-size: clamp(9px, .76vw, 11px); line-height: 1.4; }
+  .not-promised { margin-top: 11px; padding: 13px 15px; border-radius: 11px; background: #f4e8e2; border: 1px solid #ddc5b7; color: #6c4839; font-size: clamp(10px, .82vw, 12px); line-height: 1.45; }
+  .closing { display: grid; grid-template-columns: 1.13fr .87fr; gap: 52px; align-items: center; margin-top: 4vh; }
+  .closing-line { font-family: var(--serif); font-size: clamp(33px, 3.8vw, 58px); line-height: 1.04; letter-spacing: -.035em; }
+  .closing-line em { color: var(--yellow); font-style: normal; }
+  .closing-points { display: flex; flex-direction: column; gap: 15px; }
+  .closing-point { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 13px; }
+  .closing-point b { color: var(--yellow); font-family: var(--serif); font-size: clamp(20px, 1.9vw, 28px); line-height: 1; }
+  .closing-point strong { display: block; font-size: clamp(11px, .94vw, 14px); margin-bottom: 3px; }
+  .closing-point span { color: #c4dacc; font-size: clamp(9px, .78vw, 12px); line-height: 1.4; }
+  .footnote { color: var(--muted); font-size: clamp(9px, .75vw, 11px); line-height: 1.4; }
+  .dark .footnote { color: #a9c1b3; }
+  @media (max-height: 680px) {
+    .slide { padding-top: 7vh; padding-bottom: 8vh; }
+    .lede { margin-top: 1.4vh; }
+    .split, .pain-grid, .pillars, .steps, .source-showcase, .filter-layout, .history-layout, .trust-grid, .value-grid, .pilot-layout { margin-top: 2.4vh; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+  <section class="slide dark active" aria-label="Portada">
+    <div class="inner">
+      <div class="eyebrow">DataMind · Producto para equipos educativos</div>
+      <h1 class="display">La respuesta está en la guía.<br><em>Ayudamos a encontrarla y citarla.</em></h1>
+      <p class="lede">Un asistente documental para docentes y equipos de orientación. Pregunta en lenguaje natural, recibe una respuesta clara y comprueba la fuente exacta en la que se apoya.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4.5vh">
+        <span class="badge" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#f7fbf8"><i style="background:var(--yellow)"></i>Respuestas con fuentes</span>
+        <span class="badge" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#f7fbf8"><i style="background:var(--yellow)"></i>Reconoce cuándo no hay evidencia</span>
+        <span class="badge" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#f7fbf8"><i style="background:var(--yellow)"></i>La decisión sigue en el equipo</span>
+      </div>
+      <p class="footnote" style="margin-top:4vh">Mockups ilustrativos basados en la interfaz del prototipo. Producto en validación.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="El día a día">
+    <div class="inner">
+      <div class="eyebrow">El día a día</div>
+      <h2>La información existe. Lo difícil es encontrarla cuando hace falta.</h2>
+      <div class="pain-grid">
+        <div class="pain"><div class="quote-mark">“</div><h3>Sé que está en alguna guía, pero no en cuál.</h3><p>Abres una, luego otra. La respuesta aparece en un párrafo concreto, pero llegar a él consume tiempo y atención.</p><span class="tag">Búsqueda dispersa</span></div>
+        <div class="pain"><div class="quote-mark">“</div><h3>Necesito responder con criterio, no con una corazonada.</h3><p>La duda llega entre clase y tutoría. Hace falta una respuesta fiable y, sobre todo, saber de dónde sale.</p><span class="tag">Decisión con prisa</span></div>
+        <div class="pain"><div class="quote-mark">“</div><h3>Si no puedo comprobarlo, no me sirve.</h3><p>Un asistente que responde con seguridad sin enseñar la fuente genera más trabajo y menos confianza.</p><span class="tag">Confianza</span></div>
+      </div>
+      <div class="callout" style="margin-top:3.5vh">DataMind nace de una idea sencilla: una respuesta educativa solo es útil si se puede revisar.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Qué es DataMind">
+    <div class="inner">
+      <div class="eyebrow">Qué es DataMind</div>
+      <div class="product-statement">Un asistente que responde <em>con las guías delante.</em></div>
+      <p class="lede">No es un buscador que devuelve enlaces. No es un chat que opina. Es una herramienta que encuentra el contenido relevante, lo explica con claridad y te enseña la fuente.</p>
+      <div class="pillars">
+        <div class="pillar"><span class="num">1</span><b>Responde con fuentes</b><p>Cada respuesta sostiene sus afirmaciones en extractos de las guías del proyecto y te permite abrir el documento original.</p></div>
+        <div class="pillar"><span class="num">2</span><b>Reconoce sus límites</b><p>Cuando no encuentra evidencia suficiente, no inventa. Explica que no lo sabe y te orienta sobre cómo reformular la consulta.</p></div>
+        <div class="pillar"><span class="num">3</span><b>Deja la decisión en tus manos</b><p>Orienta y ahorra búsqueda, pero no sustituye el criterio del docente ni del equipo de orientación.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Cómo funciona">
+    <div class="inner">
+      <div class="eyebrow">Cómo funciona</div>
+      <h2>Tres pasos, sin cambiar tu forma de preguntar.</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Pregunta</h3><p>Escribe la duda como se la contarías a un colega. Puedes indicar etapa, necesidad u organismo si lo conoces.</p><span class="tag">Lenguaje natural</span></div>
+        <div class="step"><b>02</b><h3>Encuentra</h3><p>El asistente localiza los pasajes más relevantes de las guías y descarta lo que no responde a tu pregunta.</p><span class="tag">Contenido relevante</span></div>
+        <div class="step"><b>03</b><h3>Responde y cita</h3><p>Recibes una respuesta clara con referencias a los documentos. Si la evidencia no basta, te lo dice.</p><span class="tag">Fuente comprobable</span></div>
+      </div>
+      <div class="callout" style="margin-top:3.8vh">Tú preguntas como siempre. DataMind te devuelve la respuesta y el camino para comprobarla.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Mockup de producto">
+    <div class="inner">
+      <div class="profile-line" style="display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:2.2vh">
+        <div><div class="eyebrow" style="margin-bottom:1.2vh">El producto</div><h2 style="font-size:clamp(25px,2.6vw,39px)">Una conversación que termina con la fuente delante.</h2></div>
+        <span class="badge"><i></i>Mockup ilustrativo · contenido de ejemplo</span>
+      </div>
+      <div class="app">
+        <aside class="app-side">
+          <div class="app-logo"><span>D</span> DataMind</div>
+          <p>Asistente documental para orientación educativa.</p>
+          <div class="app-filter"><b>Necesidad</b><span>Trastorno del espectro autista</span></div>
+          <div class="app-filter"><b>Etapa</b><span>Todas</span></div>
+          <div class="app-filter"><b>Organismo</b><span>Todos</span></div>
+          <div class="app-filter"><b>Tipo de documento</b><span>Guías y protocolos</span></div>
+        </aside>
+        <div class="app-main">
+          <div class="app-top"><b>Consulta</b><span>Historial · Casos · Modo oscuro</span></div>
+          <div class="app-user">¿Qué apoyos se recogen para la transición entre etapas?</div>
+          <div class="app-answer">La guía recoge la necesidad de coordinar apoyos y revisar las medidas al cambiar de etapa <span class="cite">1</span>. También recomienda dejar constancia en el plan de actuación <span class="cite">2</span>.</div>
+          <div class="app-sources">
+            <div class="app-source"><b>Fuente 1 · Guía de respuesta educativa</b><span>Ejemplo de extracto · Ver documento</span></div>
+            <div class="app-source"><b>Fuente 2 · Protocolo de transición</b><span>Ejemplo de extracto · Ver documento</span></div>
+          </div>
+          <div class="app-bar"><span>Escribe tu pregunta…</span><i>↑</i></div>
+        </div>
+      </div>
+      <p class="mock-note" style="margin-top:2.2vh">Interfaz inspirada en el prototipo real. Los textos de la conversación son un ejemplo y no sustituyen la consulta de la guía original.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="La fuente delante">
+    <div class="inner">
+      <div class="eyebrow">Confianza comprobable</div>
+      <h2>La respuesta no es el final. La fuente es la prueba.</h2>
+      <div class="source-showcase">
+        <div class="answer-zoom">
+          <div class="label">Lo que ve la persona</div>
+          <div class="question">¿Qué apoyos se recogen para la transición entre etapas?</div>
+          <div class="answer">La guía recoge la necesidad de coordinar apoyos y revisar las medidas al cambiar de etapa <span class="cite">1</span>. También recomienda dejar constancia en el plan de actuación <span class="cite">2</span>.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px"><span class="tag">Respuesta clara</span><span class="tag">Citas visibles</span><span class="tag">Fuente a un clic</span></div>
+        </div>
+        <div class="doc-card">
+          <div>
+            <div class="doc-type">Fuente 1 · Documento de ejemplo</div>
+            <h3>Guía de respuesta educativa</h3>
+            <div class="meta">Organismo · tipo de documento · necesidad educativa</div>
+            <div class="excerpt">“La coordinación de apoyos entre etapas debe revisarse al inicio del curso y quedar recogida en el plan de actuación individualizado.”</div>
+          </div>
+          <div class="link">Abrir documento original →</div>
+        </div>
+      </div>
+      <p class="mock-note" style="margin-top:2.2vh">El texto y las fuentes mostrados son un ejemplo ilustrativo del funcionamiento del producto.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Filtrar y acotar">
+    <div class="inner">
+      <div class="eyebrow">Encontrar lo tuyo</div>
+      <h2>Filtra por contexto sin salir de la consulta.</h2>
+      <div class="filter-layout">
+        <div class="filter-panel">
+          <h3>Acota la búsqueda</h3>
+          <div class="filter-row"><small>Necesidad educativa</small><div class="filter-chips"><span class="filter-chip on">TEA</span><span class="filter-chip">TDAH</span><span class="filter-chip">Altas capacidades</span><span class="filter-chip">Discapacidad sensorial</span></div></div>
+          <div class="filter-row"><small>Etapa</small><div class="filter-chips"><span class="filter-chip on">Infantil</span><span class="filter-chip on">Primaria</span><span class="filter-chip">Secundaria</span></div></div>
+          <div class="filter-row"><small>Organismo</small><div class="filter-chips"><span class="filter-chip on">Todos</span><span class="filter-chip">Educación</span><span class="filter-chip">Sanidad</span><span class="filter-chip">Servicios sociales</span></div></div>
+          <div class="filter-row"><small>Tipo de documento</small><div class="filter-chips"><span class="filter-chip on">Guía</span><span class="filter-chip">Protocolo</span><span class="filter-chip">Ficha</span><span class="filter-chip">Web</span></div></div>
+        </div>
+        <div class="filter-results">
+          <div class="filter-top"><strong>Resultados relevantes</strong><span class="tag">Ejemplo ilustrativo</span></div>
+          <div class="result-row hot"><div class="result-ico">G</div><div><strong>Guía de respuesta educativa</strong><small>Coordinación de apoyos y revisión de medidas</small></div><span class="tag">Guía</span></div>
+          <div class="result-row"><div class="result-ico">P</div><div><strong>Protocolo de transición entre etapas</strong><small>Continuidad y registro en el plan de actuación</small></div><span class="tag">Protocolo</span></div>
+          <div class="result-row"><div class="result-ico">F</div><div><strong>Ficha de necesidades específicas</strong><small>Adaptaciones y apoyos por etapa</small></div><span class="tag">Ficha</span></div>
+          <div class="result-row"><div class="result-ico">G</div><div><strong>Guía para familias y profesorado</strong><small>Orientaciones para acompañar el cambio de etapa</small></div><span class="tag">Guía</span></div>
+        </div>
+      </div>
+      <p class="mock-note" style="margin-top:2vh">Los títulos y resultados de esta pantalla son ilustrativos.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Historial y casos">
+    <div class="inner">
+      <div class="eyebrow">Continuidad</div>
+      <h2>Las preguntas de ayer siguen a mano. Los casos también.</h2>
+      <div class="history-layout">
+        <div class="history-panel">
+          <div class="history-head"><strong>Historial de consultas</strong><span class="tag">Ejemplo</span></div>
+          <div class="history-item"><span class="history-dot"></span><div><strong>Apoyos para la transición entre etapas</strong><small>2 fuentes citadas</small></div><span class="history-time">Hoy</span></div>
+          <div class="history-item"><span class="history-dot"></span><div><strong>Adaptaciones de acceso al aula</strong><small>3 fuentes citadas</small></div><span class="history-time">Ayer</span></div>
+          <div class="history-item"><span class="history-dot"></span><div><strong>Coordinación con orientación</strong><small>2 fuentes citadas</small></div><span class="history-time">Hace 3 días</span></div>
+          <div class="history-item"><span class="history-dot"></span><div><strong>Protocolo ante necesidades sensoriales</strong><small>4 fuentes citadas</small></div><span class="history-time">Hace 5 días</span></div>
+        </div>
+        <div class="cases">
+          <div class="case-card"><span class="tag">En revisión</span><b>Transición Primaria → ESO</b><p>Recopila las orientaciones y fuentes consultadas para trabajarlo con el equipo.</p></div>
+          <div class="case-card"><span class="tag">Abierto</span><b>Adaptaciones de acceso</b><p>Dudas frecuentes del aula y pasos recogidos en las guías.</p></div>
+          <div class="case-card"><span class="tag">Preparando tutoría</span><b>Comunicación con familias</b><p>Fuentes para explicar el plan de actuación con lenguaje claro.</p></div>
+          <div class="case-card"><span class="tag">Cerrado</span><b>Protocolo sensorial</b><p>Consulta resuelta y documentada con sus fuentes.</p></div>
+        </div>
+      </div>
+      <p class="mock-note" style="margin-top:2.2vh">Mockup ilustrativo. El historial y los casos reales dependen de la configuración del piloto.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Confianza y privacidad">
+    <div class="inner">
+      <div class="eyebrow">Confianza y privacidad</div>
+      <h2>Una herramienta para datos sensibles tiene que ser prudente por diseño.</h2>
+      <div class="trust-grid">
+        <div class="trust"><span class="big">Local</span><h3>Sin enviar las consultas a servicios comerciales de IA</h3><p>El procesamiento se realiza en un entorno controlado. El contenido de las guías y las preguntas no se delegan a plataformas externas de inteligencia artificial.</p></div>
+        <div class="trust"><span class="big">Cita</span><h3>Si no hay evidencia, no se inventa</h3><p>El sistema distingue una respuesta sostenida de una ausencia de información. Cuando no lo sabe, lo dice y facilita reformular la consulta.</p></div>
+        <div class="trust"><span class="big">Persona</span><h3>La decisión educativa no se automatiza</h3><p>DataMind orienta, ordena y cita. La valoración final del caso sigue siendo del docente, del tutor o del equipo de orientación.</p></div>
+      </div>
+      <div class="callout" style="margin-top:3.5vh">Privacidad no es solo cumplir: es que la persona sepa qué pasa con su pregunta y pueda confiar en la respuesta que recibe.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Valor">
+    <div class="inner">
+      <div class="eyebrow">Qué aporta</div>
+      <h2>Menos tiempo buscando a ciegas. Más conversaciones con fuente.</h2>
+      <div class="value-grid">
+        <div class="value"><div class="who">Para quien pregunta</div><h3>Una respuesta clara, no diez pestañas abiertas.</h3><p>Formula la duda en su lenguaje y obtiene una síntesis con el documento que la respalda. Puede comprobar la fuente sin empezar de cero.</p></div>
+        <div class="value"><div class="who">Para el equipo de orientación</div><h3>Una base común para hablar del caso.</h3><p>Las consultas y los casos ayudan a compartir qué dice cada guía y a preparar tutorías o reuniones con referencias concretas.</p></div>
+        <div class="value"><div class="who">Para el centro</div><h3>Conocimiento disperso convertido en consulta.</h3><p>Las guías del proyecto dejan de ser una carpeta que se olvida y pasan a estar disponibles en el momento de la duda.</p></div>
+      </div>
+      <div class="callout" style="margin-top:3.5vh">Estas son las mejoras que el producto persigue. El impacto real se medirá en el piloto, no se dará por supuesto.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Piloto">
+    <div class="inner">
+      <div class="eyebrow">Siguiente paso</div>
+      <h2>Un piloto pequeño para medir lo que de verdad importa.</h2>
+      <div class="pilot-layout">
+        <div class="pilot-card">
+          <span class="tag">Propuesta de validación</span>
+          <h3>4–6 semanas<br>10–20 docentes</h3>
+          <p>Un grupo reducido prueba DataMind en su día a día. No se busca una demo bonita, sino evidencia sobre utilidad, confianza y corrección.</p>
+          <div style="margin-top:17px"><span class="badge" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#f7fbf8"><i style="background:var(--yellow)"></i>Prototipo validado en laboratorio</span></div>
+        </div>
+        <div>
+          <div class="pilot-list">
+            <div class="pilot-row"><span class="pilot-no">1</span><div><strong>Tiempo hasta localizar la fuente</strong><p>¿La persona encuentra antes la guía y el pasaje relevante que sin la herramienta?</p></div></div>
+            <div class="pilot-row"><span class="pilot-no">2</span><div><strong>Corrección de las citas</strong><p>¿La respuesta se corresponde con lo que dice realmente el documento enlazado?</p></div></div>
+            <div class="pilot-row"><span class="pilot-no">3</span><div><strong>Abstención adecuada</strong><p>¿El sistema calla cuando no hay evidencia y responde cuando la hay?</p></div></div>
+            <div class="pilot-row"><span class="pilot-no">4</span><div><strong>Utilidad percibida</strong><p>¿El equipo lo usaría de nuevo en una duda real? ¿Qué le falta?</p></div></div>
+          </div>
+          <div class="not-promised"><strong>Lo que no prometemos todavía:</strong> impacto medido en el aula, ahorro de tiempo cuantificado ni sustitución del criterio profesional. Esos datos llegarán, si llegan, después del piloto.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide dark" aria-label="Cierre">
+    <div class="inner">
+      <div class="eyebrow">DataMind · cierre</div>
+      <div class="closing">
+        <div>
+          <div class="closing-line">Menos búsqueda a ciegas.<br><em>Más decisiones con fuente.</em></div>
+          <p class="lede">Una herramienta que acerca las guías al momento de la duda y deja siempre la última palabra en manos del equipo educativo.</p>
+        </div>
+        <div class="closing-points">
+          <div class="closing-point"><b>01</b><div><strong>Responde con citas</strong><span>La fuente exacta está a un clic.</span></div></div>
+          <div class="closing-point"><b>02</b><div><strong>Se calla si no hay evidencia</strong><span>No cambia una ausencia de información por una invención.</span></div></div>
+          <div class="closing-point"><b>03</b><div><strong>Empieza por un piloto</strong><span>10–20 docentes, 4–6 semanas, métricas claras.</span></div></div>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:5vh">DataMind · Grupo 2 NEAE/NEE · Producto en validación · Diciembre 2026</p>
+    </div>
+  </section>
+</main>
+
+<div class="hud">
+  <div class="brand"><span class="mark">D</span><span>DataMind · Producto</span></div>
+  <div class="hud-right"><span>Equipos educativos</span><span id="counter">01 / 12</span></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="hint">← → para navegar · F para pantalla completa</div>
+<div class="nav">
+  <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="next" type="button" aria-label="Diapositiva siguiente">→</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counter = document.getElementById("counter");
+  const bar = document.getElementById("bar");
+  let current = 0;
+
+  function render(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === current);
+      slide.setAttribute("aria-hidden", i === current ? "false" : "true");
+    });
+    document.body.classList.toggle("dark-slide", slides[current].classList.contains("dark"));
+    counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+    bar.style.width = ((current + 1) / slides.length * 100) + "%";
+    history.replaceState(null, "", "#" + (current + 1));
+  }
+
+  function go(step) { render(current + step); }
+  document.getElementById("prev").addEventListener("click", () => go(-1));
+  document.getElementById("next").addEventListener("click", () => go(1));
+
+  document.addEventListener("keydown", (event) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key)) {
+      event.preventDefault();
+      go(1);
+    } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+      event.preventDefault();
+      go(-1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      render(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      render(slides.length - 1);
+    } else if (event.key.toLowerCase() === "f") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  const fromHash = Number(location.hash.replace("#", ""));
+  render(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0);
+</script>
+</body>
+</html>
