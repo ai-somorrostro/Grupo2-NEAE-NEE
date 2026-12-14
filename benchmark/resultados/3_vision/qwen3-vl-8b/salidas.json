@@ -1,0 +1,202 @@
+[
+  {
+    "caso": "infografia_gagne",
+    "texto": "",
+    "error": null,
+    "segundos": 25.1,
+    "imagenes": 1,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha proporcionado ningún texto para evaluar; el espacio entre las líneas divisorias está vacío."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El texto proporcionado está vacío, por lo que no recoge ninguna de la información, etiquetas ni relaciones presentes en la imagen."
+      }
+    }
+  },
+  {
+    "caso": "infografia_tannenbaum",
+    "texto": "",
+    "error": null,
+    "segundos": 25.2,
+    "imagenes": 1,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha generado ningún texto; el espacio entre las líneas divisorias está vacío."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha generado ninguna descripción, dejando el campo vacío."
+      }
+    }
+  },
+  {
+    "caso": "infografia_monks",
+    "texto": "",
+    "error": null,
+    "segundos": 25.4,
+    "imagenes": 1,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha proporcionado ningún texto; el espacio entre las líneas divisorias está vacío."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El texto proporcionado está vacío, por lo que no recoge ninguna de las etiquetas (Escuela, Amistades, Familia, Capacidad, Implicación, Creatividad), ni el título, ni la estructura del diagrama."
+      }
+    }
+  },
+  {
+    "caso": "infografia_organigrama_plan",
+    "texto": "",
+    "error": null,
+    "segundos": 25.6,
+    "imagenes": 1,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha proporcionado ningún texto para evaluar; el espacio entre las líneas divisorias está vacío."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El modelo no ha generado ningún texto para evaluar (la sección 'Texto escrito por el modelo' está vacía), por lo que no cumple con ninguna de las instrucciones de contenido."
+      }
+    }
+  },
+  {
+    "caso": "infografia_autismo_mujeres",
+    "texto": "",
+    "error": null,
+    "segundos": 26.0,
+    "imagenes": 1,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha transcrito absolutamente nada de texto; la respuesta está vacía."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": [
+          "El modelo no ha transcribido absolutamente nada del texto de la imagen.",
+          "Falta el título principal 'Autismo EN MUJERES'.",
+          "Falta el texto de la sección 'CAMUFLAJE SOCIAL'.",
+          "Falta el texto de la sección 'DETECCIÓN Y DIAGNÓSTICO'.",
+          "Falta el texto 'PONERLE NOMBRE PUEDE SER DE GRAN AYUDA'.",
+          "Falta el texto 'Cada persona en el espectro del autismo es ÚNICA'.",
+          "Falta la lista de diagnósticos previos (Trastorno de la conducta alimentaria, Ansiedad social, etc.)."
+        ]
+      }
+    }
+  },
+  {
+    "caso": "ocr_pas",
+    "texto": "\n\n",
+    "error": null,
+    "segundos": 53.6,
+    "imagenes": 2,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha transcrito absolutamente nada de texto; el resultado está vacío."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El modelo no ha transcribido absolutamente nada del texto presente en las imágenes, dejando el campo vacío."
+      }
+    }
+  },
+  {
+    "caso": "ocr_cil",
+    "texto": "# CIL-COEFICIENTE INTELECTUAL LÍMITE\n\n## SON PERSONAS CUYO COEFICIENTE INTELECTUAL ESTÁ SITUADO UN POCO POR DEBAJO DE LA MEDIA SIN PRESENTAR DIVERISDAD FUNCIONAL QUE EXPLIQUE ESTA SITUACIÓN\n\n\n\n\n\n",
+    "error": null,
+    "segundos": 108.1,
+    "imagenes": 4,
+    "cobertura": 0.08,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 5,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El modelo ha omitido tres de las cuatro imágenes proporcionadas. No ha transcrito la gráfica de la campana de Gauss, el esquema de características del adolescente con CIL, ni el mapa de estrategias y pautas para el alumnado con CIL."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El modelo ha omitido completamente el contenido de las tres imágenes restantes (la gráfica de la campana de Gauss, el diagrama de características y el mapa de estrategias), transcribiendo únicamente la primera imagen."
+      }
+    }
+  },
+  {
+    "caso": "ocr_aacc_doble_exc",
+    "texto": "",
+    "error": null,
+    "segundos": 33.0,
+    "imagenes": 1,
+    "cobertura": 0.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 1,
+        "fallos": "El modelo no ha proporcionado ningún texto; la respuesta está vacía."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 1,
+        "relaciones": 1,
+        "espanol": 5,
+        "fallos": "El modelo no ha realizado la transcripción solicitada, devolviendo un texto vacío o inexistente."
+      }
+    }
+  }
+]
