@@ -69,10 +69,10 @@ y Kafka UI (`http://localhost:8080`). Si también se quiere ver la API o Adminer
 
 ### 2. Preparar la carpeta (solo la primera vez)
 
-En el servidor el proyecto está clonado en `~/nahia-docker`:
+En el servidor el proyecto está clonado en `~/docker`:
 
 ```bash
-cd ~/nahia-docker
+cd ~/docker
 cp .env.example .env                                # y rellenarlo (claves de Elastic, API_CLAVE, PostgreSQL...)
 mkdir -p certs && cp ~/certs/http_ca.crt certs/     # certificado de Elasticsearch
 ```
@@ -81,7 +81,7 @@ Ni `.env` ni `certs/` se suben a git.
 
 ### 3. Arrancar, ver el estado y parar
 
-Siempre desde `~/nahia-docker` y con el mismo nombre de proyecto (`-p`), para que los
+Siempre desde `~/docker` y con el mismo nombre de proyecto (`-p`), para que los
 contenedores no se mezclen con los de otras carpetas:
 
 ```bash
@@ -231,6 +231,6 @@ La evaluación del chatbot está en
 
 El proyecto incluye la ingesta documental, la carga en Elasticsearch, el asistente
 RAG, la API, el frontend, los dashboards, las políticas ILM y la documentación de
-riesgos y bases de datos. Las pruebas S1–S3 de seguridad y la ejecución completa
-del banco de sesgos quedan documentadas como evidencias pendientes en el documento
-de riesgos.
+riesgos y bases de datos. Las pruebas de seguridad y de sesgo están descritas en
+[`docs/riesgos_y_ia_responsable.md`](docs/riesgos_y_ia_responsable.md) y sus resultados en
+[`pruebas/resultados/seguridad_sesgo.md`](pruebas/resultados/seguridad_sesgo.md).

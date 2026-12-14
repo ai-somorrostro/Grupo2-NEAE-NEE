@@ -131,9 +131,9 @@ Elige más a menudo las necesidades que tienen menos casos, y la etapa al azar.
 Cada caso se guarda con `fecha_hora`, la hora exacta en que llega (el campo `fecha` solo
 tiene el día). Así en Kibana cada caso aparece en su minuto y no todos a
 las 00:00. Además, `elastic/logstash/casos_neae/10-filter_casos.conf` usa `fecha_hora`
-como `@timestamp` cuando viene; este cambio del filtro hay que copiarlo a la VM de
-Logstash (`config/casos_neae/10-filter_casos.conf`). El dashboard de abajo no lo
-necesita, porque su data view ya usa `fecha_hora` como campo de tiempo.
+como `@timestamp` cuando viene (en la VM de Logstash está en
+`config/casos_neae/10-filter_casos.conf`). El dashboard de abajo usa `fecha_hora` como
+campo de tiempo en su data view.
 
 ### Dashboard «NEAE · Casos en tiempo real» en Kibana
 

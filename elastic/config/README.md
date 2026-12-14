@@ -25,9 +25,9 @@ para documentar el despliegue y para volver a montarlo igual. Los secretos no es
   `consultas_chatbot` (:8081) y `scraping_logs` (:8082). Su salida va a los tres nodos.
 - Réplicas: los índices del proyecto tienen 1 réplica, así que cada dato está en 2 nodos.
 
-## Mejora pendiente para la tolerancia a fallos
+## Descubrimiento de nodos
 
-El descubrimiento de nodos no es simétrico:
+Cada nodo encuentra al resto así:
 
 | Nodo | Cómo encuentra al resto |
 |---|---|
@@ -35,19 +35,18 @@ El descubrimiento de nodos no es simétrico:
 | nodo 2 | `discovery.seed_hosts: ["192.168.136.232:9300"]` (solo el nodo 1) |
 | nodo 3 | `discovery.seed_hosts` con los nodos 1 y 2 |
 
-Mientras están los tres encendidos no pasa nada. Pero si el **nodo 1 está caído y se
-reinicia el nodo 2**, el nodo 2 no sabe dónde buscar al nodo 3 y no vuelve a unirse. Lo
-recomendable es poner en los **tres** nodos la misma lista y quitar
-`cluster.initial_master_nodes` (ya no hace falta, el clúster está creado):
+Con los tres encendidos el clúster funciona igual. La configuración más robusta es poner en
+los **tres** nodos la misma lista, para que cualquiera pueda volver a unirse aunque el nodo 1
+esté caído, y quitar `cluster.initial_master_nodes`, que solo se usa al crear el clúster:
 
 ```yaml
 discovery.seed_hosts: ["192.168.136.232:9300", "192.168.136.254:9300", "192.168.136.247:9300"]
 ```
 
 Se aplica reiniciando los nodos **de uno en uno** (esperando a que el clúster vuelva a verde
-antes de pasar al siguiente). No se ha aplicado todavía: hay que acordarlo con el grupo.
+antes de pasar al siguiente).
 
-## Prueba de caída de un nodo (hecha)
+## Prueba de caída de un nodo
 
 Se paró `node-2` con el clúster en verde: pasó a amarillo, el chatbot siguió respondiendo,
 volvió a verde con 2 nodos al recolocar las réplicas y, al arrancar `node-2` otra vez, quedó

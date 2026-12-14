@@ -29,7 +29,7 @@ modelos con **nuestros** documentos y **nuestras** preguntas. Los rankings de in
 | `comprobar_abstencion.py` | Demuestra que las preguntas "sin respuesta" de verdad no están en los documentos. |
 | `datos/` | Preguntas y casos de prueba (ver abajo). |
 | `resultados/` | Lo que sale: un CSV por benchmark y las salidas de cada modelo para leerlas. |
-| `antiguo/` | Los scripts y resultados del primer benchmark (Kerman), para consulta. |
+| `antiguo/` | Los scripts y resultados del primer benchmark, para consulta. |
 
 ## Datos de prueba (`datos/`)
 
@@ -148,11 +148,3 @@ En visión **ve la imagen**; en respuestas lee los chunks. En respuestas, si es 
 | 6 scripts (casi 6.000 líneas), dos versiones de cada uno y el reranker dependía del script viejo | 4 scripts cortos + `comun.py` |
 | Diferencias pequeñas entre modelos se tomaban como reales | Intervalo de confianza (`ic95_ndcg`) en la tabla |
 | `chroma_db` subido a git (56 MB, roto) y `data/interim/` ignorado por error | Fuera de git; los vectores van a `benchmark/cache/` (ignorado) |
-
-## Pendiente
-
-- Ampliar `preguntas_recuperacion.json` a 50-100 preguntas y marcar **todos** los chunks que
-  responden a cada una (ahora solo hay 1-3, y eso castiga a modelos que encuentran otros
-  chunks igual de buenos).
-- Rellenar `modelos.json` con los candidatos elegidos: **una lista corta** (Nahia quiere menos
-  modelos que los ~45 de la guía inicial), sin modelos de euskera ni de relleno.
