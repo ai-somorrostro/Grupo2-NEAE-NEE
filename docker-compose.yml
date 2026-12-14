@@ -207,7 +207,8 @@ services:
       dockerfile: kafka/Dockerfile
       args:
         UID: ${API_UID:-1001}
-    image: neae-kafka                      # la misma imagen que consumidor-postgres
+    image: neae-producer-casos             # mismo Dockerfile que consumidor-postgres (otro nombre para
+                                           # que no choquen al construirse a la vez)
     container_name: neae_producer_casos
     working_dir: /app/casos_uso            # producer_continuo importa producer_casos
     command: ["python", "producer_continuo.py", "--pausa", "${PAUSA_CASOS:-10}"]
@@ -230,7 +231,7 @@ services:
       dockerfile: kafka/Dockerfile
       args:
         UID: ${API_UID:-1001}
-    image: neae-kafka
+    image: neae-consumer-casos
     container_name: neae_consumer_casos
     working_dir: /app/casos_uso
     command: ["python", "consumer_casos.py"]
