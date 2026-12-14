@@ -1,0 +1,123 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "portaera-eta-garapenerako",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 14163515947737040125,
+    "filename": "portaera-eta-garapenerako.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "MARCO DE ACTUACI\u00d3N Y PROCEDIMIENTO PARA LA ACTUACI\u00d3N EN CENTRO",
+      "text": "MARCO DE ACTUACI\u00d3N Y PROCEDIMIENTO PARA LA ACTUACI\u00d3N EN CENTRO"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El MARCO DE ACTUACI\u00d3N Y PROCEDIMIENTO PARA LA ACTUACI\u00d3N EN CENTRO es una estrategia propuesta para trabajar con alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) . Este alumnado con el que vamos a intervenir tiene tendencia al desbordamiento normativo y, muchas veces, a no respetar los derechos de las personas, haciendo muy dif\u00edcil la convivencia, mostrando conductas agresivas e induciendo malestar en los dem\u00e1s.",
+      "text": "El MARCO DE ACTUACI\u00d3N Y PROCEDIMIENTO PARA LA ACTUACI\u00d3N EN CENTRO es una estrategia propuesta para trabajar con alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) . Este alumnado con el que vamos a intervenir tiene tendencia al desbordamiento normativo y, muchas veces, a no respetar los derechos de las personas, haciendo muy dif\u00edcil la convivencia, mostrando conductas agresivas e induciendo malestar en los dem\u00e1s."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00c9ste es el comportamiento que posibilita el aumento de situaciones en las que el alumnado sea excluido de los espacios compartidos . Sin embargo, sabemos que es la inclusi\u00f3n y, por tanto, la posibilidad de estar presente, participar y aprender en los lugares comunes de convivencia, la que permite que todas las personas se beneficien de la oportunidad de aprender a estar con otras personas .",
+      "text": "\u00c9ste es el comportamiento que posibilita el aumento de situaciones en las que el alumnado sea excluido de los espacios compartidos . Sin embargo, sabemos que es la inclusi\u00f3n y, por tanto, la posibilidad de estar presente, participar y aprender en los lugares comunes de convivencia, la que permite que todas las personas se beneficien de la oportunidad de aprender a estar con otras personas ."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Reconociendo las enormes dificultades que presenta este alumnado, tendremos siempre en el horizonte de todas las actuaciones la conexi\u00f3n con el grupo de referencia y otros espacios inclusivos . Este alumnado debe tener la percepci\u00f3n subjetiva de que tambi\u00e9n puede aportar valor a\u00f1adido a la comunidad educativa y que es un miembro participante de pleno derecho de la escuela.",
+      "text": "Reconociendo las enormes dificultades que presenta este alumnado, tendremos siempre en el horizonte de todas las actuaciones la conexi\u00f3n con el grupo de referencia y otros espacios inclusivos . Este alumnado debe tener la percepci\u00f3n subjetiva de que tambi\u00e9n puede aportar valor a\u00f1adido a la comunidad educativa y que es un miembro participante de pleno derecho de la escuela."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es fundamental impulsar la participaci\u00f3n del grupo clase, ya que puede y debe convertirse en una herramienta reguladora y potenciadora de comportamientos respetuosos e igualitarios.",
+      "text": "Es fundamental impulsar la participaci\u00f3n del grupo clase, ya que puede y debe convertirse en una herramienta reguladora y potenciadora de comportamientos respetuosos e igualitarios."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El objetivo de esta Estrategia es minimizar al m\u00e1ximo esas situaciones de intervenci\u00f3n excluyentes y priorizar , siempre que sea posible, una respuesta inclusiva y en los espacios naturales de convivencia del/la alumno/a con DGRC .",
+      "text": "El objetivo de esta Estrategia es minimizar al m\u00e1ximo esas situaciones de intervenci\u00f3n excluyentes y priorizar , siempre que sea posible, una respuesta inclusiva y en los espacios naturales de convivencia del/la alumno/a con DGRC ."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

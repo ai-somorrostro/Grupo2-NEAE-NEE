@@ -1,0 +1,123 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ag_protokoloa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 14148690698370698991,
+    "filename": "ag_protokoloa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Esquema del protocolo",
+      "text": "Esquema del protocolo"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El Gobierno Vasco, a trav\u00e9s del Decreto 13/2016, de 2 de febrero, estableci\u00f3 las normas b\u00e1sicas de organizaci\u00f3n y coordinaci\u00f3n de las intervenciones de Atenci\u00f3n Temprana en los \u00e1mbitos de la salud, la educaci\u00f3n y los servicios sociales en la CAPV, con el objetivo de garantizar un modelo integral y eficaz en el que se coordinen adecuadamente las actuaciones en los sistemas sanitario, educativo y de servicios sociales directamente implicados.",
+      "text": "El Gobierno Vasco, a trav\u00e9s del Decreto 13/2016, de 2 de febrero, estableci\u00f3 las normas b\u00e1sicas de organizaci\u00f3n y coordinaci\u00f3n de las intervenciones de Atenci\u00f3n Temprana en los \u00e1mbitos de la salud, la educaci\u00f3n y los servicios sociales en la CAPV, con el objetivo de garantizar un modelo integral y eficaz en el que se coordinen adecuadamente las actuaciones en los sistemas sanitario, educativo y de servicios sociales directamente implicados."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En la actualidad, la evidencia cient\u00edfica pone de manifiesto que algunos de los trastornos en el desarrollo infantil son evitables, que otros pueden ser corregidos total o parcialmente, y que los efectos negativos de la mayor\u00eda de estos trastornos pueden mitigarse con un correcto estudio del tema, y cuanto antes se estudien m\u00e1s eficaz ser\u00e1 esta aproximaci\u00f3n. Incluso en situaciones de mayor afecci\u00f3n, la asistencia profesional especializada previene la aparici\u00f3n de trastornos relacionados, mejora el bienestar del ni\u00f1o y de sus familias, mejora su nivel de autonom\u00eda, participaci\u00f3n y socializaci\u00f3n.",
+      "text": "En la actualidad, la evidencia cient\u00edfica pone de manifiesto que algunos de los trastornos en el desarrollo infantil son evitables, que otros pueden ser corregidos total o parcialmente, y que los efectos negativos de la mayor\u00eda de estos trastornos pueden mitigarse con un correcto estudio del tema, y cuanto antes se estudien m\u00e1s eficaz ser\u00e1 esta aproximaci\u00f3n. Incluso en situaciones de mayor afecci\u00f3n, la asistencia profesional especializada previene la aparici\u00f3n de trastornos relacionados, mejora el bienestar del ni\u00f1o y de sus familias, mejora su nivel de autonom\u00eda, participaci\u00f3n y socializaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Todos los servicios educativos, presentes y futuros, tienen como objetivo garantizar el derecho a la educaci\u00f3n y la igualdad de oportunidades a todos los ni\u00f1os y ni\u00f1as con necesidades espec\u00edficas de apoyo educativo, y aqu\u00ed se engloban todos aquellos que requieren una intervenci\u00f3n temprana y permanente.",
+      "text": "Todos los servicios educativos, presentes y futuros, tienen como objetivo garantizar el derecho a la educaci\u00f3n y la igualdad de oportunidades a todos los ni\u00f1os y ni\u00f1as con necesidades espec\u00edficas de apoyo educativo, y aqu\u00ed se engloban todos aquellos que requieren una intervenci\u00f3n temprana y permanente."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Todas las ni\u00f1as y ni\u00f1os de 2 a 5 a\u00f1os de Educaci\u00f3n Infantil, sin excepci\u00f3n alguna, ser\u00e1n objeto de un seguimiento de su desarrollo en el procedimiento y en la forma que se establece en el Plan Marco de Atenci\u00f3n Temprana. El objetivo final de este protocolo de seguimiento del desarrollo infantil es detectar tempranamente posibles alteraciones del desarrollo que puedan generar necesidades espec\u00edficas de apoyo educativo para ofrecer lo m\u00e1s pronto posible una respuesta a las mismas.",
+      "text": "Todas las ni\u00f1as y ni\u00f1os de 2 a 5 a\u00f1os de Educaci\u00f3n Infantil, sin excepci\u00f3n alguna, ser\u00e1n objeto de un seguimiento de su desarrollo en el procedimiento y en la forma que se establece en el Plan Marco de Atenci\u00f3n Temprana. El objetivo final de este protocolo de seguimiento del desarrollo infantil es detectar tempranamente posibles alteraciones del desarrollo que puedan generar necesidades espec\u00edficas de apoyo educativo para ofrecer lo m\u00e1s pronto posible una respuesta a las mismas."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El profesorado de Educaci\u00f3n Infantil y el profesorado consultor desempe\u00f1an un papel clave en la detecci\u00f3n y respuesta educativa en atenci\u00f3n temprana, para lo cual reciben seis horas de formaci\u00f3n espec\u00edfica durante cada curso escolar que les capacita en el uso del protocolo de seguimiento del desarrollo infantil y en la identificaci\u00f3n de necesidades educativas.",
+      "text": "El profesorado de Educaci\u00f3n Infantil y el profesorado consultor desempe\u00f1an un papel clave en la detecci\u00f3n y respuesta educativa en atenci\u00f3n temprana, para lo cual reciben seis horas de formaci\u00f3n espec\u00edfica durante cada curso escolar que les capacita en el uso del protocolo de seguimiento del desarrollo infantil y en la identificaci\u00f3n de necesidades educativas."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

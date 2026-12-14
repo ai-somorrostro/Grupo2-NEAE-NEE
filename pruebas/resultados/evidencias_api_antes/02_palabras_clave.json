@@ -1,0 +1,80 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Qué es un SAAC y cuándo se usa?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 3.72,
+  "esperado": "buscar_palabras_clave",
+  "respuesta": {
+    "pregunta": "¿Qué es un SAAC y cuándo se usa?",
+    "respuesta": "Un **SAAC** (Sistema Aumentativo y Alternativo de Comunicación) son formas de expresión distintas al lenguaje hablado que tienen como objetivo aumentar el nivel de expresión y/o compensar las dificultades de comunicación [3]. Se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional, necesitando apoyos para comunicarse con mayor eficacia mediante gestos, signos manuales, pictogramas, fotografías, etc. [1][2][3].\n\nSe usan en cualquier persona que, por cualquier causa (como parálisis cerebral, discapacidad intelectual, TEA, trastornos del espectro autista, lesiones neurológicas, entre otras), no pueda satisfacer sus necesidades comunicativas solo con el habla [3]. Además, los SAAC son complementarios al habla natural y no interfieren en su desarrollo o recuperación; por ello, deben introducirse a edades tempranas tan pronto como se observen dificultades en el lenguaje oral [4][5].",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9995,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Protocolo para la implementación de los sistemas aumentativos y alternativos de comunicación (SAAC)",
+        "documento": "e28f657cc674",
+        "chunk_id": "e28f657cc674-c0004",
+        "puntuacion_reranker": 0.9995,
+        "fragmento": "Los SAAC se utilizan cuando el/la alumno/a tiene una capacidad de lenguage hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotografías, pictogramas..."
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Protocolo para la implementación de los sistemas aumentativos y alternativos de comunicación (SAAC)",
+        "documento": "e330d00439e2",
+        "chunk_id": "e330d00439e2-c0004",
+        "puntuacion_reranker": 0.9994,
+        "fragmento": "Los SAAC se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotografías, pictogramas..."
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Trastornos del desarrollo intelectual · SAAC-KSHO",
+        "documento": "https://inklusiogunea.euskadi.eus/es/saac-ksho",
+        "chunk_id": "888854dd7d2e-c0000",
+        "puntuacion_reranker": 0.9994,
+        "fragmento": "Sistemas Aumentativos y Alternativos de Comunicación (SAAC)\n¿Qué son los SAAC?\nLos Sistemas Aumentativos y Alternativos de Comunicación (SAAC) son formas de expresión diferentes del lenguaje hablado que tienen como objetivo aumentar el nivel de expresión (aumentativo) y/o compensar (alternativo) las dificultades de comunicación que presentan algunas personas en esta área.\n¿Cuando se utilizan?\nLos SAAC se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "Protocolo para la implementación de los sistemas aumentativos y alternativos de comunicación (SAAC)",
+        "documento": "e330d00439e2",
+        "chunk_id": "e330d00439e2-c0006",
+        "puntuacion_reranker": 0.9924,
+        "fragmento": "autista (TEA), esclerosis lateral amiotrófica (ELA), discapacidad auditiva, esclerosis múltiple (EM), Parkinson, distrofias musculares, traumatismo cráneo-encefálico o cualquier persona que solo con el habla no pueda satisfacer sus necesidades comunicativas puede utilizar un SAAC.\nLos Sistemas Aumentativos y Sustitutivos de Comunicación (SAAC) no son incompatibles, sino que pueden ser complementarios al habla natural y, además, contribuir a su desarrollo. Por tanto, no hay que dudar en utilizarlo en edades tempranas, tan pronto como se vean las dificultades para desarrollar el lenguaje oral, o"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "Respuesta educativa al alumnado con discapacidad auditiva de la CAV",
+        "documento": "5a4542712bc1",
+        "chunk_id": "5a4542712bc1-c0234",
+        "puntuacion_reranker": 0.9909,
+        "fragmento": "También llamado «Cribado auditivo neonatal». Hace referencia a las pruebas que se hacen a los neonatos con el fin de poder descartar una posible pérdida auditiva.\nSistemas de comunicación alternativos y aumentativos (SAAC)\nLos Sistemas Aumentativos y Alternativos de Comunicación (SAAC) son formas de expresión distintas al lenguaje hablado, que tienen como objetivo aumentar (aumentativos)\ny/o compensar (alternativos) las dificultades de comunicación y lenguaje de muchas personas con discapacidad.\nLa comunicación y el lenguaje son esenciales para todo ser humano, para relacionarse con los demás,"
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Qué es un SAAC y cuándo se usa?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.9995 (hay respuesta fiable).",
+        "ms": 819
+      }
+    ],
+    "tiempos": {
+      "agente_s": 1.23,
+      "llm_s": 2.49
+    },
+    "tiempo_s": 3.72
+  }
+}

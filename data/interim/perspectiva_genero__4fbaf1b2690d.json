@@ -1,0 +1,280 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "perspectiva-genero",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 14493058656117443875,
+    "filename": "perspectiva-genero.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Perspectiva de g\u00e9nero",
+      "text": "Perspectiva de g\u00e9nero"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los estereotipos culturales y sociales suelen incidir directamente en la identificaci\u00f3n de las chicas con FNR. Para hacer frente a esta situaci\u00f3n es importante fijarse en la capacidad, las caracter\u00edsticas de car\u00e1cter, el contexto y la percepci\u00f3n individual. En el caso de las chicas habr\u00e1 que tener en cuenta el autoconcepto y la autoestima debido a las limitaciones internas y externas que pueden aparecer en el desarrollo de su talento.",
+      "text": "Los estereotipos culturales y sociales suelen incidir directamente en la identificaci\u00f3n de las chicas con FNR. Para hacer frente a esta situaci\u00f3n es importante fijarse en la capacidad, las caracter\u00edsticas de car\u00e1cter, el contexto y la percepci\u00f3n individual. En el caso de las chicas habr\u00e1 que tener en cuenta el autoconcepto y la autoestima debido a las limitaciones internas y externas que pueden aparecer en el desarrollo de su talento."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Limitaciones derivadas de la familia y del entorno textual , como la socializaci\u00f3n y los estereotipos de g\u00e9nero:",
+      "text": "Limitaciones derivadas de la familia y del entorno textual , como la socializaci\u00f3n y los estereotipos de g\u00e9nero:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impacto negativo de los estereotipos sociales que los padres y madres pueden transmitir de forma inconsciente y relacionados con el aspecto personal y los roles de g\u00e9nero.",
+      "text": "Impacto negativo de los estereotipos sociales que los padres y madres pueden transmitir de forma inconsciente y relacionados con el aspecto personal y los roles de g\u00e9nero.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Algunas caracter\u00edsticas, determinaci\u00f3n, compromiso y asertividad relacionadas con el desarrollo del talento, chocar con los modelos familiares.",
+      "text": "Algunas caracter\u00edsticas, determinaci\u00f3n, compromiso y asertividad relacionadas con el desarrollo del talento, chocar con los modelos familiares.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La invisibilidad como principal l\u00edmite interno para el desarrollo del talento de j\u00f3venes altamente capacitados.",
+      "text": "La invisibilidad como principal l\u00edmite interno para el desarrollo del talento de j\u00f3venes altamente capacitados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Los estereotipos o roles sociales influyen en el desarrollo del talento femenino, especialmente en la adolescencia, por la presi\u00f3n que ejerce el grupo de iguales en el nivel de socializaci\u00f3n",
+      "text": "Los estereotipos o roles sociales influyen en el desarrollo del talento femenino, especialmente en la adolescencia, por la presi\u00f3n que ejerce el grupo de iguales en el nivel de socializaci\u00f3n",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "En la adolescencia, especialmente, se intenta minimizar las desigualdades por la necesidad de ser aceptadas. El modelo educativo coeducativo , en el que la igualdad entre chicas y chicos es espec\u00edfica y a la vez eje transversal, contribuye a superar los l\u00edmites mencionados.",
+      "text": "En la adolescencia, especialmente, se intenta minimizar las desigualdades por la necesidad de ser aceptadas. El modelo educativo coeducativo , en el que la igualdad entre chicas y chicos es espec\u00edfica y a la vez eje transversal, contribuye a superar los l\u00edmites mencionados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Facilitar el contacto con mujeres de alta inspiraci\u00f3n y referentes, as\u00ed como con mentores de \u00e1reas de conocimiento de inter\u00e9s para el alumnado.",
+      "text": "Facilitar el contacto con mujeres de alta inspiraci\u00f3n y referentes, as\u00ed como con mentores de \u00e1reas de conocimiento de inter\u00e9s para el alumnado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Conocer actividades o trabajos relacionados con estereotipos de g\u00e9nero.",
+      "text": "Conocer actividades o trabajos relacionados con estereotipos de g\u00e9nero.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Recibir una orientaci\u00f3n acad\u00e9mica y profesional temprana y permitir experimentar de la forma m\u00e1s pr\u00e1ctica y real posible diferentes profesiones y opciones de formaci\u00f3n futura.",
+      "text": "Recibir una orientaci\u00f3n acad\u00e9mica y profesional temprana y permitir experimentar de la forma m\u00e1s pr\u00e1ctica y real posible diferentes profesiones y opciones de formaci\u00f3n futura.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Promover actividades para el desarrollo del talento y especialmente en el \u00e1mbito del liderazgo.",
+      "text": "Promover actividades para el desarrollo del talento y especialmente en el \u00e1mbito del liderazgo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Implicaci\u00f3n en actividades extracurriculares para el desarrollo del talento, especialmente en el \u00e1mbito del liderazgo.",
+      "text": "Implicaci\u00f3n en actividades extracurriculares para el desarrollo del talento, especialmente en el \u00e1mbito del liderazgo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Poder compartir intereses, retos y expectativas con otros compa\u00f1eros.",
+      "text": "Poder compartir intereses, retos y expectativas con otros compa\u00f1eros.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

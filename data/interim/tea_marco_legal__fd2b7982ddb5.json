@@ -1,0 +1,275 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "tea-marco-legal",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 8771828928522987356,
+    "filename": "tea-marco-legal.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Marco legal",
+      "text": "Marco legal"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los derechos de las personas con discapacidad y, en este caso, de las personas con Trastorno del Espectro del Autismo, est\u00e1n recogidos en diversas cartas, convenciones, resoluciones y decretos, tanto a nivel estatal como internacional.",
+      "text": "Los derechos de las personas con discapacidad y, en este caso, de las personas con Trastorno del Espectro del Autismo, est\u00e1n recogidos en diversas cartas, convenciones, resoluciones y decretos, tanto a nivel estatal como internacional."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En la introducci\u00f3n de este apartado se ha hecho referencia al proceso hist\u00f3rico de las personas con autismo. A continuaci\u00f3n, y a pesar de los profundos avances que se han producido en los dos \u00faltimos siglos, se presentan \u00fanicamente los documentos de los \u00faltimos 40 a\u00f1os relativos a los derechos de estas personas, con el fin de ofrecer una perspectiva pr\u00e1ctica y actualizada.",
+      "text": "En la introducci\u00f3n de este apartado se ha hecho referencia al proceso hist\u00f3rico de las personas con autismo. A continuaci\u00f3n, y a pesar de los profundos avances que se han producido en los dos \u00faltimos siglos, se presentan \u00fanicamente los documentos de los \u00faltimos 40 a\u00f1os relativos a los derechos de estas personas, con el fin de ofrecer una perspectiva pr\u00e1ctica y actualizada."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El marco legal del autismo consiste en garantizar que las personas con TEA puedan ejercer sus derechos en igualdad de condiciones y participar plenamente en la sociedad. Las personas con TEA, como parte de la diversidad humana, tienen derecho a recibir apoyos, adaptaciones y protecci\u00f3n frente a la discriminaci\u00f3n, para poder desarrollar su proyecto de vida con dignidad.",
+      "text": "El marco legal del autismo consiste en garantizar que las personas con TEA puedan ejercer sus derechos en igualdad de condiciones y participar plenamente en la sociedad. Las personas con TEA, como parte de la diversidad humana, tienen derecho a recibir apoyos, adaptaciones y protecci\u00f3n frente a la discriminaci\u00f3n, para poder desarrollar su proyecto de vida con dignidad."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A nivel internacional, la Convenci\u00f3n de las Naciones Unidas sobre los Derechos de las Personas con Discapacidad reconoce que las personas con discapacidad, incluidas las personas con Trastorno del Espectro del Autismo (TEA), deben disfrutar de todos los derechos humanos y libertades, promoviendo la accesibilidad, la educaci\u00f3n inclusiva y la participaci\u00f3n comunitaria. En resumen, el objetivo del marco legal del autismo es proteger los derechos de las personas autistas, promoviendo su inclusi\u00f3n, autonom\u00eda y participaci\u00f3n activa en la sociedad, y garantizando el respeto a sus necesidades espec\u00edficas y a su derecho a vivir una vida plena.",
+      "text": "A nivel internacional, la Convenci\u00f3n de las Naciones Unidas sobre los Derechos de las Personas con Discapacidad reconoce que las personas con discapacidad, incluidas las personas con Trastorno del Espectro del Autismo (TEA), deben disfrutar de todos los derechos humanos y libertades, promoviendo la accesibilidad, la educaci\u00f3n inclusiva y la participaci\u00f3n comunitaria. En resumen, el objetivo del marco legal del autismo es proteger los derechos de las personas autistas, promoviendo su inclusi\u00f3n, autonom\u00eda y participaci\u00f3n activa en la sociedad, y garantizando el respeto a sus necesidades espec\u00edficas y a su derecho a vivir una vida plena."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Documentos legislativos internacionales y estatales",
+      "text": "Documentos legislativos internacionales y estatales",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Declaraci\u00f3n Universal de los Derechos Humanos, de 10 de diciembre de 1948 .",
+      "text": "Declaraci\u00f3n Universal de los Derechos Humanos, de 10 de diciembre de 1948 .",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Carta de los Derechos de las Personas con Autismo, de 9 de mayo de 1996 . 4.\u00ba Congreso de Autismo-Europa (1992). Aprobada por el Parlamento Europeo (1996).",
+      "text": "Carta de los Derechos de las Personas con Autismo, de 9 de mayo de 1996 . 4.\u00ba Congreso de Autismo-Europa (1992). Aprobada por el Parlamento Europeo (1996).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Convenci\u00f3n sobre los Derechos de las Personas con Discapacidad, de 21 de abril de 2008 . Instrumento de ratificaci\u00f3n a nivel estatal.",
+      "text": "Convenci\u00f3n sobre los Derechos de las Personas con Discapacidad, de 21 de abril de 2008 . Instrumento de ratificaci\u00f3n a nivel estatal.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Real Decreto 1855/2009, de 4 de diciembre , por el que se regula el Consejo Nacional de la Discapacidad y su actualizaci\u00f3n en el Real Decreto 2/2020, de 12 de enero, relativo a la atenci\u00f3n a las personas en situaci\u00f3n de dependencia o con discapacidad.",
+      "text": "Real Decreto 1855/2009, de 4 de diciembre , por el que se regula el Consejo Nacional de la Discapacidad y su actualizaci\u00f3n en el Real Decreto 2/2020, de 12 de enero, relativo a la atenci\u00f3n a las personas en situaci\u00f3n de dependencia o con discapacidad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Real Decreto 2/2020, de 12 de enero .",
+      "text": "Real Decreto 2/2020, de 12 de enero .",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Real Decreto Legislativo 1/2013, de 29 de noviembre , por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusi\u00f3n social.",
+      "text": "Real Decreto Legislativo 1/2013, de 29 de noviembre , por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusi\u00f3n social.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Resoluci\u00f3n del Parlamento Europeo, de 4 de octubre de 2023 , sobre la armonizaci\u00f3n de los derechos de las personas con autismo.",
+      "text": "Resoluci\u00f3n del Parlamento Europeo, de 4 de octubre de 2023 , sobre la armonizaci\u00f3n de los derechos de las personas con autismo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Estrategia Europea sobre los Derechos de las Personas con Discapacidad 2021-2030 . Ver infograf\u00eda \u2192",
+      "text": "Estrategia Europea sobre los Derechos de las Personas con Discapacidad 2021-2030 . Ver infograf\u00eda \u2192",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

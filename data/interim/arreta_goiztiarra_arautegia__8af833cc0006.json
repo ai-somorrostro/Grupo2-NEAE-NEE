@@ -1,0 +1,416 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "arreta_goiztiarra_arautegia",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 4938963164825722520,
+    "filename": "arreta_goiztiarra_arautegia.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Normativa e instrucciones",
+      "text": "Normativa e instrucciones"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La estructura del Decreto es la siguiente: exposici\u00f3n de motivos, 25 art\u00edculos distribuidos en cuatro cap\u00edtulos , una disposici\u00f3n adicional, dos disposiciones transitorias y dos disposiciones finales.",
+      "text": "La estructura del Decreto es la siguiente: exposici\u00f3n de motivos, 25 art\u00edculos distribuidos en cuatro cap\u00edtulos , una disposici\u00f3n adicional, dos disposiciones transitorias y dos disposiciones finales."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "CAP\u00cdTULO I recoge las \u00abDisposiciones Generales\u00bb\u2026",
+      "text": "CAP\u00cdTULO I recoge las \u00abDisposiciones Generales\u00bb\u2026"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se organiza el marco te\u00f3rico-pr\u00e1ctico y conceptual de la intervenci\u00f3n integral en Atenci\u00f3n Temprana de la Comunidad Aut\u00f3noma del Pa\u00eds Vasco, en el que se determina el objeto de la norma y se define la Atenci\u00f3n Temprana y sus objetivos espec\u00edficos\u2026",
+      "text": "Se organiza el marco te\u00f3rico-pr\u00e1ctico y conceptual de la intervenci\u00f3n integral en Atenci\u00f3n Temprana de la Comunidad Aut\u00f3noma del Pa\u00eds Vasco, en el que se determina el objeto de la norma y se define la Atenci\u00f3n Temprana y sus objetivos espec\u00edficos\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se establece cu\u00e1l es el \u00e1mbito subjetivo de la Atenci\u00f3n Temprana o poblaci\u00f3n destinataria.",
+      "text": "Se establece cu\u00e1l es el \u00e1mbito subjetivo de la Atenci\u00f3n Temprana o poblaci\u00f3n destinataria.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se explican los niveles de intervenci\u00f3n.",
+      "text": "Se explican los niveles de intervenci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se desarrollan los principios rectores de la intervenci\u00f3n integral. CAP\u00cdTULO II establece\u2026",
+      "text": "Se desarrollan los principios rectores de la intervenci\u00f3n integral. CAP\u00cdTULO II establece\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Las normas b\u00e1sicas del modelo de intervenci\u00f3n integral y de coordinaci\u00f3n de los recursos de los tres sistemas.",
+      "text": "Las normas b\u00e1sicas del modelo de intervenci\u00f3n integral y de coordinaci\u00f3n de los recursos de los tres sistemas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El objeto, la composici\u00f3n, la organizaci\u00f3n y las funciones de los \u00f3rganos de coordinaci\u00f3n:",
+      "text": "El objeto, la composici\u00f3n, la organizaci\u00f3n y las funciones de los \u00f3rganos de coordinaci\u00f3n:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Consejo Interinstitucional de Atenci\u00f3n Temprana",
+      "text": "Consejo Interinstitucional de Atenci\u00f3n Temprana",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comisi\u00f3n T\u00e9cnica Interinstitucional de Atenci\u00f3n Temprana",
+      "text": "Comisi\u00f3n T\u00e9cnica Interinstitucional de Atenci\u00f3n Temprana",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Los elementos fundamentales de la organizaci\u00f3n funcional especializada: los equipos dependientes de los servicios sociales forales de atenci\u00f3n secundaria:",
+      "text": "Los elementos fundamentales de la organizaci\u00f3n funcional especializada: los equipos dependientes de los servicios sociales forales de atenci\u00f3n secundaria:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Equipos de Valoraci\u00f3n de Atenci\u00f3n Temprana (EVAT): realizan la valoraci\u00f3n de los casos, elaboran el plan de atenci\u00f3n personalizada correspondiente, tramitan la autorizaci\u00f3n, eval\u00faan los resultados, autorizan el alta y realizan el seguimiento que se considere recomendable en cada caso.",
+      "text": "Equipos de Valoraci\u00f3n de Atenci\u00f3n Temprana (EVAT): realizan la valoraci\u00f3n de los casos, elaboran el plan de atenci\u00f3n personalizada correspondiente, tramitan la autorizaci\u00f3n, eval\u00faan los resultados, autorizan el alta y realizan el seguimiento que se considere recomendable en cada caso.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Equipos de Intervenci\u00f3n de Atenci\u00f3n Temprana (EIAT), por su parte, llevan a cabo las actuaciones necesarias para aplicar el plan de atenci\u00f3n personalizada. CAP\u00cdTULO III aborda especialmente el procedimiento de intervenci\u00f3n de los Equipos de Intervenci\u00f3n de Atenci\u00f3n Temprana.",
+      "text": "Equipos de Intervenci\u00f3n de Atenci\u00f3n Temprana (EIAT), por su parte, llevan a cabo las actuaciones necesarias para aplicar el plan de atenci\u00f3n personalizada. CAP\u00cdTULO III aborda especialmente el procedimiento de intervenci\u00f3n de los Equipos de Intervenci\u00f3n de Atenci\u00f3n Temprana.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Las condiciones y el procedimiento para recibir la intervenci\u00f3n.",
+      "text": "Las condiciones y el procedimiento para recibir la intervenci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El plan de atenci\u00f3n personalizado.",
+      "text": "El plan de atenci\u00f3n personalizado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Las causas de finalizaci\u00f3n de la intervenci\u00f3n, sin perjuicio de que alguno de los tres sistemas pueda seguir teniendo necesidad de realizar un seguimiento o intervenir. CAP\u00cdTULO IV regula\u2026",
+      "text": "Las causas de finalizaci\u00f3n de la intervenci\u00f3n, sin perjuicio de que alguno de los tres sistemas pueda seguir teniendo necesidad de realizar un seguimiento o intervenir. CAP\u00cdTULO IV regula\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Las condiciones \u2013personales, materiales y funcionales\u2013 que deben cumplir los Centros de Desarrollo Infantil y Atenci\u00f3n Temprana, como estructuras reconocidas que llevan a cabo las intervenciones de Atenci\u00f3n Temprana.",
+      "text": "Las condiciones \u2013personales, materiales y funcionales\u2013 que deben cumplir los Centros de Desarrollo Infantil y Atenci\u00f3n Temprana, como estructuras reconocidas que llevan a cabo las intervenciones de Atenci\u00f3n Temprana.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El r\u00e9gimen de autorizaci\u00f3n y homologaci\u00f3n para poder concertar, contratar o convenir con la Administraci\u00f3n p\u00fablica. Normativa relacionada",
+      "text": "El r\u00e9gimen de autorizaci\u00f3n y homologaci\u00f3n para poder concertar, contratar o convenir con la Administraci\u00f3n p\u00fablica. Normativa relacionada",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ley 3/2005, de 18 de febrero, de Atenci\u00f3n y Protecci\u00f3n a la Infancia y la Adolescencia.",
+      "text": "Ley 3/2005, de 18 de febrero, de Atenci\u00f3n y Protecci\u00f3n a la Infancia y la Adolescencia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ley 39/2006, de 14 de diciembre, de Promoci\u00f3n de la Autonom\u00eda Personal y Atenci\u00f3n a las personas en situaci\u00f3n de dependencia.",
+      "text": "Ley 39/2006, de 14 de diciembre, de Promoci\u00f3n de la Autonom\u00eda Personal y Atenci\u00f3n a las personas en situaci\u00f3n de dependencia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ley 12/2008, de 5 de diciembre, de Servicios Sociales.",
+      "text": "Ley 12/2008, de 5 de diciembre, de Servicios Sociales.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

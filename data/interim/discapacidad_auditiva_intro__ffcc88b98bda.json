@@ -1,0 +1,428 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "discapacidad-auditiva-intro",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 17113476862410844995,
+    "filename": "discapacidad-auditiva-intro.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Accesibilidad sensorial",
+      "text": "Accesibilidad sensorial"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La discapacidad sensorial hace referencia a la existencia de limitaciones derivadas de deficiencias en alguno de los sentidos que nos permiten percibir el medio sea externo o interno . Existen alteraciones en todos los sentidos, si bien nos vamos a referir a la discapacidad visual, a la auditiva y a la sordoceguera.",
+      "text": "La discapacidad sensorial hace referencia a la existencia de limitaciones derivadas de deficiencias en alguno de los sentidos que nos permiten percibir el medio sea externo o interno . Existen alteraciones en todos los sentidos, si bien nos vamos a referir a la discapacidad visual, a la auditiva y a la sordoceguera."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es necesario conocer las caracter\u00edsticas y necesidades del alumnado con discapacidad visual o discapacidad auditiva para poder ajustar la respuesta educativa.",
+      "text": "Es necesario conocer las caracter\u00edsticas y necesidades del alumnado con discapacidad visual o discapacidad auditiva para poder ajustar la respuesta educativa."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por otra parte, es imprescindible fijar nuestro foco de atenci\u00f3n en la eliminaci\u00f3n de barreras al aprendizaje y la participaci\u00f3n . Un marco que nos puede guiar en el prop\u00f3sito de identificar y eliminar barreras en el contexto escolar es el \u00abDise\u00f1o Universal de Aprendizaje\u00bb. Hablar de accesibilidad universal es hablar de igualdad de oportunidades por cuanto posibilita que todas las personas, al margen de sus capacidades, puedan acceder a la educaci\u00f3n obligatoria y, posteriormente, a la formaci\u00f3n escogida para su desarrollo e independencia personal.",
+      "text": "Por otra parte, es imprescindible fijar nuestro foco de atenci\u00f3n en la eliminaci\u00f3n de barreras al aprendizaje y la participaci\u00f3n . Un marco que nos puede guiar en el prop\u00f3sito de identificar y eliminar barreras en el contexto escolar es el \u00abDise\u00f1o Universal de Aprendizaje\u00bb. Hablar de accesibilidad universal es hablar de igualdad de oportunidades por cuanto posibilita que todas las personas, al margen de sus capacidades, puedan acceder a la educaci\u00f3n obligatoria y, posteriormente, a la formaci\u00f3n escogida para su desarrollo e independencia personal."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La accesibilidad sensorial debe de garantizar que todas las personas puedan acceder, a trav\u00e9s de sus sentidos, a la informaci\u00f3n necesaria para el aprendizaje y la participaci\u00f3n. La tecnolog\u00eda de apoyo es sumamente \u00fatil. Conocer las opciones de accesibilidad visual y auditiva nos permitir\u00e1 incluirlas en nuestras aulas de cara a facilitar el acceso a la informaci\u00f3n.",
+      "text": "La accesibilidad sensorial debe de garantizar que todas las personas puedan acceder, a trav\u00e9s de sus sentidos, a la informaci\u00f3n necesaria para el aprendizaje y la participaci\u00f3n. La tecnolog\u00eda de apoyo es sumamente \u00fatil. Conocer las opciones de accesibilidad visual y auditiva nos permitir\u00e1 incluirlas en nuestras aulas de cara a facilitar el acceso a la informaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Discapacidad auditiva",
+      "text": "Discapacidad auditiva"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Casi todas las personas con discapacidad auditiva son detectadas por la familia y/o los servicios m\u00e9dicos antes de ser escolarizadas. Sin embargo, existen una serie de signos de alarma que pueden aparecer posteriormente.",
+      "text": "Casi todas las personas con discapacidad auditiva son detectadas por la familia y/o los servicios m\u00e9dicos antes de ser escolarizadas. Sin embargo, existen una serie de signos de alarma que pueden aparecer posteriormente."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Algunos posible signos de la p\u00e9rdida auditiva en beb\u00e9s:",
+      "text": "Algunos posible signos de la p\u00e9rdida auditiva en beb\u00e9s:"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No reacciona a los sonidos fuertes.",
+      "text": "No reacciona a los sonidos fuertes.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No busca o no detecta la procedencia de los sonidos.",
+      "text": "No busca o no detecta la procedencia de los sonidos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ha dejado de balbucear y experimentar con nuevos sonidos.",
+      "text": "Ha dejado de balbucear y experimentar con nuevos sonidos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aunque sigue balbuceando, no evoluciona hacia un tipo de habla m\u00e1s comprensible.",
+      "text": "Aunque sigue balbuceando, no evoluciona hacia un tipo de habla m\u00e1s comprensible.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No reacciona a las voces, ni siquiera cuando est\u00e1 en brazos. Algunos posibles signos de p\u00e9rdida auditiva en ni\u00f1os en edad escolar:",
+      "text": "No reacciona a las voces, ni siquiera cuando est\u00e1 en brazos. Algunos posibles signos de p\u00e9rdida auditiva en ni\u00f1os en edad escolar:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No sigue \u00f3rdenes simples, como \u201ccoge tus zapatos\u201d, ni entiende las instrucciones sencillas.",
+      "text": "No sigue \u00f3rdenes simples, como \u201ccoge tus zapatos\u201d, ni entiende las instrucciones sencillas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se frustra con facilidad o tiene crisis comunicativas.",
+      "text": "Se frustra con facilidad o tiene crisis comunicativas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Su capacidad para hablar y comunicativa est\u00e1 por debajo de lo normal.",
+      "text": "Su capacidad para hablar y comunicativa est\u00e1 por debajo de lo normal.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Depende mucho de la lectura de labios.",
+      "text": "Depende mucho de la lectura de labios.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Llega agotado tras el colegio por el esfuerzo de tener que concentrarse para entender lo que le dicen. La sordera es un t\u00e9rmino general usado para describir la privaci\u00f3n o disminuci\u00f3n de la facultad de o\u00edr, es decir, todos los tipos y grados de p\u00e9rdida auditiva. Los t\u00e9rminos sordera, discapacidad auditiva e hipoacusia se utilizan frecuentemente como sin\u00f3nimos, para hacer referencia tanto a niveles de p\u00e9rdida auditiva leves como profundas.",
+      "text": "Llega agotado tras el colegio por el esfuerzo de tener que concentrarse para entender lo que le dicen. La sordera es un t\u00e9rmino general usado para describir la privaci\u00f3n o disminuci\u00f3n de la facultad de o\u00edr, es decir, todos los tipos y grados de p\u00e9rdida auditiva. Los t\u00e9rminos sordera, discapacidad auditiva e hipoacusia se utilizan frecuentemente como sin\u00f3nimos, para hacer referencia tanto a niveles de p\u00e9rdida auditiva leves como profundas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Partiendo de que la audici\u00f3n es la v\u00eda principal a trav\u00e9s de la que se desarrolla el lenguaje y el habla , debemos tener presente que cualquier trastorno en la percepci\u00f3n auditiva de la persona, a edades tempranas, va a afectar a su desarrollo ling\u00fc\u00edstico y comunicativo, a sus procesos cognitivos y, consecuentemente, a su posterior integraci\u00f3n familiar, escolar, social y laboral.",
+      "text": "Partiendo de que la audici\u00f3n es la v\u00eda principal a trav\u00e9s de la que se desarrolla el lenguaje y el habla , debemos tener presente que cualquier trastorno en la percepci\u00f3n auditiva de la persona, a edades tempranas, va a afectar a su desarrollo ling\u00fc\u00edstico y comunicativo, a sus procesos cognitivos y, consecuentemente, a su posterior integraci\u00f3n familiar, escolar, social y laboral."
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El hecho de o\u00edr genera en el individuo un contacto continuo con el entorno, sabiendo lo que ocurre en \u00e9l, pudiendo planificar o generar una respuesta al mismo. Provoca, asimismo, en la persona una sensaci\u00f3n de seguridad. Hay ruidos, sonidos, verbalizaciones o comentarios que se oyen, que llaman la atenci\u00f3n e inducen a indagar, a explorar o a preguntar. La audici\u00f3n provoca curiosidad y posibilita nuevas experiencias e informaciones. A trav\u00e9s de lo o\u00eddo, se puede anticipar lo que va a ocurrir o deducir lo que ha pasado gracias a un ruido, a un tono de voz o a un comentario verbal que llega por v\u00eda auditiva.",
+      "text": "El hecho de o\u00edr genera en el individuo un contacto continuo con el entorno, sabiendo lo que ocurre en \u00e9l, pudiendo planificar o generar una respuesta al mismo. Provoca, asimismo, en la persona una sensaci\u00f3n de seguridad. Hay ruidos, sonidos, verbalizaciones o comentarios que se oyen, que llaman la atenci\u00f3n e inducen a indagar, a explorar o a preguntar. La audici\u00f3n provoca curiosidad y posibilita nuevas experiencias e informaciones. A trav\u00e9s de lo o\u00eddo, se puede anticipar lo que va a ocurrir o deducir lo que ha pasado gracias a un ruido, a un tono de voz o a un comentario verbal que llega por v\u00eda auditiva."
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por medio de la audici\u00f3n, la persona desarrolla el lenguaje oral en contextos de interacci\u00f3n verbal con los individuos de su alrededor; habla y oye lo que dice y lo que le dicen, aproximando su articulaci\u00f3n y su lenguaje al modelo correcto que le ofrece el entorno. Oyendo a los de su alrededor va aprendiendo a utilizar diferentes registros de habla y a dirigirse seg\u00fan sean los interlocutores, los contextos y las intenciones.",
+      "text": "Por medio de la audici\u00f3n, la persona desarrolla el lenguaje oral en contextos de interacci\u00f3n verbal con los individuos de su alrededor; habla y oye lo que dice y lo que le dicen, aproximando su articulaci\u00f3n y su lenguaje al modelo correcto que le ofrece el entorno. Oyendo a los de su alrededor va aprendiendo a utilizar diferentes registros de habla y a dirigirse seg\u00fan sean los interlocutores, los contextos y las intenciones."
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La dificultad auditiva hace que la posibilidad de adquisici\u00f3n del lenguaje oral por v\u00eda natural, es decir, a trav\u00e9s de interacciones espont\u00e1neas con las personas, sea menor lo que provoca un impacto negativo en el desarrollo ya que la cantidad y calidad de experiencias se reducen. El lenguaje es el instrumento que desarrolla las funciones cognitivas superiores y facilita el desarrollo emocional y la integraci\u00f3n social. A trav\u00e9s del lenguaje, los adultos ense\u00f1an y educan mientras los menores participan en el aprendizaje contrastando ideas y experiencias con sus iguales.",
+      "text": "La dificultad auditiva hace que la posibilidad de adquisici\u00f3n del lenguaje oral por v\u00eda natural, es decir, a trav\u00e9s de interacciones espont\u00e1neas con las personas, sea menor lo que provoca un impacto negativo en el desarrollo ya que la cantidad y calidad de experiencias se reducen. El lenguaje es el instrumento que desarrolla las funciones cognitivas superiores y facilita el desarrollo emocional y la integraci\u00f3n social. A trav\u00e9s del lenguaje, los adultos ense\u00f1an y educan mientras los menores participan en el aprendizaje contrastando ideas y experiencias con sus iguales."
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Conlleva dificultades para escuchar la gran mayori\u0301a de los sonidos; en muchos de los casos conlleva el desarrollo del resto de sentidos como la vista, la sensibilidad corporal o la capacidad para realizar lectura labial. Sin embargo, aunque la visi\u00f3n se establece como una fuente importante de experiencias, nunca se produce la denominada \u00absuplencia sensorial\u00bb, es decir, la suplencia de la p\u00e9rdida auditiva por la informaci\u00f3n recibida, en este caso, a trav\u00e9s de la visi\u00f3n.",
+      "text": "Conlleva dificultades para escuchar la gran mayori\u0301a de los sonidos; en muchos de los casos conlleva el desarrollo del resto de sentidos como la vista, la sensibilidad corporal o la capacidad para realizar lectura labial. Sin embargo, aunque la visi\u00f3n se establece como una fuente importante de experiencias, nunca se produce la denominada \u00absuplencia sensorial\u00bb, es decir, la suplencia de la p\u00e9rdida auditiva por la informaci\u00f3n recibida, en este caso, a trav\u00e9s de la visi\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Conviene resaltar que el hecho de ser sordo o tener dificultades de audici\u00f3n, no implica presentar inadaptaci\u00f3n social. Las posibilidades comunicativas existen, as\u00ed como la intenci\u00f3n comunicativa, sin embargo, puede que no sean suficientemente competentes en el c\u00f3digo ling\u00fc\u00edstico del entorno.",
+      "text": "Conviene resaltar que el hecho de ser sordo o tener dificultades de audici\u00f3n, no implica presentar inadaptaci\u00f3n social. Las posibilidades comunicativas existen, as\u00ed como la intenci\u00f3n comunicativa, sin embargo, puede que no sean suficientemente competentes en el c\u00f3digo ling\u00fc\u00edstico del entorno."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

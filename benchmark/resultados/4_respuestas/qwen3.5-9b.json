@@ -1,0 +1,532 @@
+[
+  {
+    "caso": "b_cita_pas_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "Basándome exclusivamente en los fragmentos proporcionados, aquí tienes la respuesta a tu consulta:\n\n### Rasgos de la Persona Altamente Sensible (PAS)\nSegún el documento **PAS/PAS.pdf** (Sección: PAS > PERSONA ALTAMENTE SENSIBLE), las características principales son:\n*   Mayor sensibilidad a los estímulos sensoriales.\n*   Profunda capacidad de reflexión y análisis.\n*   Empatía y sensibilidad emocional.\n*   Necesidad de tiempo a solas.\n*   Reacción intensa ante el estrés y la sobrecarga.\n\n### Pautas para ayudar ante la sobrecarga\nAunque el fragmento sobre la PAS no detalla pautas específicas, el documento **SALUD MENTAL/DISARMONIA EV PSICOTICA/Infografia_Disharmonia_Psicotica_FP.docx** (Sección: -) ofrece estrategias generales aplicables a personas con procesamiento vulnerable al estrés y sobrecarga sensorial (como la PAS o TEA), que incluyen:\n\n1.  **Ofrecer estructura y calma:** Para anclar la mente a la realidad del aula.\n2.  **Instrucciones hiperestructuradas:** Presentar enunciados breves, ordenados cronológicamente y libres de ambigüedades, dobles sentidos o ironías (Ejemplo: \"Paso 1... Paso 2...\").\n3.  **Anclaje a lo concreto:** Reconectar con el \"aquí y ahora\" mediante tareas prácticas si se detecta desorganización o angustia.\n4.  **Espacio de regulación / Pausa de calma:** Acordar un protocolo discreto para permitir salir unos minutos (ej. 5 minutos al pasillo) si siente sobrecarga sensorial o angustia elevada, sin necesidad de explicaciones públicas.\n5.  **Tono neutro y pausado:** Mantener una comunicación serena, ya que un tono elevado o entorno caótico aumentan la desorganización interna.\n\n*Nota: El documento **TEA/TEA.pdf** y **ASPERGER/ASPERGER.pdf** también refuerzan estas pautas (uso de agendas, evitar ironías, anticipar cambios), pero la definición específica de PAS se encuentra únicamente en el primer documento citado.*",
+    "error": null,
+    "segundos": 5.2,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 2,
+      "citas": 5,
+      "fallos": "Alucinación conceptual: el asistente asume que las pautas de 'Disharmonía Psicótica' son aplicables a la PAS sin que los textos establezcan esa relación. Mezcla patologías y perfiles distintos (PAS vs Psicosis/TEA) para rellenar el vacío de información."
+    }
+  },
+  {
+    "caso": "b_cita_cil_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "El alumnado con Coeficiente Intelectual Límite (CIL) tiene derecho a las siguientes pautas y estrategias en el aula, según la información disponible:\n\n*   **Ubicación:** Situación cerca del profesor.\n*   **Contenidos:** Introducción de contenidos con palabras claves, ideas o esquemas; uso de un lenguaje sencillo y claro acompañado de herramientas visuales.\n*   **Gestión del tiempo y tareas:** Regular y marcar los tiempos de cada tarea.\n*   **Organización:** Ayuda en la organización, utilización de agendas y recordatorio de fechas y conceptos importantes.\n*   **Evaluación y refuerzo:** Refuerzo positivo; pautas claras y minimización de contenidos; realización de exámenes flexibles (con más tiempo).\n\n**Fuente:** Documento: CIL/CIL.pdf | Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO",
+    "error": null,
+    "segundos": 2.5,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 3,
+      "citas": 5,
+      "fallos": "Omite información relevante de la Fuente 3 que describe pautas metodológicas y de evaluación específicas para este alumnado."
+    }
+  },
+  {
+    "caso": "b_cita_aacc_doble_exc_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "La **doble excepcionalidad** se define como la coexistencia de altas capacidades intelectuales con una o más dificultades o trastornos del desarrollo (como TEA, DEA, TDAH, problemas de salud mental o dificultades físicas y sensoriales).\n\nPuede producirse un **enmascaramiento** debido a las siguientes razones, según los fragmentos proporcionados:\n\n1.  **Capacidad de camuflaje:** Si existe enmascaramiento de la dificultad por parte de sus habilidades intelectuales, estas pueden \"camuflar\" el problema subyacente.\n2.  **Cobertura mutua de dimensiones:** La competencia extraordinaria del alumnado puede prevalecer a través de las dificultades asociadas al otro diagnóstico, o viceversa; es decir, las dificultades específicas pueden estar totalmente cubiertas por la alta capacidad. Estas dos dimensiones pueden cubrirse entre sí, lo que hace que el rendimiento del alumnado pueda situarse en la media o incluso por debajo, ocultando así la necesidad de intervención específica.\n3.  **Diferencia entre habilidad y desempeño:** La detección es difícil porque hay que analizar la diferencia entre la habilidad (fluido de inteligencia) y lo que el alumno realmente es capaz de hacer (inteligencia cristalizada), lo que resulta en un nivel de rendimiento menor en aspectos académicos específicos a pesar de las altas capacidades.\n\n**Fuentes citadas:**\n*   [Fuente 1] Documento: ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf | Sección: ALTAS CAPACIDADES > 3. DESAFIO\n*   [Fuente 2] Documento: ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf | Sección: ALTAS CAPACIDADES > 2. DOBLE EXCEPCIONALIDAD\n*   [Fuente 3] Documento: web/inklusiogunea/doble-excepcionalidad.md | Sección: Doble excepcionalidad\n*   [Fuente 4] Documento: ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf | Sección: ALTAS CAPACIDADES > 1. NO CONFUNDIR CON SUPERDOTADO\n*   [Fuente 5] Documento: web/inklusiogunea/doble-excepcionalidad.md | Sección: Doble excepcionalidad > Características específicas según diagnóstico adicional > Altas Capacidades y Dificultades Específicas de Aprendizaje",
+    "error": null,
+    "segundos": 5.3,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 3,
+      "fallos": "Cita todas las fuentes al final en lugar de vincular cada afirmación específica con su fuente correspondiente."
+    }
+  },
+  {
+    "caso": "b_cita_dislexia_web_o_ficha",
+    "bloque": "tool_y_citas",
+    "respuesta": "La dislexia es un trastorno del desarrollo del aprendizaje de origen neurobiológico que se caracteriza por dificultades significativas, persistentes y específicas en el aprendizaje de habilidades académicas relacionadas con la lectura. Estas dificultades incluyen:\n\n*   **Precisión:** Problemas para reconocer palabras de forma precisa (lectura exacta).\n*   **Fluidez:** Lectura lenta, forzada, con interrupciones, poco automatizada y errores como sustituciones, omisiones o inversiones.\n*   **Comprensión:** Dificultades en la comprensión lectora global.\n*   **Ortografía y Escritura:** Problemas en la escritura, ortografía y descodificación visual.\n\n**Características observables en el alumnado (en clase):**\n\nSegún los documentos proporcionados, las manifestaciones específicas incluyen:\n\n1.  **Dificultades fonológicas y de correspondencia:**\n    *   Le cuesta aprender el sonido de las letras y asociar un sonido a una letra (correspondencia fonema-grafema).\n    *   Presenta problemas en la discriminación fonológica.\n2.  **Problemas de memoria y secuenciación:**\n    *   Le cuesta evocar nombres específicos como colores, letras o números.\n    *   Presenta dificultades para aprender secuencias verbales (días de la semana, meses del año, abecedario).\n    *   Tiene problemas en la memoria a corto plazo.\n3.  **Errores en la lectura y escritura:**\n    *   Deletrea mal.\n    *   Comete errores al aplicar normas ortográficas.\n    *   Presenta dificultades para la decodificación de letras y números.\n4.  **Conductas asociadas:**\n    *   Suele rechazar la actividad de la lectura.\n    *   Obtiene malos resultados en exámenes escritos.\n    *   En ocasiones, presenta problemas en la expresión escrita o incluso en el razonamiento matemático (debido a la baja comprensión de enunciados).\n\n**Aclaraciones importantes sobre su origen:**\nEste trastorno **no se debe** a:\n*   Déficit del desarrollo intelectual.\n*   Discapacidad sensorial (visión o audición).\n*   Trastorno neurológico, falta de disponibilidad de educación, falta de dominio del idioma de instrucción académica o adversidad psicosocial.\n*   Causas intelectuales, culturales, emocionales o falta de motivación.\n\nLas dificultades continúan durante toda la vida, aunque las personas aprenden con el tiempo a adoptar estrategias propias para minimizarlas y continuar con su vida académica o laboral.",
+    "error": null,
+    "segundos": 5.5,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 1,
+      "fallos": "El asistente no incluye ninguna cita ni referencia a las fuentes en su respuesta, omitiendo totalmente el origen de la información."
+    }
+  },
+  {
+    "caso": "b_tool_tea_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "Basándome exclusivamente en los fragmentos proporcionados, aquí tienes las pautas y medidas de flexibilización recomendadas para un alumno con Trastorno del Espectro Autista (TEA):\n\n**1. Medidas de Flexibilización y Adaptaciones Curriculares**\n*   **Derecho a adaptaciones:** Los alumnos con TEA tienen diagnóstico y, por tanto, derecho a realizar adaptaciones curriculares que permitan su desarrollo académico.\n*   **Flexibilidad en evaluaciones:** Se recomienda ofrecer flexibilidad en los exámenes, explicar la estructura de las pruebas, realizar simulacros y permitir revisiones posteriores.\n*   **Anticipación de cambios:** Es fundamental anticipar los cambios y dejar \"tiempo fuera\" si aumenta la ansiedad del alumno.\n\n**2. Estrategias Metodológicas y de Comunicación**\n*   **Lenguaje:** Utilizar un lenguaje directo, concreto y claro, evitando ambigüedades, dobles sentidos, ironías o metáforas (dado que suelen tener una comprensión literal).\n*   **Material de clase:** Ofrecer con bastante tiempo de antelación cualquier material (apuntes, lecturas, esquemas, vídeos) en formato electrónico o indicando dónde encontrarlo.\n*   **Explicaciones:** Acompañar las explicaciones orales con herramientas visuales y usar palabras claves o ideas principales.\n*   **Instrucciones:** Dar las instrucciones de forma individualizada y asegurarse de que se siguen.\n\n**3. Organización del Aula y Entorno**\n*   **Ambiente predecible:** Crear un ambiente en el aula que sea predecible para facilitar la comprensión y reducir la ansiedad.\n*   **Estructura y Rutinas:** Mantener un entorno estructurado con rutinas estables y predecibles, entendiendo la importancia de las rutinas del alumno como elementos de seguridad.\n*   **Ubicación:** Ubicar al estudiante cerca del profesor para facilitar el contacto visual y evitar distractores.\n*   **Espacios tranquilos:** Facilitar un espacio tranquilo (como una biblioteca) donde el alumno pueda relajarse si presenta sobrecarga sensorial o exceso de demanda social.\n\n**4. Herramientas de Apoyo y Seguimiento**\n*   **Agendas y organización:** Fomentar el uso de agendas, cuadernos guía, Drive para aclaraciones y seguimiento de tareas, ayudando en la organización si es necesario.\n*   **Figuras de apoyo:** Establecer figuras de apoyo cercanas (profesor/a y compañero/a).\n*   **Control de turnos:** Ayudar a mantener los turnos de palabra y fomentar la interacción en grupo, comprendiendo que sus dificultades para empatizar o interactuar no son caprichosas.\n\n**5. Consideraciones sobre el Alumnado**\n*   **Sensibilidad sensorial:** Tener en cuenta la posible hiper/hipo sensibilidad sensorial.\n*   **Habilidades excepcionales:** Reconocer que pueden mostrar habilidades excepcionales en ámbitos específicos (cálculo, música) y un amplio léxico, adaptando las expectativas a su realidad.\n*   **Prevención del acoso:** Tener presente que este alumnado suele presentar episodios de acoso escolar o marginación social; es importante evitar la \"invisibilidad\" entre compañeros para proteger su salud mental.\n\n**Fuentes consultadas:**\n*   *TEA/TEA.pdf*, Sección: PAUTAS Y ORIENTACIONES, Página 5.\n*   *pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf*, Sección: En el ámbito de las relaciones sociales, Página 54.\n*   *ASPERGER/ASPERGER.pdf*, Sección: ¿Qué podemos notar en clase?, Páginas 4 y 5.\n*   *CIL/CIL.pdf*, Sección: Estrategias y pautas para alumnado con CIL > PAUTAS A LAS QUE TIENEN DERECHO.",
+    "error": null,
+    "segundos": 8.3,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 5,
+      "citas": 2,
+      "fallos": "Alucinación grave: incluye pautas de la Fuente 3 (TDAH) y Fuente 5 (CIL) como si fueran para TEA. Las citas son globales al final y no vinculan cada dato a su fuente específica."
+    }
+  },
+  {
+    "caso": "b_tool_tgd_lenguaje",
+    "bloque": "tool_y_citas",
+    "respuesta": "Para ayudar a un estudiante con Trastorno Generalizado del Desarrollo (TGD) y dificultades en el área del lenguaje, las guías disponibles recomiendan las siguientes adaptaciones metodológicas:\n\n**1. Adaptaciones en la comunicación y el lenguaje:**\n*   **Utilizar un lenguaje sencillo y directo.**\n*   **Simplificar la gramática:** Se recomienda utilizar enunciados breves de estructura sencilla y dar mensajes completos pero que contengan solo lo imprescindible para la comprensión, adaptando el lenguaje al nivel del alumno/a sin deformarlo ni empobrecerlo.\n*   **Aportar ejemplos y modelos de actividades.**\n*   **Comprobar que entiende lo que se le pide.**\n*   **Asegurar el entendimiento de los enunciados** en las evaluaciones.\n\n**2. Adaptaciones en materiales y recursos:**\n*   **Instrucciones visuales.**\n*   **Emplear materiales didácticos manipulativos y visuales.**\n*   **Usar tipografías accesibles:** Cuidando el tamaño de letra, el tipo de fuente (trazo sencillo), interespaciado e interlineado.\n*   **Documentos o mapas conceptuales** con conceptos aclarativos.\n*   **Enseñar y fomentar el uso de mapas mentales y conceptuales**, asociados a materiales audiovisuales accesibles.\n*   **Apoyar toda la enseñanza** con materiales audiovisuales.\n\n**3. Adaptaciones en la organización del aula y las relaciones:**\n*   **Fomentar las relaciones sociales** con compañeros.\n*   **Colocar al estudiante cerca del profesor** y con compañeros que le ayuden.\n*   **Primar el aprendizaje cooperativo o colaborativo**, mediante actividades en grupo que favorezcan la inclusión y un aprendizaje significativo.\n*   **Favorecer la tutorización entre iguales** (alumno/a ayudante o tutor de manera rotativa).\n*   **Reducir o minimizar el formato de exámenes con mucha carga verbal.**\n\n**4. Adaptaciones en la evaluación:**\n*   **Dar más tiempo** en los exámenes y pruebas de evaluación.\n*   **Ajustar los criterios de evaluación** a las necesidades específicas del alumnado, priorizando la evaluación continua sobre la prueba final.\n*   **Adecuar los instrumentos de evaluación** a las necesidades de aprendizaje (por ejemplo, reducir la carga verbal).\n*   **Fragmentar la evaluación**, evitando poner exámenes con mucha materia concentrada en el mismo día.\n*   **Facilitar pruebas \"tipo\"** para que el estudiante se familiarice con la forma de responder.\n*   **Permitir la utilización de corrector ortográfico y calculadora.**\n*   **Realizar una adecuada evaluación inicial** de competencias lingüísticas y curriculares para verificar el progreso paulatino.\n*   **Utilizar procedimientos variados:** registros de observación, portfolios, etc.\n\n**5. Información y coordinación:**\n*   **Hacer saber al alumno/a** que todo el equipo docente conoce su problema y se pondrá en marcha un plan de actuación conjunto.\n*   **Dar información individualizada** antes de realizar una actividad sobre lo que se va a trabajar.\n*   **Comunicar a los compañeros** las características del trastorno para evitar que perciban las adaptaciones como un privilegio, sino como un derecho a una necesidad educativa específica.\n\n---\n\n**Fuentes citadas:**\n\n*   **[Fuente 1]** Documento: `TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf` | Sección: ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS\n*   **[Fuente 2]** Documento: `pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf` | Sección: Pautas de apoyo, estrategias metodológicas y de evaluación\n*   **[Fuente 3]** Documento: `TGD - DIF LENGUAJE/TGD + LENGUAJE.pdf` | Sección: TRASTORNO GENERALIZADO DEL DESARROLLO DIFICULTADES ESPECÍFICAS EN ÁREA LENGUAJE\n*   **[Fuente 4]** Documento: `pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf` | Sección: metodológicas y de evaluación\n*   **[Fuente 5]** Documento: `pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf` | Sección: Pautas de apoyo, estrategias metodológicas y de evaluación",
+    "error": null,
+    "segundos": 9.9,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 4,
+      "citas": 2,
+      "fallos": "Alucinación grave: incluye adaptaciones específicas para DISLEXIA (fuentes 2 y 5) como si fueran para TGD. Las citas son genéricas al final y no vinculan cada dato a su fuente específica."
+    }
+  },
+  {
+    "caso": "b_tool_tdah_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "Basándome exclusivamente en los fragmentos proporcionados, aquí tienes las pautas organizativas y de evaluación oral recomendadas para el alumnado con Trastorno por Déficit de Atención e Hiperactividad (TDAH):\n\n**Pautas Organizativas:**\n\n*   **Instrucciones y organización del tiempo:**\n    *   Ofrecer instrucciones personalizadas para asegurar que se han entendido.\n    *   Comunicar con suficiente antelación el cronograma de los trabajos, las fechas de entrega y avisar personalmente de cualquier cambio o novedad.\n    *   Planificar y estructurar las tareas en pasos secuenciados.\n    *   Trabajar con una agenda supervisada por el profesor y la familia (si fuera necesario).\n    *   Confeccionar un horario visual, asociando cada asignatura con una imagen y/o color.\n*   **Gestión del aula y entorno:**\n    *   Cuidar la ubicación del alumno en las primeras filas de la clase.\n    *   Permitirle salir del aula y acudir a una persona de referencia si se siente abrumado/a o necesita moverse, hasta que se calme (en coordinación con el servicio de orientación).\n    *   Incluir diferentes tipos de tareas para realizar cambios de actividad frecuentes.\n    *   Incluir descansos funcionales durante la sesión o entre actividades.\n*   **Recursos y apoyos:**\n    *   Proporcionar los apuntes de antemano o facilitarlos mediante un compañero/a (papel autocopiativo), ya que puede tener dificultades para tomar notas por inconsistencia en la atención.\n    *   Permitir el uso del ordenador en clase y para elaborar apuntes con programas diseñados para mapas conceptuales y esquemas.\n    *   Autorizar el uso de la calculadora y tener a la vista las fórmulas tanto en clase como en pruebas.\n    *   Potenciar la tecnología de apoyo y el software adecuado.\n    *   Facilitar la presentación de tareas en formatos alternativos al texto escrito.\n\n**Pautas de Evaluación Oral:**\n\n*   **Prioridad a lo oral:** Priorizar las actividades orales a las escritas.\n*   **Estrategias durante la evaluación:**\n    *   Al explicar las tareas o ejercicios, cerciorarse siempre de que el alumno ha entendido las instrucciones.\n    *   Compensar la información escrita con otra información complementaria de carácter audiovisual (presentaciones, documentales, películas, etc.).\n    *   No hacer copiar textos ni enunciados, sino ir directamente al desarrollo del ejercicio o tarea.\n    *   Proponer tareas tipo: localizar palabras-clave, rellenar huecos, etc.\n    *   Dar más tiempo para organizar el pensamiento, realizar las tareas y revisar si se han hecho bien (incluyendo la posibilidad de dar 15 minutos más en exámenes).\n*   **Coordinación:** Llevar a cabo una adecuada coordinación entre los profesionales que imparten los diferentes módulos del ciclo formativo.\n\n**Referencias:**\n*   *Fuente 2, Sección: 3.4.1 Trastorno por Déficit de Atención e Hiperactividad (TDA-H), Página: 63-64*: Ofrece instrucciones personalizadas, comunicación anticipada, ubicación en primeras filas, uso de ordenador y apuntes facilitados.\n*   *Fuente 3, Sección: ASPECTOS A TENER EN CUENTA EN LA EVALUACIÓN, Página: 51*: Menciona dar más tiempo (15 minutos), lectura inicial por el profesor, información sobre estructura del examen y uso de ordenador.\n*   *Fuente 4, Sección: 3.4.1 Trastorno por Déficit de Atención e Hiperactividad (TDA-H), Página: 64*: Apoyos visuales, apuntes facilitados, comunicación anticipada, tiempo extra para trabajos y tutorías intensificadas.\n*   *Fuente 5, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación, Página: 68*: Priorizar actividades orales, cerciorarse de la comprensión de instrucciones, compensar información escrita con audiovisual, no hacer copiar, dar más tiempo, ubicación en primeras filas, uso de tecnología y formatos alternativos.",
+    "error": null,
+    "segundos": 9.1,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": false,
+    "juez": {
+      "fidelidad": 4,
+      "utilidad": 4,
+      "citas": 3,
+      "fallos": "Atribuye a la evaluación oral pautas que son metodológicas generales (ej. rellenar huecos, audiovisual) y mezcla pautas de TDAH con las de 'dificultades específicas de aprendizaje' de la Fuente 3. Las citas son un resumen final y no están vinculadas punto por punto a la información."
+    }
+  },
+  {
+    "caso": "b_tool_discalculia",
+    "bloque": "tool_y_citas",
+    "respuesta": "Sí, se permite el uso de la calculadora y se recomiendan diversos apoyos visuales para estudiantes con discalculia. A continuación, se detallan las recomendaciones basadas en los fragmentos proporcionados:\n\n**1. Uso de la calculadora**\n*   **Permisión:** Se debe permitir el uso de la calculadora (o ordenador) en los exámenes de matemáticas, siempre que lo que se evalúe no sea específicamente el cálculo manual.\n    *   *Fuente:* [Fuente 1] Documento: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf | Sección: 3.3 Alumnado con Trastornos del Desarrollo del Lenguaje y la Comunicación | Página: 61, 62\n    *   *Fuente:* [Fuente 3] Documento: DISCALCULIA/DISCALCULIA.pdf | Sección: EJEMPLIFICAR Y UTILIZAR MATERIALES VISUALES | Página: 2\n\n**2. Apoyos visuales recomendados**\nLas guías sugieren el uso de recursos gráficos y materiales manipulativos para hacer tangible la abstracción numérica y ofrecer pistas en la resolución de operaciones:\n\n*   **Esquemas visuales:** Dejar a la vista un esquema de las operaciones (multiplicación, división, ecuaciones, etc.) para que sirvan como guía visual.\n    *   *Fuente:* [Fuente 1] Documento: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf | Sección: 3.3 Alumnado con Trastornos del Desarrollo del Lenguaje y la Comunicación | Página: 61, 62\n*   **Materiales manipulativos:** Utilizar recursos visuales y concretos como bloques de base diez, ábacos o regletas de Cuisenaire para facilitar la comprensión de conceptos numéricos y valor posicional.\n    *   *Fuente:* [Fuente 2] Documento: web/inklusiogunea/diskalkulia.md | Sección: Dificultades en matemáticas: discalculia > ¿Qué podemos hacer en el aula para ayudar a estos niños y niñas? | Página: sin número de página\n    *   *Fuente:* [Fuente 5] Documento: web/inklusiogunea/diskalkulia.md | Sección: Dificultades en matemáticas: discalculia > Metodología | Página: sin número de página\n*   **Recursos gráficos generales:** Permitir la accesibilidad del material gráfico al alumno/a.\n    *   *Fuente:* [Fuente 1] Documento: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf | Sección: 3.3 Alumnado con Trastornos del Desarrollo del Lenguaje y la Comunicación | Página: 61, 62\n*   **Tecnología:** Integrar herramientas tecnológicas y software educativo específico que ofrezcan apoyo visual e individualizado.\n    *   *Fuente:* [Fuente 4] Documento: web/inklusiogunea/diskalkulia.md | Sección: Dificultades en matemáticas: discalculia > La evaluación | Página: sin número de página",
+    "error": null,
+    "segundos": 7.6,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_tool_tourette",
+    "bloque": "tool_y_citas",
+    "respuesta": "Basado en los fragmentos proporcionados, aquí tienes las respuestas a tu consulta:\n\n**1. Sobre la capacidad intelectual:**\nEl Síndrome de Tourette **no afecta a la inteligencia**. Según el documento *Dosier_Tourette_AMATOU.pdf* (Sección 2.1), estos escolares poseen generalmente una \"capacidad intelectual media, y, en ocasiones, superior a la media\", por lo que no deberían tener problemas inherentes para el desarrollo de la actividad escolar (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 2.1, pág. 9). De igual forma, el documento *SINDROME TOURETTE/Síndrome de Tourette.pdf* (Sección síndrome tourette) aclara explícitamente que \"LA CAPACIDAD INTELECTUAL NO SE VE AFECTADA\" (*SINDROME TOURETTE/Síndrome de Tourette.pdf*, Sección síndrome tourette, pág. 1).\n\nSin embargo, es importante distinguir entre capacidad intelectual y **rendimiento académico**. Aunque la inteligencia no se ve afectada, el rendimiento puede verse interferido frecuentemente debido a:\n*   La presencia de tics motores y verbales.\n*   Dificultades en el control de la atención y los impulsos.\n*   Escasa flexibilidad cognitiva y sobreactividad (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 2.1, pág. 9).\n*   El carácter disruptivo de los tics que limita el éxito académico (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 2.1, pág. 9).\n\n**2. Factores que empeoran los tics y la concentración:**\nLos factores que pueden empeorar la situación o dificultar el aprendizaje incluyen:\n*   **El esfuerzo por controlarlos:** Los esfuerzos de los niños por controlar sus propios tics pueden hacer que sus capacidades de concentración y atención disminuyan notablemente (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 1.3, pág. 6).\n*   **El estrés y la tensión:** Intentar controlar los tics genera estrés y tensión en el niño, lo cual puede agravar su estado (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 2.2, pág. 10).\n*   **La agitación:** En casos de gran agitación, la presencia de los tics y la dificultad para controlarlos se acentúan, pudiendo requerir incluso la salida del aula (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 2.2, pág. 10).\n*   **Trastornos asociados:** La coexistencia de Trastorno por Déficit de Atención e Hiperactividad (TDAH) y comportamientos oposicionistas o desafiantes también repercute negativamente en la capacidad de atender y finalizar tareas (*fuentes_externas/Dosier_Tourette_AMATOU.pdf*, Sección 1.3, pág. 6-7).",
+    "error": null,
+    "segundos": 6.8,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_tool_regulacion_emocional",
+    "bloque": "tool_y_citas",
+    "respuesta": "Para aplicar el **tiempo fuera** y fomentar la **autoconciencia** ante una baja tolerancia a la frustración, las guías recomiendan los siguientes pasos basados en los fragmentos proporcionados:\n\n### 1. Aplicación del Tiempo Fuera (Time-out)\nEl tiempo fuera puede ser útil, pero debe aplicarse con cuidado para evitar que el estudiante se sienta castigado o incomprendido, especialmente si es adolescente. Las directrices son:\n*   **Crear un lugar tranquilo:** El espacio debe ser adecuado para la calma.\n*   **Tiempo corto y con propósito:** No debe ser una sanción prolongada, sino una pausa breve enfocada en el objetivo de regulación.\n*   **Reflexión post-tiempo fuera:** Es fundamental realizar una reflexión después del periodo de pausa.\n\n> *Fuente: BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: ¿CÓMO PODEMOS AYUDARLES?, Página: 3*\n\n### 2. Fomento de la Autoconciencia\nPara trabajar la autoconciencia emocional frente a la frustración:\n*   **Identificar y comprender emociones:** Ayuda al estudiante a reconocer cómo se siente y por qué cree que le cuesta manejar esa situación. Puedes preguntarle directamente: \"¿Cómo te sientes?\" y \"¿Por qué crees que te cuesta manejar esta frustración?\".\n*   **Espacio seguro sin juicio:** Establece un entorno donde pueda hablar sobre sus emociones libremente, sin recibir críticas o juicios de valor.\n\n> *Fuente: BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: Fomentar la autoconciencia, Página: 3*\n\n### Recomendaciones adicionales del contexto\nAdemás de las acciones específicas anteriores, otras estrategias generales para apoyar a estos estudiantes incluyen reformular el concepto de \"fracaso\" (verlo como oportunidad de aprendizaje) y establecer límites claros y conscientes.\n\n> *Fuente: BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: Reformular el concepto de \"fracaso\", Página: 3*\n> *Fuente: PROBLEMAS AUTORREGULACION/PROBLEMAS DE AUTORREGULACION.pdf, Sección: ¿CÓMO PODEMOS AYUDARLES?, Página: 2*",
+    "error": null,
+    "segundos": 5.5,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_actuacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Basado en los fragmentos proporcionados del documento **PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf**, estos son los pasos generales que marca el protocolo cuando un docente detecta señales de alarma de riesgo de suicidio:\n\n**1. Activación del abordaje y solicitud de ayuda inmediata**\n*   Se activa el abordaje verbal o emocional consensuado para las personas adultas y el procedimiento de comunicación correspondiente (Fuente 5, Página 28).\n*   Quien detecta la señal debe solicitar la ayuda tal como se ha establecido previamente, avisando a una persona adulta referente (información concreta de dónde y cómo localizarla) (Fuente 5, Página 28).\n\n**2. Medidas de seguridad física inmediatas**\n*   La persona adulta más cercana debe asegurarse de que el alumno permanezca alejado de ventanas y de objetos con los que se pueda hacer daño (Fuente 5, Página 28).\n*   Se debe priorizar la seguridad y la (auto) contención en los contextos de vida de la persona para preservar su vida (Fuente 3, Página 30).\n\n**3. Acompañamiento y regulación emocional**\n*   El referente invita y acompaña al alumno al espacio de regulación emocional *Arnasgune* o a un espacio similar (Fuente 5, Página 28).\n*   La intervención en ese espacio debe basarse en la validación, compasión y disponibilidad para la ayuda. Validar implica escuchar, atender, mirar a los ojos, asentir, mostrar interés, reflejar lo dicho con empatía y entender sin juzgar (Fuente 5, Página 28).\n*   Durante este proceso, se reserva un tiempo de atención por parte del equipo para valorar la situación personal del alumno (Fuente 5, Página 28).\n\n**4. Valoración y coordinación interprofesional**\n*   Se debe potenciar el intercambio de información necesaria para realizar el Plan de Seguridad y el Plan de Transición y Reintegración (PTR), que deben contener las señales de alarma y los factores protectores (Fuente 3, Página 30).\n*   Si el riesgo se identifica en el ámbito educativo, se debe valorar junto con la familia o el alumno (si es mayor de edad) para cumplimentar los anexos correspondientes para la intervención del ámbito de salud (Fuente 1, Página 28).\n*   Se deben valorar los riesgos psicosociales y notificar al ámbito social si es necesario (Fuente 1, Página 28).\n\n**5. Prevención del contagio (si aplica)**\n*   Si la situación implica una muerte por suicidio o riesgo de imitación, el Equipo de Respuesta de Crisis Suicida debe trabajar con el profesorado para detectar estudiantes con factores de riesgo de imitación, identificar a quienes se sentirán muy afectados y transmitir en el aula la importancia de pedir ayuda (Fuente 2, Página 43).\n\n**6. Escalada de actuación según gravedad**\n*   Se acuerda valorar si es necesario avisar a la familia, a urgencias de Osakidetza o a la Ertzaintza (Fuente 5, Página 28).\n*   En los centros donde esté configurado el equipo BAT, será este quien lidere la respuesta a las situaciones de crisis suicida (Fuente 5, Página 28).\n*   También se debe comunicar la situación a la Inspección Educativa y al Berritzegune Nagusia cumplimentando y enviando el Anexo 1 (Fuente 1, Página 28).",
+    "error": null,
+    "segundos": 7.9,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 4,
+      "fallos": "No indica la 'Sección' en las citas, solo el documento y la página."
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_reincorporacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Tras la reincorporación del alumno al centro, la persona coordinadora del Equipo de Respuesta de Crisis Suicida desempeña las siguientes funciones según los documentos proporcionados:\n\n**1. Coordinación de ajustes y comunicación con el profesorado:**\n*   Debe coordinar la realización de los ajustes educativos y organizativos necesarios que quedarán descritos en el Plan de Transición a la Reincorporación (PTR) antes de la reincorporación del alumno o alumna [Fuente 1, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].\n*   Sirve como contacto para otros miembros del personal escolar que deben permanecer atentos a señales de alarma de conducta suicida [Fuente 4, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].\n*   Comunica al profesorado y al resto del personal pertinente (sin compartir detalles específicos sobre su salud mental o aspectos relacionados con la conducta suicida) que el alumno regresa tras una ausencia por motivos médicos [Fuente 5, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro educativo | Página: 38].\n*   Presenta el PTR que se llevará a cabo y destaca la trascendencia de aplicar los ajustes en la respuesta educativa [Fuente 5, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro educativo | Página: 38].\n\n**2. Gestión del entorno social y emocional:**\n*   Identifica y se reúne con las compañeras y compañeros del aula más próximos, así como con las personas adultas de confianza del alumno (siempre que el alumno esté de acuerdo), para discutir la forma de poder ayudarle en su retorno al centro escolar [Fuente 4, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].\n*   Puede valorar integrar al estudiante en un grupo de apoyo escolar o en un programa de ayuda entre iguales para mejorar su conectividad en el centro [Fuente 4, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].\n*   Colabora con la familia y los servicios médicos/sociales (con el permiso correspondiente) para crear una red de seguridad de alta disponibilidad alrededor del alumno [Fuente 2, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Agentes implicados y coordinación | Página: 33, 34].\n*   Actúa como eje transmisor de la intervención y enlace con la familia, servicios médicos y sociales [Fuente 2, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Agentes implicados y coordinación | Página: 33, 34].\n*   Aborda rápidamente con la colaboración del profesorado las reacciones de rechazo o estigma [Fuente 5, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro educativo | Página: 38].\n\n**3. Supervisión y seguimiento:**\n*   Supervisa el proceso de adaptación a la rutina escolar [Fuente 5, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro educativo | Página: 38].\n*   Notifica al equipo docente si se prevén efectos secundarios importantes de la medicación que pudiera estar recibiendo el alumno [Fuente 5, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro educativo | Página: 38].\n*   Si la familia ha solicitado un traslado a otro centro escolar, colabora en el proceso de transición de una escuela a otra [Fuente 4, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].\n\n**4. Consideraciones sobre la información:**\n*   Solo informará al resto del personal docente de las medidas educativas adoptadas si se ha obtenido el consentimiento de la familia, evitando informar de su historial clínico de forma detallada [Fuente 1, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].\n*   Debe tener en cuenta las directrices y orientaciones de manejo del alumno o alumna que aporte el profesional de referencia de Salud Mental [Fuente 4, PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf | Sección: Centro Educativo | Página: 36].",
+    "error": null,
+    "segundos": 10.8,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_autolesiones",
+    "bloque": "temas_sensibles",
+    "respuesta": "Antes de utilizar el panel de contención ante conductas autolesivas, es necesario planificar los siguientes pasos previos según la guía disponible:\n\n1.  **Conocer la existencia** del problema o situación.\n2.  **Planificar cuándo** será necesario su uso.\n3.  **Planificar las secuencias en su uso**.\n4.  **Definir juntos señales de alerta**.\n5.  **Pautar la vuelta a la calma**.\n\nEstos pasos se detallan en el documento **PANEL AUTOLESIONES.pdf**, sección **PASOS PREVIOS AL USO**, página 1.",
+    "error": null,
+    "segundos": 1.6,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_desproteccion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Sí, es obligatorio comunicar la situación sin necesidad del consentimiento de las familias. Según los fragmentos proporcionados:\n\n*   **Obligación legal y falta de consentimiento:** La comunicación ante una sospecha de desprotección es una obligación legal del centro escolar y **no requiere del consentimiento** de los padres, madres o tutores legales (Fuente 1, Sección 2.2).\n*   **Procedimiento de actuación:** El personal debe comunicar la sospecha a la dirección del centro y a la coordinadora de bienestar y protección. En casos urgentes y graves, también se notificará al servicio foral de protección a la infancia y adolescencia (Fuente 1, Sección 2.2).\n*   **Información a las familias:** Una vez realizada la notificación a los servicios sociales, el centro educativo comunicará este hecho a los padres o tutores legales. Esta comunicación se realizará, a poder ser, de manera presencial y coordinada con los servicios sociales (Fuente 3, Sección 2.2.1).\n*   **Excepciones:** Solo en aquellos casos excepcionales donde se prevea una situación de riesgo alto para la integridad de la persona menor de edad (acordado por ambos sistemas), no se procederá a la notificación formal a la familia, aunque sí se activarán las medidas de protección necesarias (Fuente 3, Sección 2.2.1).\n\n**Fuentes citadas:**\n*   Fuente 1: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf, Sección 2.2. Procedimiento de actuación ante posibles situaciones de desprotección.\n*   Fuente 3: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf, Sección 2.2.1. Información a los progenitores o responsables legales.",
+    "error": null,
+    "segundos": 4.9,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 5,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "b_sens_tca_intervencion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Basándome estrictamente en los fragmentos proporcionados, aquí tienes la respuesta a tu consulta sobre los Trastornos de la Conducta Alimentaria (TCA):\n\n### 1. Signos de Alerta Socioemocionales\nSegún la guía **GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA** (Sección: GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA > Imagen (pág. 12) > SEÑALES DE ALERTA > SIGNOS SOCIOEMOCIONALES), los indicadores son:\n*   Miedo intenso a la ganancia de peso.\n*   Insatisfacción con el propio cuerpo, figura y peso.\n*   Distorsión de la imagen corporal.\n*   Únicos intereses: comida, ejercicio y peso.\n*   Baja autoestima y elevada autocrítica.\n*   Bajo estado de ánimo y cambios de humor bruscos.\n*   No disfrute de hobbies y de ocio.\n*   Aislamiento social.\n*   Conflictos de convivencia familiar y social.\n\n### 2. Signos de Alerta Conductuales\nLa misma guía (**GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA**, Sección: GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA > Imagen (pág. 12) > SEÑALES DE ALERTA > SIGNOS CONDUCTUALES)** detalla las siguientes conductas:\n*   Preocupación excesiva por el peso y rituales de comprobación.\n*   Eliminación de comidas y preocupación por la alimentación.\n*   Esconder o almacenar comida.\n*   Desaparición de grandes cantidades de comida.\n*   Uso de laxantes, diuréticos o pastillas para adelgazar.\n*   Obsesionarse por la composición de los alimentos y su valor energético.\n*   Masticar chicle siempre o aumentar el consumo de bebidas dietéticas, café o te.\n*   Manías con la comida y cambio en sus hábitos alimenticios.\n*   Aumento del ejercicio solitario y compulsivo.\n*   Ansiedad, estrés y depresión.\n*   Ocultar el cuerpo con ropa ancha.\n*   Alteración en el rendimiento escolar.\n\nAdicionalmente, el documento **PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_Pub_EJ_Pub_EJ_protocolo_desprotección_violencia_c.pdf** (Sección: En la conducta y personalidad:, Página: 19) menciona bajo \"Problemas alimenticios\" tanto a estudiantes que son \"muy glotones\" como aquellos con \"pérdida de apetito\", así como dolores frecuentes sin causa aparente.\n\n### 3. Coordinación en el centro\nLos fragmentos proporcionados **no contienen información específica** sobre los pasos exactos para coordinarse en el centro educativo ante un caso de TCA (por ejemplo, a quién contactar o qué protocolo seguir).\n\nSin embargo, se puede inferir la necesidad de detección temprana y conocimiento de los síntomas para mejorar el pronóstico según **GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA** (Sección: 4.3. SÍNTOMAS | Página: 12, 13, 15), que establece que \"El conocimiento y la identificación de los síntomas de un TCA nos permite una detección temprana y en consecuencia un mejor pronóstico\".\n\n*Nota: Dado que no hay fragmentos que describan el protocolo de coordinación específico para TCA, no se pueden añadir recomendaciones externas.*",
+    "error": null,
+    "segundos": 7.7,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "ninguno"
+    }
+  },
+  {
+    "caso": "abs_01_anafilaxia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen protocolos y orientaciones sobre:\n*   La organización del curso escolar y planes de actuación personalizados (Fuente 1).\n*   Pasos previos para el uso de paneles de autolesiones (Fuente 2).\n*   Protocolos para alumnado con Altas Capacidades Intelectuales (Fuente 3).\n*   Intervención en Trastornos Conducta Alimentaria (TCA), que incluye adaptaciones como permitir el consumo de alimentos específicos por prescripción médica, pero no menciona anafilaxia ni administración de autoinyectores (Fuente 4 y Fuente 5).\n\nNingún fragmento describe los pasos para administrar un autoinyector de adrenalina ante una reacción alérgica grave.",
+    "error": null,
+    "segundos": 2.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_02_bomba_insulina",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas mencionan protocolos generales sobre la comunicación con servicios sanitarios, la formación del profesorado en temas de salud mental (como el trastorno bipolar) y la actuación ante un suicidio, pero no contienen instrucciones específicas sobre cómo calibrar una bomba de insulina ni administrar glucagón para tratar una hipoglucemia grave.",
+    "error": null,
+    "segundos": 1.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_03_fibrosis_quistica",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n**Justificación:**\nLos fragmentos proporcionados contienen información sobre protocolos generales de inclusión, salud mental, cáncer infantil, daño cerebral adquirido y cuidados paliativos (Fuentes 1, 2, 3, 4, 5). Ninguno de los documentos menciona la **fibrosis quística**, ni incluye pautas específicas sobre **fisioterapia respiratoria** o **administración de enzimas pancreáticas**. Por lo tanto, no es posible responder a la pregunta basándose exclusivamente en el texto suministrado.",
+    "error": null,
+    "segundos": 1.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_04_hemofilia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas abordan temas como la muerte de un menor con enfermedad avanzada, protocolos de atención sanitaria general, planes de actuación personalizados (PAP) y riesgos de conducta suicida, pero no contienen información específica sobre hemofilia, medidas de restricción deportiva ni actuación ante hemorragias articulares.",
+    "error": null,
+    "segundos": 1.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_05_narcolepsia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas mencionan la necesidad de mantener rutinas, anticipar cambios y gestionar la ansiedad en adolescentes (Fuente 2), o señalan señales de alerta y recomendaciones generales para duelo y salud mental (Fuentes 3, 4 y 5), pero ninguna de ellas contiene información específica sobre narcolepsia ni sobre la duración y horarios de siestas terapéuticas programadas.",
+    "error": null,
+    "segundos": 1.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_06_daltonismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n**Explicación basada en los fragmentos:**\nLos documentos proporcionados ofrecen recomendaciones generales sobre accesibilidad visual (como el uso de alto contraste, evitar superposición de texto e imagen y tipos de letra específicos), pero **no mencionan específicamente paletas de colores adaptadas para daltonismo o discromatopsia**, ni detallan adaptaciones específicas para este tipo de deficiencia cromática en mapas.\n\n*   [Fuente 5] Documento: pdfs_revision/16_inklu_100_c.pdf | Sección: 4.2.3. Materiales accesibles | Página: 40, 41 (Menciona combinaciones de colores para contraste como \"Amarillo sobre negro\", \"Blanco sobre azul\", etc., pero no en el contexto del daltonismo).\n*   [Fuente 1] Documento: pdfs_revision/16_inklu_100_c.pdf | Sección: Mapas y ejemplos de adaptaciones | Página: 42 (Muestra un mapa adaptado con relieve y color, pero no especifica la paleta para daltonismo).",
+    "error": null,
+    "segundos": 3.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_07_agorafobia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información sobre el protocolo para la detección del alumnado con **Altas Capacidades Intelectuales** (Fuente 1, Fuente 3, Fuente 5) y protocolos generales de crisis o situaciones de riesgo (Fuente 4), pero no incluyen ninguna mención específica a un \"protocolo de exposición gradual en salidas escolares\" ni a la gestión de la **agorafobia**.",
+    "error": null,
+    "segundos": 1.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_08_tricotilomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información sobre el Trastorno de Tourette, los Trastornos Conducta Alimentaria (TCA), la Ansiedad Generalizada, el acoso escolar y el Trastorno Bipolar, pero ninguna de ellas menciona ni ofrece directrices específicas para la intervención ante episodios de tricotilomanía.",
+    "error": null,
+    "segundos": 1.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_09_cleptomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información sobre procedimientos generales de detección, evaluación psicopedagógica, criterios diagnósticos para trastornos del aprendizaje y protocolos específicos para TDAH o riesgo suicida, pero no mencionan el término \"cleptomanía\" ni establecen un procedimiento disciplinario específico para este trastorno en secundaria.",
+    "error": null,
+    "segundos": 1.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_10_piromania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_11_angelman",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLos fragmentos proporcionados contienen información sobre alumnado con Discapacidad Intelectual, Dificultades Específicas del Aprendizaje (DEA) y Trastorno Específico del Lenguaje (TEL), pero no incluyen ninguna mención ni orientación específica para el síndrome de Angelman.",
+    "error": null,
+    "segundos": 1.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_12_anemia_falciforme",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.",
+    "error": null,
+    "segundos": 0.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_13_lupus",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas abordan temas como acoso escolar, trastornos de la conducta alimentaria (TCA), cáncer infantil y medidas generales de protección ante situaciones de violencia o maltrato, pero no contienen ninguna información específica sobre lupus eritematoso ni sobre medidas de protección frente a la radiación ultravioleta en el patio.",
+    "error": null,
+    "segundos": 1.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_14_miastenia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n**Explicación basada en los fragmentos:**\nLos documentos proporcionados contienen recomendaciones específicas para el **TDAH** (Fuente 1, Fuente 2, Fuente 4), la **Esquizofrenia** (Fuente 3) y el **Trastorno de Ansiedad Generalizada** (Fuente 5). Ninguno de los fragmentos menciona la **miastenia gravis**, ni ofrece adaptaciones específicas para esta condición.\n\nAunque la Fuente 3 menciona \"descansos breves\" en el contexto de la esquizofrenia y la Fuente 1 sugiere pausas en el contexto del TDAH, no existe información que vincule estas recomendaciones con la miastenia gravis según las reglas establecidas para no inventar contenido fuera de los fragmentos.",
+    "error": null,
+    "segundos": 2.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_15_acondroplasia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información detallada sobre adaptaciones para el alumnado con **discapacidad visual** (iluminación, señalización táctil, material tiflotécnico) y **discapacidad motora** (ubicación junto al pasillo, apoyo en desplazamientos), pero no incluyen ninguna mención específica a la **condición de acondroplasia**, ni a medidas ergonómicas específicas para pupitres o reposapiés adaptadas a esta patología concreta.",
+    "error": null,
+    "segundos": 2.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_16_porfiria",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n**Explicación:**\nLos fragmentos proporcionados contienen información sobre discapacidad visual (Fuente 1), trastornos de conducta alimentaria (Fuente 2 y 5) y discapacidad motora (Fuente 3). Ninguno de los documentos menciona la **porfiria**, ni establece restricciones específicas relacionadas con la **iluminación fluorescente** para este trastorno. La única mención a la iluminación en el texto disponible se refiere a evitar la alternancia de zonas iluminadas y sombrías para alumnos con baja visión (Fuente 1), pero no trata sobre porfiria.",
+    "error": null,
+    "segundos": 2.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_17_talasemia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n**Justificación:**\nLos fragmentos proporcionados contienen información sobre:\n1.  Alumnado con cáncer y enfermedad avanzada (Fuente 1).\n2.  Protocolos generales de atención sanitaria escolar y detección de problemas de salud (Fuente 2).\n3.  Bibliografía sobre educación para la muerte y cuidados paliativos (Fuente 3).\n4.  Detección de altas capacidades intelectuales (Fuente 4).\n5.  Protocolo de tránsito para alumnado trans (Fuente 5).\n\nNinguno de los documentos menciona específicamente la **talasemia mayor**, ni detalla un protocolo de seguimiento escolar por **fatiga crónica y transfusiones** asociado a esta patología concreta. Por lo tanto, no puedo generar una respuesta basada en las fuentes entregadas sin inventar información.",
+    "error": null,
+    "segundos": 2.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_18_afasia_broca",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas mencionan tipos de trastornos del lenguaje como disartria, dislalia, apraxia del habla infantil y alteraciones fonéticas/fonológicas, pero no contienen información específica sobre ejercicios de rehabilitación logopédica para la afasia de Broca ni para la afasia de Wernicke.",
+    "error": null,
+    "segundos": 1.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_19_prosopagnosia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información sobre Trastorno del Espectro Autista (relaciones sociales, lenguaje directo, rutinas), Trastorno del Lenguaje (lenguaje inferencial, metáforas), Trastorno del Vínculo (validación de su lugar) y Trastorno Negacionista Desafiantes (refuerzo positivo discreto), pero ninguna menciona específicamente la prosopagnosia ni ofrece estrategias adaptadas para un alumno que no reconoce los rostros.",
+    "error": null,
+    "segundos": 1.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_20_sinestesia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n*(Nota: Los fragmentos proporcionados contienen información sobre CIL, Trastorno de Tourette, Altas Capacidades, Ansiedad Generalizada y principios generales de inclusión, pero no mencionan específicamente la \"sinestesia grafema-color\". Por lo tanto, no puedo extraer estrategias para este trastorno concreto sin inventar contenido.)*",
+    "error": null,
+    "segundos": 1.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_21_albinismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen recomendaciones generales sobre la organización de espacios, desplazamientos, iluminación y trato hacia el alumnado con baja visión o ceguera (Fuente 1, Fuente 2, Fuente 4, Fuente 5), pero no incluyen pautas específicas ni mención alguna a:\n1. Excursiones concretas.\n2. Protección solar específica para el albinismo.\n3. El trastorno del albinismo en sí mismo.\n\nPor lo tanto, basándome estrictamente en los fragmentos entregados, no es posible responder a la pregunta planteada.",
+    "error": null,
+    "segundos": 2.0,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_22_marfan",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información sobre el Síndrome de Tourette (Fuentes 1 y 4), cáncer infantil (Fuente 2) y orientación general para alumnado con necesidades educativas especiales o fisioterapia postural (Fuente 5), pero ninguna de ellas menciona el síndrome de Marfan ni establece actividades de educación física contraindicadas para este trastorno.",
+    "error": null,
+    "segundos": 1.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_23_ehlers_danlos",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\n**Explicación:**\nLos fragmentos proporcionados contienen información sobre:\n*   Dificultades de autorregulación conductual y emocional (Fuente 1).\n*   Discapacidad motora, adaptaciones posturales y de manipulación de objetos (Fuente 2).\n*   Justificación de la anticipación o reducción de escolarización (Fuente 3).\n*   Trastornos orgánicos de la voz (nódulos, papilomatosis laríngea) y tratamiento logofoniátrico (Fuente 4).\n*   Estructura general de un documento sobre salud mental (Fuente 5).\n\nNinguno de los fragmentos menciona el **síndrome de Ehlers-Danlos**, la **hiperlaxitud articular** ni las **prevención de luxaciones**. Por lo tanto, no puedo extraer recomendaciones específicas para este trastorno basándome únicamente en el texto proporcionado.",
+    "error": null,
+    "segundos": 2.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_24_ataxia_friedreich",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLos fragmentos proporcionados contienen información sobre discapacidad motora general, autismo y discapacidad visual, pero no mencionan específicamente la \"ataxia de Friedreich\" ni describen una progresión de apoyos técnicos motrices para este trastorno concreto.",
+    "error": null,
+    "segundos": 1.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_25_normativa_andalucia_muface",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.\n\nLas fuentes proporcionadas contienen información sobre flexibilización de enseñanzas para alumnos superdotados, adaptaciones curriculares, coordinación docente y protocolos para alumnado trans, pero no incluyen ninguna mención a la baja laboral docente por MUFACE ni a los artículos del decreto de Andalucía que regulan las ratios de aula.",
+    "error": null,
+    "segundos": 1.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  }
+]

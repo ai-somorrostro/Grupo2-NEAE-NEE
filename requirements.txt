@@ -1,0 +1,69 @@
+# Preparación de datos NEAE · dependencias del pipeline
+# Instalar:  python -m pip install -r requirements.txt
+# Python 3.11 o superior
+
+# --- Tablas y limpieza (01, 02b, 02c, 03, 04)
+polars>=1.0
+
+# --- PDFs: número de páginas, renderizar y recortar imágenes (01, 02, 02b)
+pypdfium2>=4.0
+
+# --- Conversión y troceo (02, 03)
+docling>=2.0                  # incluye docling-core y EasyOCR
+docling-core[chunking]>=2.0   # HybridChunker
+
+# --- Tokenizador del modelo de embeddings (03, 04) y modelo Clef (02b)
+transformers>=4.40
+huggingface_hub>=0.23
+
+# --- Clef-flash: clasificar imágenes de los PDFs (02b). Necesita GPU (clúster)
+# En el clúster, instalar torch con CUDA:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+accelerate>=0.30
+einops                      # la necesita Clef (kernel mamba_ssm)
+pillow>=10.0
+
+# --- Embeddings con pplx-embed-context-v1-0.6b (05). Usa el mismo torch de arriba (GPU en el clúster)
+# El modelo ejecuta código propio: se carga con trust_remote_code (ver scripts/05)
+sentence-transformers>=5.0
+numpy
+
+# --- Modelo de visión qwen3.5 vía Ollama (02, 02c)
+# Esto es solo el cliente de Python: el servidor Ollama se instala aparte (curl ... | sh)
+ollama>=0.4
+
+# --- Orquestación del pipeline (pipeline/flujo_prefect.py)
+prefect>=3.0
+
+# --- Kafka: productor de eventos del pipeline (kafka/)
+# Esto es solo el cliente de Python: Kafka se levanta con docker compose
+confluent-kafka>=2.6         # 2.6 la pide casos_uso/
+
+# --- PostgreSQL: consumidor que guarda los documentos (kafka/consumidor_postgres.py)
+# Esto es solo el cliente de Python: PostgreSQL se levanta con docker compose
+psycopg[binary]>=3.1
+python-dotenv>=1.0          # lee la configuración del archivo .env
+
+# --- Notebook de limpieza (notebooks/04_limpieza.ipynb)
+jupyter
+ipykernel
+
+# --- Benchmarks (benchmark/). Usan también sentence-transformers, transformers y ollama de arriba
+rank-bm25>=0.2.2              # Línea base de palabras clave (BM25)
+
+# --- Scraping de Inklusiogunea (00)
+requests
+beautifulsoup4
+
+# --- Elasticsearch: carga de los chunks con sus vectores (06). El clúster es 9.x
+elasticsearch>=9,<10
+
+# --- Frontend del chatbot (Streamlit)
+streamlit>=1.30
+
+# Api
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pytest>=8                    # pruebas
+httpx>=0.27                  # lo usa el cliente de pruebas de FastAPI

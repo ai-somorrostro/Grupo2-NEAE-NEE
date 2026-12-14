@@ -1,0 +1,91 @@
+{
+  "nota": "Inventario de API keys del proyecto. No contiene secretos: solo nombres, finalidad, indices y permisos. Se excluyen las claves gestionadas de alerting y las invalidadas.",
+  "api_keys": [
+    {
+      "id": "tdFeX6IB3CUKkWdcEOxc",
+      "nombre": "neae-carga-v2",
+      "tipo": "rest",
+      "propietario": "elastic",
+      "estado": "activa",
+      "para": "Carga de chunks en el indice neae-chunks desde scripts/06_cargar_elastic.py",
+      "indices": [
+        "neae-chunks*"
+      ],
+      "permisos": {
+        "cluster": [
+          "monitor"
+        ],
+        "indices": [
+          "index",
+          "delete",
+          "read",
+          "view_index_metadata",
+          "maintenance"
+        ]
+      },
+      "secreto": "NO_INCLUIDO"
+    },
+    {
+      "id": "9xenQKIBhaqLo_fqs82V",
+      "nombre": "APIKEY para los indices neae y scraping",
+      "tipo": "rest",
+      "propietario": "elastic",
+      "estado": "activa",
+      "para": "Ingesta de Logstash en los indices del proyecto y scraping",
+      "indices": [
+        "neae-*",
+        "scraping-*"
+      ],
+      "permisos": {
+        "cluster": [],
+        "indices": [],
+        "nota": "role_descriptors vacio en GET _security/api_key; permisos heredados del usuario elastic. Confirmar en Kibana si se necesita detalle."
+      },
+      "secreto": "NO_INCLUIDO"
+    },
+    {
+      "id": "KBrgUKIBhaqLo_fqze-n",
+      "nombre": "metricbeat-g2",
+      "tipo": "rest",
+      "propietario": "elastic",
+      "estado": "activa",
+      "para": "Metricbeat para metricas del stack",
+      "indices": [
+        "metricbeat-*"
+      ],
+      "permisos": {
+        "cluster": [
+          "monitor",
+          "manage_index_templates",
+          "manage_ilm"
+        ],
+        "indices": [
+          "create_index",
+          "write",
+          "manage",
+          "auto_configure"
+        ]
+      },
+      "secreto": "NO_INCLUIDO"
+    },
+    {
+      "id": "K9LoX6IB3CUKkWdc6GbB",
+      "nombre": "neae-api-lectura",
+      "tipo": "rest",
+      "propietario": "Aimar",
+      "estado": "activa",
+      "para": "API de solo lectura para consultas RAG sobre neae-chunks",
+      "indices": [
+        "neae-chunks*"
+      ],
+      "permisos": {
+        "cluster": [],
+        "indices": [
+          "read",
+          "view_index_metadata"
+        ]
+      },
+      "secreto": "NO_INCLUIDO"
+    }
+  ]
+}

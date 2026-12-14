@@ -1,0 +1,333 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "saac-ksho",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 4431110508317485749,
+    "filename": "saac-ksho.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Sistemas Aumentativos y Alternativos de Comunicaci\u00f3n (SAAC)",
+      "text": "Sistemas Aumentativos y Alternativos de Comunicaci\u00f3n (SAAC)"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 son los SAAC?",
+      "text": "\u00bfQu\u00e9 son los SAAC?"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los Sistemas Aumentativos y Alternativos de Comunicaci\u00f3n (SAAC) son formas de expresi\u00f3n diferentes del lenguaje hablado que tienen como objetivo aumentar el nivel de expresi\u00f3n (aumentativo) y/o compensar (alternativo) las dificultades de comunicaci\u00f3n que presentan algunas personas en esta \u00e1rea.",
+      "text": "Los Sistemas Aumentativos y Alternativos de Comunicaci\u00f3n (SAAC) son formas de expresi\u00f3n diferentes del lenguaje hablado que tienen como objetivo aumentar el nivel de expresi\u00f3n (aumentativo) y/o compensar (alternativo) las dificultades de comunicaci\u00f3n que presentan algunas personas en esta \u00e1rea."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00bfCuando se utilizan?",
+      "text": "\u00bfCuando se utilizan?"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los SAAC se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotograf\u00edas, pictogramas...",
+      "text": "Los SAAC se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotograf\u00edas, pictogramas..."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00bfQui\u00e9n puede utilizarlos?",
+      "text": "\u00bfQui\u00e9n puede utilizarlos?"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Par\u00e1lisis cerebral (PC), discapacidad intelectual, trastornos del espectro autista (TEA), esclerosis lateral amiotr\u00f3fica (ELA), discapacidad auditiva, esclerosis m\u00faltiple (EM), Parkinson, distrofias musculares, traumatismo cr \u00e1neo-encef\u00e1lico o cualquier persona que solo con el habla no pueda satisfacer sus necesidades comunicativas puede utilizar un SAAC.",
+      "text": "Par\u00e1lisis cerebral (PC), discapacidad intelectual, trastornos del espectro autista (TEA), esclerosis lateral amiotr\u00f3fica (ELA), discapacidad auditiva, esclerosis m\u00faltiple (EM), Parkinson, distrofias musculares, traumatismo cr \u00e1neo-encef\u00e1lico o cualquier persona que solo con el habla no pueda satisfacer sus necesidades comunicativas puede utilizar un SAAC."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "para saber m\u00e1s",
+      "text": "para saber m\u00e1s"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Esquema del protocolo",
+      "text": "Esquema del protocolo"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo 1 . La alumna o el alumno necesita un SAAC?",
+      "text": "anexo 1 . La alumna o el alumno necesita un SAAC?"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo 2. Evaluaci\u00f3n inicial de la persona usuaria del SAAC",
+      "text": "anexo 2. Evaluaci\u00f3n inicial de la persona usuaria del SAAC"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00b7 selecci\u00f3n de la herramienta de comunicaci\u00f3n",
+      "text": "\u00b7 selecci\u00f3n de la herramienta de comunicaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00b7 solicitud de productos de apoyo y gesti\u00f3n de aver\u00edas",
+      "text": "\u00b7 solicitud de productos de apoyo y gesti\u00f3n de aver\u00edas"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00b7 configuraci\u00f3n/dise\u00f1o inicial del SAAC",
+      "text": "\u00b7 configuraci\u00f3n/dise\u00f1o inicial del SAAC"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00b7 intervenci\u00f3n",
+      "text": "\u00b7 intervenci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00b7 planificaci\u00f3n de las coordinaciones",
+      "text": "\u00b7 planificaci\u00f3n de las coordinaciones"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00b7 organizaci\u00f3n de la formaci\u00f3n para los profesionales del centro educativo",
+      "text": "\u00b7 organizaci\u00f3n de la formaci\u00f3n para los profesionales del centro educativo"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo 3. Evaluaci\u00f3n del uso del SAAC: comienzo del uso del comunicador-seguimiento",
+      "text": "anexo 3. Evaluaci\u00f3n del uso del SAAC: comienzo del uso del comunicador-seguimiento"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo 4. Evaluaci\u00f3n del uso del SAAC: vocabulario",
+      "text": "anexo 4. Evaluaci\u00f3n del uso del SAAC: vocabulario"
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "anexo 5. Evaluaci\u00f3n de las responsabilidades de cada profesional en el proceso de intervenci\u00f3n en SAAC",
+      "text": "anexo 5. Evaluaci\u00f3n de las responsabilidades de cada profesional en el proceso de intervenci\u00f3n en SAAC"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

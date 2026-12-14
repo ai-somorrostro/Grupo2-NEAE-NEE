@@ -1,0 +1,66 @@
+/* estilo.css · Retoques visuales que el tema de Streamlit no permite */
+ 
+/* Ocultar la barra de arriba y el pie de Streamlit */
+header[data-testid="stHeader"] { background: transparent; }
+footer { visibility: hidden; }
+ 
+/* Ancho de lectura cómodo */
+.block-container { max-width: 860px; padding-top: 2.5rem; padding-bottom: 7rem; }
+ 
+/* Título grande con serifa, centrado */
+.titulo-portada {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 2.6rem; line-height: 1.2;
+  text-align: center; color: var(--titulo); margin: 22vh 0 .4rem 0;
+}
+.subtitulo-portada { text-align: center; color: var(--texto-suave); margin-bottom: 1.8rem; }
+.titulo-chat {
+  font-family: Georgia, serif; font-weight: 700; font-size: 1.5rem; color: var(--texto);
+}
+ 
+/* Caja de escribir: tarjeta blanca con borde suave */
+[data-testid="stChatInput"] > div {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+  box-shadow: 0 2px 10px var(--sombra);
+}
+[data-testid="stChatInputSubmitButton"] {
+  background: var(--acento) !important; color: var(--sobre-acento) !important; border-radius: 10px;
+}
+ 
+/* Botones (preguntas de ejemplo, ajustes): tipo "chip" */
+.stButton > button, [data-testid="stPopover"] button {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; color: var(--texto);
+}
+.stButton > button:hover { border-color: var(--acento); color: var(--acento); }
+ 
+/* Mensajes del chat */
+[data-testid="stChatMessage"] { background: transparent; padding: .6rem 0; }
+.burbuja-usuario {
+  display: inline-block; background: var(--burbuja); border-radius: 14px; padding: .5rem 1rem;
+  font-weight: 500;
+}
+ 
+/* Tarjetas de fuentes */
+.fuente {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px;
+  padding: .8rem 1rem; margin-bottom: .6rem;
+}
+.fuente-titulo { font-weight: 600; color: var(--texto); }
+.fuente-doc { font-size: .8rem; color: var(--texto-suave); margin-bottom: .4rem; }
+.fuente-texto { font-size: .88rem; color: var(--texto); white-space: pre-wrap; }
+.nota { display: inline-block; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px;
+        background: var(--nota-fondo); color: var(--acento); margin-left: .4rem; }
+.nota-baja { background: var(--nota-baja-fondo); color: var(--nota-baja-texto); }
+.info-respuesta { font-size: .8rem; color: var(--texto-suave); }
+ 
+/* Iconos de los mensajes: círculos sobrios en vez de emojis */
+[data-testid^="stChatMessageAvatar"] {
+  background: var(--acento) !important; color: var(--sobre-acento) !important; border-radius: 50%;
+}
+ 
+/* Aviso de "no hay respuesta": tono neutro en vez del azul por defecto */
+[data-testid="stAlertContainer"] {
+  background: var(--aviso) !important; color: var(--texto-suave) !important; border: 1px solid var(--borde);
+}
+[data-testid="stAlertContainer"] * { color: var(--texto-suave) !important; }
+ 

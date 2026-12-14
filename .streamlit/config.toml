@@ -1,0 +1,25 @@
+# Tema del frontend (Streamlit lo lee solo si arrancas desde la raíz del repo)
+# Hay dos temas: claro y oscuro. Streamlit usa el del sistema o el que elijas en el menú.
+
+[theme]
+font = "sans serif"
+headingFont = "serif"
+baseRadius = "0.75rem"
+
+[theme.light]
+primaryColor = "#3f5373"              # azul pizarra: botones y detalles
+backgroundColor = "#faf8f3"           # crema
+secondaryBackgroundColor = "#f1ede4"
+textColor = "#2b2b2b"
+
+[theme.dark]
+primaryColor = "#9fb3d1"              # azul claro para que se lea sobre fondo oscuro
+backgroundColor = "#1c1d21"           # gris casi negro, cálido
+secondaryBackgroundColor = "#26272c"
+textColor = "#e8e4da"
+
+[client]
+toolbarMode = "viewer"                # menú ⋮ con Ajustes (tema claro/oscuro), sin botón "Deploy"
+
+[browser]
+gatherUsageStats = false

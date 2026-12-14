@@ -1,0 +1,271 @@
+{
+  "descripcion": "Banco de pruebas oficial para Bloque A (Vision y OCR) del benchmark de LLM/VLM (doc v11).",
+  "notas": [
+    "5 infografias clave de data/interim/imagenes_pdf/ + 3 PDFs forzados a VLM (7 paginas en total) de data/interim/imagenes/.",
+    "Los archivos baseline_md corresponden a las salidas previas de qwen3.5:9b ya generadas en el pipeline.",
+    "terminos_clave y aspectos_a_vigilar estan extraidos directamente de los documentos y baselines del repositorio.",
+    "7 dic 2026: términos clave rehechos MIRANDO LAS IMÁGENES (antes se sacaron de la salida de qwen3.5:9b). Incluyen todos los textos visibles importantes, así la cobertura mide si el modelo se deja algo. 'soperdotado' está escrito así en la imagen original."
+  ],
+  "casos": [
+    {
+      "id": "infografia_gagne",
+      "bloque": "infografias_clave",
+      "titulo": "Modelo de Gagne (Capacidades y Competencias)",
+      "documento": "Manual Altas Capacidades Euskadi.pdf",
+      "pagina": 16,
+      "modo_prompt": "descripcion",
+      "imagenes": [
+        "data/interim/imagenes_pdf/e232c43f79db_p016_i04.png"
+      ],
+      "terminos_clave": [
+        "capacidades naturales",
+        "competencias",
+        "dones",
+        "talentos",
+        "10 % superior",
+        "casualidad",
+        "catalizadores",
+        "ambientales",
+        "intrapersonales",
+        "proceso de desarrollo",
+        "intelectual",
+        "creativo",
+        "social",
+        "perceptual",
+        "muscular",
+        "control motor",
+        "medio",
+        "individuos",
+        "servicios",
+        "fisicos",
+        "mentales",
+        "conciencia",
+        "motivacion",
+        "voluntad",
+        "actividades",
+        "inversion",
+        "progreso",
+        "academico",
+        "tecnico",
+        "ciencia y tecnologia",
+        "artes",
+        "servicio social",
+        "operaciones comerciales",
+        "juegos",
+        "deportes y atletismo"
+      ],
+      "aspectos_a_vigilar": "Debe distinguir los bloques (G), (C), (T), (D), catalizadores ambientales (E) e intrapersonales (I), las subsiglas (GI, GC, GS, GP, GM, GR, EM, EI, EP, IF, IP, IW, IM, IV, DA, DI, DP) sin erratas tipograficas y explicar las relaciones entre bloques."
+    },
+    {
+      "id": "infografia_tannenbaum",
+      "bloque": "infografias_clave",
+      "titulo": "Modelo de estrella de Tannenbaum",
+      "documento": "Manual Altas Capacidades Euskadi.pdf",
+      "pagina": 17,
+      "modo_prompt": "descripcion",
+      "imagenes": [
+        "data/interim/imagenes_pdf/e232c43f79db_p017_i05.png"
+      ],
+      "terminos_clave": [
+        "capacidad general",
+        "aptitudes especificas",
+        "requisitos no intelectuales",
+        "influjos ambientales",
+        "oportunidad o suerte",
+        "factores estaticos y dinamicos"
+      ],
+      "aspectos_a_vigilar": "Debe recoger correctamente las 5 puntas de la estrella y la presencia de los 'Factores estaticos y dinamicos' en las intersecciones triangulares sin inventar texto ajeno a la imagen."
+    },
+    {
+      "id": "infografia_monks",
+      "bloque": "infografias_clave",
+      "titulo": "Modelo Sociocultural de Monks (1992)",
+      "documento": "Manual Altas Capacidades Euskadi.pdf",
+      "pagina": 18,
+      "modo_prompt": "descripcion",
+      "imagenes": [
+        "data/interim/imagenes_pdf/e232c43f79db_p018_i06.png"
+      ],
+      "terminos_clave": [
+        "modelos socioculturales",
+        "monks",
+        "1992",
+        "escuela",
+        "amistades",
+        "familia",
+        "capacidad",
+        "implicacion",
+        "creatividad"
+      ],
+      "aspectos_a_vigilar": "Debe identificar el triangulo invertido con los tres contextos sociales (Escuela, Amistades, Familia) y los tres circulos superpuestos (Capacidad, Implicacion, Creatividad)."
+    },
+    {
+      "id": "infografia_organigrama_plan",
+      "bloque": "infografias_clave",
+      "titulo": "Organigrama del II Plan de Escuela Inclusiva",
+      "documento": "PROTOCOLOS Y GUIAS INKLUSIOGUNEA/1002019001c_Pub_EJ_eskola_inklusiboa_II_plana_c.pdf",
+      "pagina": 24,
+      "modo_prompt": "descripcion",
+      "imagenes": [
+        "data/interim/imagenes_pdf/cac8be4b5ec8_p024_i36.png"
+      ],
+      "terminos_clave": [
+        "plan marco",
+        "escuela inclusiva",
+        "2019-2022",
+        "valores y principios inspiradores",
+        "ejes estrategicos",
+        "seguimiento, revision y evaluacion",
+        "comision rectora",
+        "comision de seguimiento institucional",
+        "comision tecnica",
+        "viceconsejeria de educacion",
+        "direccion de innovacion educativa",
+        "inspeccion",
+        "salud publica",
+        "politica familiar",
+        "berritzegune",
+        "isei-ivei",
+        "universidades",
+        "una vez al ano",
+        "cada 3 meses"
+      ],
+      "aspectos_a_vigilar": "Vigilar que no duplique ni mezcle las funciones y miembros entre las tres comisiones (Rectora, Seguimiento Institucional y Tecnica) y que lea correctamente las siglas pequeñas (DIR, ISEI-IVEI, EI+EP, SEC)."
+    },
+    {
+      "id": "infografia_autismo_mujeres",
+      "bloque": "infografias_clave",
+      "titulo": "Infografia Autismo en Mujeres",
+      "documento": "TEA/TEA.pdf",
+      "pagina": 4,
+      "modo_prompt": "transcripcion",
+      "imagenes": [
+        "data/interim/imagenes_pdf/b85479c303d9_p004_i05.png"
+      ],
+      "terminos_clave": [
+        "autismo",
+        "mujeres",
+        "camuflaje social",
+        "neurotipico",
+        "unidireccional",
+        "deteccion y diagnostico",
+        "ponerle nombre",
+        "genero y espectro",
+        "unica",
+        "camino largo",
+        "trastorno de la conducta alimentaria",
+        "ansiedad social",
+        "depresion",
+        "obsesivo compulsivo",
+        "esquizofrenia",
+        "tea"
+      ],
+      "aspectos_a_vigilar": "Debe transcribir literalmente los bloques de camuflaje social, deteccion y diagnostico, genero y espectro y la lista de posibles diagnosticos previos o comorbilidades."
+    },
+    {
+      "id": "ocr_pas",
+      "bloque": "ocr_forzado_vlm",
+      "titulo": "Ficha PAS (Persona Altamente Sensible)",
+      "documento": "PAS/PAS.pdf",
+      "pagina": "1-2",
+      "modo_prompt": "transcripcion_pagina",
+      "imagenes": [
+        "data/interim/imagenes/47576d905d1c_p001.png",
+        "data/interim/imagenes/47576d905d1c_p002.png"
+      ],
+      "terminos_clave": [
+        "persona altamente sensible",
+        "pas",
+        "estimulos sensoriales",
+        "reflexion y analisis",
+        "empatia",
+        "sensibilidad emocional",
+        "tiempo a solas",
+        "estres",
+        "sobrecarga",
+        "como podemos ayudarles",
+        "sensorialmente amigable",
+        "pausas regulares",
+        "tiempos fuera",
+        "pautas claras",
+        "tiempo adicional",
+        "examenes"
+      ],
+      "aspectos_a_vigilar": "PDF de 2 paginas con texto incrustado en imagen. Debe transcribir fielmente los rasgos y las 4 pautas de ayuda en el aula sin resumir ni omitir frases."
+    },
+    {
+      "id": "ocr_cil",
+      "bloque": "ocr_forzado_vlm",
+      "titulo": "Ficha CIL (Capacidad Intelectual Limite)",
+      "documento": "CIL/CIL.pdf",
+      "pagina": "1-4",
+      "modo_prompt": "transcripcion_pagina",
+      "imagenes": [
+        "data/interim/imagenes/dba810bce80c_p001.png",
+        "data/interim/imagenes/dba810bce80c_p002.png",
+        "data/interim/imagenes/dba810bce80c_p003.png",
+        "data/interim/imagenes/dba810bce80c_p004.png"
+      ],
+      "terminos_clave": [
+        "coeficiente intelectual limite",
+        "por debajo de la media",
+        "diversidad funcional",
+        "capacidad intelectual limite",
+        "wechsler",
+        "68,26%",
+        "aprendiz lento",
+        "retraso leve",
+        "85",
+        "70",
+        "inmaduros",
+        "abstracto",
+        "autoestima",
+        "planificarse",
+        "atencion",
+        "iguales",
+        "resolver conflictos",
+        "comprension",
+        "ubicacion cerca del profesor",
+        "examenes flexibles",
+        "palabras claves",
+        "herramientas visuales",
+        "refuerzo positivo",
+        "agendas",
+        "tiempos de cada tarea"
+      ],
+      "aspectos_a_vigilar": "PDF de 4 paginas que incluye grafica de campana de Gauss (escalas Wechsler, porcentajes y desviaciones -3 a +3) y listados de caracteristicas y pautas."
+    },
+    {
+      "id": "ocr_aacc_doble_exc",
+      "bloque": "ocr_forzado_vlm",
+      "titulo": "Altas Capacidades con Doble Excepcionalidad",
+      "documento": "ALTAS CAPACIDADES - DOBLE EXCEPCIONALIDAD/ALTAS CAPACIDADES CON DOBLE EXCEPCIONALIDAD.pdf",
+      "pagina": "1",
+      "modo_prompt": "transcripcion_pagina",
+      "imagenes": [
+        "data/interim/imagenes/1fa3b3d43655_p001.png"
+      ],
+      "terminos_clave": [
+        "altas capacidades",
+        "soperdotado",
+        "inteligencia es multiple",
+        "superdotacion",
+        "talento simple",
+        "talento complejo",
+        "doble excepcionalidad",
+        "tea",
+        "tdah",
+        "salud mental",
+        "desafio",
+        "enmascaramiento",
+        "camuflar",
+        "mujeres",
+        "adaptaciones metodologicas",
+        "actividades de ampliacion",
+        "retos",
+        "ludica"
+      ],
+      "aspectos_a_vigilar": "Infografia densa de 1 pagina con 4 bloques numerados (1. No confundir con superdotado, 2. Doble excepcionalidad, 3. Desafio, 4. Como ayudarles). Debe conservar titulos, siglas (TEA, DEA, TDAH) y texto integro."
+    }
+  ]
+}

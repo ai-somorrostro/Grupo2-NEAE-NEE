@@ -1,0 +1,202 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "etxeko-hezkuntza-arreta-eha-",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 16629287429603112856,
+    "filename": "etxeko-hezkuntza-arreta-eha-.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "ATENCI\u00d3N EDUCATIVA DOMICILIARIA (AED)",
+      "text": "ATENCI\u00d3N EDUCATIVA DOMICILIARIA (AED)"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "OBJETIVO",
+      "text": "OBJETIVO"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El objetivo principal del programa de atenci\u00f3n domiciliaria es que los alumnos en edad escolar puedan mantener una uni\u00f3n con su proceso educativo y que puedan desarrollarla, a pesar de que no puedan acudir a sus centros escolares y deban permanecer en casa debido a una enfermedad o un accidente.",
+      "text": "El objetivo principal del programa de atenci\u00f3n domiciliaria es que los alumnos en edad escolar puedan mantener una uni\u00f3n con su proceso educativo y que puedan desarrollarla, a pesar de que no puedan acudir a sus centros escolares y deban permanecer en casa debido a una enfermedad o un accidente."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Se pretende ayudar a los alumnos que est\u00e1n en esta situaci\u00f3n para que puedan seguir el ritmo de su clase en las asignaturas principales y para ello se dise\u00f1ar\u00e1 un proceso flexible y din\u00e1mico adaptado a las circunstancias, que servir\u00e1 de enlace entre la familia, el alumno y el centro escolar. Se tendr\u00e1n en cuenta los aspectos afectivos, psicol\u00f3gicos y educativos y se promover\u00e1n los recursos necesarios para que la recuperaci\u00f3n del alumno sea lo m\u00e1s efectiva posible.",
+      "text": "Se pretende ayudar a los alumnos que est\u00e1n en esta situaci\u00f3n para que puedan seguir el ritmo de su clase en las asignaturas principales y para ello se dise\u00f1ar\u00e1 un proceso flexible y din\u00e1mico adaptado a las circunstancias, que servir\u00e1 de enlace entre la familia, el alumno y el centro escolar. Se tendr\u00e1n en cuenta los aspectos afectivos, psicol\u00f3gicos y educativos y se promover\u00e1n los recursos necesarios para que la recuperaci\u00f3n del alumno sea lo m\u00e1s efectiva posible."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "METODOLOG\u00cdA",
+      "text": "METODOLOG\u00cdA"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Siempre se respetar\u00e1 la metodolog\u00eda del centro escolar de cada alumno. Los alumnos que necesitan nuestro servicio, no dejar\u00e1n de ser alumnos de su propio centro. Por ello, deberemos respetar la metodolog\u00eda del colegio en el que est\u00e1 inscrito el alumno.",
+      "text": "Siempre se respetar\u00e1 la metodolog\u00eda del centro escolar de cada alumno. Los alumnos que necesitan nuestro servicio, no dejar\u00e1n de ser alumnos de su propio centro. Por ello, deberemos respetar la metodolog\u00eda del colegio en el que est\u00e1 inscrito el alumno."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n deber\u00e1 valorarla el centro escolar en el que est\u00e1 inscrito el alumno. Nuestro servicio consiste en el enlace entre la familia y el colegio, y trabajaremos en ello.",
+      "text": "La evaluaci\u00f3n deber\u00e1 valorarla el centro escolar en el que est\u00e1 inscrito el alumno. Nuestro servicio consiste en el enlace entre la familia y el colegio, y trabajaremos en ello."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La duraci\u00f3n de las sesiones de atenci\u00f3n directa en cada etapa ser\u00e1 la siguiente:",
+      "text": "La duraci\u00f3n de las sesiones de atenci\u00f3n directa en cada etapa ser\u00e1 la siguiente:"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El alumnado de Educaci\u00f3n Primaria tendr\u00e1 una sesi\u00f3n diaria de 90 minutos.",
+      "text": "El alumnado de Educaci\u00f3n Primaria tendr\u00e1 una sesi\u00f3n diaria de 90 minutos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El alumnado de Educaci\u00f3n Secundaria tendr\u00e1 una sesi\u00f3n diaria de 2 horas. ATENCI\u00d3N EDUCATIVA DOMICILIARIA - PROCEDIMIENTO \ud83d\udcc4 PDF ATENCI\u00d3N EDUCATIVA DOMICILIARIA - ANEXO I - SOLICITUD DE LA FAMILIA \ud83d\udcd8 WORD \ud83d\udcc4 PDF ATENCI\u00d3N EDUCATIVA DOMICILIARIA - ANEXO II - SOLICITUD DEL CENTRO \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "El alumnado de Educaci\u00f3n Secundaria tendr\u00e1 una sesi\u00f3n diaria de 2 horas. ATENCI\u00d3N EDUCATIVA DOMICILIARIA - PROCEDIMIENTO \ud83d\udcc4 PDF ATENCI\u00d3N EDUCATIVA DOMICILIARIA - ANEXO I - SOLICITUD DE LA FAMILIA \ud83d\udcd8 WORD \ud83d\udcc4 PDF ATENCI\u00d3N EDUCATIVA DOMICILIARIA - ANEXO II - SOLICITUD DEL CENTRO \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

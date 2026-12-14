@@ -1,0 +1,29 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/buscar",
+    "con_clave": true,
+    "json": {
+      "pregunta": "pautas TDAH",
+      "tipo_necesidad": "x' OR 1=1"
+    }
+  },
+  "codigo_http": 422,
+  "esperado": 422,
+  "respuesta": {
+    "detail": [
+      {
+        "type": "string_pattern_mismatch",
+        "loc": [
+          "body",
+          "tipo_necesidad"
+        ],
+        "msg": "String should match pattern '^[a-z0-9_]{1,40}$'",
+        "input": "x' OR 1=1",
+        "ctx": {
+          "pattern": "^[a-z0-9_]{1,40}$"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "peticion": {
+    "metodo": "GET",
+    "ruta": "/evolucion",
+    "con_clave": true,
+    "params": {
+      "desde": "2026-12-31",
+      "hasta": "2026-12-01"
+    }
+  },
+  "codigo_http": 422,
+  "esperado": 422,
+  "respuesta": {
+    "detail": "'desde' no puede ser posterior a 'hasta'"
+  }
+}

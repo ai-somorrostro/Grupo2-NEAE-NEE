@@ -1,0 +1,180 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "motivacion-intereses",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 2960455817389955456,
+    "filename": "motivacion-intereses.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/2"
+        },
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Motivaci\u00f3n e intereses",
+      "text": "Motivaci\u00f3n e intereses"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los alumnos y alumnas con altas capacidades intelectuales pueden:",
+      "text": "Los alumnos y alumnas con altas capacidades intelectuales pueden:"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mostrar una amplia gama de intereses y preocupaciones tempranos que no son propios de la edad (creaci\u00f3n del universo, muerte, trascendencia, lo que est\u00e1 bien o mal, la justicia, extinci\u00f3n de especies como los dinosaurios, biograf\u00edas de personas relevantes, colecciones\u2026)",
+      "text": "Mostrar una amplia gama de intereses y preocupaciones tempranos que no son propios de la edad (creaci\u00f3n del universo, muerte, trascendencia, lo que est\u00e1 bien o mal, la justicia, extinci\u00f3n de especies como los dinosaurios, biograf\u00edas de personas relevantes, colecciones\u2026)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Manifestar un alto grado de motivaci\u00f3n, entendida como el compromiso con la tarea y la persistencia en la resoluci\u00f3n de problemas.",
+      "text": "Manifestar un alto grado de motivaci\u00f3n, entendida como el compromiso con la tarea y la persistencia en la resoluci\u00f3n de problemas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sentir gran curiosidad y ganas de aprender.",
+      "text": "Sentir gran curiosidad y ganas de aprender.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Presentar una mayor motivaci\u00f3n intr\u00ednseca.",
+      "text": "Presentar una mayor motivaci\u00f3n intr\u00ednseca.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cuestionar problemas de la vida real.",
+      "text": "Cuestionar problemas de la vida real.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Preocuparse por problemas \u00e9ticos.",
+      "text": "Preocuparse por problemas \u00e9ticos.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

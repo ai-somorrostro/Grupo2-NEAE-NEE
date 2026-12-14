@@ -1,0 +1,63 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "b1m1",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 16802167455216833808,
+    "filename": "b1m1.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Trastornos del desarrollo intelectual",
+      "text": "Trastornos del desarrollo intelectual"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Lorem ipsum lor sit amet, consectetur adipiscing elit. Maecenas eu dolor vitae arcu ultrices dignissim. Pellentesque ut felis in nisi mollis convallis. In hac habitasse platea dictumst. Quisque ac sagittis enim. Donec congue ultricies vehicula. Duis egestas congue porta. Cras dignissim sagittis purus. Nam eu dui a ligula porttitor viverra et at nisl...",
+      "text": "Lorem ipsum lor sit amet, consectetur adipiscing elit. Maecenas eu dolor vitae arcu ultrices dignissim. Pellentesque ut felis in nisi mollis convallis. In hac habitasse platea dictumst. Quisque ac sagittis enim. Donec congue ultricies vehicula. Duis egestas congue porta. Cras dignissim sagittis purus. Nam eu dui a ligula porttitor viverra et at nisl..."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

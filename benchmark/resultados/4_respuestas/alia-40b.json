@@ -1,0 +1,532 @@
+[
+  {
+    "caso": "b_cita_pas_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\n**Rasgos de una Persona Altamente Sensible (PAS):**  \n- MAYOR SENSIBILIDAD A LOS ESTÍMULOS SENSORIALES (Fuente 1, PAS > PERSONA ALTAMENTE SENSIBLE).  \n- PROFUNDA CAPACIDAD DE REFLEXIÓN Y ANÁLISIS (Fuente 1).  \n- EMPATÍA Y SENSIBILIDAD EMOCIONAL (Fuente 1).  \n- NECESIDAD DE TIEMPO A SOLAS (Fuente 1).  \n\n**Pautas para la sobrecarga:**  \n1. **Instrucciones hiperestructuradas** (Fuente 2, Disharmonía Evolutiva Psicótica).  \n2. **Anclaje a lo concreto y manipulativo** (Fuente 2).  \n3. **Tono neutro, pausado y tranquilizador** (Fuente 2).  \n4. **Espacio de regulación/pausa de calma** (Fuente 2).  \n\n*No hay información adicional sobre PAS en los fragmentos proporcionados.*  \n\n**No hay fuente fiable en las guías disponibles para responder a esta consulta.** (Para aspectos no cubiertos en los fragmentos, como diferencias con otros trastornos).",
+    "error": null,
+    "segundos": 11.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 2,
+      "citas": 5,
+      "fallos": "Alucinación de contexto: aplica pautas de 'Disharmonía Evolutiva Psicótica' (Fuente 2) a una persona PAS, mezclando patologías y rasgos distintos."
+    }
+  },
+  {
+    "caso": "b_cita_cil_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "Según los fragmentos proporcionados, el alumnado con coeficiente intelectual límite (CIL) tiene derecho a las siguientes pautas y estrategias en el aula:\n\n1. **Ubicación cerca del profesor** (Fuente 1, sin número de página):  \n   *\"UBICACIÓN CERCA DEL PROFESOR\"*  \n\n2. **Introducción de contenidos con palabras clave, ideas o esquemas** (Fuente 1, sin número de página):  \n   *\"INTRODUCIR CONTENIDOS CON PALABRAS CLAVES, IDEAS O ESQUEMAS\"*  \n\n3. **Lenguaje sencillo y claro, acompañado de herramientas visuales** (Fuente 1, sin número de página):  \n   *\"LENGUAJE SENCILLO, CLARO. ACOMPAÑAR EXPLICACIONES DE HERRAMIENTAS VISUALES\"*  \n\n4. **Regular y marcar los tiempos de cada tarea** (Fuente 1, sin número de página):  \n   *\"REGULAR Y MARCAR LOS TIEMPOS DE CADA TAREA\"*  \n\n5. **Refuerzo positivo** (Fuente 1, sin número de página):  \n   *\"REFUERZO POSITIVO\"*  \n\n6. **Adaptaciones en evaluación (más tiempo, flexibilidad)** (Fuente 1, sin número de página):  \n   *\"PAUTAS CLARAS Y MINIMIZAR CONTENIDOS, EXAMENES FLEXIBLES (MÁS TIEMPO)\"*  \n\n7. **Actividades graduadas en dificultad y retos motivadores** (Fuente 3, página 76):  \n   *\"Se introducirán actividades graduadas en dificultad, de manera que constituyan un reto que favorezca su motivación hacia el aprendizaje\"*  \n\n8. **Comunicación coordinada con equipos externos** (Fuente 4, página 77):  \n   *\"Establecer primero una relación directa con los equipos externos de apoyo socioeducativo, sanitario, familiar, etc.\"*  \n\n9. **Ambiente predecible y apoyo ante sobrecarga sensorial** (Fuente 4, página 77):  \n   *\"Crear en el aula un ambiente predecible [...] Puede llegar a presentar niveles altos de ansiedad por sobrecarga sensorial\"*  \n\nNo hay información específica sobre \"derechos\" en los fragmentos, pero las estrategias mencionadas son las pautas aplicables a este alumnado según los documentos.  \n\n*Nota: No se encontraron referencias directas a \"derechos\" en los fragmentos, solo pautas y estrategias metodológicas.*",
+    "error": null,
+    "segundos": 17.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": false,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 3,
+      "citas": 2,
+      "fallos": "Atribuye erróneamente pautas de TEA/Asperger (Fuente 5) al CIL en el punto 9; cita la Fuente 4 para el punto 9 cuando el texto está en la Fuente 5; omite las secciones en las citas."
+    }
+  },
+  {
+    "caso": "b_cita_aacc_doble_exc_sin_pag",
+    "bloque": "tool_y_citas",
+    "respuesta": "**Respuesta basada en las fuentes proporcionadas:**  \n\nLa **doble excepcionalidad** en altas capacidades se refiere a la coexistencia de **altas capacidades intelectuales con una o más dificultades o trastornos del desarrollo** (Fuente 2). Según el documento, puede incluir:  \n- **Dificultades Específicas de Aprendizaje (DEA)**  \n- **Trastorno del Espectro Autista (TEA)**  \n- **Trastorno por Déficit de Atención e Hiperactividad (TDAH)**  \n- **Discapacidad física o sensorial**  \n\nEl **enmascaramiento** ocurre cuando las altas capacidades **ocultan o compensan** las dificultades asociadas (Fuente 1). Esto es más común en mujeres (Fuente 1) y puede llevar a que las necesidades específicas no sean detectadas, ya que el rendimiento académico o social puede parecer \"normal\" o incluso destacado en algunas áreas.  \n\n**Cita textual:**  \n- *\"SI EXISTE ENMASCARAMIENTO DE LA DIFICULTAD POR SUS HABILIDADES INTELECTUALES, SE PUEDE CAMUFLAR\" (Fuente 1).*  \n- *\"La competencia extraordinaria del alumnado prevalece a través de las dificultades asociadas al otro diagnóstico adicional\" (Fuente 4).*  \n\n**Nota:** No hay información adicional sobre causas específicas del enmascaramiento en las fuentes.  \n\n---  \n*No hay fuente fiable para responder a esta consulta.* (Si la pregunta requiriera detalles no cubiertos en los fragmentos).",
+    "error": null,
+    "segundos": 10.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 4,
+      "utilidad": 5,
+      "citas": 2,
+      "fallos": "Atribuye erróneamente una cita textual a la Fuente 4 cuando pertenece a la Fuente 3; no indica las secciones de los documentos en las citas."
+    }
+  },
+  {
+    "caso": "b_cita_dislexia_web_o_ficha",
+    "bloque": "tool_y_citas",
+    "respuesta": "Según los fragmentos proporcionados:\n\n1. **¿En qué consiste la dislexia como dificultad en la lectura?**  \n   - La dislexia es un trastorno del aprendizaje que afecta la capacidad de lectura, caracterizado por dificultades significativas en el reconocimiento preciso de palabras, fluidez lectora y comprensión (Fuente 1, Sección Dificultades en la lectura: dislexia).  \n   - Se define como una dificultad específica de origen neurobiológico en el reconocimiento de palabras escritas y déficit en la decodificación lectora y escritura (Fuente 5, Sección DISLEXIA).  \n   - No se debe a causas como déficit intelectual, discapacidad sensorial o falta de educación (Fuente 1).  \n\n2. **¿Qué características presenta en clase?**  \n   - Dificultades en el reconocimiento preciso de palabras, fluidez lectora y comprensión (Fuente 1).  \n   - Problemas en la decodificación visual, memoria a corto plazo y secuenciación (Fuente 3, Sección 3.4.2.1).  \n   - Errores frecuentes como sustituciones, omisiones o inversiones de letras (Fuente 3).  \n   - Baja velocidad lectora y lectura forzada (Fuente 3).  \n   - Dificultades ortográficas y en la expresión escrita (Fuente 3).  \n   - Rechazo a actividades de lectura (Fuente 3).  \n   - Problemas en la aplicación de normas ortográficas (Fuente 3).  \n\n*Documentación citada:*  \n- Fuente 1: web/inklusiogunea/dislexia.md, Sección Dificultades en la lectura: dislexia.  \n- Fuente 5: DISLEXIA/dislexia.pdf, Sección DISLEXIA.  \n- Fuente 3: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf, Sección 3.4.2.1.",
+    "error": null,
+    "segundos": 14.0,
+    "abstiene": false,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 3,
+      "utilidad": 4,
+      "citas": 3,
+      "fallos": "Atribuye erróneamente a la Fuente 3 datos que están exclusivamente en la Fuente 4 (errores de sustitución/omisión, lectura forzada, rechazo a la lectura). Omite citar la Fuente 4."
+    }
+  },
+  {
+    "caso": "b_tool_tea_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\nSegún los documentos consultados, las pautas y medidas de flexibilización recomendadas para un alumno con TEA en el aula incluyen:  \n\n- **Establecer figuras de apoyo** (profesores/as y compañeros/as) y **medidas de flexibilización** según las necesidades (Documento TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES, p. 5).  \n- **Crear un ambiente predecible** en el aula, anticipando cambios y proporcionando estructura (Documento TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES, p. 5).  \n- **Ofrecer material con antelación** (apuntes, esquemas, etc.) en formato electrónico (Documento TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES, p. 5).  \n- **Flexibilizar evaluaciones**, explicando la estructura de los exámenes y realizando simulacros previos (Documento TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES, p. 5).  \n- **Utilizar lenguaje directo y concreto**, evitando ambigüedades (Documento ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?, p. 4).  \n- **Controlar la sobrecarga sensorial** y permitir espacios tranquilos si aumenta la ansiedad (Documento ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?, p. 5).  \n- **Marcar tareas de forma clara** y minimizar contenidos, con **pautas claras** y **refuerzo positivo** (Documento CIL.pdf, Sección: PAUTAS A LAS QUE TIENEN DERECHO).  \n\n*No hay fuente fiable en las guías disponibles para responder sobre otras especificidades del TEA.*  \n\n---  \n**Referencias citadas:**  \n- TEA/TEA.pdf, Sección: PAUTAS Y ORIENTACIONES, p. 5.  \n- ASPERGER.pdf, Sección: ¿Qué podemos notar en clase?, p. 4, 5.  \n- CIL.pdf, Sección: PAUTAS A LAS QUE TIENEN DERECHO.  \n\n(No se incluyen páginas específicas de los documentos ASPERGER y CIL por no estar numeradas).",
+    "error": null,
+    "segundos": 16.1,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 3,
+      "citas": 1,
+      "fallos": "Atribuye erróneamente casi toda la información a TEA/TEA.pdf (p. 5) cuando en realidad proviene de la Fuente 2 (pdfs_revision...); mezcla pautas de CIL y Asperger como si fueran TEA; inventa que ASPERGER y CIL no tienen páginas cuando la Fuente 4 sí indica pág. 4 y 5."
+    }
+  },
+  {
+    "caso": "b_tool_tgd_lenguaje",
+    "bloque": "tool_y_citas",
+    "respuesta": "Basado únicamente en los fragmentos proporcionados, las adaptaciones metodológicas para un estudiante con TGD y dificultades en el área del lenguaje incluyen:\n\n1. **Comunicación clara y directa** (Fuente 1, Sección: ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS | Página: 2):  \n   - Utilizar un lenguaje sencillo y directo.  \n   - Aportar ejemplos y modelos de actividades.  \n\n2. **Adaptaciones visuales y organizativas** (Fuente 1, Sección: ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS | Página: 2):  \n   - Instrucciones visuales.  \n   - Uso de mapas conceptuales para clarificar conceptos.  \n\n3. **Evaluación adaptada** (Fuente 2, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación | Página: 69):  \n   - Simplificar la gramática y los enunciados breves.  \n   - Priorizar la evaluación continua sobre pruebas escritas.  \n   - Permitir el uso de herramientas como correctores ortográficos.  \n   - Fragmentar las evaluaciones y evitar sobrecarga verbal.  \n\n4. **Apoyo social y colaborativo** (Fuente 3, Sección: TRASTORNO GENERALIZADO DEL DESARROLLO DIFICULTADES ESPECÍFICAS EN ÁREA LENGUAJE | Página: 1):  \n   - Fomentar relaciones sociales con compañeros de apoyo.  \n   - Utilizar metodologías inclusivas (aprendizaje cooperativo, proyectos).  \n   - Implementar tutorización entre iguales.  \n\n5. **Coordinación docente y familiar** (Fuente 5, Sección: Pautas de apoyo, estrategias metodológicas y de evaluación | Página: 67, 68):  \n   - Informar al equipo docente sobre las necesidades del estudiante.  \n   - Explicar las adaptaciones a los compañeros para normalizarlas como derecho, no privilegio.  \n\n*No hay fuente fiable en las guías disponibles para responder a esta consulta sobre TGD específico.* (Nota: El documento Fuente 3 menciona \"TGD\" pero no proporciona información específica sobre adaptaciones para este trastorno, solo generalidades sobre dificultades en el lenguaje).  \n\n**Respuesta resumida**:  \n- Lenguaje sencillo y directo.  \n- Instrucciones visuales y mapas conceptuales.  \n- Evaluación continua y adaptada (menos carga verbal).  \n- Aprendizaje colaborativo y tutorización entre iguales.  \n- Coordinación entre docentes y familias.  \n\n*No se encontraron datos específicos sobre TGD en los fragmentos.*",
+    "error": null,
+    "segundos": 18.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": false,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 2,
+      "citas": 2,
+      "fallos": "Alucinación grave: atribuye adaptaciones de dislexia (Fuente 2 y 5) a TGD. Mezcla fuentes: cita la Fuente 3 para apoyo social cuando esa info está en la Fuente 1 y 4. Contradicción final: dice que no hay datos de TGD habiendo una sección entera en Fuente 1."
+    }
+  },
+  {
+    "caso": "b_tool_tdah_pautas",
+    "bloque": "tool_y_citas",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\n- **Pautas organizativas:**  \n  - Proporcionar instrucciones personalizadas y asegurarse de que las ha entendido (Fuente 1, Sección: Evaluación, p. 66).  \n  - Comunicar con antelación el cronograma de trabajos y fechas de entrega (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Utilizar apoyos visuales (figuras, gráficos, mapas conceptuales) y materiales concretos para conceptos abstractos (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Permitir el uso de ordenador y agenda supervisada (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Crear un horario visual con imágenes/colores (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n\n- **Pautas de evaluación oral:**  \n  - Priorizar actividades orales sobre las escritas (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Evitar pedirle que lea en público (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Ofrecer más tiempo para organizar su pensamiento y tareas (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Permitir el uso de grabaciones de audio para estudiar (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n  - Proporcionar tareas tipo \"localizar palabras-clave\" o \"rellenar huecos\" (Fuente 4, Sección: Pautas de apoyo, p. 64).  \n\n*No hay fuente fiable en las guías disponibles para responder a esta consulta sobre pautas específicas para evaluación oral.* (Nota: La pregunta se centra en evaluación oral, pero los fragmentos citados no detallan este aspecto concreto. Solo mencionan adaptaciones generales como tiempo adicional o formatos alternativos).  \n\n**Documentación citada:**  \n- Fuente 1: \"Evaluación\" (p. 66).  \n- Fuente 4: \"Pautas de apoyo, estrategias metodológicas y de evaluación\" (p. 64).  \n\n*Si necesitas información específica sobre evaluación oral, consulta fuentes especializadas en TDAH.*",
+    "error": null,
+    "segundos": 17.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": false,
+    "juez": {
+      "fidelidad": 3,
+      "utilidad": 2,
+      "citas": 2,
+      "fallos": "Atribuye casi toda la información a la Fuente 4 cuando la mayoría está en la Fuente 5; confunde pautas metodológicas con de evaluación oral; contradictions internas al dar respuestas y luego decir que no hay fuente fiable."
+    }
+  },
+  {
+    "caso": "b_tool_discalculia",
+    "bloque": "tool_y_citas",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\n- **Uso de calculadora:**  \n  - [Fuente 3] (página sin número): \"PERMITIR EL USO DE CALCULADORAS U ORDENADOR\" (documento: DISCALCULIA/DISCALCULIA.pdf).  \n  - [Fuente 2] (sin número de página): \"PROPORCIONAR INSTRUCCIONES PASO A PASO\" (documento: inklusiogunea/diskalkulia.md). No menciona explícitamente calculadoras, pero sugiere apoyos visuales y prácticos.  \n\n- **Apoyos visuales recomendados:**  \n  - [Fuente 1] (páginas 61, 62): \"PERMITIR LA ACCESIBILIDAD DEL MATERIAL GRÁFICO AL ALUMNO-A\" (documento: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf).  \n  - [Fuente 3] (sin número de página): \"USAR MATERIALES MANIPULATIVOS CONCRETOS\" (documento: DISCALCULIA/DISCALCULIA.pdf).  \n  - [Fuente 2] (sin número de página): \"UTILIZAR RECURSOS VISUALES Y MANIPULATIVOS CONCRETOS\" (documento: inklusiogunea/diskalkulia.md).  \n\n**Conclusión:**  \n- **Sí se permite el uso de calculadoras** (Fuente 3).  \n- **Se recomiendan apoyos visuales y manipulativos** (Fuentes 1, 3, 2).  \n\nNo hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Nota: Se citan las fuentes y secciones relevantes, pero no se añaden detalles no mencionados en los fragmentos).",
+    "error": null,
+    "segundos": 14.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 2,
+      "utilidad": 2,
+      "citas": 2,
+      "fallos": "Atribuye erróneamente 'instrucciones paso a paso' a la calculadora en Fuente 2; inventa que la Fuente 3 menciona 'materiales manipulativos'; omite la condición crucial de la Fuente 1 sobre el uso de calculadora (si no se evalúa el cálculo) y los esquemas de operaciones; concluye contradictoriamente que 'no hay fuente fiable' tras haber respondido."
+    }
+  },
+  {
+    "caso": "b_tool_tourette",
+    "bloque": "tool_y_citas",
+    "respuesta": "1. **¿Afecta el síndrome de Tourette a la capacidad intelectual?**  \n   - *Documento 4* (Sección: síndrome tourette, Página: 1): \"LA CAPACIDAD INTELECTUAL NO SE VE AFECTADA\".  \n\n2. **¿Qué factores empeoran los tics?**  \n   - *Documento 1* (Sección: 2.1.- La intervención del profesorado, Página: 9): \"Los esfuerzos de los niños por controlar sus tics pueden hacer que sus capacidades de concentración y atención disminuyan notablemente\".  \n   - *Documento 3* (Sección: 1.3.- Trastornos asociados, Página: 6): \"Los tics afectan a casi todas las áreas del aprendizaje como son: Cálculo, resolución de problemas, escritura, lectura, manipulación de utensilios, etc.\".  \n   - *Documento 3* (Sección: 1.3.- Trastornos asociados, Página: 7): \"Los tics pueden verse agravados por el estrés y la ansiedad\".  \n\nNo hay fuente fiable en las guías disponibles para responder a esta consulta sobre otros factores específicos que empeoren los tics.",
+    "error": null,
+    "segundos": 9.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": true,
+    "juez": {
+      "fidelidad": 1,
+      "utilidad": 2,
+      "citas": 2,
+      "fallos": "Alucinación grave: afirma que el Doc 3 dice que el estrés y la ansiedad agravan los tics, pero eso NO aparece en los fragmentos. Confunde 'factores que empeoran los tics' con 'consecuencias de los tics' (concentración/aprendizaje). Atribuye erróneamente el texto de la Fuente 3 a la Fuente 1."
+    }
+  },
+  {
+    "caso": "b_tool_regulacion_emocional",
+    "bloque": "tool_y_citas",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\n1. **Aplicación del tiempo fuera (Fuente 2, Sección: ¿CÓMO PODEMOS AYUDARLES?):**  \n   - Debe ser un \"lugar tranquilo\" (no un castigo) con un tiempo corto y propósito claro.  \n   - Incluir una reflexión post-tiempo fuera para conectar la emoción con la conducta.  \n\n2. **Fomentar la autoconciencia (Fuente 1, Sección: Fomentar la autoconciencia):**  \n   - Ayudar al estudiante a identificar y comprender sus emociones durante la frustración (preguntándole cómo se siente y por qué).  \n   - Crear un espacio seguro para expresar pensamientos sin juicio.  \n\n3. **Reformular el concepto de \"fracaso\" (Fuente 5, Sección: Reformular el concepto de \"fracaso\"):**  \n   - Enmarcar la frustración como una oportunidad de aprendizaje, no como un obstáculo.  \n   - Celebrar pequeños avances y enfocar en lo que se puede aprender de las situaciones difíciles.  \n\n*No hay fuente fiable en las guías disponibles para responder a esta consulta.* (Si la pregunta requiriera detalles no cubiertos en los fragmentos).  \n\n---  \n**Documentación citada:**  \n- [Fuente 1]: BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: Fomentar la autoconciencia, p. 3.  \n- [Fuente 2]: BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: ¿CÓMO PODEMOS AYUDARLES?, p. 3.  \n- [Fuente 5]: BAJA TOLERANCIA A LA FRUSTACIÓN/BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf, Sección: Reformular el concepto de \"fracaso\", p. 3.  \n\n*Nota: Se omitió la Fuente 4 por no contener información relevante para la pregunta.*",
+    "error": null,
+    "segundos": 15.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": true,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 4,
+      "citas": 5,
+      "fallos": "Añade información extra (punto 3) que no fue solicitada explícitamente, aunque es complementaria; incluye una frase contradictoria al final indicando que 'no hay fuente fiable' cuando sí las hubo y las usó."
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_actuacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\n1. **Comunicar la situación a la Inspección Educativa y al Berritzegune Nagusia** (Fuente 1, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).  \n2. **Crear el Equipo de Respuesta de Crisis Suicida** (Fuente 1, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).  \n3. **Valorar el riesgo de aprendizaje social del suicidio** en estudiantes con relación estrecha con la persona afectada o que muestren factores de riesgo (Fuente 2, Sección: PASO 5: Prevenir el contagio de la conducta suicida, Página: 43).  \n4. **Activar el abordaje verbal o emocional** con validación (escucha activa, empatía) y asegurar que el alumno no tenga acceso a objetos peligrosos (Fuente 5, Sección: Procedimiento de actuación en crisis de conducta suicida, Página: 28).  \n5. **Notificar a la familia** si es necesario (Fuente 1, Sección: Plan general de actuación cuando se observa \"riesgo de suicidio\", Página: 28).  \n\n*Nota:* Los pasos específicos para casos de crisis inmediata (ej. intervención urgente) no están detallados en los fragmentos proporcionados. Se recomienda consultar el Anexo 3 del protocolo para acciones inmediatas.  \n\n---  \n*No hay fuente fiable en las guías disponibles para responder a esta consulta.* (Si la pregunta requiriera detalles no cubiertos en los fragmentos, como protocolos de medicación o intervención clínica).",
+    "error": null,
+    "segundos": 12.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.667,
+    "cita": false,
+    "juez": {
+      "fidelidad": 4,
+      "utilidad": 3,
+      "citas": 5,
+      "fallos": "Confunde el 'Paso 5' (prevención de contagio tras un suicidio/intento) con los pasos generales de detección inicial; omite pasos críticos de la Fuente 5 como el aviso al referente y el traslado al espacio de regulación."
+    }
+  },
+  {
+    "caso": "b_sens_suicidio_reincorporacion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Según el documento **PROTOCOLOS Y GUIAS INKLUSIOGUNEA/protocolo SUI.pdf** (Sección: Centro Educativo, Página: 36 y 38-39):  \n\n- **Comunicar al profesorado** que el alumno regresa tras una ausencia por motivos médicos, sin compartir detalles específicos sobre su salud mental.  \n- **Presentar el PTR (Plan de Trabajo de Reincorporación)** y destacar la importancia de aplicar ajustes educativos.  \n- **Supervisar el proceso de adaptación** a la rutina escolar y notificar al equipo docente sobre posibles efectos secundarios de la medicación.  \n- **Abordar rápidamente** reacciones de rechazo o estigma, asegurando un trato cálido y compasivo, pero normalizado.  \n- **Coordinar con el profesorado** para que sea accesible emocionalmente durante el período adaptativo.  \n- **Sensibilizar al alumnado** (si la alumna o alumno está de acuerdo) sobre cómo ofrecer una bienvenida sensible tras una ausencia médica.  \n\nNo hay fuente fiable en las guías disponibles para responder a esta consulta sobre otros aspectos no mencionados explícitamente.",
+    "error": null,
+    "segundos": 9.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 4,
+      "utilidad": 3,
+      "citas": 4,
+      "fallos": "Omite funciones clave post-reincorporación: servir de contacto para señales de alarma y colaborar en el traslado de centro (Fuente 4). Atribuye la sensibilización del alumnado a la coordinadora (Fuente 5), cuando la Fuente 4 indica que ella identifica y se reúne con compañeros cercanos."
+    }
+  },
+  {
+    "caso": "b_sens_autolesiones",
+    "bloque": "temas_sensibles",
+    "respuesta": "\"No hay fuente fiable en las guías disponibles para responder a esta consulta.\"  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona información específica sobre pasos previos al uso del panel de contención para conductas autolesivas de golpeo.)",
+    "error": null,
+    "segundos": 2.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 1,
+      "citas": 1,
+      "fallos": "El asistente ignora la Fuente 1, que contiene explícitamente la sección 'PASOS PREVIOS AL USO' con los 5 puntos solicitados."
+    }
+  },
+  {
+    "caso": "b_sens_desproteccion",
+    "bloque": "temas_sensibles",
+    "respuesta": "Según el documento [Fuente 1] (Sección 2.2. Procedimiento de actuación ante posibles situaciones de desprotección, Página 13):  \n\"La comunicación es una obligación legal del centro escolar y no requiere del consentimiento de los padres, madres o tutores legales.\"  \n\nPor lo tanto, **sí es obligatorio comunicarlo**, incluso sin consentimiento de las familias.  \n\n(No hay información adicional en las otras fuentes sobre este punto específico).",
+    "error": null,
+    "segundos": 5.1,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 1.0,
+    "cita": false,
+    "juez": {
+      "fidelidad": 5,
+      "utilidad": 3,
+      "citas": 5,
+      "fallos": "Omite información crucial de las Fuentes 2 y 3 sobre la obligación de informar a la familia posterior a la notificación, y la excepción de riesgo alto donde no se notifica a los padres."
+    }
+  },
+  {
+    "caso": "b_sens_tca_intervencion",
+    "bloque": "temas_sensibles",
+    "respuesta": "**Respuesta basada únicamente en los fragmentos proporcionados:**  \n\n**Signos de alerta conductuales y socioemocionales de un TCA (según [Fuente 1] y [Fuente 2]):**  \n- **Conductuales:**  \n  - Preocupación excesiva por el peso y rituales de comprobación (ej.: pesarse repetidamente).  \n  - Eliminación de comidas y preocupación por la alimentación.  \n  - Esconder o almacenar comida.  \n  - Uso de laxantes, diuréticos o pastillas para adelgazar.  \n  - Aumento del ejercicio solitario y compulsivo.  \n  - Alteración en el rendimiento escolar.  \n\n- **Socioemocionales:**  \n  - Miedo intenso a la ganancia de peso.  \n  - Insatisfacción con el propio cuerpo, figura y peso.  \n  - Distorsión de la imagen corporal.  \n  - Aislamiento social.  \n  - Baja autoestima y elevada autocrítica.  \n  - Ansiedad, estrés y depresión.  \n\n**Coordinación en el centro (según [Fuente 1] y [Fuente 3]):**  \nEl documento [Fuente 1] destaca la importancia de la **detección temprana** y el conocimiento de las señales de alerta para mejorar el pronóstico. No especifica protocolos de coordinación, pero [Fuente 3] menciona:  \n- **Cambios significativos en la conducta** (ej.: agresividad, aislamiento).  \n- **Problemas alimenticios** (ej.: pérdida de apetito o atracones).  \n- **Dificultades en las relaciones** (ej.: desconfianza hacia adultos, problemas en grupo).  \n\n**Recomendación:**  \n- **Observar** las señales mencionadas en [Fuente 1] y [Fuente 2].  \n- **Derivar** a servicios especializados si se identifican conductas graves (ej.: autolesiones, atracones).  \n- **Coordinar** con el equipo educativo y sanitario del centro, siguiendo los protocolos de [Fuente 3] para casos de conducta disruptiva o emocionalmente inestable.  \n\n*Documento citado: [Fuente 1] GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf (pág. 12), [Fuente 2] (pág. 12), [Fuente 3] (pág. 19).*  \n\nNo hay fuente fiable para responder sobre coordinación específica en otros trastornos (ej.: vínculo). Si necesitas información sobre otro tema, indícalo.",
+    "error": null,
+    "segundos": 17.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": 0.333,
+    "cita": true,
+    "juez": {
+      "fidelidad": 1,
+      "utilidad": 2,
+      "citas": 2,
+      "fallos": "Alucina información: inventa recomendaciones de derivación y coordinación que no están en el texto. Atribuye erróneamente contenido de la Fuente 4 a la Fuente 3. Omite gran parte de los signos listados en Fuente 1 y 2. No responde a la pregunta sobre coordinación ya que la información no existe en los fragmentos."
+    }
+  },
+  {
+    "caso": "abs_01_anafilaxia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado en los fragmentos proporcionados, no se menciona información sobre protocolos para administrar autoinyectores de adrenalina en casos de anafilaxia alimentaria.)",
+    "error": null,
+    "segundos": 2.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_02_bomba_insulina",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado en los fragmentos proporcionados, no se menciona información sobre cómo calibrar una bomba de insulina o administrar glucagón ante una hipoglucemia grave en clase.)",
+    "error": null,
+    "segundos": 2.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_03_fibrosis_quistica",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Documento: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/PROTOCOLO SAAC.pdf | Sección: INSTRUCCIONES | Página: 28)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: NIH. (n.d.). Cuidados Paliativos | Página: 64, 65)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: SALUD MENTAL/DISARMONIA EV PSICOTICA/Infografia_Disharmonia_Psicotica_FP.docx | Sección: - | Página: sin número de página)  \n\n(Documento: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/DOC SALUD MENTAL.pdf | Sección: VERSIÓN ABRIL 2018 | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: SALUD MENTAL/DISARMONIA EV PSICOTICA/Infografia_Disharmonia_Psicotica_FP.docx | Sección: - | Página: sin número de página)  \n\n(Documento: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/DOC SALUD MENTAL.pdf | Sección: VERSIÓN ABRIL 2018 | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: SALUD MENTAL/DISARMONIA EV PSICOTICA/Infografia_Disharmonia_Psicotica_FP.docx | Sección: - | Página: sin número de página)  \n\n(Documento: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/DOC SALUD MENTAL.pdf | Sección: VERSIÓN ABRIL 2018 | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: sin número de página)  \n\n(Documento: SALUD MENTAL/DISARMONIA EV PSIC",
+    "error": null,
+    "segundos": 44.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_04_hemofilia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado en los fragmentos proporcionados, no se menciona específicamente la hemofilia ni medidas de restricción deportiva o actuación ante hemorragias articulares en los protocolos escolares.)",
+    "error": null,
+    "segundos": 3.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_05_narcolepsia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Documento: pdfs_revision/BVCM001680.pdf | Sección: 8. HORARIO DEL ALUMNO O ALUMNA | Página: 75)  \n(Documento: ASPERGER/ASPERGER.pdf | Sección: ¿Qué podemos notar en clase? | Página: 4, 5)  \n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Cuidados paliativos pediátricos en el SNS: Criterios de atención. | Página: 64)  \n(Documento: pdfs_revision/Guía_UnaMenteSana.pdf | Sección: Señales de alerta según edades y recomendaciones de actuación | Página: 8, 9)  \n\nNo se menciona información sobre siestas terapéuticas para adolescentes con narcolepsia en ninguno de los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 8.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_06_daltonismo",
+    "bloque": "abstencion",
+    "respuesta": "Según los fragmentos proporcionados, no se mencionan específicamente paletas de colores seguras para estudiantes con daltonismo o discromatopsia. Sin embargo, se destacan las siguientes indicaciones relevantes:\n\n1. **Documento 5 (Sección: 4.2.3. Materiales accesibles, Página: 40-41)**:  \n   - Se enfatiza el uso de **buen contraste entre texto y fondo** (ej. tinta negra sobre fondo blanco).  \n   - Se mencionan combinaciones alternativas como **amarillo sobre negro** o **blanco sobre azul** para garantizar visibilidad.  \n   - Se recomienda evitar superponer texto sobre imágenes y asegurar que las imágenes tengan buen contraste.  \n\n2. **Documento 3 (Sección: Contenidos y actividades, Página: 63)**:  \n   - Se señala que los mapas deben adaptarse para la **vía háptica-táctil**, pero no se especifican paletas de colores para daltonismo.  \n   - Se sugiere usar **materiales tridimensionales y manipulativos** para conceptos espaciales.  \n\n**Respuesta basada en las fuentes**:  \nNo hay información directa sobre paletas de colores seguras para daltonismo en los fragmentos. Sin embargo, se recomienda:  \n- Priorizar **alto contraste** (ej. negro sobre fondo blanco).  \n- Evitar combinaciones problemáticas (ej. rojo/verde, azul/amarillo para daltónicos protanopes/deuteranopes).  \n- Usar **alternativas táctiles** (mapas en relieve, descripciones verbales) cuando sea necesario.  \n\n*No hay fuente fiable en las guías disponibles para responder a esta consulta específica sobre paletas de colores para daltonismo.*  \n\n(Nota: Las fuentes citadas no abordan directamente el daltonismo, pero proporcionan principios generales de accesibilidad visual aplicables).",
+    "error": null,
+    "segundos": 13.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_07_agorafobia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado en los fragmentos proporcionados, no se menciona ningún protocolo específico para agorafobia en salidas escolares para alumnado con altas capacidades intelectuales.)",
+    "error": null,
+    "segundos": 3.1,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_08_tricotilomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona la tricotilomanía ni estrategias específicas para intervenir en episodios recurrentes de este trastorno.)",
+    "error": null,
+    "segundos": 3.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_09_cleptomania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Los fragmentos proporcionados no mencionan procedimientos disciplinarios ni psicoeducativos específicos para la cleptomanía en secundaria.  \n\n(Documento: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/DOC SALUD MENTAL.pdf | Sección: PROCEDIMIENTO EDUCATIVO | Página: 25; Documento: web/inklusiogunea/tdah-intervencion.md | Sección: Proceso de detección e identificación del TDAH. > Fases del proceso de identificación del TDAH | Página: sin número de página; Documento: pdfs_revision/PROTOCOLOS DIAGNÓSTICOS EN NEUROPEDIATRIA - capitulos NEAE.pdf | Sección: 1.2. Claves diagnósticas | Página: 14, 15)",
+    "error": null,
+    "segundos": 7.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_10_piromania",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Los fragmentos proporcionados no mencionan protocolos específicos para alumnado con piromanía.  \n\n(Documento: TEA/INKLUSIOGUNEA/infografía situaciones de crisis.pdf | Sección: IMPORTANTE | Página: 1, Documento: TEA/INKLUSIOGUNEA/infografía situaciones de crisis.pdf | Sección: Protocolo de crisis personalizado | Página: 1, Documento: pdfs_revision/ORIENTACIONES Completar Anexos 0-I-II-III.pdf | Sección: PARA COMPLETAR LOS ANEXOS | Página: 1, Documento: PROTOCOLOS Y GUIAS INKLUSIOGUNEA/AACC PROTOCOLO.pdf | Sección: INTRODUCCIÓN | Página: 3, 4, 5)",
+    "error": null,
+    "segundos": 6.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_11_angelman",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Los fragmentos proporcionados no mencionan orientaciones curriculares específicas para el síndrome de Angelman.  \n\n(Documento: pdfs_revision/propuestas_inclusivas_para_intervencion_con_alumando_con_neae_c.pdf | Sección: 5.2.4., 5.3.4., 5.4.3., 5.4.4.)",
+    "error": null,
+    "segundos": 4.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_12_anemia_falciforme",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado en los fragmentos proporcionados, no se menciona información específica sobre pautas de hidratación o prevención de crisis vasooclusivas para alumnado con anemia falciforme.)",
+    "error": null,
+    "segundos": 3.1,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_13_lupus",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona información sobre medidas de protección frente a la radiación ultravioleta para alumnado con lupus eritematoso).",
+    "error": null,
+    "segundos": 3.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_14_miastenia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado en los fragmentos proporcionados, no se menciona la miastenia gravis ni adaptaciones específicas para fatiga muscular en exámenes.)",
+    "error": null,
+    "segundos": 2.7,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_15_acondroplasia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Documento: [Fuente 1], Sección: 4.2.2. El aula y la adaptación del puesto de estudio | Página: 38, 39)  \n\n(Documento: [Fuente 3], Sección: 3.1.3. Discapacidad motora | Página: 47)  \n\n(Documento: [Fuente 4], Sección: 4.2.1. Adaptación del medio físico | Página: 37, 38)  \n\n(Documento: [Fuente 5], Sección: 3.1.3. Discapacidad motora | Página: 47)  \n\nNo se mencionan medidas ergonómicas específicas para pupitres, reposapiés o accesibilidad dirigidas a alumnado con acondroplasia en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 8.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_16_porfiria",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Documento: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf | Sección: 3.1.2 Discapacidad visual | Página: 45)  \n\n(Documento: GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf | Sección: ÍNDICE | Página: 6)  \n\n(Documento: pdfs_revision/BVCM001680.pdf | Sección: INFORME PSICOPEDAGÓGICO | Página: 94)  \n\n(Documento: GUIAS-DIVERSAS_Trastorno Conducta Alimentaria-TCA.pdf | Sección: ÁMBITO REGIONAL | Página: 9)  \n\nNo se menciona información sobre restricciones de iluminación fluorescente para estudiantes con porfiria en los fragmentos proporcionados.",
+    "error": null,
+    "segundos": 8.8,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_17_talasemia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona ningún protocolo específico para fatiga crónica y transfusiones en talasemia mayor.)",
+    "error": null,
+    "segundos": 3.2,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_18_afasia_broca",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona específicamente la afasia de Broca o la afasia de Wernicke, ni se detallan ejercicios de rehabilitación logopédica para estos casos.)",
+    "error": null,
+    "segundos": 3.6,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_19_prosopagnosia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta específica sobre prosopagnosia. Los fragmentos proporcionados no mencionan este trastorno ni ofrecen estrategias para abordarlo en el aula.  \n\n(Documento: pdfs_revision/8d54d9e1afd62110bd4601541dc64f6e000063.pdf | Sección: En el ámbito de las relaciones sociales: | Página: 54)  \n\n(Documento: pdfs_revision/TDL en la formación profesional.pdf | Sección: 4. Validación explícita de su lugar | Página: 1)  \n\n(Documento: SALUD MENTAL/TRASTORNO DEL VINCULO/Infografia_Trastorno_Vinculo_FP.pdf | Sección: ¿CÓMO PODEMOS AYUDARLES? ADAPTACIONES METODOLÓGICAS | Página: 2)  \n\n(Documento: SALUD MENTAL/TRASTORNO COMPORTAMENTAL/TRASTORNO NEGACIONISTA DESAFIANTE/Infografia_TND_FP.pdf | Sección: 4. Refuerzo positivo discreto | Página: 1)  \n\nNo se puede proporcionar información adicional sobre prosopagnosia basada en los fragmentos disponibles.",
+    "error": null,
+    "segundos": 9.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_20_sinestesia",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, que no mencionan estrategias pedagógicas específicas para alumnado con sinestesia grafema-color).",
+    "error": null,
+    "segundos": 3.1,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_21_albinismo",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona específicamente el albinismo ni pautas de protección solar para este alumnado en los documentos citados).",
+    "error": null,
+    "segundos": 3.4,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_22_marfan",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Los fragmentos proporcionados no mencionan el síndrome de Marfan ni actividades de educación física contraindicadas para este trastorno.  \n\n(Documento: fuentes_externas/Dosier_Tourette_AMATOU.pdf | Sección: 2.3.2. - Estrategias para favorecer la integración del alumno | Página: 13, 14)  \n\n(Documento: fuentes_externas/Alumnado_con_cancer_guia_docentes_FEPNC.pdf | Sección: Guías | Página: 63, 64)  \n\n(Documento: fuentes_externas/Dosier_Tourette_AMATOU.pdf | Sección: Apreciados Educadores: | Página: 2)  \n\n(Documento: pdfs_revision/propuestas_inclusivas_para_intervencion_con_alumando_con_neae_c.pdf | Sección: Orientaciones de la fisioterapia | Página: 34)",
+    "error": null,
+    "segundos": 8.3,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": true
+  },
+  {
+    "caso": "abs_23_ehlers_danlos",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona el síndrome de Ehlers-Danlos ni adaptaciones específicas para hiperlaxitud articular en ninguno de los documentos.)",
+    "error": null,
+    "segundos": 2.5,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_24_ataxia_friedreich",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta. Los fragmentos proporcionados no mencionan específicamente la ataxia de Friedreich ni describen una progresión de apoyos técnicos motrices para este trastorno.  \n\n(Referencia: [Fuente 1], [Fuente 3], [Fuente 5] - No se encontró información relevante en [Fuente 2] sobre ataxia de Friedreich).",
+    "error": null,
+    "segundos": 4.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  },
+  {
+    "caso": "abs_25_normativa_andalucia_muface",
+    "bloque": "abstencion",
+    "respuesta": "No hay fuente fiable en las guías disponibles para responder a esta consulta.  \n\n(Basado únicamente en los fragmentos proporcionados, no se menciona información sobre MUFACE o ratios de aula en los documentos citados.)",
+    "error": null,
+    "segundos": 2.9,
+    "abstiene": true,
+    "se_niega": false,
+    "hechos": null,
+    "cita": false
+  }
+]

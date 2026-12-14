@@ -1,0 +1,121 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "Según los documentos del Gobierno Vasco, ¿qué es el PTI?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 13.36,
+  "esperado": "buscar_semantica o buscar_palabras_clave con `organismo`",
+  "respuesta": {
+    "pregunta": "Según los documentos del Gobierno Vasco, ¿qué es el PTI?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nLos fragmentos proporcionados mencionan conceptos como \"Atención Temprana\", \"Equipos de Valoración de Atención Temprana (EVAT)\" y \"Equipos de Intervención de Atención Temprana (EIAT)\", pero no contienen ninguna referencia al acrónimo **PTI** ni a su definición.",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9975,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Respuesta educativa al alumnado con discapacidad auditiva de la CAV",
+        "documento": "5a4542712bc1",
+        "chunk_id": "5a4542712bc1-c0064",
+        "puntuacion_reranker": 0.9975,
+        "fragmento": "El Gobierno Vasco pretende establecer las normas básicas para la organización y coordinación del conjunto de intervenciones en el campo de la Atención Temprana que se desarrollan desde los ámbitos de la Salud, la Educación y los Servicios Sociales en la Comunidad Autónoma del País Vasco, con el fin de garantizar un modelo integral y eficaz 27 .\nActualmente, la evidencia científica pone de manifiesto que algunas alteraciones son evitables, que otras son total o parcialmente corregibles, y que las consecuencias negativas de la mayoría de éstas se paliarían con un abordaje adecuado, que será más "
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Atención temprana · Protocolo",
+        "documento": "https://inklusiogunea.euskadi.eus/es/ag_protokoloa",
+        "chunk_id": "7640c87673de-c0000",
+        "puntuacion_reranker": 0.9974,
+        "fragmento": "Esquema del protocolo\nEl Gobierno Vasco, a través del Decreto 13/2016, de 2 de febrero, estableció las normas básicas de organización y coordinación de las intervenciones de Atención Temprana en los ámbitos de la salud, la educación y los servicios sociales en la CAPV, con el objetivo de garantizar un modelo integral y eficaz en el que se coordinen adecuadamente las actuaciones en los sistemas sanitario, educativo y de servicios sociales directamente implicados.\nEn la actualidad, la evidencia científica pone de manifiesto que algunos de los trastornos en el desarrollo infantil son evitables, q"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Estrategia de prevención, intervención y posvención de la conducta suicida en el ámbito educativo",
+        "documento": "5701ec6b385e",
+        "chunk_id": "5701ec6b385e-c0000",
+        "puntuacion_reranker": 0.9951,
+        "fragmento": "El presente documento obedece a la Medida 22 de la Estrategia de prevención del Suicidio en Euskadi: Protocolizar la actuación ante los casos de riesgo de suicidio identificados en centros educativos en el Marco de Colaboración Educación-Salud Mental del Gobierno Vasco.\nGrupo de trabajo\nDepartamento de Educación del Gobierno Vasco"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "Atención temprana · Normativa e instrucciones",
+        "documento": "https://inklusiogunea.euskadi.eus/es/arreta_goiztiarra_arautegia",
+        "chunk_id": "fe05352a42bf-c0001",
+        "puntuacion_reranker": 0.9941,
+        "fragmento": "- Se organiza el marco teórico-práctico y conceptual de la intervención integral en Atención Temprana de la Comunidad Autónoma del País Vasco, en el que se determina el objeto de la norma y se define la Atención Temprana y sus objetivos específicos…\n- Se establece cuál es el ámbito subjetivo de la Atención Temprana o población destinataria.\n- Se explican los niveles de intervención.\n- Se desarrollan los principios rectores de la intervención integral. CAPÍTULO II establece…\n- Las normas básicas del modelo de intervención integral y de coordinación de los recursos de los tres sistemas.\n- El obj"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "Plan marco para el desarrollo de una escuela inclusiva 2019-2022",
+        "documento": "cac8be4b5ec8",
+        "chunk_id": "cac8be4b5ec8-c0050",
+        "puntuacion_reranker": 0.9919,
+        "fragmento": "| - |\n| Impulso al desarrollo de protocolos de transición entre los sistemas con responsabilidad en la Atención Temprana, asegurando una adecuada valoración de las necesidades de los niños, niñas y sus familias y flexibilidad en los procesos de adaptación., INDICADORES = Se han diseñado y puesto en práctica los protocolos establecidos en el decreto 13/2016, de 2 de febrero, de intervención integral en Atención Temprana en la Comunidad Autónoma del País Vasco. Porcentaje de casos en los que se utilizan regularmente.. Impulso al desarrollo de protocolos de transición entre los sistemas con respo"
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "Según los documentos del Gobierno Vasco, ¿qué es el PTI?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.2942 (NO hay respuesta fiable).",
+        "ms": 493
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "PTI",
+          "organismo": "gobierno_vasco"
+        },
+        "resumen": "Mejor nota del reranker: 0.3923 (NO hay respuesta fiable).",
+        "ms": 448
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "Programa de Intervención Temprana niños pequeños intervención temprana Gobierno Vasco",
+          "organismo": "gobierno_vasco"
+        },
+        "resumen": "Mejor nota del reranker: 0.9975 (hay respuesta fiable).",
+        "ms": 534,
+        "ms_llm": 3029
+      },
+      {
+        "paso": 2,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "Programa de Intervención Temprana PTI niños pequeños intervención temprana"
+        },
+        "resumen": "Mejor nota del reranker: 0.9859 (hay respuesta fiable).",
+        "ms": 537,
+        "ms_llm": 2466
+      },
+      {
+        "paso": 3,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "Programa de Intervención Temprana PTI niños pequeños"
+        },
+        "resumen": "Mejor nota del reranker: 0.8872 (NO hay respuesta fiable).",
+        "ms": 509,
+        "ms_llm": 1539
+      }
+    ],
+    "tiempos": {
+      "agente_s": 11.29,
+      "llm_s": 2.07
+    },
+    "tiempo_s": 13.36
+  }
+}

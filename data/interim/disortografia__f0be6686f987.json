@@ -1,0 +1,1725 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "disortografia",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 13466014013081769664,
+    "filename": "disortografia.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/texts/27"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/37"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/50"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/texts/67"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/texts/79"
+      },
+      {
+        "$ref": "#/texts/80"
+      },
+      {
+        "$ref": "#/texts/81"
+      },
+      {
+        "$ref": "#/groups/5"
+      },
+      {
+        "$ref": "#/texts/94"
+      },
+      {
+        "$ref": "#/texts/95"
+      },
+      {
+        "$ref": "#/texts/96"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        },
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        },
+        {
+          "$ref": "#/texts/32"
+        },
+        {
+          "$ref": "#/texts/33"
+        },
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        },
+        {
+          "$ref": "#/texts/36"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/38"
+        },
+        {
+          "$ref": "#/texts/39"
+        },
+        {
+          "$ref": "#/texts/40"
+        },
+        {
+          "$ref": "#/texts/41"
+        },
+        {
+          "$ref": "#/texts/42"
+        },
+        {
+          "$ref": "#/texts/43"
+        },
+        {
+          "$ref": "#/texts/44"
+        },
+        {
+          "$ref": "#/texts/45"
+        },
+        {
+          "$ref": "#/texts/46"
+        },
+        {
+          "$ref": "#/texts/47"
+        },
+        {
+          "$ref": "#/texts/48"
+        },
+        {
+          "$ref": "#/texts/49"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/51"
+        },
+        {
+          "$ref": "#/texts/52"
+        },
+        {
+          "$ref": "#/texts/53"
+        },
+        {
+          "$ref": "#/texts/54"
+        },
+        {
+          "$ref": "#/texts/55"
+        },
+        {
+          "$ref": "#/texts/56"
+        },
+        {
+          "$ref": "#/texts/57"
+        },
+        {
+          "$ref": "#/texts/58"
+        },
+        {
+          "$ref": "#/texts/59"
+        },
+        {
+          "$ref": "#/texts/60"
+        },
+        {
+          "$ref": "#/texts/61"
+        },
+        {
+          "$ref": "#/texts/62"
+        },
+        {
+          "$ref": "#/texts/63"
+        },
+        {
+          "$ref": "#/texts/64"
+        },
+        {
+          "$ref": "#/texts/65"
+        },
+        {
+          "$ref": "#/texts/66"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/68"
+        },
+        {
+          "$ref": "#/texts/69"
+        },
+        {
+          "$ref": "#/texts/70"
+        },
+        {
+          "$ref": "#/texts/71"
+        },
+        {
+          "$ref": "#/texts/72"
+        },
+        {
+          "$ref": "#/texts/73"
+        },
+        {
+          "$ref": "#/texts/74"
+        },
+        {
+          "$ref": "#/texts/75"
+        },
+        {
+          "$ref": "#/texts/76"
+        },
+        {
+          "$ref": "#/texts/77"
+        },
+        {
+          "$ref": "#/texts/78"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/82"
+        },
+        {
+          "$ref": "#/texts/83"
+        },
+        {
+          "$ref": "#/texts/84"
+        },
+        {
+          "$ref": "#/texts/85"
+        },
+        {
+          "$ref": "#/texts/86"
+        },
+        {
+          "$ref": "#/texts/87"
+        },
+        {
+          "$ref": "#/texts/88"
+        },
+        {
+          "$ref": "#/texts/89"
+        },
+        {
+          "$ref": "#/texts/90"
+        },
+        {
+          "$ref": "#/texts/91"
+        },
+        {
+          "$ref": "#/texts/92"
+        },
+        {
+          "$ref": "#/texts/93"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Dificultades en la escritura : disortograf\u00eda",
+      "text": "Dificultades en la escritura : disortograf\u00eda"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "text": "\u00bfQu\u00e9 es, en qu\u00e9 consiste?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El trastorno del desarrollo del aprendizaje con dificultades en la expresi\u00f3n escrita se caracteriza por dificultades significativas y persistentes en el aprendizaje de habilidades acad\u00e9micas relacionadas con la escritura, como la precisi\u00f3n en la ortograf\u00eda, la precisi\u00f3n en la gram\u00e1tica y la puntuaci\u00f3n, y la organizaci\u00f3n y coherencia de las ideas por escrito. En estos casos, el desempe\u00f1o del individuo en la expresi\u00f3n escrita est\u00e1 muy por debajo de lo que cabr\u00eda esperar para la edad cronol\u00f3gica y el nivel de funcionamiento intelectual, y da lugar a un deterioro significativo en su funcionamiento acad\u00e9mico.",
+      "text": "El trastorno del desarrollo del aprendizaje con dificultades en la expresi\u00f3n escrita se caracteriza por dificultades significativas y persistentes en el aprendizaje de habilidades acad\u00e9micas relacionadas con la escritura, como la precisi\u00f3n en la ortograf\u00eda, la precisi\u00f3n en la gram\u00e1tica y la puntuaci\u00f3n, y la organizaci\u00f3n y coherencia de las ideas por escrito. En estos casos, el desempe\u00f1o del individuo en la expresi\u00f3n escrita est\u00e1 muy por debajo de lo que cabr\u00eda esperar para la edad cronol\u00f3gica y el nivel de funcionamiento intelectual, y da lugar a un deterioro significativo en su funcionamiento acad\u00e9mico."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este trastorno no se debe a un d\u00e9ficit del desarrollo intelectual, discapacidad sensorial (visi\u00f3n o audici\u00f3n), trastorno neurol\u00f3gico o motor, falta de disponibilidad de educaci\u00f3n, falta de dominio del idioma de instrucci\u00f3n acad\u00e9mica o adversidad psicosocial.",
+      "text": "Este trastorno no se debe a un d\u00e9ficit del desarrollo intelectual, discapacidad sensorial (visi\u00f3n o audici\u00f3n), trastorno neurol\u00f3gico o motor, falta de disponibilidad de educaci\u00f3n, falta de dominio del idioma de instrucci\u00f3n acad\u00e9mica o adversidad psicosocial."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "International Dyslexia Association, 2002, define disgraf\u00eda de la siguiente manera: \u00ab Gr\u00e1fico se refiere a producir formas de letras a mano. El sufijo ia se refiere a tener una condici\u00f3n. Por lo tanto, la disgraf\u00eda es la condici\u00f3n de dificultad para escribir a mano y, a veces, para deletrear\u00bb.",
+      "text": "International Dyslexia Association, 2002, define disgraf\u00eda de la siguiente manera: \u00ab Gr\u00e1fico se refiere a producir formas de letras a mano. El sufijo ia se refiere a tener una condici\u00f3n. Por lo tanto, la disgraf\u00eda es la condici\u00f3n de dificultad para escribir a mano y, a veces, para deletrear\u00bb."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Se manifiesta cuando la escritura es ilegible, insegura, desproporcionada o demasiado lenta y supone, como en el resto de las dificultades espec\u00edficas, un serio obst\u00e1culo para el conjunto de aprendizajes escolares.",
+      "text": "Se manifiesta cuando la escritura es ilegible, insegura, desproporcionada o demasiado lenta y supone, como en el resto de las dificultades espec\u00edficas, un serio obst\u00e1culo para el conjunto de aprendizajes escolares."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfCu\u00e1les son las se\u00f1ales o indicadores que podemos observar?",
+      "text": "\u00bfCu\u00e1les son las se\u00f1ales o indicadores que podemos observar?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No se respeta la ortograf\u00eda natural, escribir como suena ( esto es habitual al comienzo, pero conviene hacer un seguimiento e intervenir ). Errores en la conversi\u00f3n de fonema a grafema o letra: omisiones, sustituciones o inversiones.",
+      "text": "No se respeta la ortograf\u00eda natural, escribir como suena ( esto es habitual al comienzo, pero conviene hacer un seguimiento e intervenir ). Errores en la conversi\u00f3n de fonema a grafema o letra: omisiones, sustituciones o inversiones.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comete muchos errores al escribir con respecto al grupo clase:",
+      "text": "Comete muchos errores al escribir con respecto al grupo clase:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Separaci\u00f3n incorrecta de las palabras.",
+      "text": "Separaci\u00f3n incorrecta de las palabras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Letra ilegible.",
+      "text": "Letra ilegible.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Incorrecciones al escribir: omisiones de letras, adicciones, sustituciones, rotaciones o alteraciones de posici\u00f3n.",
+      "text": "Incorrecciones al escribir: omisiones de letras, adicciones, sustituciones, rotaciones o alteraciones de posici\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escritura incorrecta de las palabras (ortograf\u00eda arbitraria).",
+      "text": "Escritura incorrecta de las palabras (ortograf\u00eda arbitraria).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comete muchos errores al copiar.",
+      "text": "Comete muchos errores al copiar.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evita situaciones en las que tiene que leer o escribir.",
+      "text": "Evita situaciones en las que tiene que leer o escribir.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "A partir de 3\u00ba de Educaci\u00f3n Primaria...",
+      "text": "A partir de 3\u00ba de Educaci\u00f3n Primaria...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tama\u00f1o de letra irregular/ Espacios entre las palabras irregulares/ Ilegibilidad por uniones incorrectas de letras/ el trazo (demasiado grueso/suave).",
+      "text": "Tama\u00f1o de letra irregular/ Espacios entre las palabras irregulares/ Ilegibilidad por uniones incorrectas de letras/ el trazo (demasiado grueso/suave).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escritura lenta y con dificultad.",
+      "text": "Escritura lenta y con dificultad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Postura y posici\u00f3n de agarre inadecuada.",
+      "text": "Postura y posici\u00f3n de agarre inadecuada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le cuesta escribir al dictado.",
+      "text": "Le cuesta escribir al dictado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQu\u00e9 podemos hacer en el aula para ayudar a estos ni\u00f1os y ni\u00f1as?",
+      "text": "\u00bfQu\u00e9 podemos hacer en el aula para ayudar a estos ni\u00f1os y ni\u00f1as?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El proceso de aprendizaje de la escritura es largo, complejo y no ocurre de forma lineal. Al igual que ocurre con la lectura, en la escritura existe una relaci\u00f3n entre lo oral y lo escrito. Las bases de la escritura se establecen de manera formal durante 1\u00ba y 2\u00ba de EP. A medida que se van introduciendo al mundo alfabetizado y van descubriendo nuevas formas de usar la lengua, en las que el emisor y el receptor no comparten el mismo lugar y tiempo, las producciones escritas de los ni\u00f1os y ni\u00f1as ser\u00e1n cada vez m\u00e1s largas, porque la cantidad de informaci\u00f3n que se ha de explicitar es mucho mayor.",
+      "text": "El proceso de aprendizaje de la escritura es largo, complejo y no ocurre de forma lineal. Al igual que ocurre con la lectura, en la escritura existe una relaci\u00f3n entre lo oral y lo escrito. Las bases de la escritura se establecen de manera formal durante 1\u00ba y 2\u00ba de EP. A medida que se van introduciendo al mundo alfabetizado y van descubriendo nuevas formas de usar la lengua, en las que el emisor y el receptor no comparten el mismo lugar y tiempo, las producciones escritas de los ni\u00f1os y ni\u00f1as ser\u00e1n cada vez m\u00e1s largas, porque la cantidad de informaci\u00f3n que se ha de explicitar es mucho mayor."
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan la Teor\u00eda de la Triple Forma de la Palabra de Berninger et al. (2010) hay unidades en la memoria para la fonolog\u00eda, la ortograf\u00eda y la morfolog\u00eda. Es decir, en la memoria de trabajo se recoge, analiza y procesa, la palabra oral (fonolog\u00eda), la palabra escrita (ortograf\u00eda) y la estructura de la palabra (morfolog\u00eda). Estas tres formas de presentar las palabras (fonol\u00f3gica, ortogr\u00e1fica y morfol\u00f3gica) influyen en la escritura y la lectura.",
+      "text": "Seg\u00fan la Teor\u00eda de la Triple Forma de la Palabra de Berninger et al. (2010) hay unidades en la memoria para la fonolog\u00eda, la ortograf\u00eda y la morfolog\u00eda. Es decir, en la memoria de trabajo se recoge, analiza y procesa, la palabra oral (fonolog\u00eda), la palabra escrita (ortograf\u00eda) y la estructura de la palabra (morfolog\u00eda). Estas tres formas de presentar las palabras (fonol\u00f3gica, ortogr\u00e1fica y morfol\u00f3gica) influyen en la escritura y la lectura."
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por lo tanto, el proceso de la escritura, al igual que la lectura, consiste en conocer y coordinar las partes existentes dentro de estos tres niveles de palabra y puede haber problemas al formar la palabra en cada uno de ellos o en la coordinaci\u00f3n de las tres. La progresi\u00f3n en el aprendizaje no es lineal, \u00e9stas est\u00e1n interrelacionadas entre ellas.",
+      "text": "Por lo tanto, el proceso de la escritura, al igual que la lectura, consiste en conocer y coordinar las partes existentes dentro de estos tres niveles de palabra y puede haber problemas al formar la palabra en cada uno de ellos o en la coordinaci\u00f3n de las tres. La progresi\u00f3n en el aprendizaje no es lineal, \u00e9stas est\u00e1n interrelacionadas entre ellas."
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Otra idea que refleja la relaci\u00f3n entre lo oral y lo escrito es la relevancia de la conciencia fonol\u00f3gica es un componente clave en las etapas iniciales del aprendizaje de la lectura, pero tambi\u00e9n lo es en las de la escritura. Esto se manifiesta en la descripci\u00f3n evolutiva del desarrollo de la escritura por parte de Ferreiro y Teberosky (1979). Se constata por ejemplo en la etapa sil\u00e1bica cuando se observa que la conciencia fonol\u00f3gica es parcial y s\u00f3lo algunos fonemas se transcriben en letras (por ejemplo, OEA, representando por ejemplo a COMETA). Seg\u00fan se van adquiriendo las habilidades fonol\u00f3gicas se consigue una segmentaci\u00f3n exhaustiva de la palabra y finalmente, la correspondencia exacta entre grafema-fonema. Conocer estas etapas facilita una intervenci\u00f3n m\u00e1s ajustada a las necesidades de cada ni\u00f1a o ni\u00f1o.",
+      "text": "Otra idea que refleja la relaci\u00f3n entre lo oral y lo escrito es la relevancia de la conciencia fonol\u00f3gica es un componente clave en las etapas iniciales del aprendizaje de la lectura, pero tambi\u00e9n lo es en las de la escritura. Esto se manifiesta en la descripci\u00f3n evolutiva del desarrollo de la escritura por parte de Ferreiro y Teberosky (1979). Se constata por ejemplo en la etapa sil\u00e1bica cuando se observa que la conciencia fonol\u00f3gica es parcial y s\u00f3lo algunos fonemas se transcriben en letras (por ejemplo, OEA, representando por ejemplo a COMETA). Seg\u00fan se van adquiriendo las habilidades fonol\u00f3gicas se consigue una segmentaci\u00f3n exhaustiva de la palabra y finalmente, la correspondencia exacta entre grafema-fonema. Conocer estas etapas facilita una intervenci\u00f3n m\u00e1s ajustada a las necesidades de cada ni\u00f1a o ni\u00f1o."
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La ense\u00f1anza de la escritura, como ya se\u00f1al\u00f3 Vygotsky, muchas veces se realiza como una habilidad motriz y no como una actividad cultural compleja. Los ni\u00f1os y ni\u00f1as que vivencian este aprendizaje como una necesidad real de comunicaci\u00f3n, mediante actividades aut\u00e9nticas, entender\u00e1n mejor el proceso. Si adem\u00e1s reciben una ense\u00f1anza en la que errores y aciertos se emplean como fuente de informaci\u00f3n para construir su propio conocimiento y en la que se valora el intento, se evita que se frustren y que lleguen a verbalizar el \u201cno s\u00e9 escribir\u201d",
+      "text": "La ense\u00f1anza de la escritura, como ya se\u00f1al\u00f3 Vygotsky, muchas veces se realiza como una habilidad motriz y no como una actividad cultural compleja. Los ni\u00f1os y ni\u00f1as que vivencian este aprendizaje como una necesidad real de comunicaci\u00f3n, mediante actividades aut\u00e9nticas, entender\u00e1n mejor el proceso. Si adem\u00e1s reciben una ense\u00f1anza en la que errores y aciertos se emplean como fuente de informaci\u00f3n para construir su propio conocimiento y en la que se valora el intento, se evita que se frustren y que lleguen a verbalizar el \u201cno s\u00e9 escribir\u201d"
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "[IMG]",
+      "text": "[IMG]"
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Como viene recogido en el estudio de Education Endowment Foundation (2018), las pr\u00e1cticas educativas recomendadas en el \u00e1mbito de la escritura son las siguientes:",
+      "text": "Como viene recogido en el estudio de Education Endowment Foundation (2018), las pr\u00e1cticas educativas recomendadas en el \u00e1mbito de la escritura son las siguientes:"
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Proporcionar oportunidades para escribir y desarrollar la motivaci\u00f3n por la escritura.",
+      "text": "Proporcionar oportunidades para escribir y desarrollar la motivaci\u00f3n por la escritura.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Conseguir una escritura manual eficiente.",
+      "text": "Conseguir una escritura manual eficiente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Desarrollar estrategias para planificar y supervisar la escritura",
+      "text": "Desarrollar estrategias para planificar y supervisar la escritura",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Borradores, editar y revisar",
+      "text": "Borradores, editar y revisar",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Compartir",
+      "text": "Compartir",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escribir de forma fluida y precisa.",
+      "text": "Escribir de forma fluida y precisa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ofrecer la posibilidad de practicar a menudo y evaluar la propia producci\u00f3n.",
+      "text": "Ofrecer la posibilidad de practicar a menudo y evaluar la propia producci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impulsar la motivaci\u00f3n para alcanzar la cantidad de pr\u00e1ctica necesaria.",
+      "text": "Impulsar la motivaci\u00f3n para alcanzar la cantidad de pr\u00e1ctica necesaria.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Recoger la suficiente informaci\u00f3n para que el alumnado con dificultades tenga la ayuda necesaria y se evite repetir los errores. En cuanto a las pautas concretas de intervenci\u00f3n en el aula ...",
+      "text": "Recoger la suficiente informaci\u00f3n para que el alumnado con dificultades tenga la ayuda necesaria y se evite repetir los errores. En cuanto a las pautas concretas de intervenci\u00f3n en el aula ...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Escritura de palabras y textos:",
+      "text": "Escritura de palabras y textos:"
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Descomposici\u00f3n de palabras en s\u00edlabas (palmada por cada s\u00edlaba, analizar letras de cada s\u00edlaba, repasar y al final unir toda la palabra).",
+      "text": "Descomposici\u00f3n de palabras en s\u00edlabas (palmada por cada s\u00edlaba, analizar letras de cada s\u00edlaba, repasar y al final unir toda la palabra).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar la v\u00eda l\u00e9xica u ortogr\u00e1fica para intentar crear representaciones ortogr\u00e1ficas de las palabras (sopas de letras, listas de vocabulario\u2026).",
+      "text": "Trabajar la v\u00eda l\u00e9xica u ortogr\u00e1fica para intentar crear representaciones ortogr\u00e1ficas de las palabras (sopas de letras, listas de vocabulario\u2026).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar expl\u00edcitamente palabras de uso frecuente.",
+      "text": "Trabajar expl\u00edcitamente palabras de uso frecuente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Automatizar los procesos b\u00e1sicos de escritura (para poder centrar la atenci\u00f3n en la composici\u00f3n escrita).",
+      "text": "Automatizar los procesos b\u00e1sicos de escritura (para poder centrar la atenci\u00f3n en la composici\u00f3n escrita).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ense\u00f1ar expl\u00edcitamente los pasos para redactar un texto:",
+      "text": "Ense\u00f1ar expl\u00edcitamente los pasos para redactar un texto:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Planificar",
+      "text": "Planificar",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escribir",
+      "text": "Escribir",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Revisar",
+      "text": "Revisar",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Automatizar los procesos b\u00e1sicos de escritura (para poder centrar la atenci\u00f3n en la composici\u00f3n escrita)..",
+      "text": "Automatizar los procesos b\u00e1sicos de escritura (para poder centrar la atenci\u00f3n en la composici\u00f3n escrita)..",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar la estructuraci\u00f3n de frases.",
+      "text": "Trabajar la estructuraci\u00f3n de frases.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar los nexos y conexi\u00f3n de ideas.",
+      "text": "Trabajar los nexos y conexi\u00f3n de ideas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar diferentes tipos de textos Pautas para mejorar el trazo:",
+      "text": "Trabajar diferentes tipos de textos Pautas para mejorar el trazo:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Actitudes y pr\u00e1cticas :",
+      "text": "Actitudes y pr\u00e1cticas :"
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Eliminar trabajos suplementarios repetitivos y sin sentido.",
+      "text": "Eliminar trabajos suplementarios repetitivos y sin sentido.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Suprimir valoraciones negativas a causa de la escritura deficiente.",
+      "text": "Suprimir valoraciones negativas a causa de la escritura deficiente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Favorecer la participaci\u00f3n de la familia con la finalidad de seguir las mismas pautas y no desorientar al alumnado con indicaciones contradictorias Trazo :",
+      "text": "Favorecer la participaci\u00f3n de la familia con la finalidad de seguir las mismas pautas y no desorientar al alumnado con indicaciones contradictorias Trazo :",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Control postural: estar bien sentada, nalgas y lumbares apoyadas que faciliten que el brazo, mano y dedos est\u00e9n en posici\u00f3n correcta.",
+      "text": "Control postural: estar bien sentada, nalgas y lumbares apoyadas que faciliten que el brazo, mano y dedos est\u00e9n en posici\u00f3n correcta.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Una buena \u201cpinza\u201d para poder sujetar el instrumento.",
+      "text": "Una buena \u201cpinza\u201d para poder sujetar el instrumento.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mejorar el agarre del l\u00e1piz: adaptadores, l\u00e1pices gruesos, gomas, etc.",
+      "text": "Mejorar el agarre del l\u00e1piz: adaptadores, l\u00e1pices gruesos, gomas, etc.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Corregir la postura de la ni\u00f1a o ni\u00f1o cuando se sienta a escribir.",
+      "text": "Corregir la postura de la ni\u00f1a o ni\u00f1o cuando se sienta a escribir.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dedicar unos minutos a ejercicios de relajaci\u00f3n antes de la actividad, as\u00ed como de lateralidad y de esquema corporal (por ejemplo: se\u00f1alar las partes del cuerpo de su compa\u00f1ero).",
+      "text": "Dedicar unos minutos a ejercicios de relajaci\u00f3n antes de la actividad, as\u00ed como de lateralidad y de esquema corporal (por ejemplo: se\u00f1alar las partes del cuerpo de su compa\u00f1ero).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trazo guiado: la persona adulta gu\u00eda la mano del ni\u00f1o o ni\u00f1a mientras subraya con la tiza o rotulador l\u00edneas dibujadas previamente.",
+      "text": "Trazo guiado: la persona adulta gu\u00eda la mano del ni\u00f1o o ni\u00f1a mientras subraya con la tiza o rotulador l\u00edneas dibujadas previamente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Entrenamiento del trazo al aire, en arena, en la espalda, etc.",
+      "text": "Entrenamiento del trazo al aire, en arena, en la espalda, etc.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adaptar la hoja al tama\u00f1o de la letra (no al rev\u00e9s), progresivamente ir reduciendo hasta el tama\u00f1o adecuado.",
+      "text": "Adaptar la hoja al tama\u00f1o de la letra (no al rev\u00e9s), progresivamente ir reduciendo hasta el tama\u00f1o adecuado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/62",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La pauta debe servir de ayuda, no lo contrario. Utilizar pautas simples.",
+      "text": "La pauta debe servir de ayuda, no lo contrario. Utilizar pautas simples.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/63",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Permitir escribir con letras impresas (madera, goma, papel...).",
+      "text": "Permitir escribir con letras impresas (madera, goma, papel...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/64",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar soportes e instrumentos variados (pizarra vertical, pizarra peque\u00f1a, con recubrimiento de pl\u00e1stico, hojas variadas, rotuladores...).",
+      "text": "Utilizar soportes e instrumentos variados (pizarra vertical, pizarra peque\u00f1a, con recubrimiento de pl\u00e1stico, hojas variadas, rotuladores...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/65",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ofrecer materiales escritos en diferentes tipos de letra para trabajar la relaci\u00f3n entre ellas (may\u00fascula, min\u00fascula, imprenta, ligada).",
+      "text": "Ofrecer materiales escritos en diferentes tipos de letra para trabajar la relaci\u00f3n entre ellas (may\u00fascula, min\u00fascula, imprenta, ligada).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/66",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar espacios para la expresi\u00f3n art\u00edstica libre (dibujo, pintura\u2026) de manera que vaya apropi\u00e1ndose de aspectos ergon\u00f3micos que le faciliten la escritura, as\u00ed como la realizaci\u00f3n de trazos presentes en los signos que componen nuestro sistema de notaci\u00f3n.",
+      "text": "Fomentar espacios para la expresi\u00f3n art\u00edstica libre (dibujo, pintura\u2026) de manera que vaya apropi\u00e1ndose de aspectos ergon\u00f3micos que le faciliten la escritura, as\u00ed como la realizaci\u00f3n de trazos presentes en los signos que componen nuestro sistema de notaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/67",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Metodolog\u00eda",
+      "text": "Metodolog\u00eda",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/68",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar el inter\u00e9s y curiosidad por los temas.",
+      "text": "Fomentar el inter\u00e9s y curiosidad por los temas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/69",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adecuar la complejidad y extensi\u00f3n del texto, aumentando su experiencia gratificante y exitosa.",
+      "text": "Adecuar la complejidad y extensi\u00f3n del texto, aumentando su experiencia gratificante y exitosa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/70",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Instruir de forma expl\u00edcita, sistem\u00e1tica y directa en habilidades de expresi\u00f3n escrita.",
+      "text": "Instruir de forma expl\u00edcita, sistem\u00e1tica y directa en habilidades de expresi\u00f3n escrita.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/71",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar pr\u00e1cticas de escritura en diferentes \u00e1reas y contextos.",
+      "text": "Realizar pr\u00e1cticas de escritura en diferentes \u00e1reas y contextos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/72",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la motivaci\u00f3n y el aprendizaje autodirigido, ofreciendo herramientas para aumentar la capacidad para enfrentarse a las tareas que implican la escritura de forma independiente.",
+      "text": "Fomentar la motivaci\u00f3n y el aprendizaje autodirigido, ofreciendo herramientas para aumentar la capacidad para enfrentarse a las tareas que implican la escritura de forma independiente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/73",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ofrecer pr\u00e1cticas de aprendizaje colaborativo basado en texto, que involucre a los alumnos interactuando entre s\u00ed en textos variados.",
+      "text": "Ofrecer pr\u00e1cticas de aprendizaje colaborativo basado en texto, que involucre a los alumnos interactuando entre s\u00ed en textos variados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/74",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Trabajar con textos con diferente dificultad y tem\u00e1tica.",
+      "text": "Trabajar con textos con diferente dificultad y tem\u00e1tica.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/75",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Emplear herramientas tecnol\u00f3gicas.",
+      "text": "Emplear herramientas tecnol\u00f3gicas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/76",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar evaluaciones formativas continuas que le permita conocer su propio progreso (esto se puede realizar diariamente de forma informal).",
+      "text": "Realizar evaluaciones formativas continuas que le permita conocer su propio progreso (esto se puede realizar diariamente de forma informal).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/77",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tutor\u00eda personalizada.",
+      "text": "Tutor\u00eda personalizada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/78",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dedicar m\u00e1s tiempo a tareas de escritura.",
+      "text": "Dedicar m\u00e1s tiempo a tareas de escritura.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/79",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n",
+      "text": "La evaluaci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/80",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n debe ser continua, contextual, sistem\u00e1tica e integral. Se debe evitar que la nota de un examen tenga todo el peso en la nota final. En este sentido, el apoyo de la evaluaci\u00f3n en recursos como la agenda, la carpeta portfolio, los esquemas conceptuales, etc., ayudan a organizar mejor la gesti\u00f3n del tiempo de aprendizaje, as\u00ed como la evaluaci\u00f3n.",
+      "text": "La evaluaci\u00f3n debe ser continua, contextual, sistem\u00e1tica e integral. Se debe evitar que la nota de un examen tenga todo el peso en la nota final. En este sentido, el apoyo de la evaluaci\u00f3n en recursos como la agenda, la carpeta portfolio, los esquemas conceptuales, etc., ayudan a organizar mejor la gesti\u00f3n del tiempo de aprendizaje, as\u00ed como la evaluaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/81",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Podemos utilizar variadas y complementarias formas de evaluaci\u00f3n, adecuando esta siempre a las caracter\u00edsticas de nuestro alumnado:",
+      "text": "Podemos utilizar variadas y complementarias formas de evaluaci\u00f3n, adecuando esta siempre a las caracter\u00edsticas de nuestro alumnado:"
+    },
+    {
+      "self_ref": "#/texts/82",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Considerar la tarea como informadora de su proceso de aprendizaje.",
+      "text": "Considerar la tarea como informadora de su proceso de aprendizaje.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/83",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Valorar la realizaci\u00f3n diaria de las tareas y entrega en los plazos acordados.",
+      "text": "Valorar la realizaci\u00f3n diaria de las tareas y entrega en los plazos acordados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/84",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dar importancia al esfuerzo.",
+      "text": "Dar importancia al esfuerzo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/85",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Valorar el logro de los objetivos mediante la elaboraci\u00f3n de proyectos, de trabajos, esquemas, mapas conceptuales, res\u00famenes, ...",
+      "text": "Valorar el logro de los objetivos mediante la elaboraci\u00f3n de proyectos, de trabajos, esquemas, mapas conceptuales, res\u00famenes, ...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/86",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar cuestionarios cortos y frecuentes sobre conceptos trabajados.",
+      "text": "Realizar cuestionarios cortos y frecuentes sobre conceptos trabajados.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/87",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Anticipar informaci\u00f3n sobre modelos de buena presentaci\u00f3n de los trabajos: esquema a seguir, tipo de letra, formato\u2026",
+      "text": "Anticipar informaci\u00f3n sobre modelos de buena presentaci\u00f3n de los trabajos: esquema a seguir, tipo de letra, formato\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/88",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Anticipar una r\u00fabrica sobre los criterios de evaluaci\u00f3n del proyecto o el trabajo.",
+      "text": "Anticipar una r\u00fabrica sobre los criterios de evaluaci\u00f3n del proyecto o el trabajo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/89",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Corregir con rapidez las actividades: cuanto m\u00e1s se demora la correcci\u00f3n m\u00e1s desvinculaci\u00f3n hay con la tarea y cuando se hace de forma m\u00e1s inmediata se motiva m\u00e1s.",
+      "text": "Corregir con rapidez las actividades: cuanto m\u00e1s se demora la correcci\u00f3n m\u00e1s desvinculaci\u00f3n hay con la tarea y cuando se hace de forma m\u00e1s inmediata se motiva m\u00e1s.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/90",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Transmitir expectativas positivas.",
+      "text": "Transmitir expectativas positivas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/91",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ampliaci\u00f3n del tiempo en el examen.",
+      "text": "Ampliaci\u00f3n del tiempo en el examen.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/92",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura inicial del examen en voz alta por parte del profesor y cuando sea necesario.",
+      "text": "Lectura inicial del examen en voz alta por parte del profesor y cuando sea necesario.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/93",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Informar sobre la estructura del examen para organizar el tiempo y recalcar las instrucciones de forma personalizada al alumno/a. Ibarra, I., Atutxa, U. & Iruskieta, M. (2021).",
+      "text": "Informar sobre la estructura del examen para organizar el tiempo y recalcar las instrucciones de forma personalizada al alumno/a. Ibarra, I., Atutxa, U. & Iruskieta, M. (2021).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/94",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Idazteko zailtasunak detektatzeko eta esku hartzeko proposamena Lehen Hezkuntzan.",
+      "text": "Idazteko zailtasunak detektatzeko eta esku hartzeko proposamena Lehen Hezkuntzan."
+    },
+    {
+      "self_ref": "#/texts/95",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "IKASTORRATZA. e-Revista de Did\u00e1ctica, 27, 1-29. DOI: 10.37261/27_alea/1",
+      "text": "IKASTORRATZA. e-Revista de Did\u00e1ctica, 27, 1-29. DOI: 10.37261/27_alea/1"
+    },
+    {
+      "self_ref": "#/texts/96",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://dialnet.unirioja.es/servlet/articulo?codigo=8254700",
+      "text": "https://dialnet.unirioja.es/servlet/articulo?codigo=8254700",
+      "hyperlink": "https://dialnet.unirioja.es/servlet/articulo?codigo=8254700"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

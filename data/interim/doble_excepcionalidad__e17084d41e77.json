@@ -1,0 +1,1291 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "doble-excepcionalidad",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 11205676302816190878,
+    "filename": "doble-excepcionalidad.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/texts/43"
+      },
+      {
+        "$ref": "#/texts/44"
+      },
+      {
+        "$ref": "#/texts/45"
+      },
+      {
+        "$ref": "#/texts/46"
+      },
+      {
+        "$ref": "#/texts/47"
+      },
+      {
+        "$ref": "#/groups/5"
+      },
+      {
+        "$ref": "#/texts/54"
+      },
+      {
+        "$ref": "#/groups/6"
+      },
+      {
+        "$ref": "#/texts/61"
+      },
+      {
+        "$ref": "#/texts/62"
+      },
+      {
+        "$ref": "#/texts/63"
+      },
+      {
+        "$ref": "#/groups/7"
+      },
+      {
+        "$ref": "#/texts/67"
+      },
+      {
+        "$ref": "#/texts/68"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/23"
+        },
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        },
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/31"
+        },
+        {
+          "$ref": "#/texts/32"
+        },
+        {
+          "$ref": "#/texts/33"
+        },
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/37"
+        },
+        {
+          "$ref": "#/texts/38"
+        },
+        {
+          "$ref": "#/texts/39"
+        },
+        {
+          "$ref": "#/texts/40"
+        },
+        {
+          "$ref": "#/texts/41"
+        },
+        {
+          "$ref": "#/texts/42"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/48"
+        },
+        {
+          "$ref": "#/texts/49"
+        },
+        {
+          "$ref": "#/texts/50"
+        },
+        {
+          "$ref": "#/texts/51"
+        },
+        {
+          "$ref": "#/texts/52"
+        },
+        {
+          "$ref": "#/texts/53"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/55"
+        },
+        {
+          "$ref": "#/texts/56"
+        },
+        {
+          "$ref": "#/texts/57"
+        },
+        {
+          "$ref": "#/texts/58"
+        },
+        {
+          "$ref": "#/texts/59"
+        },
+        {
+          "$ref": "#/texts/60"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/64"
+        },
+        {
+          "$ref": "#/texts/65"
+        },
+        {
+          "$ref": "#/texts/66"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Doble excepcionalidad",
+      "text": "Doble excepcionalidad"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El alumnado de doble excepci\u00f3n, adem\u00e1s de caracterizar a las personas con altas capacidades, muestra caracter\u00edsticas acad\u00e9micas o socioemocionales espec\u00edficas asociadas a otro diagn\u00f3stico adicional. En la mayor\u00eda de los casos, el diagn\u00f3stico adicional hace referencia a las Dificultades Espec\u00edficas de Aprendizaje, al Trastorno del Espectro del Autismo o al Trastorno de D\u00e9ficit de Atenci\u00f3n e Hiperactividad.",
+      "text": "El alumnado de doble excepci\u00f3n, adem\u00e1s de caracterizar a las personas con altas capacidades, muestra caracter\u00edsticas acad\u00e9micas o socioemocionales espec\u00edficas asociadas a otro diagn\u00f3stico adicional. En la mayor\u00eda de los casos, el diagn\u00f3stico adicional hace referencia a las Dificultades Espec\u00edficas de Aprendizaje, al Trastorno del Espectro del Autismo o al Trastorno de D\u00e9ficit de Atenci\u00f3n e Hiperactividad."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En algunos casos, la competencia extraordinaria del alumnado prevalece a trav\u00e9s de las dificultades asociadas al otro diagn\u00f3stico adicional que presenta, mientras que en otros, estas dificultades espec\u00edficas est\u00e1n totalmente cubiertas por el alumnado. Estas dos dimensiones pueden cubrirse entre s\u00ed y ninguna de ellas, con riesgo de quedarse sin intervenir. Por ello, el rendimiento del alumnado con doble excepci\u00f3n puede situarse en la media o por debajo.",
+      "text": "En algunos casos, la competencia extraordinaria del alumnado prevalece a trav\u00e9s de las dificultades asociadas al otro diagn\u00f3stico adicional que presenta, mientras que en otros, estas dificultades espec\u00edficas est\u00e1n totalmente cubiertas por el alumnado. Estas dos dimensiones pueden cubrirse entre s\u00ed y ninguna de ellas, con riesgo de quedarse sin intervenir. Por ello, el rendimiento del alumnado con doble excepci\u00f3n puede situarse en la media o por debajo."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Conocimientos Generales del alumnado con doble excepci\u00f3n (Pfeiffer, 2017)",
+      "text": "Conocimientos Generales del alumnado con doble excepci\u00f3n (Pfeiffer, 2017)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas cognitivas:",
+      "text": "Caracter\u00edsticas cognitivas:",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Alto nivel de razonamiento y resoluci\u00f3n de problemas.",
+      "text": "Alto nivel de razonamiento y resoluci\u00f3n de problemas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Procesamiento m\u00e1s lento de la informaci\u00f3n.",
+      "text": "Procesamiento m\u00e1s lento de la informaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para seguir \u00f3rdenes orales.",
+      "text": "Dificultades para seguir \u00f3rdenes orales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades en el establecimiento, planificaci\u00f3n y organizaci\u00f3n de las prioridades.",
+      "text": "Dificultades en el establecimiento, planificaci\u00f3n y organizaci\u00f3n de las prioridades.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Alumnado con curiosidad y creatividad.",
+      "text": "Alumnado con curiosidad y creatividad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Alto nivel de energ\u00eda.",
+      "text": "Alto nivel de energ\u00eda.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para mantener la atenci\u00f3n.",
+      "text": "Dificultades para mantener la atenci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Resultados bajos en memoria de trabajo",
+      "text": "Resultados bajos en memoria de trabajo",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Perfiles disarm\u00f3nicos en pruebas estandarizadas",
+      "text": "Perfiles disarm\u00f3nicos en pruebas estandarizadas",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Puntuaciones m\u00e1s altas en razonamiento perceptivo",
+      "text": "Puntuaciones m\u00e1s altas en razonamiento perceptivo",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas acad\u00e9micas",
+      "text": "Caracter\u00edsticas acad\u00e9micas",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Rendimiento significativo bajo en algunas \u00e1reas.",
+      "text": "Rendimiento significativo bajo en algunas \u00e1reas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "M\u00faltiples intereses",
+      "text": "M\u00faltiples intereses",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Vocabulario rico",
+      "text": "Vocabulario rico",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Talentos espec\u00edficos",
+      "text": "Talentos espec\u00edficos",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para expresar emociones",
+      "text": "Dificultades para expresar emociones",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Pueden presentar estado de desmotivaci\u00f3n.",
+      "text": "Pueden presentar estado de desmotivaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas interpersonales y sociales",
+      "text": "Caracter\u00edsticas interpersonales y sociales",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades en la relaci\u00f3n con iguales por dificultades de habilidades sociales o conductas antisociales.",
+      "text": "Dificultades en la relaci\u00f3n con iguales por dificultades de habilidades sociales o conductas antisociales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aislamiento social o escasa participaci\u00f3n en grupos.",
+      "text": "Aislamiento social o escasa participaci\u00f3n en grupos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Predisposici\u00f3n a adoptar actitudes que puedan ser infantiles.",
+      "text": "Predisposici\u00f3n a adoptar actitudes que puedan ser infantiles.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades de comprensi\u00f3n normativa social.",
+      "text": "Dificultades de comprensi\u00f3n normativa social.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades de empat\u00eda hacia los dem\u00e1s.",
+      "text": "Dificultades de empat\u00eda hacia los dem\u00e1s.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para establecer y mantener relaciones con sus compa\u00f1eros de clase.",
+      "text": "Dificultades para establecer y mantener relaciones con sus compa\u00f1eros de clase.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para entender o seguir las reglas de los juegos sociales.",
+      "text": "Dificultades para entender o seguir las reglas de los juegos sociales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas intrapersonales",
+      "text": "Caracter\u00edsticas intrapersonales",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Gran sensibilidad con los comentarios cr\u00edticos.",
+      "text": "Gran sensibilidad con los comentarios cr\u00edticos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Perfeccionistas y miedo a equivocarse.",
+      "text": "Perfeccionistas y miedo a equivocarse.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Autocr\u00edticos.",
+      "text": "Autocr\u00edticos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Con baja autoestima y autoeficacia.",
+      "text": "Con baja autoestima y autoeficacia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Altos niveles de ansiedad.",
+      "text": "Altos niveles de ansiedad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas conductuales",
+      "text": "Caracter\u00edsticas conductuales",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Falta de momento de relajaci\u00f3n.",
+      "text": "Falta de momento de relajaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sensibilidades sensoriales intensas (tacto, sonido, luz, color, olfato, gusto)",
+      "text": "Sensibilidades sensoriales intensas (tacto, sonido, luz, color, olfato, gusto)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Actitudes inadecuadas ante la frustraci\u00f3n.",
+      "text": "Actitudes inadecuadas ante la frustraci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Alteraci\u00f3n del sue\u00f1o.",
+      "text": "Alteraci\u00f3n del sue\u00f1o.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Facilidad de distracci\u00f3n.",
+      "text": "Facilidad de distracci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades de comprensi\u00f3n cuando una obra o acci\u00f3n est\u00e1 terminada.",
+      "text": "Dificultades de comprensi\u00f3n cuando una obra o acci\u00f3n est\u00e1 terminada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Caracter\u00edsticas espec\u00edficas seg\u00fan diagn\u00f3stico adicional",
+      "text": "Caracter\u00edsticas espec\u00edficas seg\u00fan diagn\u00f3stico adicional",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Altas capacidades y TDAH",
+      "text": "Altas capacidades y TDAH",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las caracter\u00edsticas que presentan los alumnos por presentar altas capacidades, a veces coinciden con las caracter\u00edsticas de TDAH.",
+      "text": "Las caracter\u00edsticas que presentan los alumnos por presentar altas capacidades, a veces coinciden con las caracter\u00edsticas de TDAH."
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Altas capacidades y TDAH [Pfeiffer, 2017]",
+      "text": "Altas capacidades y TDAH [Pfeiffer, 2017]"
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "TDAH",
+      "text": "TDAH",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escasa atenci\u00f3n continuada (\"atenci\u00f3n sostenida\") en todas las situaciones.",
+      "text": "Escasa atenci\u00f3n continuada (\"atenci\u00f3n sostenida\") en todas las situaciones.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Baja persistencia en trabajos que no tienen efectos inmediatos.",
+      "text": "Baja persistencia en trabajos que no tienen efectos inmediatos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impulsividad cuando el refuerzo positivo no es inmediato.",
+      "text": "Impulsividad cuando el refuerzo positivo no es inmediato.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para regular la actitud en situaciones sociales.",
+      "text": "Dificultades para regular la actitud en situaciones sociales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "M\u00e1s activos que otros estudiantes.",
+      "text": "M\u00e1s activos que otros estudiantes.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para aceptar normas y l\u00edmites.",
+      "text": "Dificultades para aceptar normas y l\u00edmites.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Altas Capacidades",
+      "text": "Altas Capacidades",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escasa atenci\u00f3n, aburrimiento y tendencia a so\u00f1ar en situaciones espec\u00edficas.",
+      "text": "Escasa atenci\u00f3n, aburrimiento y tendencia a so\u00f1ar en situaciones espec\u00edficas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Baja persistencia en trabajos que no se consideran relevantes.",
+      "text": "Baja persistencia en trabajos que no se consideran relevantes.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El pensamiento va m\u00e1s r\u00e1pido que la decisi\u00f3n que hay que tomar.",
+      "text": "El pensamiento va m\u00e1s r\u00e1pido que la decisi\u00f3n que hay que tomar.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para reconocer la autoridad en situaciones de alta sensibilidad.",
+      "text": "Dificultades para reconocer la autoridad en situaciones de alta sensibilidad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Necesitan menos tiempo para descansar, debido a su alto nivel de acci\u00f3n.",
+      "text": "Necesitan menos tiempo para descansar, debido a su alto nivel de acci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cuestionan normas, costumbres y tradiciones.",
+      "text": "Cuestionan normas, costumbres y tradiciones.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Altas capacidades y Trastorno del Espectro Autista",
+      "text": "Altas capacidades y Trastorno del Espectro Autista",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/62",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El alumnado con TEA presenta patrones de comportamiento restrictivos y repetitivos y d\u00e9ficits en la comunicaci\u00f3n social. Hay que tener en cuenta que este tipo de diagn\u00f3stico es cl\u00ednico y con \u00e9l se indica un grado de gravedad. Pero a veces, algunos alumnos con TEA muestran tambi\u00e9n Altas Capacidades. Estos alumnos pueden mostrar un nivel de razonamiento muy alto, pero no se podr\u00e1 tener en cuenta la velocidad de procesamiento. Al igual que estos alumnos muestran fortalezas (rendimiento matem\u00e1tico, alto nivel de lectura...) tambi\u00e9n muestran debilidades muy marcadas (socializaci\u00f3n, habilidades adaptativas, psicomotricidad...).",
+      "text": "El alumnado con TEA presenta patrones de comportamiento restrictivos y repetitivos y d\u00e9ficits en la comunicaci\u00f3n social. Hay que tener en cuenta que este tipo de diagn\u00f3stico es cl\u00ednico y con \u00e9l se indica un grado de gravedad. Pero a veces, algunos alumnos con TEA muestran tambi\u00e9n Altas Capacidades. Estos alumnos pueden mostrar un nivel de razonamiento muy alto, pero no se podr\u00e1 tener en cuenta la velocidad de procesamiento. Al igual que estos alumnos muestran fortalezas (rendimiento matem\u00e1tico, alto nivel de lectura...) tambi\u00e9n muestran debilidades muy marcadas (socializaci\u00f3n, habilidades adaptativas, psicomotricidad...)."
+    },
+    {
+      "self_ref": "#/texts/63",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Estas son algunas de las caracter\u00edsticas que pueden indicar estos alumnos y alumnas:",
+      "text": "Estas son algunas de las caracter\u00edsticas que pueden indicar estos alumnos y alumnas:"
+    },
+    {
+      "self_ref": "#/texts/64",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sensibilidad sensorial intensa (tacto, sonidos, luces, colores, olores y sabores).",
+      "text": "Sensibilidad sensorial intensa (tacto, sonidos, luces, colores, olores y sabores).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/65",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Alteraci\u00f3n del sue\u00f1o.",
+      "text": "Alteraci\u00f3n del sue\u00f1o.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/66",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cumplimiento estricto de normas y rutinas.",
+      "text": "Cumplimiento estricto de normas y rutinas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/67",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Altas Capacidades y Dificultades Espec\u00edficas de Aprendizaje",
+      "text": "Altas Capacidades y Dificultades Espec\u00edficas de Aprendizaje",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/68",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Este es el doble diagn\u00f3stico m\u00e1s frecuente. La detecci\u00f3n de estos alumnos de doble excepci\u00f3n suele ser dif\u00edcil y hay que analizar la diferencia entre habilidad y lo que es capaz de hacer. Para ello hay que tener en cuenta el fluido de inteligencia y la inteligencia cristalizada. Esto hace que el nivel de rendimiento de este alumnado sea menor en algunos aspectos acad\u00e9micos espec\u00edficos.",
+      "text": "Este es el doble diagn\u00f3stico m\u00e1s frecuente. La detecci\u00f3n de estos alumnos de doble excepci\u00f3n suele ser dif\u00edcil y hay que analizar la diferencia entre habilidad y lo que es capaz de hacer. Para ello hay que tener en cuenta el fluido de inteligencia y la inteligencia cristalizada. Esto hace que el nivel de rendimiento de este alumnado sea menor en algunos aspectos acad\u00e9micos espec\u00edficos."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

@@ -1,0 +1,2031 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 13209726661363352817,
+    "filename": "BLOQUEO POR BAJA TOLERANCIA A LA FRUSTACION.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/pictures/6"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/pictures/7"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/pictures/8"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/pictures/9"
+      },
+      {
+        "$ref": "#/pictures/10"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/groups/5"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/groups/6"
+      },
+      {
+        "$ref": "#/pictures/11"
+      },
+      {
+        "$ref": "#/pictures/12"
+      },
+      {
+        "$ref": "#/texts/29"
+      },
+      {
+        "$ref": "#/groups/7"
+      },
+      {
+        "$ref": "#/pictures/13"
+      },
+      {
+        "$ref": "#/pictures/14"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/groups/8"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/groups/9"
+      },
+      {
+        "$ref": "#/pictures/15"
+      },
+      {
+        "$ref": "#/pictures/16"
+      },
+      {
+        "$ref": "#/pictures/17"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/37"
+        },
+        {
+          "$ref": "#/texts/38"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 505.6165841326415,
+            "t": 607.1617384265934,
+            "r": 953.2611432120339,
+            "b": 496.22949667377037,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            7
+          ]
+        }
+      ],
+      "orig": "BLOQUEO",
+      "text": "BLOQUEO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 459.1048635706299,
+            "t": 465.07049749706204,
+            "r": 1025.5873433999423,
+            "b": 434.35949805168707,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            36
+          ]
+        }
+      ],
+      "orig": "ANTE BAJA TOLERANCIA A LA FRUSTACI\u00d3N",
+      "text": "ANTE BAJA TOLERANCIA A LA FRUSTACI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 360.56205266758053,
+            "t": 398.29262234666186,
+            "r": 1110.935594815085,
+            "b": 318.8018143443024,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            150
+          ]
+        },
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 627.0935978710991,
+            "t": 763.9383661192337,
+            "r": 1345.5177668617573,
+            "b": 709.1746971717145,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            151,
+            254
+          ]
+        }
+      ],
+      "orig": "Se muestra como la incapacidad de reacci\u00f3n o reacci\u00f3n desmesurada ante la no consecuci\u00f3n de los objetivos o ilusiones marcados o esperados previamente Una persona con baja tolerancia a la frustraci\u00f3n podr\u00eda sufrir algunas de las siguientes consecuencias:",
+      "text": "Se muestra como la incapacidad de reacci\u00f3n o reacci\u00f3n desmesurada ante la no consecuci\u00f3n de los objetivos o ilusiones marcados o esperados previamente Una persona con baja tolerancia a la frustraci\u00f3n podr\u00eda sufrir algunas de las siguientes consecuencias:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 694.9383689942337,
+            "r": 1350.538215952572,
+            "b": 536.6747043592145,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            247
+          ]
+        }
+      ],
+      "orig": "Abandonar constantemente las cosas que empieza. Si tenemos intolerancia a la frustraci\u00f3n abandonaremos o dejaremos de lado la mayor\u00eda de las cosas que nos puedan generar estr\u00e9s o malestar. Como consecuencia, nos perderemos muchas cosas de la vida.",
+      "text": "Abandonar constantemente las cosas que empieza. Si tenemos intolerancia a la frustraci\u00f3n abandonaremos o dejaremos de lado la mayor\u00eda de las cosas que nos puedan generar estr\u00e9s o malestar. Como consecuencia, nos perderemos muchas cosas de la vida.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 522.4383761817337,
+            "r": 1384.6492658062782,
+            "b": 364.1747115467145,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            247
+          ]
+        }
+      ],
+      "orig": "Ansiedad cuando algo no sale como se espera. Es normal que cuando algo no sale como esper\u00e1bamos tengamos podamos sentir alg\u00fan s\u00edntoma de la ansiedad. Sin embargo, estas personas suelen presentar s\u00edntomas de manera m\u00e1s intensa y durante m\u00e1s tiempo.",
+      "text": "Ansiedad cuando algo no sale como se espera. Es normal que cuando algo no sale como esper\u00e1bamos tengamos podamos sentir alg\u00fan s\u00edntoma de la ansiedad. Sin embargo, estas personas suelen presentar s\u00edntomas de manera m\u00e1s intensa y durante m\u00e1s tiempo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 349.9383833692338,
+            "r": 1374.3712658595282,
+            "b": 260.67471585921453,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            172
+          ]
+        }
+      ],
+      "orig": "Evitaci\u00f3n de situaciones. Si saben que algo no va a tener una recompensa inmediata o valoran que les puede generar estr\u00e9s, suelen evitar y huir de este tipo de situaciones.",
+      "text": "Evitaci\u00f3n de situaciones. Si saben que algo no va a tener una recompensa inmediata o valoran que les puede generar estr\u00e9s, suelen evitar y huir de este tipo de situaciones.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 627.0935978710991,
+            "t": 246.43838768173373,
+            "r": 1304.8363972568145,
+            "b": 191.6747187342146,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            69
+          ]
+        }
+      ],
+      "orig": "Esas son las m\u00e1s usuales, pero tambi\u00e9n pueden ocurrir las siguientes:",
+      "text": "Esas son las m\u00e1s usuales, pero tambi\u00e9n pueden ocurrir las siguientes:"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 177.4383905567338,
+            "r": 1342.2640230973298,
+            "b": 157.17472017171463,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            58
+          ]
+        }
+      ],
+      "orig": "Poca habilidad para resolver conflictos y tomar decisiones",
+      "text": "Poca habilidad para resolver conflictos y tomar decisiones",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 142.93839199423383,
+            "r": 1252.3193588450247,
+            "b": 122.67472160921443,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            49
+          ]
+        }
+      ],
+      "orig": "Pensar mucho en el presente, pero no en el futuro",
+      "text": "Pensar mucho en el presente, pero no en el futuro",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 108.43839343173386,
+            "r": 965.4544225227307,
+            "b": 88.17472304671446,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            23
+          ]
+        }
+      ],
+      "orig": "Desmotivaci\u00f3n constante",
+      "text": "Desmotivaci\u00f3n constante",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 666.1756274926811,
+            "t": 73.93839486923389,
+            "r": 857.789508258769,
+            "b": 53.674724484214494,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            16
+          ]
+        }
+      ],
+      "orig": "Miedo a fracasar",
+      "text": "Miedo a fracasar",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 221.48807242132992,
+            "t": 721.6310708320376,
+            "r": 1161.4647747916322,
+            "b": 650.8710752303709,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 147.3156394618481,
+            "t": 516.3020881624124,
+            "r": 456.4766812891375,
+            "b": 333.57793550734993,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            188
+          ]
+        }
+      ],
+      "orig": "El tiempo fuera (o time-out) puede ser una herramienta \u00fatil, pero debe aplicarse de manera adecuada, especialmente con adolescentes, para evitar que se sientan castigados o incomprendidos:",
+      "text": "El tiempo fuera (o time-out) puede ser una herramienta \u00fatil, pero debe aplicarse de manera adecuada, especialmente con adolescentes, para evitar que se sientan castigados o incomprendidos:"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 178.60470065813715,
+            "t": 322.05209625616243,
+            "r": 459.8912361363643,
+            "b": 278.0779378198499,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            45
+          ]
+        }
+      ],
+      "orig": "Crear un lugar tranquilo para el tiempo fuera",
+      "text": "Crear un lugar tranquilo para el tiempo fuera",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 178.60470065813715,
+            "t": 266.5520985686625,
+            "r": 363.9963327442355,
+            "b": 222.57794013235002,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "Tiempo corto y con prop\u00f3sito",
+      "text": "Tiempo corto y con prop\u00f3sito",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 178.60470065813715,
+            "t": 211.05210088116246,
+            "r": 448.7045913524746,
+            "b": 194.82794128859996,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "Reflexi\u00f3n post-tiempo fuera",
+      "text": "Reflexi\u00f3n post-tiempo fuera",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 563.064480538979,
+            "t": 524.8784278050648,
+            "r": 833.6976665110957,
+            "b": 508.65426821250236,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "Fomentar la autoconciencia",
+      "text": "Fomentar la autoconciencia",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 594.353541735268,
+            "t": 497.1284289613149,
+            "r": 872.8981830132407,
+            "b": 314.40427630625237,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            164
+          ]
+        }
+      ],
+      "orig": "Ayudale a identificar y comprender sus emociones cuando se siente frustrado. Puedes preguntarle c\u00f3mo se siente y por qu\u00e9 cree que le cuesta manejar esa frustraci\u00f3n.",
+      "text": "Ayudale a identificar y comprender sus emociones cuando se siente frustrado. Puedes preguntarle c\u00f3mo se siente y por qu\u00e9 cree que le cuesta manejar esa frustraci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 594.353541735268,
+            "t": 302.8784370550649,
+            "r": 872.3640853772449,
+            "b": 175.65428208750245,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            120
+          ]
+        }
+      ],
+      "orig": "Establece un espacio seguro donde pueda hablar sobre sus emociones sin juicio, para que pueda expresar sus pensamientos.",
+      "text": "Establece un espacio seguro donde pueda hablar sobre sus emociones sin juicio, para que pueda expresar sus pensamientos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 999.867726338843,
+            "t": 526.4079382913352,
+            "r": 1233.7140468362459,
+            "b": 486.15810359441895,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            35
+          ]
+        }
+      ],
+      "orig": "Reformular el concepto de \"fracaso\"",
+      "text": "Reformular el concepto de \"fracaso\"",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 1028.320850153296,
+            "t": 475.4079404163352,
+            "r": 1267.6203428967333,
+            "b": 307.65811103191896,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            162
+          ]
+        }
+      ],
+      "orig": "Ay\u00fadalo a ver la frustraci\u00f3n como una oportunidad de aprendizaje, no como un obst\u00e1culo insuperable. Expl\u00edcale que equivocarse es parte del proceso de crecimiento.",
+      "text": "Ay\u00fadalo a ver la frustraci\u00f3n como una oportunidad de aprendizaje, no como un obst\u00e1culo insuperable. Expl\u00edcale que equivocarse es parte del proceso de crecimiento.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 1028.320850153296,
+            "t": 296.90794785383514,
+            "r": 1266.4482477620709,
+            "b": 180.1581163444189,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            119
+          ]
+        }
+      ],
+      "orig": "Mot\u00edvalo a que se enfoque en lo que puede aprender de los momentos dif\u00edciles y a celebrar incluso los peque\u00f1os avances.",
+      "text": "Mot\u00edvalo a que se enfoque en lo que puede aprender de los momentos dif\u00edciles y a celebrar incluso los peque\u00f1os avances.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 221.48807242132992,
+            "t": 721.6310708320376,
+            "r": 1161.4647747916322,
+            "b": 650.8710752303709,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 147.3156394618481,
+            "t": 515.8916511295139,
+            "r": 436.8078180554235,
+            "b": 470.82370583789776,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            39
+          ]
+        }
+      ],
+      "orig": "Establecer metas peque\u00f1as y alcanzables",
+      "text": "Establecer metas peque\u00f1as y alcanzables",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 179.27266938030513,
+            "t": 458.89165350451395,
+            "r": 441.5080817525792,
+            "b": 299.8237129628978,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            139
+          ]
+        }
+      ],
+      "orig": "Ay\u00fadales a dividir los proyectos en pasos peque\u00f1os y alcanzables, lo que les permitir\u00e1 sentir logros constantes y no frustrarse f\u00e1cilmente.",
+      "text": "Ay\u00fadales a dividir los proyectos en pasos peque\u00f1os y alcanzables, lo que les permitir\u00e1 sentir logros constantes y no frustrarse f\u00e1cilmente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 179.27266938030513,
+            "t": 287.89166062951404,
+            "r": 432.1059253763356,
+            "b": 185.82371771289786,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            94
+          ]
+        }
+      ],
+      "orig": "Establecer metas cortas y celebrarlas al alcanzarlas puede aumentar su confianza y motivaci\u00f3n.",
+      "text": "Establecer metas cortas y celebrarlas al alcanzarlas puede aumentar su confianza y motivaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 563.064480538979,
+            "t": 524.8784278050648,
+            "r": 815.3727864851325,
+            "b": 480.90426936875235,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            50
+          ]
+        }
+      ],
+      "orig": "Desarrollar habilidades de resoluci\u00f3n de problemas",
+      "text": "Desarrollar habilidades de resoluci\u00f3n de problemas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 594.353541735268,
+            "t": 469.3784301175649,
+            "r": 865.5742026919067,
+            "b": 286.65427746250236,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            161
+          ]
+        }
+      ],
+      "orig": "Ayuda a tu alumno a pensar en soluciones cuando enfrente obst\u00e1culos. An\u00edmalo a que considere diferentes enfoques y alternativas en lugar de rendirse r\u00e1pidamente.",
+      "text": "Ayuda a tu alumno a pensar en soluciones cuando enfrente obst\u00e1culos. An\u00edmalo a que considere diferentes enfoques y alternativas en lugar de rendirse r\u00e1pidamente.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 594.353541735268,
+            "t": 275.1284382113149,
+            "r": 855.1420432515799,
+            "b": 175.65428208750245,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            93
+          ]
+        }
+      ],
+      "orig": "Ens\u00e9\u00f1ale a dividir un problema en partes m\u00e1s manejables para encontrar una soluci\u00f3n efectiva.",
+      "text": "Ens\u00e9\u00f1ale a dividir un problema en partes m\u00e1s manejables para encontrar una soluci\u00f3n efectiva.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 999.867726338843,
+            "t": 526.3226870892543,
+            "r": 1278.43496005701,
+            "b": 485.253969827428,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            44
+          ]
+        }
+      ],
+      "orig": "Ense\u00f1ar sobre la tolerancia a la frustraci\u00f3n",
+      "text": "Ense\u00f1ar sobre la tolerancia a la frustraci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 1028.899728729676,
+            "t": 474.28509466548746,
+            "r": 1255.2637089738114,
+            "b": 355.1599887680108,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            102
+          ]
+        }
+      ],
+      "orig": "Explica que la frustraci\u00f3n es una emoci\u00f3n normal y que todos la experimentamos en diferentes momentos.",
+      "text": "Explica que la frustraci\u00f3n es una emoci\u00f3n normal y que todos la experimentamos en diferentes momentos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 1028.899728729676,
+            "t": 344.19111360607025,
+            "r": 1276.56457391557,
+            "b": 173.02841528482668,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            168
+          ]
+        }
+      ],
+      "orig": "Habla sobre ejemplos de personas que han tenido que superar frustraciones y obst\u00e1culos para llegar donde est\u00e1n, para que pueda ver que este proceso es parte del camino.",
+      "text": "Habla sobre ejemplos de personas que han tenido que superar frustraciones y obst\u00e1culos para llegar donde est\u00e1n, para que pueda ver que este proceso es parte del camino.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 221.48807242132992,
+            "t": 721.6310708320376,
+            "r": 1161.4647747916322,
+            "b": 650.8710752303709,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 334.8804052466492,
+            "t": 504.42362360734836,
+            "r": 525.1089591947091,
+            "b": 487.8556771282322,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "Refuerzos positivos",
+      "text": "Refuerzos positivos",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 366.8374351651062,
+            "t": 475.92362479484837,
+            "r": 643.5366302917228,
+            "b": 288.35568544073226,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            164
+          ]
+        }
+      ],
+      "orig": "Recompensa los esfuerzos y avances, no solo los resultados. Esto refuerza la idea de que el esfuerzo y la perseverancia son tan importantes como el \u00e9xito inmediato.",
+      "text": "Recompensa los esfuerzos y avances, no solo los resultados. Esto refuerza la idea de que el esfuerzo y la perseverancia son tan importantes como el \u00e9xito inmediato.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 366.8374351651062,
+            "t": 276.42363310734845,
+            "r": 636.8310487391218,
+            "b": 145.85569137823222,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            110
+          ]
+        }
+      ],
+      "orig": "Elogia su capacidad para enfrentar dificultades y seguir adelante, aunque no haya alcanzado su objetivo final.",
+      "text": "Elogia su capacidad para enfrentar dificultades y seguir adelante, aunque no haya alcanzado su objetivo final.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 825.20516561645,
+            "t": 504.8340630402467,
+            "r": 1068.2010211758723,
+            "b": 488.6099034476842,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            23
+          ]
+        }
+      ],
+      "orig": "Brindar apoyo emocional",
+      "text": "Brindar apoyo emocional",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 856.494226812739,
+            "t": 477.08406419649674,
+            "r": 1130.4968205222137,
+            "b": 266.6099126976842,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            187
+          ]
+        }
+      ],
+      "orig": "Pueden sentirse inseguros o presionados por diversas razones. Aseg\u00farate de que sepa que no est\u00e1 solo y que puede contar contigo cuando sienta que las cosas se vuelven demasiado dif\u00edciles.",
+      "text": "Pueden sentirse inseguros o presionados por diversas razones. Aseg\u00farate de que sepa que no est\u00e1 solo y que puede contar contigo cuando sienta que las cosas se vuelven demasiado dif\u00edciles.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 856.494226812739,
+            "t": 255.08407344649675,
+            "r": 1138.552872258795,
+            "b": 155.60991732268417,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            87
+          ]
+        }
+      ],
+      "orig": "Crea un ambiente de apoyo y comprensi\u00f3n, donde pueda sentirse acompa\u00f1ado en su proceso.",
+      "text": "Crea un ambiente de apoyo y comprensi\u00f3n, donde pueda sentirse acompa\u00f1ado en su proceso.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 0.0,
+            "t": 809.9999929999999,
+            "r": 255.81549072265625,
+            "b": 580.1237285070928,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 0.06777137517929077,
+            "t": 468.3031880916072,
+            "r": 89.68915557861328,
+            "b": 344.92190253677154,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 362.25494384765625,
+            "t": 809.9999929999999,
+            "r": 786.5654907226562,
+            "b": 687.5510881133762,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 1247.5057373046875,
+            "t": 809.7918287718098,
+            "r": 1387.1556396484375,
+            "b": 669.2083072049995,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 1337.880615234375,
+            "t": 538.3007155628621,
+            "r": 1439.717529296875,
+            "b": 332.2422456639269,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 0.8111858367919922,
+            "t": 255.74615257500432,
+            "r": 1440.0,
+            "b": 0.4249877892960967,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 0.5560111999511719,
+            "t": 692.5077378508144,
+            "r": 595.2177124023438,
+            "b": 1.7255248874317886,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 0.9501081705093384,
+            "t": 158.6463609336696,
+            "r": 125.70104217529297,
+            "b": 7.108642516692271,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 1188.3570556640625,
+            "t": 738.7093518314239,
+            "r": 1242.884033203125,
+            "b": 673.6326235730146,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 1270.0875244140625,
+            "t": 809.9999929999999,
+            "r": 1430.7943115234375,
+            "b": 672.0092867950513,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 0.7554709911346436,
+            "t": 158.81426864706225,
+            "r": 126.01402282714844,
+            "b": 7.0458373414538755,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 1188.054443359375,
+            "t": 738.746178918508,
+            "r": 1243.147705078125,
+            "b": 673.6011141738729,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 1269.7232666015625,
+            "t": 809.9999929999999,
+            "r": 1431.8004150390625,
+            "b": 672.0134219268515,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 0.8590525388717651,
+            "t": 809.8137779585412,
+            "r": 163.05027770996094,
+            "b": 671.2154788185129,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 1.043550968170166,
+            "t": 159.19256454223057,
+            "r": 125.54340362548828,
+            "b": 6.95971673672932,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 1188.0438232421875,
+            "t": 738.76398592519,
+            "r": 1243.35693359375,
+            "b": 673.4122408844895,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 1269.720947265625,
+            "t": 809.9999929999999,
+            "r": 1433.03369140625,
+            "b": 671.969324026842,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 1259.038330078125,
+            "t": 236.83758340247414,
+            "r": 1438.5247802734375,
+            "b": 63.738036558552494,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 1440.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 1440.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 1440.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 3
+    },
+    "4": {
+      "size": {
+        "width": 1440.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 4
+    },
+    "5": {
+      "size": {
+        "width": 1440.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 5
+    }
+  }
+}

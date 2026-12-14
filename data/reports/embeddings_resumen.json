@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-10T09:45:59+00:00",
+  "modelo": "perplexity-ai/pplx-embed-context-v1-0.6b",
+  "dimensiones": 1024,
+  "tipo": "contextual (chunks de un mismo documento codificados juntos)",
+  "plantilla_documento": "{texto}",
+  "max_tokens_ventana": 6000,
+  "formato_consulta": "documento de un solo chunk, sin prefijo",
+  "chunks": 2863,
+  "documentos": 128,
+  "ventanas": 228,
+  "documentos_calculados": 128,
+  "calculados": 2863,
+  "reutilizados": 0,
+  "eliminados": 0,
+  "segundos": 87.7
+}

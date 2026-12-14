@@ -1,0 +1,176 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ospitaleko-hezkuntza-arreta-oha-",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 15451082403309646,
+    "filename": "ospitaleko-hezkuntza-arreta-oha-.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/7"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "ATENCI\u00d3N EDUCATIVA HOSPITALARIA (AEH)",
+      "text": "ATENCI\u00d3N EDUCATIVA HOSPITALARIA (AEH)"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El servicio de Atenci\u00f3n Educativa Hospitalaria (AEH) tiene como finalidad proporcionar apoyo educativo al alumnado que no puede acudir al centro escolar por prescripci\u00f3n facultativa, bien por encontrarse ingresado en una instituci\u00f3n sanitaria, bien por estar siendo atendido en un hospital de d\u00eda.",
+      "text": "El servicio de Atenci\u00f3n Educativa Hospitalaria (AEH) tiene como finalidad proporcionar apoyo educativo al alumnado que no puede acudir al centro escolar por prescripci\u00f3n facultativa, bien por encontrarse ingresado en una instituci\u00f3n sanitaria, bien por estar siendo atendido en un hospital de d\u00eda."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Caracter\u00edsticas del servicio:",
+      "text": "Caracter\u00edsticas del servicio:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Programas educativos adaptados a las necesidades de cada alumno/a.",
+      "text": "Programas educativos adaptados a las necesidades de cada alumno/a.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aulas hospitalarias de pediatr\u00eda.",
+      "text": "Aulas hospitalarias de pediatr\u00eda.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aulas hospitalarias de psiquiatr\u00eda.",
+      "text": "Aulas hospitalarias de psiquiatr\u00eda.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Atenci\u00f3n en hospitales de d\u00eda. El aula hospitalaria ofrece una educaci\u00f3n adaptada al entorno especial del hospital para promover la normalizaci\u00f3n del ni\u00f1o enfermo y atender sus necesidades educativas.",
+      "text": "Atenci\u00f3n en hospitales de d\u00eda. El aula hospitalaria ofrece una educaci\u00f3n adaptada al entorno especial del hospital para promover la normalizaci\u00f3n del ni\u00f1o enfermo y atender sus necesidades educativas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ATENCI\u00d3N EDUCATIVA HOSPITALARIA - PROCEDIMIENTO \ud83d\udcc4 PDF",
+      "text": "ATENCI\u00d3N EDUCATIVA HOSPITALARIA - PROCEDIMIENTO \ud83d\udcc4 PDF"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

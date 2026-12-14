@@ -1,0 +1,194 @@
+[
+  {
+    "caso": "infografia_gagne",
+    "texto": "## Esquema de Capacidades Naturales, Catalizadores y Competencias\n\nLa imagen presenta un modelo estructurado en tres grandes bloques principales: **CAPACIDADES NATURALES (C)**, **CATALIZADORES** y **COMPETENCIAS (T)**.\n\n### CASUALIDAD (C)\nEste es el encabezado superior que engloba la parte izquierda del esquema.\n\n#### CAPACIDADES NATURALES\n*   **DONES (G) = 10 % superior**\n*   **DOMINIOS**\n    *   **MENTAL**\n        *   **INTELECTUAL (GI)**: Inteligencia general (factor 'g'), Razonamiento cristalizado, fluido, Verbal, matemático, espacial, Memoria procedimental, declarativa.\n        *   **CREATIVO (GC)**: Inventiva (resolución de problemas), Fluidez de producción (artes), Fluidez de evocación de Carroll.\n        *   **SOCIAL (GS)**: Percepción vivida, Interacción: visual, social, tacto, Influencia: persuasión, empatía, liderazgo, consejo, par, padres.\n        *   **PERCEPTUAL (GP)**: Visión, audición, olfato, gusto, tacto, propiocepción.\n    *   **FÍSICO**\n        *   **MUSCULAR (GM)**: Poder, velocidad, fuerza, persistencia.\n        *   **CONTROL MOTOR (GN)**: Velocidad (reflejos), agilidad, coordinación, equilibrio.\n\n### CATALIZADORES\nEste bloque central actúa como puente entre las Capacidades Naturales y las Competencias.\n\n#### AMBIENTALES (E)\n*   **MEDIO (EM)**: Físico, cultural, social, familiar.\n*   **INDIVIDUOS (EI)**: Padres, familia, pares, profesores, mentores.\n*   **SERVICIOS (EP)**: Enriquecimiento, currículo, pedagogía (rimo), Administración, agrupación, aceleración.\n\n#### INTRAPERSONALES (I)\n*   **RASGOS**\n    *   **FÍSICOS (IF)**: Apariencia, discapacidad, salud.\n    *   **MENTALES (IM)**: Temperamento, personalidad, resiliencia.\n*   **CANALES DE ENERGÍA**\n    *   **CONCIENCIA (IC)**: Conciencia del sí mismo, con fortalezas y debilidades.\n    *   **MOTIVACIÓN (IM)**: Valores, intereses, pasiones.\n    *   **VOLUNTAD (IV)**: Autonomía, esfuerzo, perseverancia.\n\n#### PROCESO DE DESARROLLO (D)\nSe representa mediante un flujo de flechas que conecta las actividades con el progreso:\n*   **ACTIVIDADES (DA)**: Acceso, Contenido, Diseño, Formato.\n*   **INVERSIÓN (DI)**: Tiempo, Energía.\n*   **PROGRESO (DP)**: Etapas - Ritmo - Hitos.\n\n### COMPETENCIAS\n*   **TALENTOS (T) = 10 % superior**\n*   **CAMPOS**\n    *   **ACADÉMICO (TC)**: Lenguaje, matemáticas, ciencias, artes, tecnología, vocacional.\n    *   **[R] TÉCNICO (TT)**: Transporte, construcción, artesanía, manufactura, agricultura.\n    *   **[I] CIENCIA Y TECNOLOGÍA (TI)**: Ingeniería, medicina, CC. sociales.\n    *   **[A] ARTES (TA)**: Creativo, representación, música, teatro, dibujo, escrito, hablado.\n    *   **[S] SERVICIO SOCIAL (TS)**: Salud, acción, comunidad.\n    *   **[A] ADMINISTRACIÓN (TM)**: Administración, marketing, supervisión, gestión.\n    *   **[O] OPERACIONES COMERCIALES (TO)**: Registros, finanzas, distribución.\n    *   **JUEGOS (TJ)**: Videos y naipes, ajedrez, puzzles.\n    *   **DEPORTES Y ATLETISMO (TM)**\n\n©2009",
+    "error": null,
+    "segundos": 8.1,
+    "imagenes": 1,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 2,
+        "completitud": 3,
+        "relaciones": 4,
+        "espanol": 5,
+        "fallos": "Errores graves en siglas y textos: (C) es CASUALIDAD no encabezado de Capacidades; CONTROL MOTOR es (GR) no (GN); 'Fluidez de producción' no existe (es 'Imaginación, originalidad (artes)'); 'Percepción vivida' no existe (es 'Perceptividad (manipulación)'); 'visual, social, tacto' no existe (es 'fluidez social, tacto'); 'empatía, consejo, par, padres' no existe (es 'elocuencia, cortejar, ser padres'); 'rimo' por 'ritmo'; 'Canales de energía' no existe (es 'MANEJO DE OBJETIVOS'); CONCIENCIA es (IW) no (IC); MENTALES es (IP) no (IM); 'Diseño' no existe en DA; 'Dinero' omitido en DI; 'música, teatro, dibujo' no existe en TA; 'acción' no existe en TS; 'gestión' no existe en TM; OPERACIONES COMERCIALES es (TB) no (TO); DEPORTES Y ATLETISMO es (TG) no (TM)."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 1,
+        "completitud": 2,
+        "relaciones": 2,
+        "espanol": 4,
+        "fallos": "El modelo inventa o malinterpreta la mayoría de las siglas y etiquetas (ej. 'GN' en lugar de 'GR', 'IC' en lugar de 'IW', 'IM' duplicado, 'TO' en lugar de 'TB', 'TJ' en lugar de 'TG'). Omite el encabezado 'CASUALIDAD (C)' y los subencabezados 'MANEJO DE OBJETIVOS' y 'RITMO'. No explica la relación de las flechas (G -> D -> T) ni la estructura de las siglas R-I-S-E-C. Confunde 'ritmo' con 'rimo'."
+      }
+    }
+  },
+  {
+    "caso": "infografia_tannenbaum",
+    "texto": "## Esquema de factores que influyen en las altas capacidades\n\nLa imagen muestra un gráfico en forma de estrella de cinco puntas, donde cada vértice representa un factor diferente. Los textos asociados a cada punto de la estrella son:\n\n*   **Capacidad general** (en el vértice superior)\n*   **Aptitudes específicas** (en el vértice superior derecho)\n*   **Requisitos no intelectuales** (en el vértice inferior derecho)\n*   **Influjos Ambientales** (en el vértice inferior izquierdo)\n*   **Oportunidad o suerte** (en el vértice superior izquierdo)\n\nAdemás, en los espacios entre los vértices inferiores y laterales, aparece repetida la etiqueta:\n*   **Factores estáticos y dinámicos** (aparece en tres posiciones distintas alrededor del centro de la estrella).",
+    "error": null,
+    "segundos": 1.6,
+    "imagenes": 1,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      }
+    }
+  },
+  {
+    "caso": "infografia_monks",
+    "texto": "## Modelos Socioculturales MÖNKS 1992\n\nLa imagen presenta un diagrama de Venn compuesto por tres círculos entrelazados dentro de un triángulo equilátero.\n\n**Textos en el triángulo:**\n*   Escuela (en el vértice superior izquierdo)\n*   Amistades (en el vértice superior derecho)\n*   Familia (en el vértice inferior)\n\n**Textos dentro de los círculos:**\n*   Capacidad (dentro del círculo superior izquierdo)\n*   Implicación (dentro del círculo superior derecho)\n*   Creatividad (dentro del círculo inferior)\n\n**Relaciones:**\nLos tres círculos se intersectan en el centro del diagrama, creando tres zonas de solapamiento entre dos círculos y una zona central donde los tres círculos coinciden.",
+    "error": null,
+    "segundos": 1.5,
+    "imagenes": 1,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      }
+    }
+  },
+  {
+    "caso": "infografia_organigrama_plan",
+    "texto": "## Esquema del Plan Marco para el Desarrollo de una Escuela Inclusiva 2019-2022\n\nEl gráfico presenta la estructura organizativa del \"PLAN MARCO PARA EL DESARROLLO DE UNA ESCUELA INCLUSIVA 2019-2022\", dividido en cuatro pilares principales y tres comisiones específicas.\n\n**Estructura principal:**\nEl título superior se ramifica en cuatro bloques numerados:\n1. LA ESCUELA INCLUSIVA\n2. VALORES Y PRINCIPIOS INSPIRADORES\n3. EJES ESTRATÉGICOS, OBJETIVOS Y PLANIFICACIÓN\n4. SEGUIMIENTO, REVISIÓN Y EVALUACIÓN\n\n**Estructura de Comisiones (derivada del bloque 4):**\nEl bloque 4 se desglosa en tres comisiones con sus respectivos miembros y funciones:\n\n**4.1. COMISIÓN RECTORA**\nEs el órgano de dirección y estará compuesto por las personas que ocupen los siguientes cargos:\n*   **Miembros:**\n    *   La Viceconsejería de Educación\n    *   La Dirección de Innovación Educativa\n    *   La Dirección de Centros y Planificación\n    *   La Dirección de Gestión de Personal\n*   **Funciones:**\n    *   Garantizar la puesta en marcha y el desarrollo del Plan.\n    *   Establecer las directrices y líneas de trabajo para la Comisión Técnica.\n    *   Analizar las propuestas de la Comisión Técnica y tomar decisiones en relación a los cambios para su propuesta a la Comisión de Seguimiento Institucional.\n    *   Presentar a la Comisión de Seguimiento Institucional el informe anual sobre el seguimiento y la evaluación.\n\n**4.2. COMISIÓN DE SEGUIMIENTO INSTITUCIONAL**\nÓrgano de seguimiento y evaluación del Plan (se reúne al menos una vez al año)\n*   **Miembros:**\n    *   La Viceconsejería de Educación\n    *   La Dirección de Innovación Educativa\n    *   La Dirección de Centros y Planificación\n    *   La Dirección de Gestión de Personal\n    *   La Inspección General de Educación\n    *   La Dirección de Salud Pública\n    *   La Dirección de Política Familiar y Diversidad\n*   **Funciones:**\n    *   Garantizar la puesta en marcha y el desarrollo del Plan.\n    *   Establecer las directrices y líneas de trabajo para la Comisión Técnica.\n    *   Analizar las propuestas de la Comisión Técnica y tomar decisiones en relación a los cambios para su propuesta a la Comisión de Seguimiento Institucional.\n\n**4.3. COMISIÓN TÉCNICA**\nAsesoramiento técnico y elaboración de informes y estudios solicitados por la Comisión Rectora (se reúne al menos una vez cada 3 meses)\n*   **Miembros:**\n    *   Directora de Innovación educativa (DIR)\n    *   Un miembro del Berritzegune Nagusia\n    *   Un miembro del ISEI-IVEI\n    *   Un miembro de la Inspección de Educación\n    *   Dos miembros de Berritzegune\n    *   Dos profesoras/as: EI+EP y SEC\n    *   Responsable del Servicio de Innovación de la DIR\n    *   Responsable del servicio de Educación Especial de la DIR\n    *   Responsables territoriales de Innovación Educativa, o personas en quienes deleguen\n    *   Tres representantes de diferentes asociaciones de familias y del tercer sector\n    *   Un representante por cada una de las tres universidades.",
+    "error": null,
+    "segundos": 5.6,
+    "imagenes": 1,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 4,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "En la Comisión Técnica, escribe 'Dos profesoras/as' en lugar de 'Dos profesores/as'."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 4,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "No incluye la sección de 'Funciones' de la Comisión Técnica, que aparece parcialmente visible en la parte inferior de la imagen."
+      }
+    }
+  },
+  {
+    "caso": "infografia_autismo_mujeres",
+    "texto": "## Autismo\nEN MUJERES\n\nAvanzadoconemociones.com\n\nCAMUFLAJE SOCIAL\nLa adaptación al entorno neurotípico es unidireccional.\n\nDETECCIÓN Y DIAGNÓSTICO\nLos estudios avanzan y la comprensión del TEA y sus diversas representaciones cambia.\n\n¡Esta soy yo!\n\nPONERLE NOMBRE PUEDE SER DE GRAN AYUDA\n\nGÉNERO Y ESPECTRO\n\nCada persona en el espectro del autismo es ÚNICA\n\nLLEGAR A UN DIAGNÓSTICO PUEDE SER UN CAMINO LARGO\n\n- Trastorno de la conducta alimentaria\n- Trastorno obsesivo compulsivo\n- Ansiedad social\n- Depresion\n- Esquizofrenia\n- TEA",
+    "error": null,
+    "segundos": 1.7,
+    "imagenes": 1,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      }
+    }
+  },
+  {
+    "caso": "ocr_pas",
+    "texto": "# PAS\n# PERSONA ALTAMENTE SENSIBLE\n\n## MAYOR SENSIBILIDAD A LOS ESTÍMULOS SENSORIALES\n\n## PROFUNDA CAPACIDAD DE REFLEXIÓN Y ANÁLISIS\n\n## EMPATÍA Y SENSIBILIDAD EMOCIONAL\n\n## NECESIDAD DE TIEMPO A SOLAS\n\n## REACCIÓN INTENSA ANTE EL ESTRÉS Y LA SOBRECARGA\n\n# ¿CÓMO PODEMOS AYUDARLES?\n\n## AMBIENTE SENSORIALMENTE AMIGABLE Y CONTROL DE LA SOBRECARGA SENSORIAL\n\n## OPORTUNIDAD DE PAUSAS REGULARES Y/O TIEMPOS FUERA\n\n## PAUTAS CLARAS Y CONCISAS QUE OTORGUEN SEGURIDAD Y \"TENER LAS COSAS CONTROLADAS\"\n\n## OFRECER TIEMPO ADICIONAL EN EXÁMENES Y ACTIVIDADES COMPLEJAS",
+    "error": null,
+    "segundos": 2.8,
+    "imagenes": 2,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 4,
+        "espanol": 5,
+        "fallos": "ninguno"
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      }
+    }
+  },
+  {
+    "caso": "ocr_cil",
+    "texto": "# CIL-COEFICIENTE INTELECTUAL LÍMITE\n\n## SON PERSONAS CUYO COEFICIENTE INTELECTUAL ESTÁ SITUADO UN POCO POR DEBAJO DE LA MEDIA SIN PRESENTAR DIVERISDAD FUNCIONAL QUE EXPLIQUE ESTA SITUACIÓN\n\n# Capacidad Intelectual Límite\n\n## Distribución teórica de las puntuaciones de C.I.\n\n- Desviación\n- Promedio\n- Desviación\n- Aprendiz Lento\n- Retraso Leve\n- Retraso Moderado a Grave\n- 0,14%\n- 2,13%\n- 13,6%\n- 61,26%\n- 13,6%\n- 2,13%\n- Superior\n- Dotado\n- Genio\n- 0,14%\n- 40\n- 55\n- 70\n- 85\n- 100\n- 115\n- 130\n- 145\n- 160\n- desviación estandard (DE) de las escalas Wechsler\n- -3\n- -2\n- -1\n- 0\n- +1\n- +2\n- -3\n- Puntuación de C.I.\n\n\"Psicología del desarrollo y adolescencia\" (Kathleen Stassen Berger, 2007)\n\n# CARACTERÍSTICAS DE UN ADOLESCENTE CON CIL\n\n## Parecen algo inmaduros\n- Parecen algo inmaduros\n\n## Dificultades con lo abstracto\n- Dificultades con lo abstracto\n\n## Baja autoestima e inseguridad\n- Baja autoestima e inseguridad\n\n## Parecen distraídos y les cuesta planificarse\n- Parecen distraídos y les cuesta planificarse\n\n## Les cuesta mantener la atención\n- Les cuesta mantener la atención\n\n## Les cuesta relacionarse con sus iguales\n- Les cuesta relacionarse con sus iguales\n\n## Dificultades generales de comprensión\n- Dificultades generales de comprensión\n\n## Falta de estrategias para resolver conflictos\n- Falta de estrategias para resolver conflictos\n\n# Estrategias y pautas para alumnado con CIL\n\n## PAUTAS A LAS QUE TIENEN DERECHO\n\n## UBICACIÓN CERCA DEL PROFESOR\n\n## INTRODUCIR CONTENIDOS CON PALABRAS CLAVES, IDEAS O ESQUEMAS\n\n## LENGUAJE SENCILLO, CLARO. ACOMPAÑAR EXPLICACIONES DE HERRAMIENTAS VISUALES\n\n## REGULAR Y MARCAR LOS TIEMPOS DE CADA TAREA\n\n## AYUDARLE EN SU ORGANIZACIÓN, UTILIZAR AGENDAS, RECORDARLE FECHAS Y CONCEPTOS IMPORTANTE...\n\n## REFUERZO POSITIVO\n\n## PAUTAS CLARAS Y MINIMIZAR CONTENIDOS, EXAMENES FLEXIBLES (MÁS TIEMPO)",
+    "error": null,
+    "segundos": 8.8,
+    "imagenes": 4,
+    "cobertura": 0.92,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 4,
+        "completitud": 5,
+        "relaciones": 3,
+        "espanol": 5,
+        "fallos": "En la gráfica de Gauss, transcribe '-3' al final de la escala en lugar de '+3'. En la tercera imagen, repite el texto de los círculos como título y luego como elemento de lista. En la cuarta imagen, no respeta la jerarquía solicitada (el título principal es 'Estrategias y pautas...', no 'PAUTAS A LAS QUE TIENEN DERECHO')."
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 4,
+        "espanol": 5,
+        "fallos": "ninguno"
+      }
+    }
+  },
+  {
+    "caso": "ocr_aacc_doble_exc",
+    "texto": "# ALTAS CAPACIDADES\n\n## 1. NO CONFUNDIR CON SOPERDOTADO\n\nALTAS CAPACIDADES: LA INTELIGENCIA ES MÚLTIPLE (Lingüística, corporal, intrapersonal ETC....) LAS ALTAS CAPACIDADES INCLUYEN SUPERDOTACIÓN PERO TAMBIÉN TALENTO SIMPLE (NIVELES ALTOS EN UNA DE LAS INTELIGENCIAS) O TALENTO COMPLEJO (NIVELES ALTOS EN VARIAS INTELIGENCIAS)\n\nA VECES CREEMOS QUE VAN A SER ALUMNOS EXCELENTES PERO TAMBIÉN PRESENTAN DIFICULTADES EN ALGUNAS ÁREAS\n\n## 2. DOBLE EXCEPCIONALIDAD\n\nCOEXISTENCIA DE ALTAS CAPACIDADES INTELECTUALES CON UNA O MÁS DIFICULTADES O TRASTORNOS DEL DESARROLLO.\nHABITUAL: TEA, DEA, TDAH, SALUD MENTAL, DF FÍSICA Y SENSORIAL\n\n## 3. DESAFIO\n\nSI EXISTE ENMASCARAMIENTO DE LA DIFICULTAD POR SUS HABILIDADES INTELECTUALES, SE PUEDE CAMUFLAR.\nANTE SOSPECHA, INTENTAREMOS IDENTIFICAR LA NECESIDAD ESPECIFICA PARA AYUDARLE EN ESA DIRECCIÓN. EN LAS MUJERES ES MÁS COMÚN.\n\n## 4. ¿CÓMO AYUDARLES?\n\n- Adaptaciones metodológicas según NE que sospechemos o sepamos.\n- Comunicarnos a menudo con la persona y preocuparnos por cómo se encuentra\n- Si termina tareas antes que el resto no darle “más de lo mismo” sino actividades de ampliación (búsqueda de casos sobre el tema, etc.) que se enfoquen como retos y que tengan carga lúdica.",
+    "error": null,
+    "segundos": 3.8,
+    "imagenes": 1,
+    "cobertura": 1.0,
+    "jueces": {
+      "gemma4:31b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      },
+      "qwen3.8:27b": {
+        "fidelidad": 5,
+        "completitud": 5,
+        "relaciones": 5,
+        "espanol": 5,
+        "fallos": "ninguno"
+      }
+    }
+  }
+]

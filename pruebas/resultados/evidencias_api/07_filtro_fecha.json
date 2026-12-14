@@ -1,0 +1,101 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 4.77,
+  "esperado": "buscar_semantica o buscar_palabras_clave o contar_documentos con `desde`",
+  "respuesta": {
+    "pregunta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nLos fragmentos proporcionados contienen definiciones, marcos teóricos y estrategias de intervención para el Trastorno del Espectro Autista (TEA), pero no especifican qué pautas concretas se han \"incorporado al corpus\" ni detallan la cronología exacta de su inclusión en los documentos desde el 1 de diciembre de 2026. Solo se indica que todos los fragmentos analizados son documentos cargados en el sistema a partir de esa fecha [datos].",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9998,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Trastorno del espectro autista (TEA) · Introducción",
+        "documento": "https://inklusiogunea.euskadi.eus/es/tea-intro",
+        "chunk_id": "69334d24b868-c0000",
+        "puntuacion_reranker": 0.9998,
+        "fragmento": "“ TENGO AUTISMO, SOY ÚNICO, SOY DIFERENTE, SOY ESPECIAL, COMO TÚ”.\nEn este apartado de Inklusiogunea hemos recogido las estrategias e intervenciones necesarias para garantizar una respuesta pedagógica de calidad al alumnado con Trastorno del Espectro Autista (TEA) dentro de un marco inclusivo y tomando como referencia las líneas estratégicas del Departamento de Educación.\nEntorno al Trastorno del Espectro Autista existen muchos estereotipos y prejuicios tanto en la sociedad como en nuestro día a día. Para tratar de aclarar todas estas cuestiones se explicará la definición de este trastorno, el"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "TEA · Definición",
+        "documento": "https://inklusiogunea.euskadi.eus/es/definizioa",
+        "chunk_id": "31fd7eea8945-c0000",
+        "puntuacion_reranker": 0.9941,
+        "fragmento": "El trastorno del Espectro Autista (TEA) es una condición del neurodesarrollo que afecta a la configuración del sistema nervioso y al funcionamiento cerebral. Se caracteriza por dar lugar a dificultades para la comunicación e interacción social y para la flexibilidad del pensamiento y de la conducta de la persona que lo presenta.\n| Ver la infografía | Ver la infografía |"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Protocolos diagnósticos en neuropediatría: capítulos sobre NEAE",
+        "documento": "133593db61a0",
+        "chunk_id": "133593db61a0-c0189",
+        "puntuacion_reranker": 0.9933,
+        "fragmento": "El diagnóstico de autismo no establece los tratamientos necesarios, que deben ser individualizados y contextualizados según el perfil de limitaciones y puntos fuertes del paciente. La naturaleza, intensidad y extensión del apoyo terapéutico será diferente para cada individuo, según la edad, capacidad y contexto familiar y social.\nAlgunas intervenciones son:\n- Intervención temprana basada en el desarrollo infantil, para mejorar el aprendizaje y la adquisición de habilidades.\n- Terapias de comunicación social basadas en el desarrollo. Diseñadas para facilitar la comunicación social entre los niñ"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "TEA · Ámbito teórico",
+        "documento": "https://inklusiogunea.euskadi.eus/es/esparru-teorikoa",
+        "chunk_id": "79187165da51-c0000",
+        "puntuacion_reranker": 0.9924,
+        "fragmento": "E l marco teórico del autismo busca proporcionar una comprensión amplia y actualizada sobre este trastorno, sentando las bases para el desarrollo de estrategias de intervención, apoyo y acompañamiento que contribuyan al bienestar y participación plena de las personas con TEA en todos los contextos de la vida. Para ello, es fundamental recordar que el autismo es una condición del neurodesarrollo que requiere comprensión, adaptaciones y apoyos específicos según las necesidades individuales de cada persona.\nEl enfoque actual, basado en la neurodiversidad , considera que las diferencias neurológic"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "TEA · Escolarización",
+        "documento": "https://inklusiogunea.euskadi.eus/es/eskolaratze-garaian",
+        "chunk_id": "47a27fc802e0-c0000",
+        "puntuacion_reranker": 0.9831,
+        "fragmento": "La etapa escolar es un periodo clave en el desarrollo de todo niño, y para el alumnado con Trastorno del Espectro Autista (TEA) representa una oportunidad fundamental para favorecer su aprendizaje, socialización y participación en la comunidad. Durante esta etapa, es esencial comprender sus características, necesidades educativas y estilos de aprendizaje para poder ofrecer una respuesta educativa ajustada, flexible e inclusiva. La escuela, como espacio de desarrollo personal y social, desempeña un papel crucial en la detección temprana de las necesidades de apoyo, en la implementación de metod"
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.9099 (NO hay respuesta fiable).",
+        "ms": 464
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "pautas estrategias intervenciones alumnado TEA autismo neurodesarrollo",
+          "desde": "2026-12-01"
+        },
+        "resumen": "Mejor nota del reranker: 0.9998 (hay respuesta fiable).",
+        "ms": 484
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "TEA",
+          "desde": "2026-12-01"
+        },
+        "resumen": "Mejor nota del reranker: 0.9941 (hay respuesta fiable).",
+        "ms": 310,
+        "ms_llm": 1952
+      }
+    ],
+    "tiempos": {
+      "agente_s": 3.05,
+      "llm_s": 1.72
+    },
+    "tiempo_s": 4.77
+  }
+}

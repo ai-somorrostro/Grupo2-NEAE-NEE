@@ -1,0 +1,172 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Qué necesidades tienen más documentos?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 3.92,
+  "esperado": "contar_documentos",
+  "respuesta": {
+    "pregunta": "¿Qué necesidades tienen más documentos?",
+    "respuesta": "Según los datos del índice, las necesidades con mayor cantidad de documentos disponibles son:\n\n*   **General**: 32 documentos [datos]\n*   **TEA (Trastorno del Espectro Autista)**: 20 documentos [datos]\n*   **Salud mental**: 19 documentos [datos]\n*   **TDAH**: 4 documentos [datos]\n*   **Enfermedad**: 4 documentos [datos]\n*   **TEL (Trastorno de Aprendizaje por Lectura)**: 6 documentos [datos]\n*   **Conducta**: 6 documentos [datos]\n*   **Discapacidad intelectual**: 2 documentos [datos]\n*   **Discapacidad auditiva**: 2 documentos [datos]\n*   **Discapacidad visual**: 2 documentos [datos]\n*   **Tourette**: 2 documentos [datos]\n*   **Altas capacidades**: 11 documentos [datos]\n\nLas necesidades con menos documentación son aquellas con solo 1 o 2 fragmentos/documentos (como dislexia, discalculia, disortografía, etc.).",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.8439,
+    "umbral": 0.95,
+    "fuentes": [],
+    "estadisticas": [
+      {
+        "campo": "tipo_necesidad",
+        "total_fragmentos": 2863,
+        "total_documentos": 128,
+        "grupos": [
+          {
+            "valor": "general",
+            "fragmentos": 1153,
+            "documentos": 32
+          },
+          {
+            "valor": "altas_capacidades",
+            "fragmentos": 692,
+            "documentos": 11
+          },
+          {
+            "valor": "salud_mental",
+            "fragmentos": 288,
+            "documentos": 19
+          },
+          {
+            "valor": "discapacidad_auditiva",
+            "fragmentos": 220,
+            "documentos": 2
+          },
+          {
+            "valor": "enfermedad",
+            "fragmentos": 145,
+            "documentos": 4
+          },
+          {
+            "valor": "discapacidad_visual",
+            "fragmentos": 90,
+            "documentos": 2
+          },
+          {
+            "valor": "tea",
+            "fragmentos": 72,
+            "documentos": 20
+          },
+          {
+            "valor": "dea",
+            "fragmentos": 37,
+            "documentos": 3
+          },
+          {
+            "valor": "tdah",
+            "fragmentos": 37,
+            "documentos": 4
+          },
+          {
+            "valor": "tourette",
+            "fragmentos": 28,
+            "documentos": 2
+          },
+          {
+            "valor": "regulacion_emocional",
+            "fragmentos": 25,
+            "documentos": 3
+          },
+          {
+            "valor": "tel",
+            "fragmentos": 24,
+            "documentos": 6
+          },
+          {
+            "valor": "dislexia",
+            "fragmentos": 10,
+            "documentos": 2
+          },
+          {
+            "valor": "conducta",
+            "fragmentos": 9,
+            "documentos": 6
+          },
+          {
+            "valor": "discalculia",
+            "fragmentos": 8,
+            "documentos": 2
+          },
+          {
+            "valor": "disortografia",
+            "fragmentos": 8,
+            "documentos": 1
+          },
+          {
+            "valor": "dga",
+            "fragmentos": 6,
+            "documentos": 1
+          },
+          {
+            "valor": "cil",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "discapacidad_intelectual",
+            "fragmentos": 2,
+            "documentos": 2
+          },
+          {
+            "valor": "discapacidad_motora",
+            "fragmentos": 2,
+            "documentos": 2
+          },
+          {
+            "valor": "dispraxia",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "sordoceguera",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "pas",
+            "fragmentos": 1,
+            "documentos": 1
+          }
+        ]
+      }
+    ],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Qué necesidades tienen más documentos?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.8439 (NO hay respuesta fiable).",
+        "ms": 470
+      },
+      {
+        "paso": 1,
+        "herramienta": "contar_documentos",
+        "argumentos": {
+          "agrupar_por": "tipo_necesidad"
+        },
+        "resumen": "Total: 128 documentos y 2863 fragmentos. Por tipo_necesidad: general: 32 documentos (1153 fragmentos), altas_capacidades: 11 documentos (692 fragmentos), salud_mental: 19 documentos (288 fragmentos), discapacidad_auditiva: 2 documentos (220 fragmentos), enfermedad: 4 documentos (145 fragmentos), discapacidad_visual: 2 documentos (90 fragmentos), tea: 20 documentos (72 fragmentos), dea: 3 documentos (37 fragmentos), tdah: 4 documentos (37 fragmentos), tourette: 2 documentos (28 fragmentos), regulacion_emocional: 3 documentos (25 fragmentos), tel: 6 documentos (24 fragmentos), dislexia: 2 documentos (10 fragmentos), conducta: 6 documentos (9 fragmentos), discalculia: 2 documentos (8 fragmentos), disortografia: 1 documentos (8 fragmentos), dga: 1 documentos (6 fragmentos), cil: 1 documentos (2 fragmentos), discapacidad_intelectual: 2 documentos (2 fragmentos), discapacidad_motora: 2 documentos (2 fragmentos), dispraxia: 1 documentos (2 fragmentos), sordoceguera: 1 documentos (2 fragmentos), pas: 1 documentos (1 fragmentos)",
+        "ms": 2,
+        "ms_llm": 626
+      }
+    ],
+    "tiempos": {
+      "agente_s": 1.35,
+      "llm_s": 2.56
+    },
+    "tiempo_s": 3.91
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ambito-cognitivo",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 4906031997552130111,
+    "filename": "ambito-cognitivo.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/groups/2"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        },
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        },
+        {
+          "$ref": "#/texts/23"
+        },
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        },
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        },
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        },
+        {
+          "$ref": "#/texts/32"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        },
+        {
+          "$ref": "#/texts/36"
+        },
+        {
+          "$ref": "#/texts/37"
+        },
+        {
+          "$ref": "#/texts/38"
+        },
+        {
+          "$ref": "#/texts/39"
+        },
+        {
+          "$ref": "#/texts/40"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Caracter\u00edsticas cognitivas",
+      "text": "Caracter\u00edsticas cognitivas"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las familias, los entornos sociales y culturales y los modelos educativos de las personas con altas capacidades intelectuales son muy diversos y muestran diferencias individuales en cuanto a logros acad\u00e9micos y desarrollo social, emocional y cognitivo.",
+      "text": "Las familias, los entornos sociales y culturales y los modelos educativos de las personas con altas capacidades intelectuales son muy diversos y muestran diferencias individuales en cuanto a logros acad\u00e9micos y desarrollo social, emocional y cognitivo."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El perfil de estos alumnos no responde a un modelo \u00fanico, por lo que debemos superar determinados mitos o errores que se han asentado en la comunidad educativa. Las alumnas y los alumnos con altas capacidades intelectuales destacan por su flexibilidad cognitiva, habilidades metacognitivas superiores, mayor velocidad en el acceso y procesamiento de la informaci\u00f3n y uso del lenguaje, si bien hay que tener en cuenta la alta sensibilidad emocional y sensorial y la alta creatividad de este alumnado.",
+      "text": "El perfil de estos alumnos no responde a un modelo \u00fanico, por lo que debemos superar determinados mitos o errores que se han asentado en la comunidad educativa. Las alumnas y los alumnos con altas capacidades intelectuales destacan por su flexibilidad cognitiva, habilidades metacognitivas superiores, mayor velocidad en el acceso y procesamiento de la informaci\u00f3n y uso del lenguaje, si bien hay que tener en cuenta la alta sensibilidad emocional y sensorial y la alta creatividad de este alumnado."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los alumnos y alumnas con altas capacidades intelectuales pueden:",
+      "text": "Los alumnos y alumnas con altas capacidades intelectuales pueden:"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar e interpretar el lenguaje de manera rica y muy precisa.",
+      "text": "Utilizar e interpretar el lenguaje de manera rica y muy precisa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ser capaces de comunicar sin lenguaje, de interpretar las emociones sutiles para entender el lenguaje no verbal.",
+      "text": "Ser capaces de comunicar sin lenguaje, de interpretar las emociones sutiles para entender el lenguaje no verbal.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tener unos recursos de gesti\u00f3n de la memoria muy eficaces. Su estilo de recuerdo es m\u00e1s reconstructivo que recuperativo.",
+      "text": "Tener unos recursos de gesti\u00f3n de la memoria muy eficaces. Su estilo de recuerdo es m\u00e1s reconstructivo que recuperativo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Poseer flexibilidad cognitiva, es decir, capacidad para afrontar una situaci\u00f3n novedosa, para adaptarse a un cambio, etc.",
+      "text": "Poseer flexibilidad cognitiva, es decir, capacidad para afrontar una situaci\u00f3n novedosa, para adaptarse a un cambio, etc.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Desarrollar habilidades metacognitivas.",
+      "text": "Desarrollar habilidades metacognitivas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mostrar una gran velocidad en la adquisici\u00f3n y procesamiento de la informaci\u00f3n. Los estilos (o preferencias) de aprender y pensar no s\u00f3lo influyen en las capacidades cognitivas generales y diferenciales, sino que sirven para despertar y mantener el inter\u00e9s del alumnado. La identificaci\u00f3n de estos estilos ayuda a adecuar la metodolog\u00eda y el proceso de aprendizaje a las necesidades del alumnado.",
+      "text": "Mostrar una gran velocidad en la adquisici\u00f3n y procesamiento de la informaci\u00f3n. Los estilos (o preferencias) de aprender y pensar no s\u00f3lo influyen en las capacidades cognitivas generales y diferenciales, sino que sirven para despertar y mantener el inter\u00e9s del alumnado. La identificaci\u00f3n de estos estilos ayuda a adecuar la metodolog\u00eda y el proceso de aprendizaje a las necesidades del alumnado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las caracter\u00edsticas asociadas a las competencias acad\u00e9micas pueden ser:",
+      "text": "Las caracter\u00edsticas asociadas a las competencias acad\u00e9micas pueden ser:"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Caracter\u00edsticas generales",
+      "text": "Caracter\u00edsticas generales"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Inter\u00e9s intenso y continuado por un tema.",
+      "text": "Inter\u00e9s intenso y continuado por un tema.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Gran conexi\u00f3n con el tema de inter\u00e9s.",
+      "text": "Gran conexi\u00f3n con el tema de inter\u00e9s.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asumen la complejidad cognitiva como un reto y disfrutan resolviendo problemas complejos.",
+      "text": "Asumen la complejidad cognitiva como un reto y disfrutan resolviendo problemas complejos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La alta automotivaci\u00f3n son los alumnos.",
+      "text": "La alta automotivaci\u00f3n son los alumnos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Gran persistencia en el tema.",
+      "text": "Gran persistencia en el tema.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Recuerdan su alto conocimiento del tema y sus detalles.",
+      "text": "Recuerdan su alto conocimiento del tema y sus detalles.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Leen mucho.",
+      "text": "Leen mucho.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tienen una opini\u00f3n cr\u00edtica de lo aprendido.",
+      "text": "Tienen una opini\u00f3n cr\u00edtica de lo aprendido.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Analizan los problemas y proponen soluciones m\u00faltiples.",
+      "text": "Analizan los problemas y proponen soluciones m\u00faltiples.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Son capaces de generalizar lo aprendido.",
+      "text": "Son capaces de generalizar lo aprendido.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene una capacidad inusual de interiorizar y recordar gran cantidad de informaci\u00f3n.",
+      "text": "Tiene una capacidad inusual de interiorizar y recordar gran cantidad de informaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aprenden m\u00e1s r\u00e1pido y m\u00e1s f\u00e1cil que sus compa\u00f1eros y compa\u00f1eras y de otra manera.",
+      "text": "Aprenden m\u00e1s r\u00e1pido y m\u00e1s f\u00e1cil que sus compa\u00f1eros y compa\u00f1eras y de otra manera.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Pueden hacer varias cosas a la vez y abordar un problema desde diferentes perspectivas.",
+      "text": "Pueden hacer varias cosas a la vez y abordar un problema desde diferentes perspectivas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tienen una notable capacidad de aprendizaje y con poco esfuerzo consiguen un alto rendimiento (Calero, 2007). Caracter\u00edsticas de aprendizaje:",
+      "text": "Tienen una notable capacidad de aprendizaje y con poco esfuerzo consiguen un alto rendimiento (Calero, 2007). Caracter\u00edsticas de aprendizaje:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Vocabulario avanzado que no corresponde a su nivel o edad.",
+      "text": "Vocabulario avanzado que no corresponde a su nivel o edad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Alta capacidad de conclusiones.",
+      "text": "Alta capacidad de conclusiones.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Capacidad para comprender los fundamentos subyacentes del tema.",
+      "text": "Capacidad para comprender los fundamentos subyacentes del tema.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comprensi\u00f3n de las relaciones de causa efecto.",
+      "text": "Comprensi\u00f3n de las relaciones de causa efecto.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Uso del razonamiento anal\u00edtico para comprender el material complejo.",
+      "text": "Uso del razonamiento anal\u00edtico para comprender el material complejo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Capacidad de abstracci\u00f3n.",
+      "text": "Capacidad de abstracci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizan observaciones de alto criterio. Actualmente no hay un consenso claro sobre la clasificaci\u00f3n de las caracter\u00edsticas de los estilos de pensar y aprender y su influencia en el individuo. En el caso del alumnado de altas capacidades, se han relacionado dos tipos de estilos de aprendizaje (Webb y al., 2007): el auditivo-secuencial y el bisoespacial. Ambos estilos ofrecen un punto de vista significativo para que el alumnado aprenda, piense e interprete sus diferencias en la resoluci\u00f3n de problemas.",
+      "text": "Realizan observaciones de alto criterio. Actualmente no hay un consenso claro sobre la clasificaci\u00f3n de las caracter\u00edsticas de los estilos de pensar y aprender y su influencia en el individuo. En el caso del alumnado de altas capacidades, se han relacionado dos tipos de estilos de aprendizaje (Webb y al., 2007): el auditivo-secuencial y el bisoespacial. Ambos estilos ofrecen un punto de vista significativo para que el alumnado aprenda, piense e interprete sus diferencias en la resoluci\u00f3n de problemas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los alumnos y alumnas con altas capacidades intelectuales pueden:",
+      "text": "Los alumnos y alumnas con altas capacidades intelectuales pueden:"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aprender m\u00e1s r\u00e1pido, con m\u00e1s facilidad y de forma diferente a sus compa\u00f1eros/as.",
+      "text": "Aprender m\u00e1s r\u00e1pido, con m\u00e1s facilidad y de forma diferente a sus compa\u00f1eros/as.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Enfrentarse a contenidos m\u00e1s complejos que las personas de su edad.",
+      "text": "Enfrentarse a contenidos m\u00e1s complejos que las personas de su edad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mostrar gran capacidad de atenci\u00f3n y observaci\u00f3n hacia las personas o las cosas.",
+      "text": "Mostrar gran capacidad de atenci\u00f3n y observaci\u00f3n hacia las personas o las cosas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Poseer un alto nivel de energ\u00eda, capacidad de concentraci\u00f3n y persistencia.",
+      "text": "Poseer un alto nivel de energ\u00eda, capacidad de concentraci\u00f3n y persistencia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ocuparse de varias temas a la vez y pueden enfocar un problema desde \u00f3pticas diferentes.",
+      "text": "Ocuparse de varias temas a la vez y pueden enfocar un problema desde \u00f3pticas diferentes.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Manifestar un buen potencial de aprendizaje y son alumnos/as que con poco esfuerzo obtienen un alto rendimiento (Calero, 2007)",
+      "text": "Manifestar un buen potencial de aprendizaje y son alumnos/as que con poco esfuerzo obtienen un alto rendimiento (Calero, 2007)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar un aprendizaje inductivo, es decir, tienen gran facilidad para relacionar la informaci\u00f3n obtenida en diferentes contextos y extraer conclusiones.",
+      "text": "Realizar un aprendizaje inductivo, es decir, tienen gran facilidad para relacionar la informaci\u00f3n obtenida en diferentes contextos y extraer conclusiones.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

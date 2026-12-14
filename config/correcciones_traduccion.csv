@@ -1,0 +1,25 @@
+doc_id,buscar,reemplazar,motivo
+6c25980887c6,Educación Vocacional y Profesional,Formación Profesional,Lanbide Heziketa = Formación Profesional
+6c25980887c6,Dificultades en Funciones Ejecutivas \(DFE\),Dificultades en las Funciones Ejecutivas (FFEE),sigla inventada: el original dice FFEE
+6c25980887c6,DIFICULTADES EN FUNCIONES EJECUTIVAS \(DFE\),DIFICULTADES EN LAS FUNCIONES EJECUTIVAS (FFEE),sigla inventada: el original dice FFEE
+6c25980887c6,Es un trastorno específico de la atención o impulsividad hiperactiva con origen neurobiológico\.,"Es una dificultad específica de atención y/o de hiperactividad-impulsividad, de origen neurobiológico.",definición mal traducida
+6c25980887c6,\bDA \(TD\),TDA,AGN (TDA) = TDA
+6c25980887c6,TDAH \(TD-H\),TDAH,AGN-H (TDA-H) = TDAH
+6c25980887c6,Interponerse en situaciones sociales,Interrumpir en situaciones sociales,síntoma de impulsividad
+6c25980887c6,"Ocupación: Alumno, 4º de la ESO","Ocupación: Alumna, 4º de la ESO",el caso es una chica
+6c25980887c6,\bNiño(?=\s+Edad: 17),Chico,el caso tiene 17 años
+6c25980887c6,Muy razonable \(especialmente bisoespacial\),Buen razonamiento (especialmente visoespacial),
+6c25980887c6,"Muy trabajado, ayuda en casa","Muy trabajador, ayuda en casa",
+b1349654583a,INTRODUCCIÓN AL GRUPO SOBRE LA DISLEJÍA ACTIVANDO LAS PREVIAS,PRESENTACIÓN DEL GRUPO DISLEGI. ACTIVANDO CONOCIMIENTOS PREVIOS,Dislegi es la asociación; aurrezagutzak = conocimientos previos
+b1349654583a,DISLEJÍA,DISLEXIA,
+b1349654583a,CÉREBRO,CEREBRO,
+b1349654583a,PROCESAMIENTO DEL LEXICO,PROCESAMIENTO LÉXICO,
+b1349654583a,Dificultades para durar en el tiempo,Dificultades que se mantienen en el tiempo,
+b1349654583a,Actitud de invertir números y letras,Tendencia a invertir números y letras,
+b1349654583a,PRINCIPIOS Y NORMAS IDU,PRINCIPIOS Y PAUTAS DUA,IDU (euskera) = DUA (Diseño Universal para el Aprendizaje)
+b1349654583a,\bIDU\b,DUA,IDU (euskera) = DUA
+b1349654583a,Sostenibilidad,Persistencia,pauta DUA de esfuerzo y persistencia
+b1349654583a,las desviaciones relacionadas,los sesgos relacionados,pautas DUA 3.0 (biases = sesgos)
+b1349654583a,las desviaciones,los sesgos,pautas DUA 3.0 (biases = sesgos)
+b1349654583a,las dificultades relacionadas con la expresión,los sesgos relacionados con la expresión,pauta DUA 5.4
+b1349654583a,Prevé las prácticas excluyentes,Cuestiona las prácticas excluyentes,pauta DUA 6.5

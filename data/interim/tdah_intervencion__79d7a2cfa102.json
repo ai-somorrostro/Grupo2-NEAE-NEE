@@ -1,0 +1,854 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "tdah-intervencion",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 14517084954051964965,
+    "filename": "tdah-intervencion.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/texts/37"
+      },
+      {
+        "$ref": "#/texts/38"
+      },
+      {
+        "$ref": "#/texts/39"
+      },
+      {
+        "$ref": "#/texts/40"
+      },
+      {
+        "$ref": "#/texts/41"
+      },
+      {
+        "$ref": "#/texts/42"
+      },
+      {
+        "$ref": "#/texts/43"
+      },
+      {
+        "$ref": "#/texts/44"
+      },
+      {
+        "$ref": "#/texts/45"
+      },
+      {
+        "$ref": "#/texts/46"
+      },
+      {
+        "$ref": "#/texts/47"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        },
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        },
+        {
+          "$ref": "#/texts/23"
+        },
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        },
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        },
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        },
+        {
+          "$ref": "#/texts/32"
+        },
+        {
+          "$ref": "#/texts/33"
+        },
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Proceso de detecci\u00f3n e identificaci\u00f3n del TDAH.",
+      "text": "Proceso de detecci\u00f3n e identificaci\u00f3n del TDAH."
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En las aulas nos encontramos a menudo con ni\u00f1os y ni\u00f1as que pueden tener dificultades para prestar atenci\u00f3n, controlar los comportamientos impulsivos (pueden actuar sin pensar en cu\u00e1l ser\u00e1 el resultado) o ser muy activos. Es normal que tengan problemas para concentrarse y su comportamiento no sea el adecuado en un momento u otro. Sin embargo, en algunos casos estas conductas son m\u00e1s llamativas y se mantienen en el tiempo. Si estos problemas contin\u00faan, pueden ser graves y pueden causar dificultades en la escuela, en el hogar o con las amistades.",
+      "text": "En las aulas nos encontramos a menudo con ni\u00f1os y ni\u00f1as que pueden tener dificultades para prestar atenci\u00f3n, controlar los comportamientos impulsivos (pueden actuar sin pensar en cu\u00e1l ser\u00e1 el resultado) o ser muy activos. Es normal que tengan problemas para concentrarse y su comportamiento no sea el adecuado en un momento u otro. Sin embargo, en algunos casos estas conductas son m\u00e1s llamativas y se mantienen en el tiempo. Si estos problemas contin\u00faan, pueden ser graves y pueden causar dificultades en la escuela, en el hogar o con las amistades."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Las manifestaciones del TDAH suelen aparecer con el inicio de la escuela primaria. Esto se debe a que, durante los primeros a\u00f1os de escolaridad, se exige una serie de demandas a las que no se est\u00e1 acostumbrado:",
+      "text": "Las manifestaciones del TDAH suelen aparecer con el inicio de la escuela primaria. Esto se debe a que, durante los primeros a\u00f1os de escolaridad, se exige una serie de demandas a las que no se est\u00e1 acostumbrado:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Permanecer sentado o sentada durante mucho tiempo",
+      "text": "Permanecer sentado o sentada durante mucho tiempo",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tener horarios m\u00e1s estructurados",
+      "text": "Tener horarios m\u00e1s estructurados",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar deberes en casa",
+      "text": "Realizar deberes en casa",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mantener una gran atenci\u00f3n y control sobre s\u00ed mismo/a. Por lo tanto, es importante detectar estos problemas e iniciar la intervenci\u00f3n tempranamente antes de que se llegue al fracaso acad\u00e9mico, aparezcan problemas graves de autoestima y que las relaciones sociales se vean seriamente afectadas.",
+      "text": "Mantener una gran atenci\u00f3n y control sobre s\u00ed mismo/a. Por lo tanto, es importante detectar estos problemas e iniciar la intervenci\u00f3n tempranamente antes de que se llegue al fracaso acad\u00e9mico, aparezcan problemas graves de autoestima y que las relaciones sociales se vean seriamente afectadas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Adem\u00e1s, ante la sospecha de TDAH y si desde la coordinaci\u00f3n profesorado tutor-familia-pediatra se considerara necesaria, se debe iniciar un proceso de identificaci\u00f3n. El diagn\u00f3stico cl\u00ednico definitivo lo realizar\u00e1n los profesionales m\u00e9dicos (neuropediatra, psiquiatra infantil, psiquiatra o neurolog\u00eda). Y ser\u00e1 necesaria realizar la evaluaci\u00f3n psicopedag\u00f3gica en el \u00e1mbito educativo para identificar las necesidades educativas del alumno o alumna en particular, y establecer las actuaciones educativas apropiadas para responder a las mismas.",
+      "text": "Adem\u00e1s, ante la sospecha de TDAH y si desde la coordinaci\u00f3n profesorado tutor-familia-pediatra se considerara necesaria, se debe iniciar un proceso de identificaci\u00f3n. El diagn\u00f3stico cl\u00ednico definitivo lo realizar\u00e1n los profesionales m\u00e9dicos (neuropediatra, psiquiatra infantil, psiquiatra o neurolog\u00eda). Y ser\u00e1 necesaria realizar la evaluaci\u00f3n psicopedag\u00f3gica en el \u00e1mbito educativo para identificar las necesidades educativas del alumno o alumna en particular, y establecer las actuaciones educativas apropiadas para responder a las mismas."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Agentes que participan en la detecci\u00f3n e identificaci\u00f3n",
+      "text": "Agentes que participan en la detecci\u00f3n e identificaci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La identificaci\u00f3n del TDAH es una tarea compleja en la que intervienen diversos agentes. La comunidad educativa y la familia han de trabajar en estrecha colaboraci\u00f3n y aportar en este proceso la informaci\u00f3n \u00fatil y los elementos necesarios para que el proceso sea el adecuado.",
+      "text": "La identificaci\u00f3n del TDAH es una tarea compleja en la que intervienen diversos agentes. La comunidad educativa y la familia han de trabajar en estrecha colaboraci\u00f3n y aportar en este proceso la informaci\u00f3n \u00fatil y los elementos necesarios para que el proceso sea el adecuado."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La familia . La informaci\u00f3n trasladada por ella tiene gran importancia en la detecci\u00f3n, intervenci\u00f3n y evaluaci\u00f3n de este alumnado, ya que son los que mejor conocen las caracter\u00edsticas de sus hijos e hijas.",
+      "text": "La familia . La informaci\u00f3n trasladada por ella tiene gran importancia en la detecci\u00f3n, intervenci\u00f3n y evaluaci\u00f3n de este alumnado, ya que son los que mejor conocen las caracter\u00edsticas de sus hijos e hijas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El profesorado . Es quien mejor conoce el funcionamiento de los ni\u00f1os y las ni\u00f1as en el \u00e1mbito escolar, por tanto, la escuela y el aula son contextos id\u00f3neos para recoger datos e informaci\u00f3n valiosa sobre este alumnado. Para ello, el profesorado debe realizar una observaci\u00f3n exhaustiva y sistem\u00e1tica del alumnado para poder detectar las dificultades que presentan. Estas observaciones se har\u00e1n tanto sobre los comportamientos y el estado emocional, como sobre las producciones del alumnado.",
+      "text": "El profesorado . Es quien mejor conoce el funcionamiento de los ni\u00f1os y las ni\u00f1as en el \u00e1mbito escolar, por tanto, la escuela y el aula son contextos id\u00f3neos para recoger datos e informaci\u00f3n valiosa sobre este alumnado. Para ello, el profesorado debe realizar una observaci\u00f3n exhaustiva y sistem\u00e1tica del alumnado para poder detectar las dificultades que presentan. Estas observaciones se har\u00e1n tanto sobre los comportamientos y el estado emocional, como sobre las producciones del alumnado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El profesorado consultor/ orientador . Liderar\u00e1 todo el proceso coordinando a todos los profesionales que trabajan con este alumnado tanto en lo que se refiere al procedimiento como a la toma de decisiones que deban adoptarse. Asimismo, otros profesionales de apoyo a la inclusi\u00f3n, podr\u00e1n ser requeridos en este proceso en funci\u00f3n del grado de implicaci\u00f3n que tengan con el alumnado objeto del procedimiento.",
+      "text": "El profesorado consultor/ orientador . Liderar\u00e1 todo el proceso coordinando a todos los profesionales que trabajan con este alumnado tanto en lo que se refiere al procedimiento como a la toma de decisiones que deban adoptarse. Asimismo, otros profesionales de apoyo a la inclusi\u00f3n, podr\u00e1n ser requeridos en este proceso en funci\u00f3n del grado de implicaci\u00f3n que tengan con el alumnado objeto del procedimiento.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El alumno o alumna . En la medida de lo posible se contar\u00e1 con su implicaci\u00f3n en el proceso.",
+      "text": "El alumno o alumna . En la medida de lo posible se contar\u00e1 con su implicaci\u00f3n en el proceso.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asesor\u00eda de NEAE . Como part\u00edcipes en la detecci\u00f3n e identificaci\u00f3n, junto al profesorado consultor y orientador, colaborar\u00e1n en la evaluaci\u00f3n contextualizada y en el asesoramiento y formaci\u00f3n sobre la intervenci\u00f3n educativa.",
+      "text": "Asesor\u00eda de NEAE . Como part\u00edcipes en la detecci\u00f3n e identificaci\u00f3n, junto al profesorado consultor y orientador, colaborar\u00e1n en la evaluaci\u00f3n contextualizada y en el asesoramiento y formaci\u00f3n sobre la intervenci\u00f3n educativa.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Servicios externos . Los profesionales del \u00e1mbito de la salud , intervendr\u00e1n en la emisi\u00f3n del diagn\u00f3stico cl\u00ednico en los casos que proceda. Los s ervicios sociales intervendr\u00e1n en aquellos casos de mayor riesgo psicosocial. Se establecer\u00e1 con ambos servicios la coordinaci\u00f3n necesaria para la realizaci\u00f3n de un plan de intervenci\u00f3n si se requiriese.",
+      "text": "Servicios externos . Los profesionales del \u00e1mbito de la salud , intervendr\u00e1n en la emisi\u00f3n del diagn\u00f3stico cl\u00ednico en los casos que proceda. Los s ervicios sociales intervendr\u00e1n en aquellos casos de mayor riesgo psicosocial. Se establecer\u00e1 con ambos servicios la coordinaci\u00f3n necesaria para la realizaci\u00f3n de un plan de intervenci\u00f3n si se requiriese.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Fases del proceso de identificaci\u00f3n del TDAH",
+      "text": "Fases del proceso de identificaci\u00f3n del TDAH",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "FASE I. Seguimiento sistem\u00e1tico del proceso de ense\u00f1anza-aprendizaje de todo el alumnado.",
+      "text": "FASE I. Seguimiento sistem\u00e1tico del proceso de ense\u00f1anza-aprendizaje de todo el alumnado.",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El profesorado tutor realiza una observaci\u00f3n sistem\u00e1tica para detectar las se\u00f1ales que indiquen que el alumnado pueda estar en riesgo de presentar TDAH. Asimismo, detectadas las dificultades se planifica la intervenci\u00f3n en base a la informaci\u00f3n obtenida.",
+      "text": "El profesorado tutor realiza una observaci\u00f3n sistem\u00e1tica para detectar las se\u00f1ales que indiquen que el alumnado pueda estar en riesgo de presentar TDAH. Asimismo, detectadas las dificultades se planifica la intervenci\u00f3n en base a la informaci\u00f3n obtenida."
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los \u00edtems que se presentan a continuaci\u00f3n se consideran se\u00f1ales de alerta o indicadores de problemas de atenci\u00f3n, impulsividad e hiperactividad siempre y cuando:",
+      "text": "Los \u00edtems que se presentan a continuaci\u00f3n se consideran se\u00f1ales de alerta o indicadores de problemas de atenci\u00f3n, impulsividad e hiperactividad siempre y cuando:"
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sean m\u00e1s intensas de las esperadas para la edad (que causen dificultades en el funcionamiento)",
+      "text": "Sean m\u00e1s intensas de las esperadas para la edad (que causen dificultades en el funcionamiento)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Afectan a varios \u00e1mbitos de la vida (se manifiestan en el colegio, en casa\u2026)",
+      "text": "Afectan a varios \u00e1mbitos de la vida (se manifiestan en el colegio, en casa\u2026)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se prolongan por m\u00e1s de 6 meses",
+      "text": "Se prolongan por m\u00e1s de 6 meses",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No pueden explicarse por otra dificultad o trastorno SE\u00d1ALES DE ALERTA \u00b7 INDICADORES",
+      "text": "No pueden explicarse por otra dificultad o trastorno SE\u00d1ALES DE ALERTA \u00b7 INDICADORES",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le cuesta realizar las rutinas diarias (poner/colgar el abrigo, ponerse en la fila\u2026)",
+      "text": "Le cuesta realizar las rutinas diarias (poner/colgar el abrigo, ponerse en la fila\u2026)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades para organizarse con el material (en la estanter\u00eda, la mesa\u2026)",
+      "text": "Tiene dificultades para organizarse con el material (en la estanter\u00eda, la mesa\u2026)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se despista en las explicaciones generales y comete, sin darse cuenta, muchos errores en las tareas.",
+      "text": "Se despista en las explicaciones generales y comete, sin darse cuenta, muchos errores en las tareas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades para permanecer sentado/a en su sitio durante periodos cortos.",
+      "text": "Tiene dificultades para permanecer sentado/a en su sitio durante periodos cortos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le cuesta empezar y terminar los trabajos a tiempo.",
+      "text": "Le cuesta empezar y terminar los trabajos a tiempo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades con la conciencia del tiempo: antes/despu\u00e9s del recreo, de la comida, los d\u00edas de la semana\u2026",
+      "text": "Tiene dificultades con la conciencia del tiempo: antes/despu\u00e9s del recreo, de la comida, los d\u00edas de la semana\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades para contar lo que ha hecho en el d\u00eda: qu\u00e9 ha comido, qu\u00e9 ha hecho\u2026",
+      "text": "Tiene dificultades para contar lo que ha hecho en el d\u00eda: qu\u00e9 ha comido, qu\u00e9 ha hecho\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se despista en los desplazamientos cortos que realiza a diario: se queda el \u00faltimo, se pierde de la fila\u2026",
+      "text": "Se despista en los desplazamientos cortos que realiza a diario: se queda el \u00faltimo, se pierde de la fila\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tiene dificultades para seguir el ritmo en el grupo: esperar turnos, responder cuando corresponde, necesita moverse, se le cae el material\u2026",
+      "text": "Tiene dificultades para seguir el ritmo en el grupo: esperar turnos, responder cuando corresponde, necesita moverse, se le cae el material\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "A menudo tiene conflictos con los compa\u00f1eros y compa\u00f1eras.",
+      "text": "A menudo tiene conflictos con los compa\u00f1eros y compa\u00f1eras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le cuesta participar en actividades en grupo.",
+      "text": "Le cuesta participar en actividades en grupo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Le est\u00e1 costando adaptarse bien a la nueva etapa (Educaci\u00f3n Primaria). Estos indicadores, por un lado, alertan al profesorado de la necesidad de aumentar el nivel de intervenci\u00f3n (m\u00e1s intensidad, frecuencia y en grupo peque\u00f1o), y por otro, sirven tambi\u00e9n para detectar s\u00edntomas de alerta en niveles atencionales y/o de hiperactividad e impulsividad.",
+      "text": "Le est\u00e1 costando adaptarse bien a la nueva etapa (Educaci\u00f3n Primaria). Estos indicadores, por un lado, alertan al profesorado de la necesidad de aumentar el nivel de intervenci\u00f3n (m\u00e1s intensidad, frecuencia y en grupo peque\u00f1o), y por otro, sirven tambi\u00e9n para detectar s\u00edntomas de alerta en niveles atencionales y/o de hiperactividad e impulsividad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Al alumnado detectado en riesgo se le realizar\u00e1 un Plan de Actuaci\u00f3n Personalizado .",
+      "text": "Al alumnado detectado en riesgo se le realizar\u00e1 un Plan de Actuaci\u00f3n Personalizado ."
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Esta labor la realizar\u00e1 prioritariamente el profesorado tutor en colaboraci\u00f3n con el profesorado consultor u orientador/a.",
+      "text": "Esta labor la realizar\u00e1 prioritariamente el profesorado tutor en colaboraci\u00f3n con el profesorado consultor u orientador/a."
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "FASE II. Detecci\u00f3n espec\u00edfica e intervenci\u00f3n",
+      "text": "FASE II. Detecci\u00f3n espec\u00edfica e intervenci\u00f3n",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n y la intervenci\u00f3n sistem\u00e1tica permiten detectar aquellos alumnos o alumnas que no responden a estas medidas, los resistentes a la intervenci\u00f3n. Es decir, algunos alumnos o alumnas aun recibiendo una instrucci\u00f3n de calidad y progresivamente m\u00e1s intensa, no reaccionan adecuadamente a la intervenci\u00f3n. En tales casos, el profesorado consultor u orientador/a, realizara una detecci\u00f3n m\u00e1s espec\u00edfica.",
+      "text": "La evaluaci\u00f3n y la intervenci\u00f3n sistem\u00e1tica permiten detectar aquellos alumnos o alumnas que no responden a estas medidas, los resistentes a la intervenci\u00f3n. Es decir, algunos alumnos o alumnas aun recibiendo una instrucci\u00f3n de calidad y progresivamente m\u00e1s intensa, no reaccionan adecuadamente a la intervenci\u00f3n. En tales casos, el profesorado consultor u orientador/a, realizara una detecci\u00f3n m\u00e1s espec\u00edfica."
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Para ello, una herramienta adecuada puede ser la Escala para la Evaluaci\u00f3n del Trastorno por D\u00e9ficit de Atenci\u00f3n con Hiperactividad (EDAH, Farr\u00e9, A. y Narbona, J. 1998, 2003). Cuando en la detecci\u00f3n espec\u00edfica se constate la existencia de un posible TDAH se activa inmediatamente la evaluaci\u00f3n psicopedag\u00f3gica.",
+      "text": "Para ello, una herramienta adecuada puede ser la Escala para la Evaluaci\u00f3n del Trastorno por D\u00e9ficit de Atenci\u00f3n con Hiperactividad (EDAH, Farr\u00e9, A. y Narbona, J. 1998, 2003). Cuando en la detecci\u00f3n espec\u00edfica se constate la existencia de un posible TDAH se activa inmediatamente la evaluaci\u00f3n psicopedag\u00f3gica."
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "descargar la escala",
+      "text": "descargar la escala"
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "FASE III. Evaluaci\u00f3n psicopedag\u00f3gica y diagn\u00f3stico cl\u00ednico",
+      "text": "FASE III. Evaluaci\u00f3n psicopedag\u00f3gica y diagn\u00f3stico cl\u00ednico",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La evaluaci\u00f3n psicopedag\u00f3gica es un proceso extraordinario que complementa el procedimiento para la identificaci\u00f3n.",
+      "text": "La evaluaci\u00f3n psicopedag\u00f3gica es un proceso extraordinario que complementa el procedimiento para la identificaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Para la realizaci\u00f3n de la evaluaci\u00f3n psicopedag\u00f3gica intervendr\u00e1 el profesorado consultor y/o orientador y las asesor\u00edas de NEAE. La emisi\u00f3n del diagn\u00f3stico cl\u00ednico corresponde a los profesionales del \u00e1mbito de la salud, siguiendo el esquema recogido en el Marco General de Colaboraci\u00f3n Educaci\u00f3n-Salud Mental .",
+      "text": "Para la realizaci\u00f3n de la evaluaci\u00f3n psicopedag\u00f3gica intervendr\u00e1 el profesorado consultor y/o orientador y las asesor\u00edas de NEAE. La emisi\u00f3n del diagn\u00f3stico cl\u00ednico corresponde a los profesionales del \u00e1mbito de la salud, siguiendo el esquema recogido en el Marco General de Colaboraci\u00f3n Educaci\u00f3n-Salud Mental ."
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Cuando los informes diagn\u00f3sticos provengan de servicios m\u00e9dicos, o gabinetes psicol\u00f3gicos privados se deber\u00e1 indicar en los mismos la relaci\u00f3n de pruebas que se le han realizado al alumno o alumna, sus resultados y la car\u00e1tula de las mismas (en las que aparezca el n\u00ba de colegiado, el sello y la firma).",
+      "text": "Cuando los informes diagn\u00f3sticos provengan de servicios m\u00e9dicos, o gabinetes psicol\u00f3gicos privados se deber\u00e1 indicar en los mismos la relaci\u00f3n de pruebas que se le han realizado al alumno o alumna, sus resultados y la car\u00e1tula de las mismas (en las que aparezca el n\u00ba de colegiado, el sello y la firma)."
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Fase IV. Intervenci\u00f3n y seguimiento",
+      "text": "Fase IV. Intervenci\u00f3n y seguimiento",
+      "level": 2
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La intervenci\u00f3n debe comenzar en cuanto se observen las se\u00f1ales que alerten que el ni\u00f1o o la ni\u00f1a presenta dificultades de aprendizaje y/o atencionales y/o socioafectivas.",
+      "text": "La intervenci\u00f3n debe comenzar en cuanto se observen las se\u00f1ales que alerten que el ni\u00f1o o la ni\u00f1a presenta dificultades de aprendizaje y/o atencionales y/o socioafectivas."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

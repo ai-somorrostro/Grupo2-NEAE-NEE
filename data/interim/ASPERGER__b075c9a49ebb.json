@@ -1,0 +1,1730 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "ASPERGER",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 205106067450395941,
+    "filename": "ASPERGER.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/pictures/6"
+      },
+      {
+        "$ref": "#/pictures/7"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/pictures/8"
+      },
+      {
+        "$ref": "#/pictures/9"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/pictures/10"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/pictures/11"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/pictures/12"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/pictures/13"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/texts/27"
+      },
+      {
+        "$ref": "#/texts/28"
+      },
+      {
+        "$ref": "#/pictures/14"
+      },
+      {
+        "$ref": "#/texts/29"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/texts/34"
+      },
+      {
+        "$ref": "#/pictures/15"
+      },
+      {
+        "$ref": "#/texts/35"
+      },
+      {
+        "$ref": "#/texts/36"
+      },
+      {
+        "$ref": "#/texts/37"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 255.1402477691559,
+            "t": 785.3637772265082,
+            "r": 528.2301807404082,
+            "b": 699.9626428371638,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            20
+          ]
+        }
+      ],
+      "orig": "SINDROME DE ASPERGER",
+      "text": "SINDROME DE ASPERGER",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 40.19922186503235,
+            "t": 712.4021890665745,
+            "r": 267.7458565089221,
+            "b": 577.7694710182196,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            156
+          ]
+        }
+      ],
+      "orig": "ES UN TRASTORNO DEL DESARROLLO QUE SE INCLUYE DENTRO DEL ESPECTRO AUTISTA Y QUE AFECTA A LA INTERACCI\u00d3N SOCIAL, LA COMUNICACI\u00d3N Y LA RIGIDEZ DE PENSAMIENTOS",
+      "text": "ES UN TRASTORNO DEL DESARROLLO QUE SE INCLUYE DENTRO DEL ESPECTRO AUTISTA Y QUE AFECTA A LA INTERACCI\u00d3N SOCIAL, LA COMUNICACI\u00d3N Y LA RIGIDEZ DE PENSAMIENTOS"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 77.19836102340149,
+            "t": 463.7963322251523,
+            "r": 199.5669784747089,
+            "b": 432.80221396187886,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            7
+          ]
+        }
+      ],
+      "orig": "Rutinas",
+      "text": "Rutinas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 40.0147688227179,
+            "t": 414.6430802732046,
+            "r": 236.77028809957088,
+            "b": 320.2899231707891,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            100
+          ]
+        }
+      ],
+      "orig": "PREFIEREN LA RUTINA. \"LO ESPERABLE\" Y PUEDEN EXPERIMENTAR ANSIEDAD ANTE LOS CAMBIOS O LO DESCONOCIDO",
+      "text": "PREFIEREN LA RUTINA. \"LO ESPERABLE\" Y PUEDEN EXPERIMENTAR ANSIEDAD ANTE LOS CAMBIOS O LO DESCONOCIDO"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 91.8494914156877,
+            "t": 212.71943700435395,
+            "r": 227.61941224477766,
+            "b": 187.51365331602108,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            10
+          ]
+        }
+      ],
+      "orig": "Relaciones",
+      "text": "Relaciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 63.459014137874306,
+            "t": 172.7458515887522,
+            "r": 256.00147653309955,
+            "b": 63.07731912060183,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            152
+          ]
+        }
+      ],
+      "orig": "DIFICULTADES PARA COMPRENDER Y PARTICIPAR EN LAS RELACIONES SOCIALES. TAMBI\u00c9N LES CUESTA COMUNICARSE Y LA INTERPRETACI\u00d3N DEL LENGUAJE VERBAL Y NO VERBAL",
+      "text": "DIFICULTADES PARA COMPRENDER Y PARTICIPAR EN LAS RELACIONES SOCIALES. TAMBI\u00c9N LES CUESTA COMUNICARSE Y LA INTERPRETACI\u00d3N DEL LENGUAJE VERBAL Y NO VERBAL"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 587.6269750155417,
+            "t": 741.0837862715078,
+            "r": 722.3481519521591,
+            "b": 710.0896680082345,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            7
+          ]
+        }
+      ],
+      "orig": "Empat\u00eda",
+      "text": "Empat\u00eda",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 535.9707271678855,
+            "t": 692.3458831022539,
+            "r": 774.0034847248535,
+            "b": 618.2427251560883,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            100
+          ]
+        }
+      ],
+      "orig": "ALGUNOS TIENEN PROBLEMAS PARA COMPRENDER Y EXPRESAR EMPAT\u00cdA. LES CUESTA PONERSE EN EL LUGAR DEL OTRO",
+      "text": "ALGUNOS TIENEN PROBLEMAS PARA COMPRENDER Y EXPRESAR EMPAT\u00cdA. LES CUESTA PONERSE EN EL LUGAR DEL OTRO"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 600.48213110916,
+            "t": 468.1434058331763,
+            "r": 763.006340367704,
+            "b": 412.4714071268704,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "Intereses restringidos",
+      "text": "Intereses restringidos",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 590.4610685052044,
+            "t": 397.38866215586665,
+            "r": 773.0355770986347,
+            "b": 317.1855982056334,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            107
+          ]
+        }
+      ],
+      "orig": "PUEDEN DEDICAR MUCHO TIEMPO A UNA TEM\u00c1TICA CONCRETA Y PERDER LA ATENCI\u00d3N Y EL INTER\u00c9S POR EL RESTO DE TEMAS",
+      "text": "PUEDEN DEDICAR MUCHO TIEMPO A UNA TEM\u00c1TICA CONCRETA Y PERDER LA ATENCI\u00d3N Y EL INTER\u00c9S POR EL RESTO DE TEMAS"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 536.4277583988426,
+            "t": 185.95048100206327,
+            "r": 773.5556016935153,
+            "b": 62.952215749257675,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            110
+          ]
+        }
+      ],
+      "orig": "LAS CARACTER\u00cdSTICAS PUEDEN VARIAR SIGNIFICATIVAMENTE DE UNAS PERSONAS A OTRAS. TODOS TIENEN HABILIDADES \u00daNICAS",
+      "text": "LAS CARACTER\u00cdSTICAS PUEDEN VARIAR SIGNIFICATIVAMENTE DE UNAS PERSONAS A OTRAS. TODOS TIENEN HABILIDADES \u00daNICAS"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 236.82060588247433,
+            "t": 756.8789299019381,
+            "r": 573.1657241159196,
+            "b": 613.3317369170247,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "POSIBLES CAUSAS",
+      "text": "POSIBLES CAUSAS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 249.4201360074939,
+            "t": 507.40992584065117,
+            "r": 625.1079690895192,
+            "b": 466.24706172654345,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            63
+          ]
+        }
+      ],
+      "orig": "DIFERENCIAS ESTRUCTURALES Y FUNCIONAMIENTO DISTINTO DEL CEREBRO",
+      "text": "DIFERENCIAS ESTRUCTURALES Y FUNCIONAMIENTO DISTINTO DEL CEREBRO"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 249.4201360074939,
+            "t": 416.3530009253078,
+            "r": 633.8912006520156,
+            "b": 341.89054890135316,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            91
+          ]
+        }
+      ],
+      "orig": "HEREDITARIO EN ALGUNOS CASOS ASOCIADO A OTROS TRASTORNOS COMO TRASTORNO BIPOLAR Y DEPRESI\u00d3N",
+      "text": "HEREDITARIO EN ALGUNOS CASOS ASOCIADO A OTROS TRASTORNOS COMO TRASTORNO BIPOLAR Y DEPRESI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 262.5230746615381,
+            "t": 287.64139748829155,
+            "r": 388.49882437487327,
+            "b": 270.17894308933694,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            10
+          ]
+        }
+      ],
+      "orig": "VACUNAS \u00bf?",
+      "text": "VACUNAS \u00bf?"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 262.5230746615381,
+            "t": 198.04529722146253,
+            "r": 538.2854092183154,
+            "b": 152.08284401000788,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            36
+          ]
+        }
+      ],
+      "orig": "CARENCIAS EN LA CRIANZA EMOCIONAL \u00bf?",
+      "text": "CARENCIAS EN LA CRIANZA EMOCIONAL \u00bf?"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 11.855777587009246,
+            "t": 620.0399293796555,
+            "r": 235.6377783334252,
+            "b": 432.6368888760083,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            49
+          ]
+        }
+      ],
+      "orig": "Interacci\u00f3n social con dificultad o desproporci\u00f3n",
+      "text": "Interacci\u00f3n social con dificultad o desproporci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 49.34548006093825,
+            "t": 182.3410948171079,
+            "r": 316.20095761432685,
+            "b": 43.98874634968172,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            40
+          ]
+        }
+      ],
+      "orig": "Preocupaciones e intereses muy limitados",
+      "text": "Preocupaciones e intereses muy limitados"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 257.28097998870874,
+            "t": 746.4927633107873,
+            "r": 538.3927688791432,
+            "b": 706.2417989158033,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "Rutinas repetitivas",
+      "text": "Rutinas repetitivas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 289.3491264592859,
+            "t": 425.22609426951925,
+            "r": 520.6483694510287,
+            "b": 296.8130171986286,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "SINDROME DE ASPERGER DENTRO DE TEA",
+      "text": "SINDROME DE ASPERGER DENTRO DE TEA"
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 460.9523500211513,
+            "t": 183.36990187621223,
+            "r": 781.4556971278279,
+            "b": 19.08400665159911,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            73
+          ]
+        }
+      ],
+      "orig": "Dificultades y d\u00e9ficit de herramientas comunicativas, comprensi\u00f3n literal",
+      "text": "Dificultades y d\u00e9ficit de herramientas comunicativas, comprensi\u00f3n literal"
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 577.8509001826283,
+            "t": 543.1714677825082,
+            "r": 766.0148508524334,
+            "b": 453.8698113513032,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            25
+          ]
+        }
+      ],
+      "orig": "Rituales e inflexibilidad",
+      "text": "Rituales e inflexibilidad"
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 158.22055467747663,
+            "t": 738.7593942977218,
+            "r": 651.754605299094,
+            "b": 605.1033396703516,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            28
+          ]
+        }
+      ],
+      "orig": "\u00bfQu\u00e9 podemos notar en clase?",
+      "text": "\u00bfQu\u00e9 podemos notar en clase?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 283.8916869211792,
+            "t": 593.8073753480253,
+            "r": 519.0838309080061,
+            "b": 553.5567736044832,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "ADOLESCENTES",
+      "text": "ADOLESCENTES"
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 338.1796434091809,
+            "t": 470.5012038457827,
+            "r": 491.3756516260136,
+            "b": 392.28506867748877,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            60
+          ]
+        }
+      ],
+      "orig": "RUTINAS RIGIDAS Y ESTRUCTURADA INFLEXIBILIDAD EN LOS CAMBIOS",
+      "text": "RUTINAS RIGIDAS Y ESTRUCTURADA INFLEXIBILIDAD EN LOS CAMBIOS"
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 90.96710065970399,
+            "t": 441.9893394337771,
+            "r": 254.48065609663888,
+            "b": 321.77320601548314,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            85
+          ]
+        }
+      ],
+      "orig": "COMPORTAMIENTOS REPETITIVOS. DIFICULTADES PARA EMPATIZAR. CONTACTO VISUAL INAPROPIADO",
+      "text": "COMPORTAMIENTOS REPETITIVOS. DIFICULTADES PARA EMPATIZAR. CONTACTO VISUAL INAPROPIADO"
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 34.73908850253792,
+            "t": 247.6085619329765,
+            "r": 197.35702600179025,
+            "b": 148.39242763968252,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            70
+          ]
+        }
+      ],
+      "orig": "DIFICULTADES PARA MANTENER TURNOS DE PALABRA O NO INTERACCI\u00d3N EN GRUPO",
+      "text": "DIFICULTADES PARA MANTENER TURNOS DE PALABRA O NO INTERACCI\u00d3N EN GRUPO"
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 549.2076393663474,
+            "t": 371.01566879101347,
+            "r": 658.8143170494022,
+            "b": 313.7995327477195,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            33
+          ]
+        }
+      ],
+      "orig": "HIPER/HIPO SENSIBILIDAD SENSORIAL",
+      "text": "HIPER/HIPO SENSIBILIDAD SENSORIAL"
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 612.496437729314,
+            "t": 258.10856149547635,
+            "r": 759.8700331387473,
+            "b": 137.89242807718244,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            81
+          ]
+        }
+      ],
+      "orig": "DIFICULTAD PARA MANTENER LA ATENCI\u00d3N EN UNA TAREA Y SEGUIR INSTRUCCIONES GLOBALES",
+      "text": "DIFICULTAD PARA MANTENER LA ATENCI\u00d3N EN UNA TAREA Y SEGUIR INSTRUCCIONES GLOBALES"
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 106.75036760206783,
+            "t": 572.4124346994812,
+            "r": 211.84444532314774,
+            "b": 535.829936223752,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "SEGUIMIENTO CONTINUADO",
+      "text": "SEGUIMIENTO CONTINUADO"
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 45.39099515870846,
+            "t": 507.16243741823126,
+            "r": 276.4844310298149,
+            "b": 470.57993894250205,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "FIGURAS DE APOYO CERCA PROFESOR/A - COMPA\u00d1ERO/A",
+      "text": "FIGURAS DE APOYO CERCA PROFESOR/A - COMPA\u00d1ERO/A"
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 58.0472111813661,
+            "t": 297.3495303604361,
+            "r": 292.4631625890344,
+            "b": 229.3183331950695,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            67
+          ]
+        }
+      ],
+      "orig": "ANTICIPAR LOS CAMBIOS Y DEJAR \"TIEMPO FUERA\" SI AUMENTA LA ANSIEDAD",
+      "text": "ANTICIPAR LOS CAMBIOS Y DEJAR \"TIEMPO FUERA\" SI AUMENTA LA ANSIEDAD"
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 307.75411206716143,
+            "t": 702.9085644307212,
+            "r": 502.22523685229316,
+            "b": 584.7147220160261,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            64
+          ]
+        }
+      ],
+      "orig": "MARCAR MUCHO SU TAREA. COMPRENDER QUE ENTIENDE LO QUE SE LE PIDE",
+      "text": "MARCAR MUCHO SU TAREA. COMPRENDER QUE ENTIENDE LO QUE SE LE PIDE"
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 312.9837047265118,
+            "t": 447.1321622091095,
+            "r": 486.72871016918714,
+            "b": 367.9452141392875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            14
+          ]
+        }
+      ],
+      "orig": "PAUTAS MEDIDAS",
+      "text": "PAUTAS MEDIDAS"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 316.80006123749695,
+            "t": 230.57411375149331,
+            "r": 493.1746513183001,
+            "b": 87.01662838272455,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            99
+          ]
+        }
+      ],
+      "orig": "UTILIZAR HERRAMIENTAS COMO AGENDAS, CUADERNOS GU\u00cdA, DRIVE PARA ACLARACIONES Y SEGUIMIENTO DE TAREAS",
+      "text": "UTILIZAR HERRAMIENTAS COMO AGENDAS, CUADERNOS GU\u00cdA, DRIVE PARA ACLARACIONES Y SEGUIMIENTO DE TAREAS"
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 557.6975805125999,
+            "t": 591.8731236886191,
+            "r": 736.8441605731587,
+            "b": 447.3419297107525,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            90
+          ]
+        }
+      ],
+      "orig": "FLEXIBILIDAD EN LOS EX\u00c1MENES, EXPLICAR ESTRUCTURA, SIMULACROS, REVISIONES POSTERIORES ETC.",
+      "text": "FLEXIBILIDAD EN LOS EX\u00c1MENES, EXPLICAR ESTRUCTURA, SIMULACROS, REVISIONES POSTERIORES ETC."
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 547.0803934549826,
+            "t": 297.3495303604361,
+            "r": 747.4439616565003,
+            "b": 203.8183342575694,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            68
+          ]
+        }
+      ],
+      "orig": "CONTROLAR LOS DOBLES SENTIDOS Y LA COMPRENSI\u00d3N LITERAL. IRONIAS ETC.",
+      "text": "CONTROLAR LOS DOBLES SENTIDOS Y LA COMPRENSI\u00d3N LITERAL. IRONIAS ETC."
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 71.32082672829875,
+            "t": 68.6906504128898,
+            "r": 757.7322152923233,
+            "b": 12.276350508701512,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            179
+          ]
+        }
+      ],
+      "orig": "SI SON DE LISTADO DE NEAES, TIENEN DI\u00c1GNOSTICO Y HAN SUPERA LAS DIFERENTES ETAPAS EDUCATIVAS CON ADAPTACIONES SIGNIFICATIVAS O METODOL\u00d3GICAS. POR LO TANTO, TIENEN DERECHO A ELLAS.",
+      "text": "SI SON DE LISTADO DE NEAES, TIENEN DI\u00c1GNOSTICO Y HAN SUPERA LAS DIFERENTES ETAPAS EDUCATIVAS CON ADAPTACIONES SIGNIFICATIVAS O METODOL\u00d3GICAS. POR LO TANTO, TIENEN DERECHO A ELLAS."
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 311.0208435058594,
+            "t": 502.17583794536495,
+            "r": 498.4972229003906,
+            "b": 236.82488809008385,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 44.976951599121094,
+            "t": 212.86749083618565,
+            "r": 114.8262710571289,
+            "b": 159.99554305091624,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 49.2234992980957,
+            "t": 127.63458141651631,
+            "r": 116.59521484375,
+            "b": 70.14977966720483,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 48.11074447631836,
+            "t": 42.15576135444098,
+            "r": 107.79642486572266,
+            "b": 0.28430175535561375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 175.59458923339844,
+            "t": 519.5269730493231,
+            "r": 236.4590606689453,
+            "b": 456.9591635314389,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 175.30763244628906,
+            "t": 416.1628076828281,
+            "r": 236.01194763183594,
+            "b": 352.8879364034761,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 187.27261352539062,
+            "t": 311.8286105864348,
+            "r": 235.7363739013672,
+            "b": 248.13665557045283,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 181.59751892089844,
+            "t": 205.55224431737258,
+            "r": 230.69976806640625,
+            "b": 141.46801635556187,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 646.4490356445312,
+            "t": 783.6590565668711,
+            "r": 788.400146484375,
+            "b": 648.4250127068738,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 69.3597412109375,
+            "t": 719.0986800038286,
+            "r": 139.75729370117188,
+            "b": 643.9131108903969,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 69.11609649658203,
+            "t": 318.2647677573762,
+            "r": 177.42327880859375,
+            "b": 206.14294255445532,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 337.1845703125,
+            "t": 694.1530701730212,
+            "r": 456.0243835449219,
+            "b": 563.8596295265529,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 615.9909057617188,
+            "t": 296.23577624853147,
+            "r": 693.8694458007812,
+            "b": 228.02490037316443,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 655.316650390625,
+            "t": 681.5255983583194,
+            "r": 715.4112548828125,
+            "b": 604.6316170892414,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 22.88009262084961,
+            "t": 799.1837575511762,
+            "r": 216.82522583007812,
+            "b": 635.9882299774381,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 629.5634765625,
+            "t": 796.2248418662979,
+            "r": 784.1929321289062,
+            "b": 653.293680267338,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 3
+    },
+    "4": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 4
+    },
+    "5": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 5
+    }
+  }
+}

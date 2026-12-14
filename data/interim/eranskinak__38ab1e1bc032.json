@@ -1,0 +1,183 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "eranskinak",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 2803713495479334695,
+    "filename": "eranskinak.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "ANEXOS",
+      "text": "ANEXOS"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En la intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) se utilizan diferentes anexos .",
+      "text": "En la intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) se utilizan diferentes anexos ."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO 0 - HOJA DE REGISTRO FUNCIONAL DEL COMPORTAMIENTO \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO 0 - HOJA DE REGISTRO FUNCIONAL DEL COMPORTAMIENTO \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO I - SOLICITUD DE LA INTERVENCI\u00d3N \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO I - SOLICITUD DE LA INTERVENCI\u00d3N \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO II - PROTOCOLO DE INTERVENCI\u00d3N EN CRISIS GENERAL \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO II - PROTOCOLO DE INTERVENCI\u00d3N EN CRISIS GENERAL \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO III - PROTOCOLO DE INTREVENCI\u00d3N EN CRISIS PERSONALIZADO \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO III - PROTOCOLO DE INTREVENCI\u00d3N EN CRISIS PERSONALIZADO \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO IV - HORARIO PERSONALIZADO \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO IV - HORARIO PERSONALIZADO \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO V - ACUERDOS Y COMPROMISOS DEL EQUIPO DE INTERVENCI\u00d3N INTERDISCIPLINAR \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO V - ACUERDOS Y COMPROMISOS DEL EQUIPO DE INTERVENCI\u00d3N INTERDISCIPLINAR \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO VI - ESTRATEGIAS METODOL\u00d3GICAS Y RECURSOS PARA LA INTERVENCI\u00d3N \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO VI - ESTRATEGIAS METODOL\u00d3GICAS Y RECURSOS PARA LA INTERVENCI\u00d3N \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ANEXO VII - EVALUACI\u00d3N Y SEGUIMIENTO DE LA INTERVENCI\u00d3N \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF",
+      "text": "ANEXO VII - EVALUACI\u00d3N Y SEGUIMIENTO DE LA INTERVENCI\u00d3N \ud83d\udcca EXPLICACI\u00d3N \ud83d\udcd8 WORD \ud83d\udcc4 PDF"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

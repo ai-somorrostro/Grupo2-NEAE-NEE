@@ -1,0 +1,6181 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "EL ALUMNADO CON AUTISMO EN LA FORMACI\u00d3N PROFESIONAL (1)",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 4820727834386654780,
+    "filename": "EL ALUMNADO CON AUTISMO EN LA FORMACI\u00d3N PROFESIONAL (1).pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/pictures/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/pictures/7"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/pictures/8"
+      },
+      {
+        "$ref": "#/pictures/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/pictures/10"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/pictures/11"
+      },
+      {
+        "$ref": "#/pictures/12"
+      },
+      {
+        "$ref": "#/pictures/13"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/pictures/14"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/pictures/15"
+      },
+      {
+        "$ref": "#/pictures/16"
+      },
+      {
+        "$ref": "#/texts/26"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/pictures/17"
+      },
+      {
+        "$ref": "#/texts/30"
+      },
+      {
+        "$ref": "#/texts/31"
+      },
+      {
+        "$ref": "#/pictures/18"
+      },
+      {
+        "$ref": "#/pictures/19"
+      },
+      {
+        "$ref": "#/texts/32"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/pictures/20"
+      },
+      {
+        "$ref": "#/texts/37"
+      },
+      {
+        "$ref": "#/texts/38"
+      },
+      {
+        "$ref": "#/groups/5"
+      },
+      {
+        "$ref": "#/texts/42"
+      },
+      {
+        "$ref": "#/groups/6"
+      },
+      {
+        "$ref": "#/texts/45"
+      },
+      {
+        "$ref": "#/texts/46"
+      },
+      {
+        "$ref": "#/groups/7"
+      },
+      {
+        "$ref": "#/pictures/21"
+      },
+      {
+        "$ref": "#/pictures/22"
+      },
+      {
+        "$ref": "#/pictures/23"
+      },
+      {
+        "$ref": "#/texts/48"
+      },
+      {
+        "$ref": "#/texts/49"
+      },
+      {
+        "$ref": "#/groups/8"
+      },
+      {
+        "$ref": "#/pictures/24"
+      },
+      {
+        "$ref": "#/texts/53"
+      },
+      {
+        "$ref": "#/pictures/25"
+      },
+      {
+        "$ref": "#/pictures/26"
+      },
+      {
+        "$ref": "#/pictures/27"
+      },
+      {
+        "$ref": "#/pictures/28"
+      },
+      {
+        "$ref": "#/texts/54"
+      },
+      {
+        "$ref": "#/texts/55"
+      },
+      {
+        "$ref": "#/groups/9"
+      },
+      {
+        "$ref": "#/pictures/29"
+      },
+      {
+        "$ref": "#/texts/59"
+      },
+      {
+        "$ref": "#/pictures/30"
+      },
+      {
+        "$ref": "#/pictures/31"
+      },
+      {
+        "$ref": "#/pictures/32"
+      },
+      {
+        "$ref": "#/texts/60"
+      },
+      {
+        "$ref": "#/texts/61"
+      },
+      {
+        "$ref": "#/groups/10"
+      },
+      {
+        "$ref": "#/pictures/33"
+      },
+      {
+        "$ref": "#/texts/65"
+      },
+      {
+        "$ref": "#/pictures/34"
+      },
+      {
+        "$ref": "#/pictures/35"
+      },
+      {
+        "$ref": "#/pictures/36"
+      },
+      {
+        "$ref": "#/pictures/37"
+      },
+      {
+        "$ref": "#/texts/66"
+      },
+      {
+        "$ref": "#/texts/67"
+      },
+      {
+        "$ref": "#/pictures/38"
+      },
+      {
+        "$ref": "#/texts/68"
+      },
+      {
+        "$ref": "#/pictures/39"
+      },
+      {
+        "$ref": "#/texts/69"
+      },
+      {
+        "$ref": "#/texts/70"
+      },
+      {
+        "$ref": "#/texts/71"
+      },
+      {
+        "$ref": "#/texts/72"
+      },
+      {
+        "$ref": "#/texts/73"
+      },
+      {
+        "$ref": "#/texts/74"
+      },
+      {
+        "$ref": "#/groups/11"
+      },
+      {
+        "$ref": "#/texts/78"
+      },
+      {
+        "$ref": "#/texts/79"
+      },
+      {
+        "$ref": "#/pictures/40"
+      },
+      {
+        "$ref": "#/pictures/41"
+      },
+      {
+        "$ref": "#/pictures/42"
+      },
+      {
+        "$ref": "#/texts/80"
+      },
+      {
+        "$ref": "#/groups/12"
+      },
+      {
+        "$ref": "#/texts/82"
+      },
+      {
+        "$ref": "#/texts/83"
+      },
+      {
+        "$ref": "#/texts/84"
+      },
+      {
+        "$ref": "#/texts/85"
+      },
+      {
+        "$ref": "#/texts/86"
+      },
+      {
+        "$ref": "#/texts/87"
+      },
+      {
+        "$ref": "#/pictures/43"
+      },
+      {
+        "$ref": "#/pictures/44"
+      },
+      {
+        "$ref": "#/texts/88"
+      },
+      {
+        "$ref": "#/texts/89"
+      },
+      {
+        "$ref": "#/texts/90"
+      },
+      {
+        "$ref": "#/groups/13"
+      },
+      {
+        "$ref": "#/pictures/45"
+      },
+      {
+        "$ref": "#/pictures/46"
+      },
+      {
+        "$ref": "#/pictures/47"
+      },
+      {
+        "$ref": "#/pictures/48"
+      },
+      {
+        "$ref": "#/texts/95"
+      },
+      {
+        "$ref": "#/texts/96"
+      },
+      {
+        "$ref": "#/groups/14"
+      },
+      {
+        "$ref": "#/texts/99"
+      },
+      {
+        "$ref": "#/pictures/49"
+      },
+      {
+        "$ref": "#/pictures/50"
+      },
+      {
+        "$ref": "#/pictures/51"
+      },
+      {
+        "$ref": "#/texts/100"
+      },
+      {
+        "$ref": "#/pictures/52"
+      },
+      {
+        "$ref": "#/pictures/53"
+      },
+      {
+        "$ref": "#/tables/0"
+      },
+      {
+        "$ref": "#/texts/101"
+      },
+      {
+        "$ref": "#/texts/102"
+      },
+      {
+        "$ref": "#/groups/15"
+      },
+      {
+        "$ref": "#/pictures/54"
+      },
+      {
+        "$ref": "#/texts/105"
+      },
+      {
+        "$ref": "#/texts/106"
+      },
+      {
+        "$ref": "#/groups/16"
+      },
+      {
+        "$ref": "#/pictures/55"
+      },
+      {
+        "$ref": "#/pictures/56"
+      },
+      {
+        "$ref": "#/pictures/57"
+      },
+      {
+        "$ref": "#/pictures/58"
+      },
+      {
+        "$ref": "#/pictures/59"
+      },
+      {
+        "$ref": "#/pictures/60"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/2"
+        },
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/33"
+        },
+        {
+          "$ref": "#/texts/34"
+        },
+        {
+          "$ref": "#/texts/35"
+        },
+        {
+          "$ref": "#/texts/36"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/39"
+        },
+        {
+          "$ref": "#/texts/40"
+        },
+        {
+          "$ref": "#/texts/41"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/43"
+        },
+        {
+          "$ref": "#/texts/44"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/47"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/50"
+        },
+        {
+          "$ref": "#/texts/51"
+        },
+        {
+          "$ref": "#/texts/52"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/56"
+        },
+        {
+          "$ref": "#/texts/57"
+        },
+        {
+          "$ref": "#/texts/58"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/62"
+        },
+        {
+          "$ref": "#/texts/63"
+        },
+        {
+          "$ref": "#/texts/64"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/75"
+        },
+        {
+          "$ref": "#/texts/76"
+        },
+        {
+          "$ref": "#/texts/77"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/81"
+        }
+      ],
+      "content_layer": "body",
+      "name": "group",
+      "label": "key_value_area"
+    },
+    {
+      "self_ref": "#/groups/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/91"
+        },
+        {
+          "$ref": "#/texts/92"
+        },
+        {
+          "$ref": "#/texts/93"
+        },
+        {
+          "$ref": "#/texts/94"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/97"
+        },
+        {
+          "$ref": "#/texts/98"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/103"
+        },
+        {
+          "$ref": "#/texts/104"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/107"
+        },
+        {
+          "$ref": "#/texts/108"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 36.863114679619635,
+            "t": 390.1359597231007,
+            "r": 280.5431638596309,
+            "b": 382.05112290692307,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            67
+          ]
+        }
+      ],
+      "orig": "\u00a9 2026. Este trabajo tiene licencia abierta a trav\u00e9s de CC BY 4.0 .",
+      "text": "\u00a9 2026. Este trabajo tiene licencia abierta a trav\u00e9s de CC BY 4.0 ."
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 172.50484077015471,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            14
+          ]
+        }
+      ],
+      "orig": "Necesitamos...",
+      "text": "Necesitamos..."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 51.41092117014942,
+            "t": 293.30749714084004,
+            "r": 263.3763508660429,
+            "b": 259.666990652148,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "\u25cf CONOCER",
+      "text": "CONOCER",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 87.41092254714943,
+            "t": 238.70750289364025,
+            "r": 314.006352904203,
+            "b": 205.06699640494824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            10
+          ]
+        }
+      ],
+      "orig": "\u25cb ENTENDER",
+      "text": "ENTENDER",
+      "enumerated": false,
+      "marker": "\u25cb"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 123.41092144914936,
+            "t": 184.10750864644052,
+            "r": 408.8763576220431,
+            "b": 150.46700215774848,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            12
+          ]
+        }
+      ],
+      "orig": "\u25a0 COMPRENDER",
+      "text": "\u25a0 COMPRENDER",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 159.41092260114934,
+            "t": 129.5075293992412,
+            "r": 342.64135258152294,
+            "b": 95.86702291054922,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            8
+          ]
+        }
+      ],
+      "orig": "\u25cf APOYAR",
+      "text": "APOYAR",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 258.9048435349547,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            23
+          ]
+        }
+      ],
+      "orig": "\u00bfQu\u00e9 es el autismo/TEA?",
+      "text": "\u00bfQu\u00e9 es el autismo/TEA?"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 50.97375763116019,
+            "t": 289.00918393579406,
+            "r": 632.8797663006515,
+            "b": 252.02602582880186,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            110
+          ]
+        }
+      ],
+      "orig": "El autismo es una condici\u00f3n del neurodesarrollo que implica a distintas \u00e1reas del funcionamiento de la persona",
+      "text": "El autismo es una condici\u00f3n del neurodesarrollo que implica a distintas \u00e1reas del funcionamiento de la persona",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 47.8606672815413,
+            "t": 219.50168997780432,
+            "r": 645.3298141260534,
+            "b": 159.40217997217198,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            143
+          ]
+        }
+      ],
+      "orig": "El concepto de \"espectro\" implica que la variabilidad de sus manifestaciones e implicaciones es muy grande entre las personas en esta condici\u00f3n",
+      "text": "El concepto de \"espectro\" implica que la variabilidad de sus manifestaciones e implicaciones es muy grande entre las personas en esta condici\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 511.64064512250013,
+            "t": 123.24671830764532,
+            "r": 645.7590467102889,
+            "b": 111.45236801964751,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "(Autismo Espa\u00f1a, 2024)",
+      "text": "(Autismo Espa\u00f1a, 2024)"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 288.3168444761387,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "Alumnado autista en el aula",
+      "text": "Alumnado autista en el aula"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 41.76574933650393,
+            "t": 320.2531334356004,
+            "r": 416.6887531835396,
+            "b": 298.3765160004448,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            35
+          ]
+        }
+      ],
+      "orig": "El autismo no se cura, se comprende",
+      "text": "El autismo no se cura, se comprende",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 41.76574933650393,
+            "t": 285.6653215052904,
+            "r": 289.65025224330776,
+            "b": 221.24030951900016,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            92
+          ]
+        }
+      ],
+      "orig": "\u25aa Sensibilizar hacia el alumnado con autismo. Su derecho a la educaci\u00f3n inclusiva de calidad",
+      "text": "Sensibilizar hacia el alumnado con autismo. Su derecho a la educaci\u00f3n inclusiva de calidad",
+      "enumerated": false,
+      "marker": "\u25aa"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 41.76574933650393,
+            "t": 211.1093153694983,
+            "r": 290.5834398751698,
+            "b": 146.68430263320806,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            82
+          ]
+        }
+      ],
+      "orig": "\u25aa Reflexionar sobre sus necesidades y las responsabilidades de los y las docentes.",
+      "text": "Reflexionar sobre sus necesidades y las responsabilidades de los y las docentes.",
+      "enumerated": false,
+      "marker": "\u25aa"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 41.76574933650393,
+            "t": 136.55330998370619,
+            "r": 295.6830027208557,
+            "b": 96.98030104268003,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            63
+          ]
+        }
+      ],
+      "orig": "\u25aa Compartir algunas estrategias para una intervenci\u00f3n adecuada.",
+      "text": "Compartir algunas estrategias para una intervenci\u00f3n adecuada.",
+      "enumerated": false,
+      "marker": "\u25aa"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 345.9567110706144,
+            "t": 48.14149393802819,
+            "r": 407.0287144129185,
+            "b": 27.8739928288432,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            4
+          ]
+        }
+      ],
+      "orig": "TDAH",
+      "text": "TDAH"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/pictures/12"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 87.5056173401801,
+            "r": 579.181143533796,
+            "b": 79.21436707486009,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "DESREGULACI\u00d3N",
+      "text": "DESREGULACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/pictures/12"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 76.70561549458006,
+            "r": 555.196142766276,
+            "b": 68.41436522926006,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "EMOCIONAL",
+      "text": "EMOCIONAL"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 288.3168444761387,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "Alumnado autista en el aula",
+      "text": "Alumnado autista en el aula"
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 32.5492135415748,
+            "t": 312.97085026006727,
+            "r": 339.8016402556521,
+            "b": 295.6597864404159,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            35
+          ]
+        }
+      ],
+      "orig": "El autismo no se cura, se comprende",
+      "text": "El autismo no se cura, se comprende",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 32.5492135415748,
+            "t": 266.5536938197183,
+            "r": 322.58322282266283,
+            "b": 249.43286241131761,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            33
+          ]
+        }
+      ],
+      "orig": "\u274f Marco \u00c9tico: derechos, dignidad",
+      "text": "\u274f Marco \u00c9tico: derechos, dignidad",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 32.5492135415748,
+            "t": 225.15369174491832,
+            "r": 564.1792305537347,
+            "b": 208.03286033651761,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            65
+          ]
+        }
+      ],
+      "orig": "\u274f Calidad de vida: empleabilidad, autorrealizaci\u00f3n, participaci\u00f3n",
+      "text": "\u274f Calidad de vida: empleabilidad, autorrealizaci\u00f3n, participaci\u00f3n",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 32.5492135415748,
+            "t": 183.75369792011855,
+            "r": 530.3032294697027,
+            "b": 166.63286651171785,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            59
+          ]
+        }
+      ],
+      "orig": "\u274f Inclusi\u00f3n real: presencia-pertenencia (ETHAZI, proyectos)",
+      "text": "\u274f Inclusi\u00f3n real: presencia-pertenencia (ETHAZI, proyectos)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 316.34056012289756,
+            "t": 99.99384059730323,
+            "r": 377.41256346520163,
+            "b": 79.72633948811824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            4
+          ]
+        }
+      ],
+      "orig": "TDAH",
+      "text": "TDAH"
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/pictures/15"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 87.5056173401801,
+            "r": 579.181143533796,
+            "b": 79.21436707486009,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "DESREGULACI\u00d3N",
+      "text": "DESREGULACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/pictures/15"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 76.70561549458006,
+            "r": 555.196142766276,
+            "b": 68.41436522926006,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "EMOCIONAL",
+      "text": "EMOCIONAL"
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 267.9948438258347,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "Apoyos a la comunicaci\u00f3n",
+      "text": "Apoyos a la comunicaci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 37.21225094079199,
+            "t": 317.4937408472998,
+            "r": 450.30321003820205,
+            "b": 240.12407500654479,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            132
+          ]
+        }
+      ],
+      "orig": "\u00b7 Soportes Visuales: Uso de agendas, diagramas de flujo de procesos y se\u00f1al\u00e9tica en talleres, accesibilidad cognitiva (herramientas)",
+      "text": "Soportes Visuales: Uso de agendas, diagramas de flujo de procesos y se\u00f1al\u00e9tica en talleres, accesibilidad cognitiva (herramientas)",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 37.21225094079199,
+            "t": 225.6937439097,
+            "r": 471.49575296936365,
+            "b": 148.32409081894536,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            113
+          ]
+        }
+      ],
+      "orig": "\u00b7 Claridad Pragm\u00e1tica: Instrucciones directas, evitando dobles sentidos o iron\u00edas en la explicaci\u00f3n de los retos.",
+      "text": "Claridad Pragm\u00e1tica: Instrucciones directas, evitando dobles sentidos o iron\u00edas en la explicaci\u00f3n de los retos.",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 37.21225094079199,
+            "t": 133.89375597210045,
+            "r": 460.4999988164995,
+            "b": 87.12405886054438,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            77
+          ]
+        }
+      ],
+      "orig": "\u00b7 Sistemas Aumentativos: Si fuera necesario, adaptar la comunicaci\u00f3n t\u00e9cnica.",
+      "text": "Sistemas Aumentativos: Si fuera necesario, adaptar la comunicaci\u00f3n t\u00e9cnica.",
+      "enumerated": false,
+      "marker": "\u00b7"
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 87.5056173401801,
+            "r": 579.181143533796,
+            "b": 79.21436707486009,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "DESREGULACI\u00d3N",
+      "text": "DESREGULACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 76.70561549458006,
+            "r": 555.196142766276,
+            "b": 68.41436522926006,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "EMOCIONAL",
+      "text": "EMOCIONAL"
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 7,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 455.4108498231467,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "Puntos de partida en la estrateg\u00eda metodol\u00f3gica",
+      "text": "Puntos de partida en la estrateg\u00eda metodol\u00f3gica",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 7,
+          "bbox": {
+            "l": 51.45766064664508,
+            "t": 317.4581079486596,
+            "r": 474.4876126836032,
+            "b": 276.025749072379,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            72
+          ]
+        }
+      ],
+      "orig": "\u25cf Anticipaci\u00f3n: Comunicar cambios de horario o de taller con antelaci\u00f3n.",
+      "text": "Anticipaci\u00f3n: Comunicar cambios de horario o de taller con antelaci\u00f3n.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 7,
+          "bbox": {
+            "l": 51.45766064664508,
+            "t": 254.45810518265955,
+            "r": 384.3075797978422,
+            "b": 213.02574480637895,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            77
+          ]
+        }
+      ],
+      "orig": "\u25cf Entornos Predecibles: Organizaci\u00f3n f\u00edsica del taller/laboratorio constante.",
+      "text": "Entornos Predecibles: Organizaci\u00f3n f\u00edsica del taller/laboratorio constante.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 7,
+          "bbox": {
+            "l": 51.45766064664508,
+            "t": 191.45810316665953,
+            "r": 481.86756791976177,
+            "b": 150.02574279037896,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            106
+          ]
+        }
+      ],
+      "orig": "\u25cf Sensibilidad Sensorial: Control de ruidos (maquinaria, ecos) y niveles de iluminaci\u00f3n donde sea posible.",
+      "text": "Sensibilidad Sensorial: Control de ruidos (maquinaria, ecos) y niveles de iluminaci\u00f3n donde sea posible.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 7,
+          "bbox": {
+            "l": 51.45766064664508,
+            "t": 128.45810115065956,
+            "r": 481.5225679087218,
+            "b": 60.025739910378945,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            174
+          ]
+        }
+      ],
+      "orig": "TDAH \u25cf Evaluaci\u00f3n Flexible: Permitir diferentes v\u00edas para demostrar la competencia (evidencias gr\u00e1ficas, v\u00eddeos, demostraciones pr\u00e1cticas en lugar de solo ex\u00e1menes te\u00f3ricos).",
+      "text": "TDAH \u25cf Evaluaci\u00f3n Flexible: Permitir diferentes v\u00edas para demostrar la competencia (evidencias gr\u00e1ficas, v\u00eddeos, demostraciones pr\u00e1cticas en lugar de solo ex\u00e1menes te\u00f3ricos).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 474.59885043716287,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "text": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 46.51774948856793,
+            "t": 323.00101987603273,
+            "r": 141.0057525121839,
+            "b": 311.5871322704323,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "Activar el equipo",
+      "text": "Activar el equipo",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 54.01770322856644,
+            "t": 294.57301896633675,
+            "r": 518.0939745790067,
+            "b": 266.46713082659227,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            164
+          ]
+        }
+      ],
+      "orig": "\u25cf Barreras adicionales: Dificultad para interpretar los \"rituales\" sociales de inicio de clase; estr\u00e9s ante la elecci\u00f3n de compa\u00f1eros/as si el grupo no es dirigido.",
+      "text": "Barreras adicionales: Dificultad para interpretar los \"rituales\" sociales de inicio de clase; estr\u00e9s ante la elecci\u00f3n de compa\u00f1eros/as si el grupo no es dirigido.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 54.01770322856644,
+            "t": 261.453025406497,
+            "r": 515.489764495672,
+            "b": 216.78712923683224,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            182
+          ]
+        }
+      ],
+      "orig": "\u25cf Posibles Ajustes: * Tarjetas de Rol: Entregar una tarjeta f\u00edsica con las funciones exactas del rol asignado (ej: \"Secretario: tu funci\u00f3n es anotar los acuerdos en esta plantilla\").",
+      "text": "Posibles Ajustes: * Tarjetas de Rol: Entregar una tarjeta f\u00edsica con las funciones exactas del rol asignado (ej: \"Secretario: tu funci\u00f3n es anotar los acuerdos en esta plantilla\").",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 90.01770588056648,
+            "t": 211.77301631673672,
+            "r": 518.1900345820806,
+            "b": 183.66712817699226,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            123
+          ]
+        }
+      ],
+      "orig": "\u25cb Din\u00e1micas Estructuradas: Sustituir din\u00e1micas de \"rompehielo\" abiertas por juegos con reglas claras y objetivos definidos.",
+      "text": "Din\u00e1micas Estructuradas: Sustituir din\u00e1micas de \"rompehielo\" abiertas por juegos con reglas claras y objetivos definidos.",
+      "enumerated": false,
+      "marker": "\u25cb"
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 44.070866910267696,
+            "t": 168.99905244796992,
+            "r": 127.61486958367568,
+            "b": 157.58516484236944,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "1.Plantear reto",
+      "text": "1.Plantear reto",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 54.8228207543302,
+            "t": 140.57105153827393,
+            "r": 502.2070915706265,
+            "b": 112.46516339852946,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            132
+          ]
+        }
+      ],
+      "orig": "\u25cf Barreras adicionales: Uso de lenguaje figurado o met\u00e1foras en la presentaci\u00f3n del reto (\"ten\u00e9is que volar alto\", \"sed tiburones\").",
+      "text": "Barreras adicionales: Uso de lenguaje figurado o met\u00e1foras en la presentaci\u00f3n del reto (\"ten\u00e9is que volar alto\", \"sed tiburones\").",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 54.8228207543302,
+            "t": 107.45105797843416,
+            "r": 501.1032790353046,
+            "b": 79.34516233868942,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            106
+          ]
+        }
+      ],
+      "orig": "TDAH \u25cf Posibles Ajustes: * Glosario del Reto: Listado de t\u00e9rminos t\u00e9cnicos o palabras clave que se usar\u00e1n.",
+      "text": "TDAH \u25cf Posibles Ajustes: * Glosario del Reto: Listado de t\u00e9rminos t\u00e9cnicos o palabras clave que se usar\u00e1n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 87.5056173401801,
+            "r": 579.181143533796,
+            "b": 79.21436707486009,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "DESREGULACI\u00d3N",
+      "text": "DESREGULACI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 500.242141007748,
+            "t": 76.70561549458006,
+            "r": 555.196142766276,
+            "b": 68.41436522926006,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "EMOCIONAL",
+      "text": "EMOCIONAL"
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 90.82282340633024,
+            "t": 74.33104941859392,
+            "r": 507.93102425379215,
+            "b": 46.22516127884944,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            111
+          ]
+        }
+      ],
+      "orig": "\u25cb Apoyo Visual: Presentar el reto con un v\u00eddeo subtitulado o una infograf\u00eda que resuma el \"qu\u00e9, c\u00f3mo y cu\u00e1ndo\".",
+      "text": "Apoyo Visual: Presentar el reto con un v\u00eddeo subtitulado o una infograf\u00eda que resuma el \"qu\u00e9, c\u00f3mo y cu\u00e1ndo\".",
+      "enumerated": false,
+      "marker": "\u25cb"
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 474.59885043716287,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "text": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 314.9978341199308,
+            "r": 308.15587286098753,
+            "b": 300.7304746129302,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            37
+          ]
+        }
+      ],
+      "orig": "2. Obtener y organizar la informaci\u00f3n",
+      "text": "2. Obtener y organizar la informaci\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 61.762778726408854,
+            "t": 282.46283607881094,
+            "r": 486.36785081377104,
+            "b": 226.63047899173043,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            171
+          ]
+        }
+      ],
+      "orig": "\u25cf Barreras adicionales: Dificultad para discernir entre una fuente de informaci\u00f3n fiable y una que no lo es; tendencia a profundizar en detalles irrelevantes (hiper-foco).",
+      "text": "Barreras adicionales: Dificultad para discernir entre una fuente de informaci\u00f3n fiable y una que no lo es; tendencia a profundizar en detalles irrelevantes (hiper-foco).",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 61.762778726408854,
+            "t": 220.36283784161105,
+            "r": 491.1975659683216,
+            "b": 185.23048516693066,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            115
+          ]
+        }
+      ],
+      "orig": "\u25cf Posibles Ajustes: * Jerarqu\u00eda de Fuentes: Lista de enlaces y libros recomendados con una puntuaci\u00f3n de prioridad.",
+      "text": "Posibles Ajustes: * Jerarqu\u00eda de Fuentes: Lista de enlaces y libros recomendados con una puntuaci\u00f3n de prioridad.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 97.76277837840881,
+            "t": 178.9628515168115,
+            "r": 484.8978507667309,
+            "b": 143.8304988421312,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            107
+          ]
+        }
+      ],
+      "orig": "\u25cb Fichas de Resumen: Plantillas donde el alumno debe extraer solo 3 ideas clave por cada fuente consultada.",
+      "text": "Fichas de Resumen: Plantillas donde el alumno debe extraer solo 3 ideas clave por cada fuente consultada.",
+      "enumerated": false,
+      "marker": "\u25cb"
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 316.34056012289756,
+            "t": 99.99384059730323,
+            "r": 377.41256346520163,
+            "b": 79.72633948811824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            4
+          ]
+        }
+      ],
+      "orig": "TDAH",
+      "text": "TDAH"
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 469.7208502810668,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "text": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 47.996103035875244,
+            "t": 321.34034807289123,
+            "r": 210.13110822419526,
+            "b": 307.0729885658906,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "3.Presentar propuestas",
+      "text": "3.Presentar propuestas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 52.87104469187337,
+            "t": 288.80535003177135,
+            "r": 516.8506680392206,
+            "b": 253.67299060709075,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            134
+          ]
+        }
+      ],
+      "orig": "\u25cf Barreras adicionales: Dificultad para leer el lenguaje corporal de sus compa\u00f1eros/as (aburrimiento, inter\u00e9s, duda) mientras explica.",
+      "text": "Barreras adicionales: Dificultad para leer el lenguaje corporal de sus compa\u00f1eros/as (aburrimiento, inter\u00e9s, duda) mientras explica.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 52.87104469187337,
+            "t": 247.40535245697146,
+            "r": 508.4508402704263,
+            "b": 191.57299911989108,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            152
+          ]
+        }
+      ],
+      "orig": "\u25cf Posibles Ajustes: * Formato de Gui\u00f3n: Estructura tipo \"Elevator Pitch\" con tiempos marcados (30 segundos para el problema, 1 minuto para la soluci\u00f3n).",
+      "text": "Posibles Ajustes: * Formato de Gui\u00f3n: Estructura tipo \"Elevator Pitch\" con tiempos marcados (30 segundos para el problema, 1 minuto para la soluci\u00f3n).",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 88.87104434387334,
+            "t": 185.3053654697719,
+            "r": 501.9709825630711,
+            "b": 129.4730046326913,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            145
+          ]
+        }
+      ],
+      "orig": "\u25cb Uso de Prototipos: Permitir que el alumnado se apoye en un objeto f\u00edsico o maqueta para desviar la atenci\u00f3n visual del p\u00fablico hacia el objeto.",
+      "text": "Uso de Prototipos: Permitir que el alumnado se apoye en un objeto f\u00edsico o maqueta para desviar la atenci\u00f3n visual del p\u00fablico hacia el objeto.",
+      "enumerated": false,
+      "marker": "\u25cb"
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 316.34056012289756,
+            "t": 99.99384059730323,
+            "r": 377.41256346520163,
+            "b": 79.72633948811824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            4
+          ]
+        }
+      ],
+      "orig": "TDAH",
+      "text": "TDAH"
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 474.59885043716287,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            47
+          ]
+        }
+      ],
+      "orig": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "text": "Metodolog\u00eda por proyectos y el Alumnado Autista",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 47.605744158883766,
+            "t": 321.3471614256092,
+            "r": 198.40575369698388,
+            "b": 306.1286441425633,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "4.Planificar acciones",
+      "text": "4.Planificar acciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/62",
+      "parent": {
+        "$ref": "#/groups/10"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 51.60803565145709,
+            "t": 287.44316034618123,
+            "r": 478.80577030728415,
+            "b": 249.9686423454433,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            115
+          ]
+        }
+      ],
+      "orig": "\u25cf Barreras adicionales: Ceguera temporal (dificultad para calcular cu\u00e1nto se tarda en realidad en hacer una tarea).",
+      "text": "Barreras adicionales: Ceguera temporal (dificultad para calcular cu\u00e1nto se tarda en realidad en hacer una tarea).",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/63",
+      "parent": {
+        "$ref": "#/groups/10"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 51.60803565145709,
+            "t": 243.28315893306126,
+            "r": 512.5097981033131,
+            "b": 183.72863272576305,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            124
+          ]
+        }
+      ],
+      "orig": "\u25cf Posibles Ajustes: * Margen de Maniobra: A\u00f1adir un 20% de tiempo extra \"de seguridad\" en su planificaci\u00f3n para imprevistos.",
+      "text": "Posibles Ajustes: * Margen de Maniobra: A\u00f1adir un 20% de tiempo extra \"de seguridad\" en su planificaci\u00f3n para imprevistos.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/64",
+      "parent": {
+        "$ref": "#/groups/10"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 87.60803530345704,
+            "t": 177.043149313381,
+            "r": 478.87888410912376,
+            "b": 117.48861560608259,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            108
+          ]
+        }
+      ],
+      "orig": "\u25cb Visualizaci\u00f3n Kanban: Tablero f\u00edsico con columnas claras: \"Pendiente\", \"En proceso\", \"Bloqueado\", \"Hecho\".",
+      "text": "Visualizaci\u00f3n Kanban: Tablero f\u00edsico con columnas claras: \"Pendiente\", \"En proceso\", \"Bloqueado\", \"Hecho\".",
+      "enumerated": false,
+      "marker": "\u25cb"
+    },
+    {
+      "self_ref": "#/texts/65",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 316.34056012289756,
+            "t": 99.99384059730323,
+            "r": 377.41256346520163,
+            "b": 79.72633948811824,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            4
+          ]
+        }
+      ],
+      "orig": "TDAH",
+      "text": "TDAH"
+    },
+    {
+      "self_ref": "#/texts/66",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 12,
+          "bbox": {
+            "l": 45.00000144,
+            "t": 261.83999612388004,
+            "r": 358.34402125900823,
+            "b": 193.15296783378835,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            29
+          ]
+        }
+      ],
+      "orig": "Transici\u00f3n al Entorno Laboral",
+      "text": "Transici\u00f3n al Entorno Laboral",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/67",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 12,
+          "bbox": {
+            "l": 45.00000144,
+            "t": 173.90999260512,
+            "r": 321.80401029772804,
+            "b": 135.03916050071928,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            51
+          ]
+        }
+      ],
+      "orig": "Del aula a la Formaci\u00f3n DUAL y el Centro de Trabajo",
+      "text": "Del aula a la Formaci\u00f3n DUAL y el Centro de Trabajo"
+    },
+    {
+      "self_ref": "#/texts/68",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 381.30484745175465,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            39
+          ]
+        }
+      ],
+      "orig": "El itinerario: Oportunidades en equidad",
+      "text": "El itinerario: Oportunidades en equidad",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/69",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 56.67915781373299,
+            "t": 318.63094223619026,
+            "r": 662.9071772130294,
+            "b": 292.8170541697898,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            156
+          ]
+        }
+      ],
+      "orig": "El *objetivo debe ser proporcionar experiencias inclusivas en el mercado abierto. El contexto especial deber\u00eda ser nuestra \u00faltima alternativa no la primera.",
+      "text": "El *objetivo debe ser proporcionar experiencias inclusivas en el mercado abierto. El contexto especial deber\u00eda ser nuestra \u00faltima alternativa no la primera."
+    },
+    {
+      "self_ref": "#/texts/70",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 139.12081195186585,
+            "t": 259.7610651473542,
+            "r": 205.6158119347058,
+            "b": 230.27518978404362,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            3
+          ]
+        }
+      ],
+      "orig": "33%",
+      "text": "33%"
+    },
+    {
+      "self_ref": "#/texts/71",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 92.05616844579728,
+            "t": 225.4940950058112,
+            "r": 268.4561740905973,
+            "b": 208.3732635974105,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "Discapacidad M\u00ednima",
+      "text": "Discapacidad M\u00ednima",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/72",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 61.43079721578545,
+            "t": 187.6774062956772,
+            "r": 305.70580503258554,
+            "b": 146.4100474246767,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            64
+          ]
+        }
+      ],
+      "orig": "Requisito legal para acceder a CEE y programas de EcA de Lanbide",
+      "text": "Requisito legal para acceder a CEE y programas de EcA de Lanbide"
+    },
+    {
+      "self_ref": "#/texts/73",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 38.59705173510562,
+            "t": 110.75054093651761,
+            "r": 326.74106996021396,
+            "b": 57.13202992467188,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            85
+          ]
+        }
+      ],
+      "orig": "\u00bfY si tengo un diagn\u00f3stico TEA pero no tengo valoraci\u00f3n de la D. o no alcanzo el 33%?",
+      "text": "\u00bfY si tengo un diagn\u00f3stico TEA pero no tengo valoraci\u00f3n de la D. o no alcanzo el 33%?"
+    },
+    {
+      "self_ref": "#/texts/74",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 408.7440880798104,
+            "t": 269.9250100588505,
+            "r": 578.1036252343154,
+            "b": 252.76613116948445,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "El Ecosistema Vasco",
+      "text": "El Ecosistema Vasco",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/75",
+      "parent": {
+        "$ref": "#/groups/11"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 370.3582918514649,
+            "t": 242.8703205618504,
+            "r": 660.4581511346603,
+            "b": 228.60296105484983,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            40
+          ]
+        }
+      ],
+      "orig": "Empresa Ordinaria: Con apoyo de Lanbide.",
+      "text": "Empresa Ordinaria: Con apoyo de Lanbide.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/76",
+      "parent": {
+        "$ref": "#/groups/11"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 372.60829192346495,
+            "t": 206.6813194038024,
+            "r": 580.3731410719399,
+            "b": 192.41395989680183,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            29
+          ]
+        }
+      ],
+      "orig": "CEE-Iniciativa Social: EHLABE",
+      "text": "CEE-Iniciativa Social: EHLABE",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/77",
+      "parent": {
+        "$ref": "#/groups/11"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 372.60829192346495,
+            "t": 171.99629329388162,
+            "r": 586.9431262821795,
+            "b": 157.72893378688104,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            29
+          ]
+        }
+      ],
+      "orig": "Centros Ocupacionales: Red de",
+      "text": "Centros Ocupacionales: Red de",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/78",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 372.60829192346495,
+            "t": 144.9962939298817,
+            "r": 516.353296523305,
+            "b": 130.72893442288108,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "Diputaciones Forales.",
+      "text": "Diputaciones Forales."
+    },
+    {
+      "self_ref": "#/texts/79",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 405.4564479746059,
+            "t": 95.83198975412398,
+            "r": 620.8464471745856,
+            "b": 82.51578802316874,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            25
+          ]
+        }
+      ],
+      "orig": "MODELO VASCO DE INCLUSI\u00d3N",
+      "text": "MODELO VASCO DE INCLUSI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/80",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 163.9566952466141,
+            "t": 30.34851318740283,
+            "r": 641.4447213782305,
+            "b": 19.885782644479775,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            94
+          ]
+        }
+      ],
+      "orig": "*Es un objetivo de todos y todas, no solo del equipo docente. Se trata de un cambio sist\u00e9mico.",
+      "text": "*Es un objetivo de todos y todas, no solo del equipo docente. Se trata de un cambio sist\u00e9mico."
+    },
+    {
+      "self_ref": "#/texts/81",
+      "parent": {
+        "$ref": "#/groups/12"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 295.66084471114675,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        }
+      ],
+      "orig": "La hoja de ruta: Hitos cr\u00edticos",
+      "text": "La hoja de ruta: Hitos cr\u00edticos",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/82",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 58.35680736741777,
+            "t": 294.90439310819073,
+            "r": 151.37873763286944,
+            "b": 281.2313154935751,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "An\u00e1lisis Perfil",
+      "text": "An\u00e1lisis Perfil",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/83",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 45.08506644272208,
+            "t": 254.3899675042291,
+            "r": 173.88515618407484,
+            "b": 222.85407118390836,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "Identificar intereses y estresores (JD-R).",
+      "text": "Identificar intereses y estresores (JD-R)."
+    },
+    {
+      "self_ref": "#/texts/84",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 209.60799295745554,
+            "t": 294.90439310819073,
+            "r": 334.47099501057147,
+            "b": 281.2313154935751,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "Selecci\u00f3n Empresa",
+      "text": "Selecci\u00f3n Empresa",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/85",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 208.2690164146083,
+            "t": 254.3899675042291,
+            "r": 347.3098022944133,
+            "b": 222.85407118390836,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            39
+          ]
+        }
+      ],
+      "orig": "Emparejamiento seg\u00fan cultura inclusiva.",
+      "text": "Emparejamiento seg\u00fan cultura inclusiva."
+    },
+    {
+      "self_ref": "#/texts/86",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 366.4047769749525,
+            "t": 294.90439310819073,
+            "r": 512.0111950956077,
+            "b": 281.2313154935751,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "Plan Formativo DUAL",
+      "text": "Plan Formativo DUAL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/87",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 374.9009313718294,
+            "t": 254.39090500425908,
+            "r": 509.693925194205,
+            "b": 204.18636808654185,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            55
+          ]
+        }
+      ],
+      "orig": "Integrar ajustes y figuras espec\u00edficas \u00bfen el convenio?",
+      "text": "Integrar ajustes y figuras espec\u00edficas \u00bfen el convenio?"
+    },
+    {
+      "self_ref": "#/texts/88",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 572.596114823075,
+            "t": 294.90439310819073,
+            "r": 640.0589364481352,
+            "b": 281.2313154935751,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            10
+          ]
+        }
+      ],
+      "orig": "Transici\u00f3n",
+      "text": "Transici\u00f3n",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/89",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 531.1039057203245,
+            "t": 254.3899675042291,
+            "r": 681.5623237544937,
+            "b": 185.5167937391155,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            90
+          ]
+        }
+      ],
+      "orig": "Evaluaci\u00f3n de la experiencia y valoraci\u00f3n de futuras necesidades o recursos para el empleo",
+      "text": "Evaluaci\u00f3n de la experiencia y valoraci\u00f3n de futuras necesidades o recursos para el empleo"
+    },
+    {
+      "self_ref": "#/texts/90",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 326.38684569437874,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        }
+      ],
+      "orig": "Claves para la experiencia DUAL",
+      "text": "Claves para la experiencia DUAL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/91",
+      "parent": {
+        "$ref": "#/groups/13"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 84.09449069102361,
+            "t": 303.48602000155273,
+            "r": 396.40943318510153,
+            "b": 262.2186611305522,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            67
+          ]
+        }
+      ],
+      "orig": "An\u00e1lisis: Descomponer procesos complejos en pasos m\u00ednimos visuales.",
+      "text": "An\u00e1lisis: Descomponer procesos complejos en pasos m\u00ednimos visuales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/92",
+      "parent": {
+        "$ref": "#/groups/13"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 86.34449076302361,
+            "t": 248.4404732400953,
+            "r": 398.2393657436594,
+            "b": 207.17311436909475,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            88
+          ]
+        }
+      ],
+      "orig": "Predictibilidad: Anticipaci\u00f3n diaria de cambios para reducir la incertidumbre sensorial.",
+      "text": "Predictibilidad: Anticipaci\u00f3n diaria de cambios para reducir la incertidumbre sensorial.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/93",
+      "parent": {
+        "$ref": "#/groups/13"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 84.09449069102361,
+            "t": 187.05417877573393,
+            "r": 442.68434466589883,
+            "b": 145.78681990473342,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            103
+          ]
+        }
+      ],
+      "orig": "Instrucciones sociales: Guiones frases hechas para la atenci\u00f3n al p\u00fablico o las interaciones laborales.",
+      "text": "Instrucciones sociales: Guiones frases hechas para la atenci\u00f3n al p\u00fablico o las interaciones laborales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/94",
+      "parent": {
+        "$ref": "#/groups/13"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 84.09449069102361,
+            "t": 128.8147869120735,
+            "r": 378.9944401278217,
+            "b": 87.54742804107298,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            67
+          ]
+        }
+      ],
+      "orig": "Fading: Retirada gradual del apoyo humano hacia la autonom\u00eda total.",
+      "text": "Fading: Retirada gradual del apoyo humano hacia la autonom\u00eda total.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/95",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 379.7568474022187,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            38
+          ]
+        }
+      ],
+      "orig": "Caso Pr\u00e1ctico: Farmacia y Parafarmacia",
+      "text": "Caso Pr\u00e1ctico: Farmacia y Parafarmacia",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/96",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 45.96653772092916,
+            "t": 310.0229067394831,
+            "r": 172.82934736428894,
+            "b": 293.8151856261625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            17
+          ]
+        }
+      ],
+      "orig": "Perfil de \"Aitor\"",
+      "text": "Perfil de \"Aitor\"",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/97",
+      "parent": {
+        "$ref": "#/groups/14"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 54.90647950700729,
+            "t": 275.26913659861253,
+            "r": 420.9815497214093,
+            "b": 260.8367770863319,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            54
+          ]
+        }
+      ],
+      "orig": "\u25cf Excelente capacidad anal\u00edtica y atenci\u00f3n al detalle.",
+      "text": "Excelente capacidad anal\u00edtica y atenci\u00f3n al detalle.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/98",
+      "parent": {
+        "$ref": "#/groups/14"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 54.90647950700729,
+            "t": 248.26913723461254,
+            "r": 476.27155149068926,
+            "b": 233.83677772233196,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            61
+          ]
+        }
+      ],
+      "orig": "\u25cf Dificultades en comunicaci\u00f3n impl\u00edcita y entornos ruidosos.",
+      "text": "Dificultades en comunicaci\u00f3n impl\u00edcita y entornos ruidosos.",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/99",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 260.9665433509291,
+            "t": 173.85413335333251,
+            "r": 649.5715557862891,
+            "b": 105.58677136833194,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            117
+          ]
+        }
+      ],
+      "orig": "Objetivo en Dual: Maximizar gesti\u00f3n de stock y recepci\u00f3n t\u00e9cnica de pedidos, minimizando el mostrador en horas punta.",
+      "text": "Objetivo en Dual: Maximizar gesti\u00f3n de stock y recepci\u00f3n t\u00e9cnica de pedidos, minimizando el mostrador en horas punta."
+    },
+    {
+      "self_ref": "#/texts/100",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 379.7568474022187,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            38
+          ]
+        }
+      ],
+      "orig": "Caso Pr\u00e1ctico: Farmacia y Parafarmacia",
+      "text": "Caso Pr\u00e1ctico: Farmacia y Parafarmacia",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/101",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 158.7688421206032,
+            "r": 681.4668570569384,
+            "b": 114.57837916804692,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            333
+          ]
+        }
+      ],
+      "orig": "Anticipaci\u00f3n : El tutor de la farmacia env\u00eda un WhatsApp a la persona el domingo tarde: \"Ma\u00f1ana lunes viene el inspector de sanidad a las 10:00. Habr\u00e1 gente extra\u00f1a en el laboratorio, pero t\u00fa seguir\u00e1s con tu tarea de reposici\u00f3n en el pasillo 3. No es necesario que interact\u00faes con \u00e9l\". (Esto elimina la ansiedad ante lo desconocido).",
+      "text": "Anticipaci\u00f3n : El tutor de la farmacia env\u00eda un WhatsApp a la persona el domingo tarde: \"Ma\u00f1ana lunes viene el inspector de sanidad a las 10:00. Habr\u00e1 gente extra\u00f1a en el laboratorio, pero t\u00fa seguir\u00e1s con tu tarea de reposici\u00f3n en el pasillo 3. No es necesario que interact\u00faes con \u00e9l\". (Esto elimina la ansiedad ante lo desconocido)."
+    },
+    {
+      "self_ref": "#/texts/102",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 79.25000053599993,
+            "t": 95.23341508746955,
+            "r": 679.1897227340701,
+            "b": 67.60295266483325,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            144
+          ]
+        }
+      ],
+      "orig": "En este caso, se identifica a una t\u00e9cnica en farmacia (compa\u00f1era) con especial sensibilidad. Se le entrena a ella para que sea el Apoyo Natural:",
+      "text": "En este caso, se identifica a una t\u00e9cnica en farmacia (compa\u00f1era) con especial sensibilidad. Se le entrena a ella para que sea el Apoyo Natural:"
+    },
+    {
+      "self_ref": "#/texts/103",
+      "parent": {
+        "$ref": "#/groups/15"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 162.00195818406246,
+            "t": 50.1134136436296,
+            "r": 391.2048605185551,
+            "b": 39.04295175091329,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            44
+          ]
+        }
+      ],
+      "orig": "\u25cf En lugar de decir: \"Aitor, haz algo \u00fatil\".",
+      "text": "En lugar de decir: \"Aitor, haz algo \u00fatil\".",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/104",
+      "parent": {
+        "$ref": "#/groups/15"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 162.00195818406246,
+            "t": 33.55342061370982,
+            "r": 678.7755022208152,
+            "b": 5.922950691073254,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            142
+          ]
+        }
+      ],
+      "orig": "\u25cf Ella dir\u00e1: \"Aitor, el estante de la parafarmacia infantil est\u00e1 desordenado. Por favor, coloca los chupetes por colores siguiendo esta foto\".",
+      "text": "Ella dir\u00e1: \"Aitor, el estante de la parafarmacia infantil est\u00e1 desordenado. Por favor, coloca los chupetes por colores siguiendo esta foto\".",
+      "enumerated": false,
+      "marker": "\u25cf"
+    },
+    {
+      "self_ref": "#/texts/105",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 371.66984143343495,
+            "r": 379.7568474022187,
+            "b": 354.54901002503425,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            38
+          ]
+        }
+      ],
+      "orig": "Caso Pr\u00e1ctico: Farmacia y Parafarmacia",
+      "text": "Caso Pr\u00e1ctico: Farmacia y Parafarmacia",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/106",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 52.82283694033073,
+            "t": 312.17999817726,
+            "r": 339.15083587682636,
+            "b": 298.86379644630483,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            48
+          ]
+        }
+      ],
+      "orig": "Tras las pr\u00e1cticas, el equipo orientador valora:",
+      "text": "Tras las pr\u00e1cticas, el equipo orientador valora:"
+    },
+    {
+      "self_ref": "#/texts/107",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 59.15357139291422,
+            "t": 275.133995486288,
+            "r": 472.9408366656061,
+            "b": 211.26379214310475,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            159
+          ]
+        }
+      ],
+      "orig": "1. Resultado: Aitor es excelente en la gesti\u00f3n de stock y recepci\u00f3n de pedidos (cero errores por su atenci\u00f3n al detalle). Sufre en el mostrador en horas punta.",
+      "text": "Resultado: Aitor es excelente en la gesti\u00f3n de stock y recepci\u00f3n de pedidos (cero errores por su atenci\u00f3n al detalle). Sufre en el mostrador en horas punta.",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/108",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 59.15357139291422,
+            "t": 199.53400056708824,
+            "r": 477.6077202674466,
+            "b": 85.26376561110402,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            276
+          ]
+        }
+      ],
+      "orig": "2. Salida recomendada: Contrataci\u00f3n en Mercado Ordinario con EcA en una farmacia de gran volumen o almac\u00e9n regulador (como Novaltia o Vascofar), donde su rol sea puramente log\u00edstico y de gesti\u00f3n de inventario, minimizando la demanda social pero maximizando su talento t\u00e9cnico.",
+      "text": "Salida recomendada: Contrataci\u00f3n en Mercado Ordinario con EcA en una farmacia de gran volumen o almac\u00e9n regulador (como Novaltia o Vascofar), donde su rol sea puramente log\u00edstico y de gesti\u00f3n de inventario, minimizando la demanda social pero maximizando su talento t\u00e9cnico.",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/109",
+      "parent": {
+        "$ref": "#/pictures/59"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 19,
+          "bbox": {
+            "l": 147.4794209934318,
+            "t": 221.56812304399287,
+            "r": 568.2350269918259,
+            "b": 111.19844405657705,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            16
+          ]
+        }
+      ],
+      "orig": "Eskerrik asko!!!",
+      "text": "Eskerrik asko!!!"
+    },
+    {
+      "self_ref": "#/texts/110",
+      "parent": {
+        "$ref": "#/pictures/60"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 19,
+          "bbox": {
+            "l": 604.4172793413522,
+            "t": 50.31202864998528,
+            "r": 705.4213125734811,
+            "b": 24.498140583584814,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            32
+          ]
+        }
+      ],
+      "orig": "noemi@apnabi.org iban@apnabi.org",
+      "text": "noemi@apnabi.org iban@apnabi.org"
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 565.1716918945312,
+            "t": 396.3302526473999,
+            "r": 710.5218505859375,
+            "b": 343.01661682128906,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 573.5526733398438,
+            "t": 259.1367492675781,
+            "r": 657.0377197265625,
+            "b": 175.09324645996094,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.9293212890625,
+            "r": 204.62332153320312,
+            "b": 0.0823974609375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 567.0618286132812,
+            "t": 383.96761322021484,
+            "r": 693.0745849609375,
+            "b": 337.92054748535156,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 446.595703125,
+            "t": 302.63677978515625,
+            "r": 655.3179931640625,
+            "b": 44.446533203125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 648.0845947265625,
+            "t": 31.7384033203125,
+            "r": 708.1929321289062,
+            "b": 9.751556396484375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 567.2925415039062,
+            "t": 383.99788665771484,
+            "r": 693.224365234375,
+            "b": 337.9032745361328,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 313.75006103515625,
+            "t": 140.80023193359375,
+            "r": 405.7967224121094,
+            "b": 10.468719482421875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.89682006835938,
+            "r": 204.48912048339844,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 3,
+          "bbox": {
+            "l": 648.3106079101562,
+            "t": 31.794403076171875,
+            "r": 708.2866821289062,
+            "b": 9.6824951171875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.9111328125,
+            "r": 203.4588165283203,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 567.1439819335938,
+            "t": 384.1348361968994,
+            "r": 693.1095581054688,
+            "b": 337.8342971801758,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/16"
+        },
+        {
+          "$ref": "#/texts/17"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 451.9181823730469,
+            "t": 318.9548034667969,
+            "r": 700.2587280273438,
+            "b": 28.77093505859375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 4,
+          "bbox": {
+            "l": 648.1096801757812,
+            "t": 31.57379150390625,
+            "r": 708.0445556640625,
+            "b": 9.66754150390625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.96096801757812,
+            "r": 204.52955627441406,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/24"
+        },
+        {
+          "$ref": "#/texts/25"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 474.73065185546875,
+            "t": 195.9314422607422,
+            "r": 708.3526611328125,
+            "b": 1.553253173828125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 5,
+          "bbox": {
+            "l": 567.009521484375,
+            "t": 384.03296661376953,
+            "r": 693.0281372070312,
+            "b": 337.91915130615234,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 567.1084594726562,
+            "t": 384.05311393737793,
+            "r": 692.985107421875,
+            "b": 337.86998748779297,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 557.5045776367188,
+            "t": 314.92359924316406,
+            "r": 673.6632690429688,
+            "b": 54.121246337890625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 6,
+          "bbox": {
+            "l": 648.1654052734375,
+            "t": 31.832305908203125,
+            "r": 708.0579833984375,
+            "b": 9.65948486328125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 7,
+          "bbox": {
+            "l": 565.4056396484375,
+            "t": 385.29765701293945,
+            "r": 705.4492797851562,
+            "b": 11.277923583984375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 567.2201538085938,
+            "t": 384.1238784790039,
+            "r": 693.0386352539062,
+            "b": 337.8561325073242,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 551.7609252929688,
+            "t": 315.70916748046875,
+            "r": 696.1257934570312,
+            "b": 174.1167449951172,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 8,
+          "bbox": {
+            "l": 550.1314697265625,
+            "t": 155.38616943359375,
+            "r": 706.6233520507812,
+            "b": 0.566497802734375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.79470825195312,
+            "r": 204.18324279785156,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 567.1915893554688,
+            "t": 384.10644340515137,
+            "r": 693.0530395507812,
+            "b": 337.80797576904297,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 545.1367797851562,
+            "t": 322.9075241088867,
+            "r": 695.7850341796875,
+            "b": 176.08914184570312,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 549.93115234375,
+            "t": 162.62310791015625,
+            "r": 703.6226196289062,
+            "b": 14.185577392578125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 9,
+          "bbox": {
+            "l": 648.1589965820312,
+            "t": 31.14752197265625,
+            "r": 708.065185546875,
+            "b": 9.628936767578125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.7491455078125,
+            "r": 204.43865966796875,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 567.2005004882812,
+            "t": 384.1385955810547,
+            "r": 693.06591796875,
+            "b": 337.8285140991211,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 550.3978881835938,
+            "t": 319.06664276123047,
+            "r": 694.9605102539062,
+            "b": 175.92068481445312,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 10,
+          "bbox": {
+            "l": 541.400390625,
+            "t": 158.9980926513672,
+            "r": 704.795166015625,
+            "b": 9.885101318359375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 0.0,
+            "t": 91.60354614257812,
+            "r": 204.64108276367188,
+            "b": 0.009552001953125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 567.1661987304688,
+            "t": 384.1027240753174,
+            "r": 693.0263061523438,
+            "b": 337.8946762084961,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 550.6966552734375,
+            "t": 320.4655075073242,
+            "r": 694.141357421875,
+            "b": 177.61526489257812,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 11,
+          "bbox": {
+            "l": 551.7150268554688,
+            "t": 162.7728271484375,
+            "r": 705.8676147460938,
+            "b": 11.574188232421875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 12,
+          "bbox": {
+            "l": 29.967124938964844,
+            "t": 399.094042301178,
+            "r": 156.80816650390625,
+            "b": 352.74962615966797,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 12,
+          "bbox": {
+            "l": 423.4580993652344,
+            "t": 405.0,
+            "r": 718.0252685546875,
+            "b": 0.373016357421875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/39",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 564.0144653320312,
+            "t": 393.82698917388916,
+            "r": 708.4679565429688,
+            "b": 342.0332260131836,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 339.62969970703125,
+            "t": 248.12205505371094,
+            "r": 359.4443664550781,
+            "b": 226.89361572265625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/41",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 339.3438720703125,
+            "t": 212.90992736816406,
+            "r": 358.1978759765625,
+            "b": 193.09902954101562,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 13,
+          "bbox": {
+            "l": 648.07275390625,
+            "t": 31.627410888671875,
+            "r": 708.1156616210938,
+            "b": 9.65582275390625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/43",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 2.073369026184082,
+            "t": 186.0712127685547,
+            "r": 707.0892333984375,
+            "b": 0.58465576171875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/44",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 14,
+          "bbox": {
+            "l": 564.1207275390625,
+            "t": 393.9283037185669,
+            "r": 708.6550903320312,
+            "b": 341.9715385437012,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/45",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 0.0,
+            "t": 75.18453979492188,
+            "r": 188.03564453125,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/46",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 563.991455078125,
+            "t": 394.0471382141113,
+            "r": 708.2615966796875,
+            "b": 342.0802764892578,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/47",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 526.0139770507812,
+            "t": 327.97535705566406,
+            "r": 688.0552978515625,
+            "b": 26.88916015625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/48",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 15,
+          "bbox": {
+            "l": 648.1658325195312,
+            "t": 31.133331298828125,
+            "r": 707.9656982421875,
+            "b": 9.6351318359375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/49",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 648.0426635742188,
+            "t": 31.81329345703125,
+            "r": 708.1160278320312,
+            "b": 9.648101806640625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/50",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 0.0,
+            "t": 75.1064453125,
+            "r": 184.78402709960938,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/51",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 16,
+          "bbox": {
+            "l": 563.9776000976562,
+            "t": 393.90968322753906,
+            "r": 708.4324951171875,
+            "b": 342.09804916381836,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/52",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 41.37751770019531,
+            "t": 350.2253189086914,
+            "r": 492.7644958496094,
+            "b": 344.2288131713867,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/53",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 564.0763549804688,
+            "t": 393.8977880477905,
+            "r": 708.2464599609375,
+            "b": 342.05112075805664,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/54",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 659.472900390625,
+            "t": 20.93609619140625,
+            "r": 719.85107421875,
+            "b": 0.0,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/55",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 0.0,
+            "t": 74.75885009765625,
+            "r": 185.96728515625,
+            "b": 0.10162353515625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/56",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 563.7918090820312,
+            "t": 394.0173225402832,
+            "r": 708.2734985351562,
+            "b": 341.82069396972656,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/57",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 18,
+          "bbox": {
+            "l": 515.6707153320312,
+            "t": 333.691650390625,
+            "r": 705.6968383789062,
+            "b": 10.5172119140625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/58",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 19,
+          "bbox": {
+            "l": 215.3300323486328,
+            "t": 363.99628829956055,
+            "r": 502.3632507324219,
+            "b": 261.3291931152344,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/59",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/109"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 19,
+          "bbox": {
+            "l": 155.71438598632812,
+            "t": 233.8164520263672,
+            "r": 577.2844848632812,
+            "b": 124.37603759765625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/60",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/110"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 19,
+          "bbox": {
+            "l": 603.6885375976562,
+            "t": 51.6163330078125,
+            "r": 705.545654296875,
+            "b": 24.99786376953125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [
+    {
+      "self_ref": "#/tables/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "table",
+      "prov": [
+        {
+          "page_no": 17,
+          "bbox": {
+            "l": 36.720794677734375,
+            "t": 332.1572036743164,
+            "r": 707.9204711914062,
+            "b": 180.26284790039062,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "data": {
+        "table_cells": [
+          {
+            "bbox": {
+              "l": 98.44976865039249,
+              "t": 83.06000065791994,
+              "r": 282.1817745298166,
+              "b": 94.4738882635204,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 0,
+            "end_row_offset_idx": 1,
+            "start_col_offset_idx": 0,
+            "end_col_offset_idx": 1,
+            "text": "Demandas del Puesto (Eskaerak)",
+            "column_header": true,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 434.9556814185814,
+              "t": 83.06000065791994,
+              "r": 617.1996872503894,
+              "b": 94.4738882635204,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 0,
+            "end_row_offset_idx": 1,
+            "start_col_offset_idx": 1,
+            "end_col_offset_idx": 2,
+            "text": "Recursos y Apoyos (Baliabideak)",
+            "column_header": true,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 43.265749384503934,
+              "t": 111.70763607464426,
+              "r": 331.8419611189425,
+              "b": 137.37152413624472,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 1,
+            "end_row_offset_idx": 2,
+            "start_col_offset_idx": 0,
+            "end_col_offset_idx": 1,
+            "text": "Atenci\u00f3n al p\u00fablico: Interacci\u00f3n con clientes diversos, consultas imprevistas.",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 350.8661587277167,
+              "t": 111.70763607464426,
+              "r": 700.7261699232367,
+              "b": 137.37152413624472,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 1,
+            "end_row_offset_idx": 2,
+            "start_col_offset_idx": 1,
+            "end_col_offset_idx": 2,
+            "text": "Guionizaci\u00f3n: \"Script\" visual al lado de la caja con respuestas tipo a las 5 dudas m\u00e1s comunes.",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 43.265749384503934,
+              "t": 154.60527494736863,
+              "r": 309.29375789740004,
+              "b": 180.2691630089691,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 2,
+            "end_row_offset_idx": 3,
+            "start_col_offset_idx": 0,
+            "end_col_offset_idx": 1,
+            "text": "Gesti\u00f3n de pedidos: Recepci\u00f3n de cubetas de la cooperativa (distribuidora) con tiempos ajustados.",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 350.8661587277167,
+              "t": 154.60527494736863,
+              "r": 675.5741691183729,
+              "b": 180.2691630089691,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 2,
+            "end_row_offset_idx": 3,
+            "start_col_offset_idx": 1,
+            "end_col_offset_idx": 2,
+            "text": "Check-list de Recepci\u00f3n: Lista plastificada con pasos: 1. Escanear, 2. Comprobar albar\u00e1n, 3. Colocar en robot/estante.",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 43.265749384503934,
+              "t": 197.50292132009326,
+              "r": 296.7539599961264,
+              "b": 223.16680938169372,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 3,
+            "end_row_offset_idx": 4,
+            "start_col_offset_idx": 0,
+            "end_col_offset_idx": 1,
+            "text": "Entorno Sensorial: Alarmas de temperatura de nevera, pitidos de esc\u00e1ner, luces intensas.",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 350.8661587277167,
+              "t": 197.50292132009326,
+              "r": 660.4301686337648,
+              "b": 223.16680938169372,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 3,
+            "end_row_offset_idx": 4,
+            "start_col_offset_idx": 1,
+            "end_col_offset_idx": 2,
+            "text": "Zonas de Calma: Permiso para organizar el almac\u00e9n (zona silenciosa) si siente sobrecarga sensorial.",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          }
+        ],
+        "num_rows": 4,
+        "num_cols": 2,
+        "orientation": "rot_0",
+        "grid": [
+          [
+            {
+              "bbox": {
+                "l": 98.44976865039249,
+                "t": 83.06000065791994,
+                "r": 282.1817745298166,
+                "b": 94.4738882635204,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 0,
+              "end_row_offset_idx": 1,
+              "start_col_offset_idx": 0,
+              "end_col_offset_idx": 1,
+              "text": "Demandas del Puesto (Eskaerak)",
+              "column_header": true,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            },
+            {
+              "bbox": {
+                "l": 434.9556814185814,
+                "t": 83.06000065791994,
+                "r": 617.1996872503894,
+                "b": 94.4738882635204,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 0,
+              "end_row_offset_idx": 1,
+              "start_col_offset_idx": 1,
+              "end_col_offset_idx": 2,
+              "text": "Recursos y Apoyos (Baliabideak)",
+              "column_header": true,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            }
+          ],
+          [
+            {
+              "bbox": {
+                "l": 43.265749384503934,
+                "t": 111.70763607464426,
+                "r": 331.8419611189425,
+                "b": 137.37152413624472,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 1,
+              "end_row_offset_idx": 2,
+              "start_col_offset_idx": 0,
+              "end_col_offset_idx": 1,
+              "text": "Atenci\u00f3n al p\u00fablico: Interacci\u00f3n con clientes diversos, consultas imprevistas.",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            },
+            {
+              "bbox": {
+                "l": 350.8661587277167,
+                "t": 111.70763607464426,
+                "r": 700.7261699232367,
+                "b": 137.37152413624472,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 1,
+              "end_row_offset_idx": 2,
+              "start_col_offset_idx": 1,
+              "end_col_offset_idx": 2,
+              "text": "Guionizaci\u00f3n: \"Script\" visual al lado de la caja con respuestas tipo a las 5 dudas m\u00e1s comunes.",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            }
+          ],
+          [
+            {
+              "bbox": {
+                "l": 43.265749384503934,
+                "t": 154.60527494736863,
+                "r": 309.29375789740004,
+                "b": 180.2691630089691,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 2,
+              "end_row_offset_idx": 3,
+              "start_col_offset_idx": 0,
+              "end_col_offset_idx": 1,
+              "text": "Gesti\u00f3n de pedidos: Recepci\u00f3n de cubetas de la cooperativa (distribuidora) con tiempos ajustados.",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            },
+            {
+              "bbox": {
+                "l": 350.8661587277167,
+                "t": 154.60527494736863,
+                "r": 675.5741691183729,
+                "b": 180.2691630089691,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 2,
+              "end_row_offset_idx": 3,
+              "start_col_offset_idx": 1,
+              "end_col_offset_idx": 2,
+              "text": "Check-list de Recepci\u00f3n: Lista plastificada con pasos: 1. Escanear, 2. Comprobar albar\u00e1n, 3. Colocar en robot/estante.",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            }
+          ],
+          [
+            {
+              "bbox": {
+                "l": 43.265749384503934,
+                "t": 197.50292132009326,
+                "r": 296.7539599961264,
+                "b": 223.16680938169372,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 3,
+              "end_row_offset_idx": 4,
+              "start_col_offset_idx": 0,
+              "end_col_offset_idx": 1,
+              "text": "Entorno Sensorial: Alarmas de temperatura de nevera, pitidos de esc\u00e1ner, luces intensas.",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            },
+            {
+              "bbox": {
+                "l": 350.8661587277167,
+                "t": 197.50292132009326,
+                "r": 660.4301686337648,
+                "b": 223.16680938169372,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 3,
+              "end_row_offset_idx": 4,
+              "start_col_offset_idx": 1,
+              "end_col_offset_idx": 2,
+              "text": "Zonas de Calma: Permiso para organizar el almac\u00e9n (zona silenciosa) si siente sobrecarga sensorial.",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            }
+          ]
+        ]
+      },
+      "annotations": []
+    }
+  ],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 2
+    },
+    "3": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 3
+    },
+    "4": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 4
+    },
+    "5": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 5
+    },
+    "6": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 6
+    },
+    "7": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 7
+    },
+    "8": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 8
+    },
+    "9": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 9
+    },
+    "10": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 10
+    },
+    "11": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 11
+    },
+    "12": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 12
+    },
+    "13": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 13
+    },
+    "14": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 14
+    },
+    "15": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 15
+    },
+    "16": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 16
+    },
+    "17": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 17
+    },
+    "18": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 18
+    },
+    "19": {
+      "size": {
+        "width": 720.0,
+        "height": 405.0
+      },
+      "page_no": 19
+    }
+  }
+}

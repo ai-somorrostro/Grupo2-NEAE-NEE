@@ -1,0 +1,172 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Qué necesidades tienen más documentos?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 2.64,
+  "esperado": "contar_documentos",
+  "respuesta": {
+    "pregunta": "¿Qué necesidades tienen más documentos?",
+    "respuesta": "Las necesidades con más documentos disponibles son las de tipo **general** (que abarcan varias necesidades o el centro en general), seguidas por el **TEA** (Trastorno del espectro autista) y la **salud mental**.\n\nLos datos indican que hay 32 documentos para necesidades generales, 20 para TEA y 19 para salud mental [datos].",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.8439,
+    "umbral": 0.95,
+    "fuentes": [],
+    "estadisticas": [
+      {
+        "campo": "tipo_necesidad",
+        "total_fragmentos": 2863,
+        "total_documentos": 128,
+        "grupos": [
+          {
+            "valor": "general",
+            "fragmentos": 1153,
+            "documentos": 32
+          },
+          {
+            "valor": "altas_capacidades",
+            "fragmentos": 692,
+            "documentos": 11
+          },
+          {
+            "valor": "salud_mental",
+            "fragmentos": 288,
+            "documentos": 19
+          },
+          {
+            "valor": "discapacidad_auditiva",
+            "fragmentos": 220,
+            "documentos": 2
+          },
+          {
+            "valor": "enfermedad",
+            "fragmentos": 145,
+            "documentos": 4
+          },
+          {
+            "valor": "discapacidad_visual",
+            "fragmentos": 90,
+            "documentos": 2
+          },
+          {
+            "valor": "tea",
+            "fragmentos": 72,
+            "documentos": 20
+          },
+          {
+            "valor": "dea",
+            "fragmentos": 37,
+            "documentos": 3
+          },
+          {
+            "valor": "tdah",
+            "fragmentos": 37,
+            "documentos": 4
+          },
+          {
+            "valor": "tourette",
+            "fragmentos": 28,
+            "documentos": 2
+          },
+          {
+            "valor": "regulacion_emocional",
+            "fragmentos": 25,
+            "documentos": 3
+          },
+          {
+            "valor": "tel",
+            "fragmentos": 24,
+            "documentos": 6
+          },
+          {
+            "valor": "dislexia",
+            "fragmentos": 10,
+            "documentos": 2
+          },
+          {
+            "valor": "conducta",
+            "fragmentos": 9,
+            "documentos": 6
+          },
+          {
+            "valor": "discalculia",
+            "fragmentos": 8,
+            "documentos": 2
+          },
+          {
+            "valor": "disortografia",
+            "fragmentos": 8,
+            "documentos": 1
+          },
+          {
+            "valor": "dga",
+            "fragmentos": 6,
+            "documentos": 1
+          },
+          {
+            "valor": "cil",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "discapacidad_intelectual",
+            "fragmentos": 2,
+            "documentos": 2
+          },
+          {
+            "valor": "discapacidad_motora",
+            "fragmentos": 2,
+            "documentos": 2
+          },
+          {
+            "valor": "dispraxia",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "sordoceguera",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "pas",
+            "fragmentos": 1,
+            "documentos": 1
+          }
+        ]
+      }
+    ],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Qué necesidades tienen más documentos?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.8439 (NO hay respuesta fiable).",
+        "ms": 471
+      },
+      {
+        "paso": 1,
+        "herramienta": "contar_documentos",
+        "argumentos": {
+          "agrupar_por": "tipo_necesidad"
+        },
+        "resumen": "Total: 128 documentos y 2863 fragmentos («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen). Por tipo_necesidad, de más a menos documentos: general (General (varias necesidades o centro)): 32 documentos (1153 fragmentos), tea (Trastorno del espectro autista): 20 documentos (72 fragmentos), salud_mental (Salud mental): 19 documentos (288 fragmentos), altas_capacidades (Altas capacidades intelectuales): 11 documentos (692 fragmentos), tel (Trastorno específico del lenguaje): 6 documentos (24 fragmentos), conducta (Trastornos de conducta): 6 documentos (9 fragmentos), enfermedad (Enfermedad crónica): 4 documentos (145 fragmentos), tdah (Trastorno por déficit de atención e hiperactividad): 4 documentos (37 fragmentos), dea (Dificultades específicas de aprendizaje): 3 documentos (37 fragmentos), regulacion_emocional (Regulación emocional): 3 documentos (25 fragmentos), discapacidad_auditiva (Discapacidad auditiva): 2 documentos (220 fragmentos), discapacidad_visual (Discapacidad visual): 2 documentos (90 fragmentos), tourette (Síndrome de Tourette): 2 documentos (28 fragmentos), dislexia (Dislexia): 2 documentos (10 fragmentos), discalculia (Discalculia): 2 documentos (8 fragmentos), discapacidad_intelectual (Discapacidad intelectual): 2 documentos (2 fragmentos), discapacidad_motora (Discapacidad motora): 2 documentos (2 fragmentos), disortografia (Disortografía): 1 documentos (8 fragmentos), dga (Dificultades generalizadas del aprendizaje): 1 documentos (6 fragmentos), cil (Coeficiente intelectual límite): 1 documentos (2 fragmentos), dispraxia (Dispraxia): 1 documentos (2 fragmentos), sordoceguera (Sordoceguera): 1 documentos (2 fragmentos), pas (Persona altamente sensible): 1 documentos (1 fragmentos)",
+        "ms": 9,
+        "ms_llm": 734
+      }
+    ],
+    "tiempos": {
+      "agente_s": 1.49,
+      "llm_s": 1.15
+    },
+    "tiempo_s": 2.64
+  }
+}

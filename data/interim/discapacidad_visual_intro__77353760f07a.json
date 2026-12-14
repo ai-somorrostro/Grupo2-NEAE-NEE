@@ -1,0 +1,277 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "discapacidad-visual-intro",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 4623686718056681251,
+    "filename": "discapacidad-visual-intro.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Discapacidad visual",
+      "text": "Discapacidad visual"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La mayor parte de los ni\u00f1os y ni\u00f1as con ceguera o d\u00e9ficit visual grave son detectados por los servicios m\u00e9dicos entre los 0 y 2 a\u00f1os. Posteriormente, una vez escolarizados la escuela participa en esa detecci\u00f3n sobre todo en el momento del aprendizaje de la lecto-escritura y en el cribado que se realiza mediante el protocolo de seguimiento del desarrollo infantil y la observaci\u00f3n de algunos signos de alarma como apariencia de los ojos, quejas asociadas a las tareas visuales o determinados comportamientos. Son los servicios m\u00e9dicos especializados en oftalmolog\u00eda los encargados de realizar la exploraci\u00f3n y el diagn\u00f3stico de las posibles dificultades visuales.",
+      "text": "La mayor parte de los ni\u00f1os y ni\u00f1as con ceguera o d\u00e9ficit visual grave son detectados por los servicios m\u00e9dicos entre los 0 y 2 a\u00f1os. Posteriormente, una vez escolarizados la escuela participa en esa detecci\u00f3n sobre todo en el momento del aprendizaje de la lecto-escritura y en el cribado que se realiza mediante el protocolo de seguimiento del desarrollo infantil y la observaci\u00f3n de algunos signos de alarma como apariencia de los ojos, quejas asociadas a las tareas visuales o determinados comportamientos. Son los servicios m\u00e9dicos especializados en oftalmolog\u00eda los encargados de realizar la exploraci\u00f3n y el diagn\u00f3stico de las posibles dificultades visuales."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La discapacidad visual (DV) es la limitaci\u00f3n total o muy seria de la funci\u00f3n visual y cubre los rasgos comprendidos entre la p\u00e9rdida visual leve y la ceguera total. El grado de DV se mide teniendo en cuenta dos par\u00e1metros considerados conjunta o aisladamente:",
+      "text": "La discapacidad visual (DV) es la limitaci\u00f3n total o muy seria de la funci\u00f3n visual y cubre los rasgos comprendidos entre la p\u00e9rdida visual leve y la ceguera total. El grado de DV se mide teniendo en cuenta dos par\u00e1metros considerados conjunta o aisladamente:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La agudeza visual (AV) es la habilidad para discriminar detalles y formas de los objetos.",
+      "text": "La agudeza visual (AV) es la habilidad para discriminar detalles y formas de los objetos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El campo visual (CV) es el \u00e1rea que percibe el ojo al mirar un punto fijo. Bas\u00e1ndonos en los par\u00e1metros de AV y CV, se diferencia:",
+      "text": "El campo visual (CV) es el \u00e1rea que percibe el ojo al mirar un punto fijo. Bas\u00e1ndonos en los par\u00e1metros de AV y CV, se diferencia:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Baja visi\u00f3n",
+      "text": "Baja visi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Comprende una agudeza m\u00e1xima inferior a 0.4 y m\u00ednima superior a 0.1 con correcci\u00f3n o un campo visual entre 10 y 20 grados con respecto al punto de fijaci\u00f3n en el mejor de sus ojos.",
+      "text": "Comprende una agudeza m\u00e1xima inferior a 0.4 y m\u00ednima superior a 0.1 con correcci\u00f3n o un campo visual entre 10 y 20 grados con respecto al punto de fijaci\u00f3n en el mejor de sus ojos."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ceguera",
+      "text": "Ceguera"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Abarca desde un m\u00e1ximo 0.1 de agudeza hasta la no percepci\u00f3n de la luz o el campo visual inferior a 10 grados alrededor del punto de fijaci\u00f3n.",
+      "text": "Abarca desde un m\u00e1ximo 0.1 de agudeza hasta la no percepci\u00f3n de la luz o el campo visual inferior a 10 grados alrededor del punto de fijaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es com\u00fan en la infancia encontrarnos con discapacidades visuales transitorias ocasionadas por intervenciones quir\u00fargicas o tratamientos m\u00e9dicos como la oclusi\u00f3n con parche.",
+      "text": "Es com\u00fan en la infancia encontrarnos con discapacidades visuales transitorias ocasionadas por intervenciones quir\u00fargicas o tratamientos m\u00e9dicos como la oclusi\u00f3n con parche."
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Adem\u00e1s de los criterios m\u00e9dicos, en el campo de la educaci\u00f3n se considera persona ciega a aquella que utiliza el braille como sistema de lectoescritura, y persona con baja visi\u00f3n, a aquella que utiliza recursos facilitadores para el acceso a la lectura y escritura en negra o tinta.",
+      "text": "Adem\u00e1s de los criterios m\u00e9dicos, en el campo de la educaci\u00f3n se considera persona ciega a aquella que utiliza el braille como sistema de lectoescritura, y persona con baja visi\u00f3n, a aquella que utiliza recursos facilitadores para el acceso a la lectura y escritura en negra o tinta."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La funci\u00f3n visual pueda verse comprometida por afectaci\u00f3n del \u00f3rgano de la visi\u00f3n (globo ocular y nervio \u00f3ptico), por otros factores de origen neurol\u00f3gico ( o por dificultad en el control muscular del ojo o de los p\u00e1rpados.",
+      "text": "La funci\u00f3n visual pueda verse comprometida por afectaci\u00f3n del \u00f3rgano de la visi\u00f3n (globo ocular y nervio \u00f3ptico), por otros factores de origen neurol\u00f3gico ( o por dificultad en el control muscular del ojo o de los p\u00e1rpados."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Por otra parte, existen otros factores como la sensibilidad al contraste, la visi\u00f3n crom\u00e1tica o el control del deslumbramiento (fotofobia) que complementan la funci\u00f3n y procesamiento visual. Todos estos factores y la habilidad que cada persona tiene para utilizar su visi\u00f3n son los que determinan su funcionamiento visual, no encontr\u00e1ndose siempre en relaci\u00f3n directa con la patolog\u00eda.",
+      "text": "Por otra parte, existen otros factores como la sensibilidad al contraste, la visi\u00f3n crom\u00e1tica o el control del deslumbramiento (fotofobia) que complementan la funci\u00f3n y procesamiento visual. Todos estos factores y la habilidad que cada persona tiene para utilizar su visi\u00f3n son los que determinan su funcionamiento visual, no encontr\u00e1ndose siempre en relaci\u00f3n directa con la patolog\u00eda."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Cuando la v\u00eda visual est\u00e1 da\u00f1ada se produce una alteraci\u00f3n perceptivo-visual entendiendo \u00e9sta como \u00abla viabilidad para interpretar lo que se ve; es decir, la habilidad para comprender y procesar toda la informaci\u00f3n a trav\u00e9s del sentido de la vista\u00bb (Barraga). En el caso de la baja visi\u00f3n, existe la recepci\u00f3n de est\u00edmulos, pero \u00e9stos son m\u00e1s pobres tanto en calidad como en cantidad, lo que ocasiona posiblemente una interpretaci\u00f3n distorsionada de lo que aparece ante los ojos. Cuando la falta de visi\u00f3n es total, la forma de percibir y de conocer el mundo exterior se realiza a trav\u00e9s del tacto y de los dem\u00e1s sentidos conservados. En ambos casos, nos encontramos ante un sistema de percepci\u00f3n anal\u00edtico, que supone recibir una informaci\u00f3n fragmentada que debe reunirse para llegar a obtener un conocimiento del entorno.",
+      "text": "Cuando la v\u00eda visual est\u00e1 da\u00f1ada se produce una alteraci\u00f3n perceptivo-visual entendiendo \u00e9sta como \u00abla viabilidad para interpretar lo que se ve; es decir, la habilidad para comprender y procesar toda la informaci\u00f3n a trav\u00e9s del sentido de la vista\u00bb (Barraga). En el caso de la baja visi\u00f3n, existe la recepci\u00f3n de est\u00edmulos, pero \u00e9stos son m\u00e1s pobres tanto en calidad como en cantidad, lo que ocasiona posiblemente una interpretaci\u00f3n distorsionada de lo que aparece ante los ojos. Cuando la falta de visi\u00f3n es total, la forma de percibir y de conocer el mundo exterior se realiza a trav\u00e9s del tacto y de los dem\u00e1s sentidos conservados. En ambos casos, nos encontramos ante un sistema de percepci\u00f3n anal\u00edtico, que supone recibir una informaci\u00f3n fragmentada que debe reunirse para llegar a obtener un conocimiento del entorno."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La discapacidad visual grave, inhibe total o parcialmente el proceso normal del desarrollo perceptivo-visual; esto provoca un pobre bagaje de experiencias visuales debido a la dificultad de recoger informaci\u00f3n a trav\u00e9s del sentido de la vista de manera espont\u00e1nea, limitando la adquisici\u00f3n de los aprendizajes b\u00e1sicos de manera natural. Esto conlleva una imprescindible intervenci\u00f3n desde edad temprana o momento de la detecci\u00f3n, que permita un desarrollo acorde a cada etapa evolutiva.",
+      "text": "La discapacidad visual grave, inhibe total o parcialmente el proceso normal del desarrollo perceptivo-visual; esto provoca un pobre bagaje de experiencias visuales debido a la dificultad de recoger informaci\u00f3n a trav\u00e9s del sentido de la vista de manera espont\u00e1nea, limitando la adquisici\u00f3n de los aprendizajes b\u00e1sicos de manera natural. Esto conlleva una imprescindible intervenci\u00f3n desde edad temprana o momento de la detecci\u00f3n, que permita un desarrollo acorde a cada etapa evolutiva."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

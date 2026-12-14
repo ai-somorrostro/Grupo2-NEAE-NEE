@@ -1,0 +1,381 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "jarduera-plan-pertsonalizatua",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 13330415066631580849,
+    "filename": "jarduera-plan-pertsonalizatua.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/groups/1"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/18"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/20"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Plan de Actuaci\u00f3n Personalizado | art. 24",
+      "text": "Plan de Actuaci\u00f3n Personalizado | art. 24"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan el art\u00edculo 24 del DECRETO 77/2023 , de 30 de mayo...",
+      "text": "Seg\u00fan el art\u00edculo 24 del DECRETO 77/2023 , de 30 de mayo..."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 El Plan de Actuaci\u00f3n Personalizado es un documento que recoge el conjunto de actuaciones previstas para dar respuesta a las necesidades de un alumno o alumna concreta en cualquiera de los contextos donde se desarrolla el proyecto educativo y se llevar\u00e1 a cabo a partir de la programaci\u00f3n del aula, o del proyecto curricular en el caso de Programa de Apoyo Intensivo (PAI) para alumnado con necesidades de apoyo generalizados.",
+      "text": "1.\u2013 El Plan de Actuaci\u00f3n Personalizado es un documento que recoge el conjunto de actuaciones previstas para dar respuesta a las necesidades de un alumno o alumna concreta en cualquiera de los contextos donde se desarrolla el proyecto educativo y se llevar\u00e1 a cabo a partir de la programaci\u00f3n del aula, o del proyecto curricular en el caso de Programa de Apoyo Intensivo (PAI) para alumnado con necesidades de apoyo generalizados."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 La alumna o el alumno, los padres, madres, tutores o tutoras legales, en el caso del alumnado menor de edad, deber\u00e1n estar informados de la elaboraci\u00f3n del Plan de Actuaci\u00f3n Personalizado, de su contenido, de las decisiones que afectan a la evaluaci\u00f3n y calificaci\u00f3n de la alumna o alumno y, en su caso, de su finalizaci\u00f3n.",
+      "text": "2.\u2013 La alumna o el alumno, los padres, madres, tutores o tutoras legales, en el caso del alumnado menor de edad, deber\u00e1n estar informados de la elaboraci\u00f3n del Plan de Actuaci\u00f3n Personalizado, de su contenido, de las decisiones que afectan a la evaluaci\u00f3n y calificaci\u00f3n de la alumna o alumno y, en su caso, de su finalizaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 En el proceso de elaboraci\u00f3n y planificaci\u00f3n del Plan de Actuaci\u00f3n Personalizado se propiciar\u00e1 la colaboraci\u00f3n entre todas las personas implicadas: el alumno o alumna, los docentes, la familia y, en su caso, otros agentes.",
+      "text": "3.\u2013 En el proceso de elaboraci\u00f3n y planificaci\u00f3n del Plan de Actuaci\u00f3n Personalizado se propiciar\u00e1 la colaboraci\u00f3n entre todas las personas implicadas: el alumno o alumna, los docentes, la familia y, en su caso, otros agentes."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 El profesorado consultor u orientador junto con el profesorado tutor asegurar\u00e1 la coordinaci\u00f3n con el equipo docente y el profesorado tutor en los cambios de ciclo o etapa educativa con respecto al alumnado que disponga de un Plan de Actuaci\u00f3n Personalizado.",
+      "text": "4.\u2013 El profesorado consultor u orientador junto con el profesorado tutor asegurar\u00e1 la coordinaci\u00f3n con el equipo docente y el profesorado tutor en los cambios de ciclo o etapa educativa con respecto al alumnado que disponga de un Plan de Actuaci\u00f3n Personalizado."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "5.\u2013 La direcci\u00f3n del centro educativo velar\u00e1 por que el Plan de Actuaci\u00f3n Personalizado se desarrolle en los t\u00e9rminos previstos asegurando la coordinaci\u00f3n de los agentes implicados.",
+      "text": "5.\u2013 La direcci\u00f3n del centro educativo velar\u00e1 por que el Plan de Actuaci\u00f3n Personalizado se desarrolle en los t\u00e9rminos previstos asegurando la coordinaci\u00f3n de los agentes implicados."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "6.\u2013 Los Planes de Actuaci\u00f3n Personalizados estar\u00e1n a disposici\u00f3n de la Inspecci\u00f3n de Educaci\u00f3n.",
+      "text": "6.\u2013 Los Planes de Actuaci\u00f3n Personalizados estar\u00e1n a disposici\u00f3n de la Inspecci\u00f3n de Educaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "M\u00e1s informaci\u00f3n en el art\u00edculo 16 del DECRETO 78/2024",
+      "text": "M\u00e1s informaci\u00f3n en el art\u00edculo 16 del DECRETO 78/2024"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "evaluaci\u00f3n y calificaci\u00f3n del alumnado con plan de actuaci\u00f3n personalizado",
+      "text": "evaluaci\u00f3n y calificaci\u00f3n del alumnado con plan de actuaci\u00f3n personalizado"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Art\u00edculo 33.\u2013 Evaluaci\u00f3n y calificaci\u00f3n del alumnado con Plan de Actuaci\u00f3n Personalizado",
+      "text": "Art\u00edculo 33.\u2013 Evaluaci\u00f3n y calificaci\u00f3n del alumnado con Plan de Actuaci\u00f3n Personalizado"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.\u2013 Es responsabilidad del equipo docente, liderado por el profesorado tutor con el asesoramiento del profesorado consultor u orientador del centro, la elaboraci\u00f3n, implementaci\u00f3n, seguimiento y evaluaci\u00f3n del Plan de Actuaci\u00f3n Personalizado al que se refiere el art\u00edculo 24 de este decreto.",
+      "text": "1.\u2013 Es responsabilidad del equipo docente, liderado por el profesorado tutor con el asesoramiento del profesorado consultor u orientador del centro, la elaboraci\u00f3n, implementaci\u00f3n, seguimiento y evaluaci\u00f3n del Plan de Actuaci\u00f3n Personalizado al que se refiere el art\u00edculo 24 de este decreto."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "2.\u2013 El alumnado que dispone de un Plan de Actuaci\u00f3n Personalizado ser\u00e1 evaluado y calificado de acuerdo con los criterios de evaluaci\u00f3n formulados en dicho plan.",
+      "text": "2.\u2013 El alumnado que dispone de un Plan de Actuaci\u00f3n Personalizado ser\u00e1 evaluado y calificado de acuerdo con los criterios de evaluaci\u00f3n formulados en dicho plan."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "3.\u2013 Excepcionalmente, el Plan de Actuaci\u00f3n Personalizado puede comportar la no calificaci\u00f3n, de manera temporal, de algunas de las \u00e1reas o materias en el caso de que, en el marco de un programa aprobado por el departamento competente en materia de educaci\u00f3n, el alumno o alumna no haya cursado dicho \u00e1rea o materia. En este caso deber\u00e1 concretarse en el mismo la duraci\u00f3n de esta medida extraordinaria y justificarse adecuadamente dicha decisi\u00f3n.",
+      "text": "3.\u2013 Excepcionalmente, el Plan de Actuaci\u00f3n Personalizado puede comportar la no calificaci\u00f3n, de manera temporal, de algunas de las \u00e1reas o materias en el caso de que, en el marco de un programa aprobado por el departamento competente en materia de educaci\u00f3n, el alumno o alumna no haya cursado dicho \u00e1rea o materia. En este caso deber\u00e1 concretarse en el mismo la duraci\u00f3n de esta medida extraordinaria y justificarse adecuadamente dicha decisi\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4.\u2013 El Plan de Actuaci\u00f3n Personalizado deber\u00e1 constar en el expediente personal de la alumna o alumno.",
+      "text": "4.\u2013 El Plan de Actuaci\u00f3n Personalizado deber\u00e1 constar en el expediente personal de la alumna o alumno."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "plantillas y modelos para la elaboraci\u00f3n del plan",
+      "text": "plantillas y modelos para la elaboraci\u00f3n del plan"
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PLANTILA DEL PLAN DE ACTUACI\u00d3N PERSONALIZADO",
+      "text": "PLANTILA DEL PLAN DE ACTUACI\u00d3N PERSONALIZADO"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Descargar plantilla [[ver en formato PDF]",
+      "text": "Descargar plantilla [[ver en formato PDF]"
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Modelo PLANTILLA DEL PLAN DE ACTUACI\u00d3N PERSONALIZADO --- EDUCACI\u00d3N INFANTIL",
+      "text": "Modelo PLANTILLA DEL PLAN DE ACTUACI\u00d3N PERSONALIZADO --- EDUCACI\u00d3N INFANTIL",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Descargar plantilla",
+      "text": "Descargar plantilla"
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Modelo",
+      "text": "Modelo",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

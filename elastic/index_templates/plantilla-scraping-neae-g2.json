@@ -1,0 +1,31 @@
+{
+  "index_patterns": ["scraping-neae-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1,
+      "index.lifecycle.name": "politica-scraping-neae-g2",
+      "index.lifecycle.rollover_alias": "scraping-neae"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "fecha": {
+          "type": "date",
+          "format": "strict_date_optional_time||epoch_millis"
+        },
+        "nivel": { "type": "keyword" },
+        "url": { "type": "keyword" },
+        "codigo_http": { "type": "integer" },
+        "detalle": { "type": "text" },
+        "dominio": { "type": "keyword" },
+        "seccion": { "type": "keyword" },
+        "resultado": { "type": "keyword" },
+        "message": { "type": "text" },
+        "tags": { "type": "keyword" }
+      }
+    }
+  }
+}

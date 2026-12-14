@@ -1,0 +1,56 @@
+INFO:     127.0.0.1:45836 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37842 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37852 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59920 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42448 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42460 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36692 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36712 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38524 - "POST /preguntar HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53780 - "POST /preguntar HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53792 - "POST /preguntar HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53800 - "POST /buscar HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53806 - "GET /evolucion?desde=2026-12-31&hasta=2026-12-01 HTTP/1.1" 422 Unprocessable Entity
+/hf/modules/transformers_modules/perplexity_hyphen_ai/pplx_hyphen_embed_hyphen_context_hyphen_v1_hyphen_0_dot_6b/b42df969d4d78d1840769e45c68c4e4ce763768b/modeling.py:81: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `create_causal_mask`. Use `cache` instead.
+  attention_mask = {"full_attention": create_causal_mask(**mask_kwargs)}
+/usr/local/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `PPLXQwen3ContextualModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+2026-12-14 08:20:17,488 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:20,596 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:20,596 INFO api: preguntar · 1 pasos · abstencion=False · 6.3 s · ['buscar_semantica']
+2026-12-14 08:20:21,830 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:24,322 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:24,322 INFO api: preguntar · 1 pasos · abstencion=False · 3.7 s · ['buscar_semantica']
+2026-12-14 08:20:27,399 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:30,846 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:32,923 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:35,614 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:37,683 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:37,683 INFO api: preguntar · 5 pasos · abstencion=False · 13.4 s · ['buscar_semantica', 'buscar_palabras_clave', 'buscar_semantica', 'buscar_semantica', 'buscar_palabras_clave']
+2026-12-14 08:20:39,845 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:40,083 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:41,579 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:41,579 INFO api: preguntar · 2 pasos · abstencion=False · 3.9 s · ['buscar_semantica', 'contar_documentos']
+2026-12-14 08:20:42,677 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:42,932 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:45,496 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:45,497 INFO api: preguntar · 2 pasos · abstencion=False · 3.9 s · ['buscar_semantica', 'contar_documentos']
+2026-12-14 08:20:46,645 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:47,356 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:47,569 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:50,425 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:50,426 INFO api: preguntar · 3 pasos · abstencion=False · 4.9 s · ['buscar_semantica', 'contar_documentos', 'comparar_periodos']
+2026-12-14 08:20:51,818 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:53,170 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:53,747 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:55,491 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:55,492 INFO api: preguntar · 3 pasos · abstencion=False · 5.1 s · ['buscar_semantica', 'buscar_semantica', 'buscar_palabras_clave']
+2026-12-14 08:20:56,805 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:57,737 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:58,142 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:59,678 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:20:59,679 INFO api: preguntar · 3 pasos · abstencion=False · 4.2 s · ['buscar_semantica', 'buscar_semantica', 'buscar_palabras_clave']
+2026-12-14 08:21:03,788 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:21:07,387 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:21:09,974 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-14 08:21:09,975 INFO api: preguntar · 3 pasos · abstencion=True · 10.3 s · ['buscar_semantica', 'buscar_palabras_clave', 'buscar_semantica']

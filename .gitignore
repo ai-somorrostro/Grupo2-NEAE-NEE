@@ -1,0 +1,34 @@
+# Entornos virtuales
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secretos
+.env
+
+# tar.gz
+*.tar.gz
+
+# Base vectorial del benchmark: se crea sola al ejecutarlo
+benchmark/chroma_db/
+
+# Pesa mucho (158 MB) y GitHub no deja subirlo
+data/raw/pdfs_revision/DISLEXIA.pdf
+.env.*
+
+# Vectores calculados por los benchmarks: se regeneran solos
+benchmark/cache/
+
+# Configuraciones reales ELK con API Keys (subir los .example)
+elastic/metricbeat/metricbeat.yml
+elastic/logstash/**/20-output_*.conf
+
+# Certificado de Elasticsearch (cada máquina pone el suyo)
+certs/
+
+# Conversaciones guardadas por el frontend del chatbot (preguntas del profesorado)
+data/conversaciones/
+data/conversaciones_prueba/

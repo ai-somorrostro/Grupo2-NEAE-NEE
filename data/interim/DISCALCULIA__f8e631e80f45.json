@@ -1,0 +1,778 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "DISCALCULIA",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 14905324915249769241,
+    "filename": "DISCALCULIA.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/pictures/0"
+      },
+      {
+        "$ref": "#/pictures/1"
+      },
+      {
+        "$ref": "#/pictures/2"
+      },
+      {
+        "$ref": "#/pictures/3"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/pictures/4"
+      },
+      {
+        "$ref": "#/pictures/5"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/pictures/6"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 297.3317369111771,
+            "t": 744.2661349139099,
+            "r": 540.0742576994049,
+            "b": 689.7837352940101,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            11
+          ]
+        }
+      ],
+      "orig": "DISCALCULIA",
+      "text": "DISCALCULIA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 83.83955830668492,
+            "t": 685.8178868242537,
+            "r": 753.5723845281497,
+            "b": 623.6233881556913,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            79
+          ]
+        }
+      ],
+      "orig": "TRASTORNO DEL APRENDIZAJE QUE AFECTA A LA ADQUISICI\u00d3N DEL CONOCIMIENTO NUM\u00c9RICO",
+      "text": "TRASTORNO DEL APRENDIZAJE QUE AFECTA A LA ADQUISICI\u00d3N DEL CONOCIMIENTO NUM\u00c9RICO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 149.50371937067808,
+            "t": 558.7709209178776,
+            "r": 752.8779434950843,
+            "b": 494.11976815013725,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            76
+          ]
+        }
+      ],
+      "orig": "Dificultades en la identificaci\u00f3n, clasificaci\u00f3n y estructura de los n\u00fameros",
+      "text": "Dificultades en la identificaci\u00f3n, clasificaci\u00f3n y estructura de los n\u00fameros"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 151.7793680758594,
+            "t": 443.4136297244316,
+            "r": 684.6594035275234,
+            "b": 413.2624755191913,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            40
+          ]
+        }
+      ],
+      "orig": "Dificultad en el razonamiento matem\u00e1tico",
+      "text": "Dificultad en el razonamiento matem\u00e1tico",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 151.7793680758594,
+            "t": 345.56924340128126,
+            "r": 754.4257605445921,
+            "b": 315.41808919604097,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            46
+          ]
+        }
+      ],
+      "orig": "Rotaci\u00f3n, inversi\u00f3n o transposici\u00f3n de n\u00fameros",
+      "text": "Rotaci\u00f3n, inversi\u00f3n o transposici\u00f3n de n\u00fameros",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 151.7793680758594,
+            "t": 246.98564750893127,
+            "r": 694.4579426182511,
+            "b": 216.83449330369092,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            41
+          ]
+        }
+      ],
+      "orig": "Desorganizaci\u00f3n para realizar operaciones",
+      "text": "Desorganizaci\u00f3n para realizar operaciones"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "formula",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 116.25450897216797,
+            "t": 138.67571901641156,
+            "r": 440.1822204589844,
+            "b": 84.88946459841861,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "orig": "",
+      "text": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/pictures/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "formula",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 603.1805419921875,
+            "t": 66.38757266846778,
+            "r": 712.4229125976562,
+            "b": 26.33312965524226,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "orig": "",
+      "text": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 189.3978734084216,
+            "t": 733.9570488184553,
+            "r": 628.9386272632227,
+            "b": 703.805894613215,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "text": "\u00bfC\u00d3MO PODEMOS AYUDARLES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 47.2025668332263,
+            "t": 699.4570502559552,
+            "r": 771.1284693716457,
+            "b": 634.8058974882149,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            59
+          ]
+        }
+      ],
+      "orig": "PAUTAS Y ESTRATEGIAS METODOL\u00d3GICAS A LAS QUE TIENEN DERECHO",
+      "text": "PAUTAS Y ESTRATEGIAS METODOL\u00d3GICAS A LAS QUE TIENEN DERECHO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 175.97820661757441,
+            "t": 588.5104260787315,
+            "r": 709.7542909539034,
+            "b": 523.8592733109912,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            43
+          ]
+        }
+      ],
+      "orig": "EJEMPLIFICAR Y UTILIZAR MATERIALES VISUALES",
+      "text": "EJEMPLIFICAR Y UTILIZAR MATERIALES VISUALES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 61.79449617522922,
+            "t": 487.1604247016484,
+            "r": 782.4731025009527,
+            "b": 457.00927049640813,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            43
+          ]
+        }
+      ],
+      "orig": "PERMITIR EL USO DE CALCULADORAS U ORDENADOR",
+      "text": "PERMITIR EL USO DE CALCULADORAS U ORDENADOR"
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 98.0757458635104,
+            "t": 429.47262550530684,
+            "r": 746.1883526768175,
+            "b": 399.32147130006655,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            38
+          ]
+        }
+      ],
+      "orig": "PROPORCIONAR INSTRUCCIONES PASO A PASO",
+      "text": "PROPORCIONAR INSTRUCCIONES PASO A PASO"
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 72.68330436152885,
+            "t": 362.6226346907232,
+            "r": 771.5808280427973,
+            "b": 297.9714819229829,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            52
+          ]
+        }
+      ],
+      "orig": "AYUDARLE A CONECTAR CON LOS CONOCIMIENTOS ANTERIORES",
+      "text": "AYUDARLE A CONECTAR CON LOS CONOCIMIENTOS ANTERIORES"
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 57.48200115491652,
+            "t": 261.2726789136382,
+            "r": 786.7834080943567,
+            "b": 231.12152470839783,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            45
+          ]
+        }
+      ],
+      "orig": "DEJARLES M\u00c1S TIEMPO EN EX\u00c1MENES Y ACTIVIDADES",
+      "text": "DEJARLES M\u00c1S TIEMPO EN EX\u00c1MENES Y ACTIVIDADES"
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 83.9744939510626,
+            "t": 178.64824235632318,
+            "r": 647.650385816566,
+            "b": 79.4970910260829,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            80
+          ]
+        }
+      ],
+      "orig": "ASEGURARNOS QUE ENTIENDE LO QUE SE LE PIDE EN UN ENUNCIADO O PROBLEMA MATEM\u00c1TICO",
+      "text": "ASEGURARNOS QUE ENTIENDE LO QUE SE LE PIDE EN UN ENUNCIADO O PROBLEMA MATEM\u00c1TICO"
+    }
+  ],
+  "pictures": [
+    {
+      "self_ref": "#/pictures/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 68.06932067871094,
+            "t": 557.7735089736804,
+            "r": 121.6490478515625,
+            "b": 502.25811333527895,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 67.77376556396484,
+            "t": 459.61687835222097,
+            "r": 121.25387573242188,
+            "b": 404.2426417702169,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 67.89907836914062,
+            "t": 361.6835295891836,
+            "r": 121.33195495605469,
+            "b": 306.2927524799787,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 67.92520904541016,
+            "t": 263.1929298543994,
+            "r": 121.33549499511719,
+            "b": 207.70971500185271,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/7"
+        }
+      ],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 576.7742309570312,
+            "t": 163.47326518883062,
+            "r": 741.3483276367188,
+            "b": 26.442260513674114,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 30.45764923095703,
+            "t": 655.66915326927,
+            "r": 132.80775451660156,
+            "b": 516.8003800553081,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    },
+    {
+      "self_ref": "#/pictures/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "picture",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 685.8099975585938,
+            "t": 178.32110441598468,
+            "r": 784.6279907226562,
+            "b": 50.91082719674864,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "annotations": []
+    }
+  ],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 810.0,
+        "height": 809.9999929999999
+      },
+      "page_no": 2
+    }
+  }
+}

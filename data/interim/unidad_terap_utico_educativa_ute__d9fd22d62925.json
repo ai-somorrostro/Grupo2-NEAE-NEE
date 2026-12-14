@@ -1,0 +1,192 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "unidad-terap_utico-educativa-ute-",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 675585705059381552,
+    "filename": "unidad-terap_utico-educativa-ute-.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "UNIDAD TERAP\u00c9UTICO EDUCATIVA (UTE)",
+      "text": "UNIDAD TERAP\u00c9UTICO EDUCATIVA (UTE)"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Con fecha 1 de mayo de 2008, la Administraci\u00f3n General de la CAPV (Departamento de Educaci\u00f3n, Universidades e Investigaci\u00f3n) y Osakidetza suscribieron un Convenio de Colaboraci\u00f3n para la atenci\u00f3n terap\u00e9utico-educativa al alumnado con necesidades educativas especiales relacionadas con enfermedades mentales (intervenci\u00f3n espec\u00edfica de aplicaci\u00f3n temporal). El convenio se materializar\u00eda con la puesta en marcha de la Atenci\u00f3n Domiciliaria, Hospitalaria y Terap\u00e9utico-Educativa de las Unidades Terap\u00e9utico-Educativas en los Centros Territoriales.",
+      "text": "Con fecha 1 de mayo de 2008, la Administraci\u00f3n General de la CAPV (Departamento de Educaci\u00f3n, Universidades e Investigaci\u00f3n) y Osakidetza suscribieron un Convenio de Colaboraci\u00f3n para la atenci\u00f3n terap\u00e9utico-educativa al alumnado con necesidades educativas especiales relacionadas con enfermedades mentales (intervenci\u00f3n espec\u00edfica de aplicaci\u00f3n temporal). El convenio se materializar\u00eda con la puesta en marcha de la Atenci\u00f3n Domiciliaria, Hospitalaria y Terap\u00e9utico-Educativa de las Unidades Terap\u00e9utico-Educativas en los Centros Territoriales."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El convenio est\u00e1 dise\u00f1ado para el alumnado con problemas de salud mental graves y que les impiden participar con normalidad en las actividades educativas del centro y les dificultan su integraci\u00f3n social y familiar.",
+      "text": "El convenio est\u00e1 dise\u00f1ado para el alumnado con problemas de salud mental graves y que les impiden participar con normalidad en las actividades educativas del centro y les dificultan su integraci\u00f3n social y familiar."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "OBJETIVOS",
+      "text": "OBJETIVOS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Los objetivos de esta Unidad de Atenci\u00f3n Terap\u00e9utico-Educativa est\u00e1n relacionados con cuatro \u00e1reas:",
+      "text": "Los objetivos de esta Unidad de Atenci\u00f3n Terap\u00e9utico-Educativa est\u00e1n relacionados con cuatro \u00e1reas:"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ofrecer apoyo terap\u00e9utico-educativo intensivo a j\u00f3venes con problemas relacionados con las enfermedades mentales.",
+      "text": "Ofrecer apoyo terap\u00e9utico-educativo intensivo a j\u00f3venes con problemas relacionados con las enfermedades mentales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "En l\u00ednea con la escuela inclusiva, impulsar la colaboraci\u00f3n con el centro educativo durante la duraci\u00f3n del proyecto para poder dar una respuesta unificada al alumno o alumna.",
+      "text": "En l\u00ednea con la escuela inclusiva, impulsar la colaboraci\u00f3n con el centro educativo durante la duraci\u00f3n del proyecto para poder dar una respuesta unificada al alumno o alumna.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impulsar la colaboraci\u00f3n con las familias a lo largo del proyecto, profundizando en su implicaci\u00f3n.",
+      "text": "Impulsar la colaboraci\u00f3n con las familias a lo largo del proyecto, profundizando en su implicaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impulsar la colaboraci\u00f3n entre profesionales de Educaci\u00f3n, Salud Mental y Servicios Sociales. UNIDAD TERAP\u00c9UTICO EDUCATIVA - PROCEDIMIENTO \ud83d\udcc4 PDF",
+      "text": "Impulsar la colaboraci\u00f3n entre profesionales de Educaci\u00f3n, Salud Mental y Servicios Sociales. UNIDAD TERAP\u00c9UTICO EDUCATIVA - PROCEDIMIENTO \ud83d\udcc4 PDF",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

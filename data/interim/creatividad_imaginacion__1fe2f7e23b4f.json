@@ -1,0 +1,248 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "creatividad-imaginacion",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 1537745212512953357,
+    "filename": "creatividad-imaginacion.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/groups/0"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/2"
+        },
+        {
+          "$ref": "#/texts/3"
+        },
+        {
+          "$ref": "#/texts/4"
+        },
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        },
+        {
+          "$ref": "#/texts/10"
+        },
+        {
+          "$ref": "#/texts/11"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Creatividad e imaginaci\u00f3n",
+      "text": "Creatividad e imaginaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La creatividad es una capacidad que poseemos todos los seres humanos. En las personas con altas capacidades se trata de una caracter\u00edstica muy significativa que puede observarse desde muy temprana edad y que puede manifestarse de muy diferentes maneras y grados. Seg\u00fan Clark (2008) en las personas con altas capacidades, la creatividad debe abordarse de una manera global, desde una perspectiva cognitiva, emocional, f\u00edsica/sensorial e intuitiva. El alumnado con altas capacidades intelectuales suele presentar:",
+      "text": "La creatividad es una capacidad que poseemos todos los seres humanos. En las personas con altas capacidades se trata de una caracter\u00edstica muy significativa que puede observarse desde muy temprana edad y que puede manifestarse de muy diferentes maneras y grados. Seg\u00fan Clark (2008) en las personas con altas capacidades, la creatividad debe abordarse de una manera global, desde una perspectiva cognitiva, emocional, f\u00edsica/sensorial e intuitiva. El alumnado con altas capacidades intelectuales suele presentar:"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Curiosidad. Desde peque\u00f1os observan, miran, exploran o pre\u2010 guntan constantemente. Manifiestan un gran sed por conocer, por obtener respuestas a sus dudas, adem\u00e1s, sus preguntas suelen ser inusuales en ni\u00f1as/os de su edad. Con frecuencia se impacientan por la demora en la respuesta a la cuesti\u00f3n planteada y ello puede cansar a las familias o al profesorado.",
+      "text": "Curiosidad. Desde peque\u00f1os observan, miran, exploran o pre\u2010 guntan constantemente. Manifiestan un gran sed por conocer, por obtener respuestas a sus dudas, adem\u00e1s, sus preguntas suelen ser inusuales en ni\u00f1as/os de su edad. Con frecuencia se impacientan por la demora en la respuesta a la cuesti\u00f3n planteada y ello puede cansar a las familias o al profesorado.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Originalidad. Creaci\u00f3n de nuevas ideas.",
+      "text": "Originalidad. Creaci\u00f3n de nuevas ideas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Imaginaci\u00f3n rica en detalles. Buscan nuevas maneras de enfocar y realizar las cosas. Son h\u00e1biles en imaginar y crear historias, proponer nuevas soluciones originales.",
+      "text": "Imaginaci\u00f3n rica en detalles. Buscan nuevas maneras de enfocar y realizar las cosas. Son h\u00e1biles en imaginar y crear historias, proponer nuevas soluciones originales.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fluidez de pensamiento, de combinaci\u00f3n de ideas y conocimientos. Tambi\u00e9n pueden generar muchas y variadas propuestas y respuestas a un mismo tema.",
+      "text": "Fluidez de pensamiento, de combinaci\u00f3n de ideas y conocimientos. Tambi\u00e9n pueden generar muchas y variadas propuestas y respuestas a un mismo tema.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Integraci\u00f3n de conocimientos provenientes de distintos \u00e1mbitos y su uso en la resoluci\u00f3n de una tarea o actividad.",
+      "text": "Integraci\u00f3n de conocimientos provenientes de distintos \u00e1mbitos y su uso en la resoluci\u00f3n de una tarea o actividad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Necesitan conocer el porqu\u00e9 de las cosas, de las normas\u2026",
+      "text": "Necesitan conocer el porqu\u00e9 de las cosas, de las normas\u2026",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Facilidad para imaginar situaciones inacabadas, para inventar historias\u2026 Orientaciones educativas. Alumnado con altas capacidades intelectuales 22",
+      "text": "Facilidad para imaginar situaciones inacabadas, para inventar historias\u2026 Orientaciones educativas. Alumnado con altas capacidades intelectuales 22",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Capacidad para romper los moldes, normas y h\u00e1bitos establecidos y osad\u00eda e independencia en sus propuestas.",
+      "text": "Capacidad para romper los moldes, normas y h\u00e1bitos establecidos y osad\u00eda e independencia en sus propuestas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tendencia a investigar, a utilizar los recursos de manera diferente. Suelen tener gran variedad de intereses que a veces no comparten con sus compa\u00f1eros/as.",
+      "text": "Tendencia a investigar, a utilizar los recursos de manera diferente. Suelen tener gran variedad de intereses que a veces no comparten con sus compa\u00f1eros/as.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Pueden ver m\u00e1s all\u00e1 de lo aparente. Es importante recordar que algunas veces pueden enfocar su creatividad hacia el mundo art\u00edstico y figurativo: m\u00fasica, escultura, pintura, teatro, pero tambi\u00e9n hacia la investigaci\u00f3n, mec\u00e1nica, inventos, utilizaciones diferentes a las habituales, trabajos de clase, manera de vestir, juegos etc.",
+      "text": "Pueden ver m\u00e1s all\u00e1 de lo aparente. Es importante recordar que algunas veces pueden enfocar su creatividad hacia el mundo art\u00edstico y figurativo: m\u00fasica, escultura, pintura, teatro, pero tambi\u00e9n hacia la investigaci\u00f3n, mec\u00e1nica, inventos, utilizaciones diferentes a las habituales, trabajos de clase, manera de vestir, juegos etc.",
+      "enumerated": false,
+      "marker": ""
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

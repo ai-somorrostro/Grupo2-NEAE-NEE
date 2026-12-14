@@ -1,0 +1,78 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "baliabideak1",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 5940186500792326984,
+    "filename": "baliabideak1.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "RECURSOS",
+      "text": "RECURSOS"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "La intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) puede resultar un proceso largo. Para ello utilizaremos diferentes recursos que podr\u00e1n emplearse en las distintas fases de la intervenci\u00f3n.",
+      "text": "La intervenci\u00f3n con el alumnado con Dificultades Graves de Regulaci\u00f3n del Comportamiento (DGRC) puede resultar un proceso largo. Para ello utilizaremos diferentes recursos que podr\u00e1n emplearse en las distintas fases de la intervenci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "1.- EL PRIMER RECURSO ERES T\u00da \ud83d\udcc4 PDF 2.- EL/LA TUTOR/A DE RESILIENCIA \ud83d\udcc4 PDF 3.- AYUDA ENTRE IGUALES \ud83d\udcc4 PDF 4.- T\u00c9CNICA DE DESACTIVACI\u00d3N VERBAL \ud83d\udcc4 PDF 5.- AUTOCONTROL \ud83d\udcc4 PDF 6.- AUTOINSTRUCCIONES \ud83d\udcc4 PDF 7.- ALTERNATIVAS AL HORARIO ORDINARIO \ud83d\udcc4 PDF 8.- OTROS ESPACIOS \ud83d\udcc4 PDF",
+      "text": "1.- EL PRIMER RECURSO ERES T\u00da \ud83d\udcc4 PDF 2.- EL/LA TUTOR/A DE RESILIENCIA \ud83d\udcc4 PDF 3.- AYUDA ENTRE IGUALES \ud83d\udcc4 PDF 4.- T\u00c9CNICA DE DESACTIVACI\u00d3N VERBAL \ud83d\udcc4 PDF 5.- AUTOCONTROL \ud83d\udcc4 PDF 6.- AUTOINSTRUCCIONES \ud83d\udcc4 PDF 7.- ALTERNATIVAS AL HORARIO ORDINARIO \ud83d\udcc4 PDF 8.- OTROS ESPACIOS \ud83d\udcc4 PDF"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

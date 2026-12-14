@@ -1,0 +1,509 @@
+/* estilo.css · Asistente NEAE (Streamlit)
+   ----------------------------------------------------------------
+   Idea: una guía de consulta en la que las citas se marcan con
+   fosforito y las fuentes viven en el margen, como las notas que
+   toma un profesor al leer.
+   - Atkinson Hyperlegible Next: interfaz y preguntas. Letra diseñada
+     para personas con baja visión (encaja con el tema).
+   - Literata: el texto de las respuestas, pensada para leer largo.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap");
+
+:root {
+  --papel: #eef1ec;
+  --papel-hondo: #e3e8e1;
+  --tinta: #1d2b26;
+  --tinta-suave: #5d6963;
+  --pino: #2f5d50;
+  --pino-hondo: #234639;
+  --fosforito: #f5dc5b;
+  --fosforito-suave: #f8e999;
+  --raya: #cbd3ca;
+  --tarjeta: #f8faf6;
+  --aviso: #8a4b14;
+  --letra-ui: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --letra-texto: "Literata", Georgia, "Times New Roman", serif;
+}
+
+/* ---------------------------------------------------------------- piezas de Streamlit */
+header[data-testid="stHeader"] { background: transparent; height: 0; }
+[data-testid="stDecoration"], footer,
+[data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"],
+[data-testid="stStatusWidget"] { display: none; }
+
+.stApp, .stApp p, .stApp li, .stApp button, .stApp textarea, .stApp summary {
+  font-family: var(--letra-ui);
+}
+
+.block-container {
+  max-width: 64rem;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 1.5rem;
+}
+
+/* ---------------------------------------------------------------- cabecera */
+.cabecera {
+  display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+  padding: 1.2rem 0 1.1rem;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font: 700 1.05rem var(--letra-ui); color: var(--tinta);
+}
+/* el icono: un libro abierto con una línea marcada con fosforito */
+.marca::before {
+  content: ""; width: 1.75rem; height: 1.75rem; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232f5d50' d='M5 7h9a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H5z'/%3E%3Cpath fill='%232f5d50' d='M27 7h-9a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h10z'/%3E%3Crect fill='%23f5dc5b' x='19' y='13' width='6' height='3' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.estado { font-size: .9rem; color: var(--aviso); }
+
+.marca, .modo-prueba { white-space: nowrap; }
+.modo-prueba {
+  font-size: .85rem; font-weight: 600; color: #2a2608;
+  background: var(--fosforito); padding: .15rem .6rem; border-radius: 999px;
+}
+
+.st-key-cabecera { border-bottom: 1px solid var(--raya); padding-bottom: .4rem; }
+/* en móvil Streamlit apila las columnas: la cabecera se queda en una sola línea */
+.st-key-cabecera [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
+.st-key-cabecera [data-testid="stColumn"] { min-width: 0; width: auto; flex: 1 1 auto; }
+
+
+
+/* ---------------------------------------------------------------- filtro por necesidad */
+/* ---------------------------------------------------------------- barra lateral */
+/* el botón para abrir la barra cuando está cerrada (Streamlit lo pone en la cabecera, que ocultamos) */
+[data-testid="stExpandSidebarButton"] {
+  position: fixed; top: .85rem; left: .75rem; z-index: 1000;
+  visibility: visible; color: var(--pino);
+  background: var(--tarjeta); border: 1px solid var(--raya); border-radius: .5rem;
+}
+[data-testid="stSidebar"] {
+  background: var(--papel-hondo);
+  border-right: 1px solid var(--raya);
+}
+[data-testid="stSidebarHeader"] { height: 2.5rem; padding-bottom: 0; }
+[data-testid="stSidebarUserContent"] { padding-top: 0; }
+.lateral-titulo {
+  margin: .9rem 0 .1rem; padding-top: .9rem;
+  border-top: 1px solid var(--raya);
+  font: 700 .75rem/1 var(--letra-ui);
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--pino);
+}
+[data-testid="stSidebarUserContent"] .lateral-titulo:first-of-type,
+[data-testid="stSidebarUserContent"] > div > div > div:first-child .lateral-titulo { border-top: 0; padding-top: 0; margin-top: 0; }
+.st-key-filtro label p { font-weight: 600; color: var(--tinta-suave); }
+.st-key-filtro [data-baseweb="select"] > div { background: var(--tarjeta); }
+
+.historial-vacio { margin: 0; font-size: .9rem; color: var(--tinta-suave); }
+
+/* «Nueva conversación»: el botón principal de la barra */
+[data-testid="stSidebar"] .st-key-nueva button {
+  min-height: 0; padding: .55rem 1rem; margin-top: .25rem;
+  background: var(--pino); color: var(--papel); border: 1px solid var(--pino); border-radius: 999px;
+}
+[data-testid="stSidebar"] .st-key-nueva button:hover { background: var(--pino-hondo); color: var(--papel); }
+[data-testid="stSidebar"] button p { font-weight: 600; }
+
+/* la lista de conversaciones guardadas: filas planas, la abierta marcada */
+.st-key-conversaciones { gap: .15rem; max-height: 40vh; overflow-y: auto; }
+.st-key-conversaciones button {
+  justify-content: flex-start; min-height: 0;
+  padding: .45rem .6rem; text-align: left;
+  background: transparent; border: 0; border-radius: .5rem; color: var(--tinta);
+}
+.st-key-conversaciones button > div,
+.st-key-conversaciones button [data-testid="stMarkdownContainer"] { width: 100%; text-align: left; }
+.st-key-conversaciones button p {
+  margin: 0; font-weight: 500 !important; font-size: .9rem; line-height: 1.3; text-align: left;
+  white-space: normal;
+}
+.st-key-conversaciones button small { display: block; color: var(--tinta-suave); font-weight: 400; }
+.st-key-conversaciones button:hover { background: var(--tarjeta); color: var(--tinta); }
+.st-key-conversaciones button[kind="primary"],
+.st-key-conversaciones button[data-testid="stBaseButton-primary"] {
+  background: var(--tarjeta); color: var(--tinta);
+  box-shadow: inset 3px 0 0 var(--fosforito);
+}
+
+/* Descargar / Borrar la conversación abierta */
+[data-testid="stSidebar"] [data-testid="stDownloadButton"] button,
+.st-key-borrar button {
+  min-height: 0; padding: .35rem .6rem; font-size: .85rem;
+  background: transparent; border: 1px solid var(--raya); border-radius: .5rem; color: var(--tinta);
+}
+[data-testid="stSidebar"] [data-testid="stDownloadButton"] button:hover { border-color: var(--pino); color: var(--pino); }
+.st-key-borrar button:hover { border-color: var(--aviso); color: var(--aviso); }
+
+/* el interruptor de modo oscuro, abajo */
+[data-testid="stSidebar"] [data-testid="stCheckbox"] { margin-top: .9rem; }
+[data-testid="stSidebar"] [data-testid="stCheckbox"] p { font-size: .9rem; color: var(--tinta-suave); }
+
+.estado-lateral {
+  display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem;
+  margin: 0 !important; padding: 0 !important; font-size: .88rem;
+}
+.estado-lateral dt { margin: 0 !important; color: var(--tinta-suave); }
+.estado-lateral dd { margin: 0; font-weight: 600; color: var(--tinta); text-align: right; overflow-wrap: anywhere; }
+.estado-lateral dd.ok { color: var(--pino); }
+.estado-lateral dd.mal { color: var(--aviso); }
+.estado-lateral dd.aviso { color: #6b5a07; }
+
+/* ---------------------------------------------------------------- compartir un caso */
+.st-key-compartir { align-items: flex-end; }
+.st-key-compartir button {
+  width: auto; min-height: 0; padding: .35rem .9rem;
+  color: var(--pino); background: transparent;
+  border: 1px solid var(--pino); border-radius: 999px;
+}
+.st-key-compartir button:hover { background: var(--pino); color: var(--papel); border-color: var(--pino); }
+.st-key-compartir button p { font-weight: 600; white-space: nowrap; }
+
+[data-testid="stDialog"] [role="dialog"] { background: var(--papel); }
+.dialogo-intro { margin: 0 0 .5rem; color: var(--tinta-suave); line-height: 1.5; }
+.dialogo-intro strong { color: var(--tinta); }
+.dialogo-seccion {
+  margin: .6rem 0 0; padding-top: .6rem; border-top: 1px solid var(--raya);
+  font: 700 .75rem/1 var(--letra-ui); letter-spacing: .07em; text-transform: uppercase;
+  color: var(--pino);
+}
+[data-testid="stDialog"] textarea, [data-testid="stDialog"] input { font-size: .95rem; }
+
+/* ---------------------------------------------------------------- portada (centrada) */
+.portada {
+  max-width: 44rem; margin: 0 auto;
+  padding: clamp(.75rem, 3vh, 2rem) 0 0;
+  text-align: center;
+}
+.portada h1 {
+  margin: 0 0 .9rem; padding: 0;
+  font: 700 clamp(1.9rem, 3.8vw, 2.8rem)/1.1 var(--letra-ui);
+  letter-spacing: -.02em; color: var(--tinta);
+  text-wrap: balance;
+}
+.portada .entradilla {
+  margin: 0 auto 1.75rem;
+  font: 400 1.08rem/1.6 var(--letra-texto);
+  color: var(--tinta-suave);
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+.ejemplos-titulo { margin: 0; font-weight: 600; color: var(--tinta-suave); }
+
+/* el fosforito en una palabra del titular */
+.portada h1 mark {
+  color: inherit;
+  background: linear-gradient(transparent 58%, var(--fosforito) 58%, var(--fosforito) 92%, transparent 92%);
+  padding: 0 .05em;
+}
+
+/* las preguntas de ejemplo: tarjetas en dos columnas, con el tema encima */
+.st-key-ejemplos { width: 100%; max-width: 46rem; margin: .5rem auto 0; }
+.st-key-ejemplos [data-testid="stColumn"] { gap: .75rem; }
+.st-key-ejemplos button {
+  flex-direction: column; align-items: flex-start; justify-content: flex-start;
+  min-height: 4.75rem; height: 100%;
+  padding: .9rem 1.1rem 1rem;
+  text-align: left;
+  background: var(--tarjeta);
+  border: 1px solid var(--raya);
+  border-radius: .8rem;
+  box-shadow: 0 1px 2px rgba(29, 43, 38, .05);
+  color: var(--tinta);
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.st-key-ejemplos button::before {
+  margin-bottom: .35rem;
+  font: 700 .72rem/1 var(--letra-ui);
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--pino);
+}
+.st-key-ejemplos button > div,
+.st-key-ejemplos button [data-testid="stMarkdownContainer"] {
+  width: 100%; justify-content: flex-start; text-align: left;
+}
+.st-key-ejemplos button p,
+.st-key-ejemplos button div {
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
+.st-key-ejemplos button p {
+  font: 400 1.02rem/1.4 var(--letra-ui);
+  text-align: left;
+}
+.st-key-ejemplos button:hover, .st-key-ejemplos button:focus-visible {
+  color: var(--tinta);
+  border-color: var(--pino);
+  box-shadow: 0 6px 18px rgba(29, 43, 38, .09);
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------------- turnos */
+[class*="st-key-turno_"] {
+  width: 100%; max-width: 46rem; margin: 0 auto;   /* mismo ancho que la caja de pregunta */
+  padding: 2.25rem 0 1.25rem; border-top: 1px solid var(--raya);
+}
+.st-key-turno_1 { border-top: 0; }
+
+.turno-pregunta {
+  margin: 0; scroll-margin-top: 1.5rem;
+  font: 700 1.45rem/1.3 var(--letra-ui);
+  letter-spacing: -.01em; color: var(--tinta);
+  white-space: pre-wrap;
+}
+
+/* la respuesta en una hoja algo más clara que el fondo */
+[class*="st-key-respuesta_"] {
+  padding: 1.25rem 1.5rem 1.1rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--raya);
+  border-radius: .8rem;
+  box-shadow: 0 1px 3px rgba(29, 43, 38, .05);
+}
+
+/* texto de la respuesta */
+[class*="st-key-respuesta_"] p,
+[class*="st-key-respuesta_"] li {
+  font: 400 1.075rem/1.72 var(--letra-texto);
+  color: var(--tinta);
+}
+[class*="st-key-respuesta_"] li::marker { color: var(--pino); }
+[class*="st-key-respuesta_"] strong { font-weight: 600; }
+[class*="st-key-respuesta_"] h1,
+[class*="st-key-respuesta_"] h2,
+[class*="st-key-respuesta_"] h3,
+[class*="st-key-respuesta_"] h4 {
+  font: 700 1.15rem/1.3 var(--letra-ui); padding: 1rem 0 .25rem;
+}
+
+/* la cita: el número marcado con fosforito */
+a.cita, .stMarkdown a.cita {
+  display: inline-block;
+  min-width: 1.35em;
+  margin: 0 .08em;
+  padding: 0 .3em;
+  font: 700 .72em/1.45 var(--letra-ui);
+  vertical-align: .32em;
+  text-align: center;
+  color: #2a2608;
+  background: var(--fosforito);
+  border-radius: .25em .5em .3em .45em;
+  text-decoration: none;
+}
+a.cita:hover { background: var(--tinta); color: var(--papel); }
+
+/* al pasar por una cita se ilumina su guía en el margen (solo CSS, con :has) */
+[class*="st-key-turno_"]:has(.c1:hover) .n1,
+[class*="st-key-turno_"]:has(.c2:hover) .n2,
+[class*="st-key-turno_"]:has(.c3:hover) .n3,
+[class*="st-key-turno_"]:has(.c4:hover) .n4,
+[class*="st-key-turno_"]:has(.c5:hover) .n5,
+[class*="st-key-turno_"]:has(.c6:hover) .n6,
+[class*="st-key-turno_"]:has(.c7:hover) .n7,
+[class*="st-key-turno_"]:has(.c8:hover) .n8,
+.nota:target,
+.nota.destacada {
+  background: linear-gradient(90deg, var(--fosforito-suave), transparent 85%);
+}
+
+/* la memoria: cómo ha entendido el asistente una pregunta de seguimiento */
+.turno-entendida {
+  margin: .4rem 0 0; font-size: .9rem; font-style: italic; color: var(--tinta-suave);
+}
+
+/* la necesidad elegida en el selector, debajo de la pregunta */
+.turno-filtro {
+  display: inline-block; margin-top: .55rem;
+  padding: .1rem .65rem;
+  font-size: .85rem; font-weight: 600; color: var(--pino-hondo);
+  border: 1px solid var(--pino); border-radius: 999px;
+}
+
+/* aviso de IA y tiempo, debajo de cada respuesta */
+[class*="st-key-respuesta_"] .pie-respuesta {
+  margin: .75rem 0 0; padding-top: .6rem;
+  border-top: 1px dashed var(--raya);
+  font: 400 .85rem/1.45 var(--letra-ui);
+  color: var(--tinta-suave);
+}
+
+/* esperando la respuesta: el fosforito va y viene */
+.esperando { margin: 0; color: var(--tinta-suave); }
+.esperando span {
+  background-image: linear-gradient(var(--fosforito-suave), var(--fosforito-suave));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: marcar 2.4s ease-in-out infinite;
+}
+@keyframes marcar {
+  0%   { background-size: 0% 100%;   background-position: left; }
+  50%  { background-size: 100% 100%; background-position: left; }
+  51%  { background-position: right; }
+  100% { background-size: 0% 100%;   background-position: right; }
+}
+
+/* sin respuesta fiable y errores */
+[class*="st-key-respuesta_"] .sin-respuesta {
+  margin: 0 0 .75rem; font: 600 1.1rem/1.5 var(--letra-texto); color: var(--tinta);
+}
+[class*="st-key-respuesta_"] .sin-respuesta-detalle {
+  margin: 0; font: 400 1rem/1.6 var(--letra-ui); color: var(--tinta-suave);
+}
+.error {
+  margin: 0; padding-left: 1rem;
+  border-left: 3px solid var(--aviso);
+  color: var(--aviso);
+}
+
+/* ---------------------------------------------------------------- guías consultadas
+   debajo de la respuesta, como fichas en dos columnas */
+.margen { margin-top: .35rem; font-size: .9rem; line-height: 1.45; color: var(--tinta); }
+.margen-titulo {
+  margin: 0 0 .6rem; cursor: default;
+  font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--pino);
+}
+.notas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem; align-items: start; }
+details.margen > summary.margen-titulo { cursor: pointer; }
+
+.nota {
+  position: relative;
+  padding: .65rem .9rem .75rem 2.2rem;
+  border: 1px solid var(--raya); border-radius: .6rem;
+  transition: background-color .2s;
+  scroll-margin-top: 2rem;
+}
+.nota-numero { position: absolute; left: .85rem; top: .68rem; font-weight: 700; color: var(--pino); }
+.nota-titulo { margin: 0; font-weight: 600; }
+.nota-titulo a { color: inherit; text-decoration-color: var(--raya); text-underline-offset: .15em; }
+.nota-titulo a:hover { text-decoration-color: var(--pino); }
+.nota details { margin-top: .3rem; }
+.nota summary { cursor: pointer; color: var(--pino); font-weight: 600; width: fit-content; }
+.nota-texto {
+  margin: .4rem 0 0;
+  font: 400 .88rem/1.55 var(--letra-texto);
+  color: var(--tinta-suave);
+  white-space: pre-line;
+}
+
+/* ---------------------------------------------------------------- caja de pregunta */
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] { background: var(--papel); }
+[data-testid="stBottom"] { border-top: 1px solid var(--raya); }
+[data-testid="stBottomBlockContainer"] {
+  max-width: 64rem;
+  padding: .9rem clamp(1.25rem, 4vw, 3rem) 1.2rem;
+}
+[data-testid="stChatInput"] { max-width: 46rem; margin: 0 auto; }
+[data-testid="stChatInput"] > div { border-radius: .6rem; }
+[data-testid="stChatInput"] textarea { font-size: 1.05rem; }
+[data-testid="stChatInputSubmitButton"] { background: var(--pino); color: var(--papel); border-radius: .45rem; }
+[data-testid="stChatInputSubmitButton"]:disabled { background: transparent; color: var(--tinta-suave); }
+
+/* ---------------------------------------------------------------- pantallas pequeñas */
+@media (max-width: 640px) {
+  .cabecera { padding-left: 2.75rem; }
+  .turno-pregunta { font-size: 1.25rem; }
+  [class*="st-key-respuesta_"] { padding: 1rem 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esperando span { animation: none; background-size: 100% 100%; }
+  .st-key-ejemplos button { transition: none; transform: none !important; }
+  .nota { transition: none; }
+}
+
+/* ---------------------------------------------------------------- modo oscuro
+   app.py pinta un contenedor vacío con la clave «tema_oscuro» cuando el interruptor está
+   activo; con :has() se cambian aquí los colores sin JavaScript. */
+:root:has(.st-key-tema_oscuro) {
+  /* gris verdoso oscuro, no negro: más descansado y con más contraste entre capas */
+  --papel: #1e2724;
+  --papel-hondo: #252f2b;
+  --tarjeta: #2b3632;
+  --tinta: #edf2ee;
+  --tinta-suave: #b9c4be;
+  --pino: #8fd0b7;
+  --pino-hondo: #bfe5d6;
+  --raya: #42504a;
+  --aviso: #f3b27a;
+  --fosforito-suave: #6b6127;
+  color-scheme: dark;
+}
+.st-key-tema_oscuro { display: none; }
+:root:has(.st-key-tema_oscuro) .stApp,
+:root:has(.st-key-tema_oscuro) [data-testid="stBottom"] > div,
+:root:has(.st-key-tema_oscuro) [data-testid="stBottomBlockContainer"] {
+  background: var(--papel); color: var(--tinta);
+}
+:root:has(.st-key-tema_oscuro) :is([data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"],
+  [data-testid="stCheckbox"] label, [data-testid="stText"], [data-baseweb="select"] *, summary) {
+  color: var(--tinta);
+}
+:root:has(.st-key-tema_oscuro) button [data-testid="stMarkdownContainer"] { color: inherit; }
+:root:has(.st-key-tema_oscuro) .marca::before { filter: brightness(1.9); }
+:root:has(.st-key-tema_oscuro) :is([data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="textarea"], [data-testid="stChatInput"] > div) {
+  background: var(--tarjeta) !important; color: var(--tinta); border-color: var(--raya) !important;
+}
+:root:has(.st-key-tema_oscuro) :is(input, textarea) { color: var(--tinta) !important; -webkit-text-fill-color: var(--tinta); }
+:root:has(.st-key-tema_oscuro) :is(input, textarea)::placeholder { color: var(--tinta-suave) !important; -webkit-text-fill-color: var(--tinta-suave); }
+:root:has(.st-key-tema_oscuro) [data-baseweb="popover"] :is(ul, li, div) { background: var(--tarjeta); color: var(--tinta); }
+:root:has(.st-key-tema_oscuro) [data-baseweb="popover"] li:hover { background: var(--raya); }
+:root:has(.st-key-tema_oscuro) .stButton button:not([kind="primary"]),
+:root:has(.st-key-tema_oscuro) [data-testid="stFormSubmitButton"] button {
+  color: var(--tinta); border-color: var(--raya);
+}
+:root:has(.st-key-tema_oscuro) .st-key-nueva button,
+:root:has(.st-key-tema_oscuro) [data-testid="stFormSubmitButton"] button { color: var(--papel); }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInputSubmitButton"] { color: var(--papel); }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInputSubmitButton"]:disabled { color: var(--tinta-suave); }
+:root:has(.st-key-tema_oscuro) .estado-lateral dd.aviso { color: var(--fosforito); }
+:root:has(.st-key-tema_oscuro) .portada h1 mark {
+  background: linear-gradient(transparent 62%, rgba(245, 220, 91, .55) 62%, rgba(245, 220, 91, .55) 92%, transparent 92%);
+}
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] [role="dialog"] { background: var(--papel); color: var(--tinta); }
+:root:has(.st-key-tema_oscuro) [data-testid="stCaptionContainer"] { color: var(--tinta-suave); }
+:root:has(.st-key-tema_oscuro) [data-testid="stSelectbox"] [role="group"],
+:root:has(.st-key-tema_oscuro) :is([role="listbox"], [role="option"]) {
+  background: var(--tarjeta); color: var(--tinta); border-color: var(--raya);
+}
+:root:has(.st-key-tema_oscuro) [role="option"]:hover,
+:root:has(.st-key-tema_oscuro) [role="option"][aria-selected="true"] { background: var(--raya); }
+:root:has(.st-key-tema_oscuro) :is([data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"]) {
+  background: var(--tarjeta) !important; border-color: var(--raya) !important;
+}
+
+/* barra lateral: un poco más clara que el fondo y con el texto claro */
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] {
+  background: var(--papel-hondo); color: var(--tinta); border-right-color: var(--raya);
+}
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] :is(p, span, label, dt, dd:not(.aviso)) { color: var(--tinta); }
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .lateral-titulo { color: var(--pino); }
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] dt { color: var(--tinta-suave); }
+:root:has(.st-key-tema_oscuro) .st-key-conversaciones button[kind="primary"] { background: var(--tarjeta); }
+:root:has(.st-key-tema_oscuro) .st-key-conversaciones button small { color: var(--tinta-suave); }
+/* tarjetas, fichas y caja de pregunta: un borde que se vea y una sombra suave */
+:root:has(.st-key-tema_oscuro) :is([class*="st-key-respuesta_"], .st-key-ejemplos button, .nota) {
+  border-color: var(--raya); box-shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 6px 18px rgba(0, 0, 0, .18);
+}
+:root:has(.st-key-tema_oscuro) .nota { background: var(--papel-hondo); }
+:root:has(.st-key-tema_oscuro) .st-key-ejemplos button:hover { border-color: var(--pino); }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInput"] > div { border: 1px solid var(--raya) !important; }
+:root:has(.st-key-tema_oscuro) [data-testid="stChatInput"] > div:focus-within { border-color: var(--pino) !important; }
+:root:has(.st-key-tema_oscuro) .st-key-compartir button { border-color: var(--pino); color: var(--pino-hondo); }
+:root:has(.st-key-tema_oscuro) .st-key-compartir button:hover { background: var(--tarjeta); }
+:root:has(.st-key-tema_oscuro) .nota-texto,
+:root:has(.st-key-tema_oscuro) [class*="st-key-respuesta_"] .pie-respuesta { color: var(--tinta-suave); }
+/* botón principal: verde medio con letra blanca, menos chillón que el verde claro */
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button {
+  background: #3d7a66 !important; border-color: #3d7a66 !important; color: #fff !important;
+}
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button:hover { background: #46896f !important; }
+:root:has(.st-key-tema_oscuro) [data-testid="stSidebar"] .st-key-nueva button :is(p, span) { color: #fff !important; }
+/* ventana de «Compartir un caso»: fondo oscuro detrás y un borde para separarla */
+:root:has(.st-key-tema_oscuro) body { background: var(--papel); }
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] { background: rgba(8, 12, 10, .6); }
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] > div { background: transparent; }
+:root:has(.st-key-tema_oscuro) [data-testid="stDialog"] [role="dialog"] { border: 1px solid var(--raya); }
+/* los ejemplos de los campos, más apagados para que no parezcan texto escrito */
+:root:has(.st-key-tema_oscuro) :is(input, textarea)::placeholder { color: #85928c !important; -webkit-text-fill-color: #85928c; }
+:root:has(.st-key-tema_oscuro) [data-baseweb="select"] svg { color: var(--tinta-suave); fill: var(--tinta-suave); }

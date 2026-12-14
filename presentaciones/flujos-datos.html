@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujos de datos · NEAE</title>
+<style>
+  :root {
+    --ink: #173f35;
+    --ink-2: #285345;
+    --green: #2f5d50;
+    --green-3: #4d7a6b;
+    --mint: #dcebe3;
+    --mint-2: #edf4ef;
+    --paper: #f1f4ee;
+    --paper-2: #fbfcf8;
+    --line: #c6d2c9;
+    --yellow: #f5dc5b;
+    --yellow-2: #fff6c7;
+    --rust: #b46b4e;
+    --muted: #62756b;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #10211b; }
+  body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; }
+  .deck { position: relative; width: 100vw; height: 100vh; background: var(--paper); }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 8.2vh 6.4vw 8.8vh;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 92% 10%, rgba(245,220,91,.17), transparent 23%),
+      linear-gradient(145deg, #f6f8f3 0%, var(--paper) 54%, #e8eee8 100%);
+  }
+  .slide.active { display: flex; animation: enter .42s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .slide::after {
+    content: "";
+    position: absolute;
+    right: -8vw;
+    bottom: -18vh;
+    width: 32vw;
+    height: 32vw;
+    border: .8px solid rgba(47,93,80,.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .slide.dark {
+    color: #f8fbf6;
+    background:
+      radial-gradient(circle at 85% 16%, rgba(245,220,91,.22), transparent 25%),
+      linear-gradient(135deg, #163b31 0%, #235044 54%, #17372f 100%);
+  }
+  .slide.dark::after { border-color: rgba(255,255,255,.13); }
+  .inner { position: relative; z-index: 2; width: 100%; max-width: 1260px; margin: auto; display: flex; flex-direction: column; justify-content: center; min-height: 100%; }
+  .hud {
+    position: fixed;
+    z-index: 20;
+    top: 3.1vh;
+    left: 3.2vw;
+    right: 3.2vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink);
+    font-size: clamp(10px, .82vw, 13px);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: color .25s ease;
+  }
+  body.dark-slide .hud { color: #dfece4; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 780; }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+    background: var(--green);
+    color: #fffdf6;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  body.dark-slide .mark { background: var(--yellow); color: var(--ink); }
+  .hud-right { display: flex; align-items: center; gap: 18px; color: var(--muted); }
+  body.dark-slide .hud-right { color: #bcd2c5; }
+  .progress { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(47,93,80,.14); }
+  .progress span { display: block; height: 100%; width: 10%; background: var(--yellow); transition: width .3s ease; }
+  .nav {
+    position: fixed;
+    z-index: 20;
+    bottom: 2.2vh;
+    right: 3.2vw;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: clamp(10px, .78vw, 12px);
+  }
+  body.dark-slide .nav { color: #bcd2c5; }
+  .nav button {
+    width: 34px;
+    height: 30px;
+    border: 1px solid rgba(47,93,80,.26);
+    border-radius: 8px;
+    background: rgba(251,252,248,.8);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  body.dark-slide .nav button { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.23); color: #f8fbf6; }
+  .nav button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .hint { position: fixed; z-index: 20; bottom: 2.2vh; left: 3.2vw; color: var(--muted); font-size: clamp(9px, .72vw, 11px); letter-spacing: .04em; }
+  body.dark-slide .hint { color: #9fb9ab; }
+  .eyebrow { color: var(--green); font-size: clamp(10px, .86vw, 13px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 2.2vh; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 24px; height: 4px; border-radius: 2px; background: var(--yellow); }
+  .dark .eyebrow { color: #d9e9df; }
+  h1, h2, h3, p { margin: 0; }
+  h1.display { font-family: var(--serif); font-size: clamp(43px, 5.5vw, 82px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 1050px; }
+  h1.display em { color: var(--yellow); font-style: normal; }
+  h2 { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 49px); line-height: 1.08; letter-spacing: -.025em; max-width: 980px; }
+  h3 { font-size: clamp(14px, 1.25vw, 19px); line-height: 1.2; }
+  .lede { font-size: clamp(14px, 1.35vw, 20px); line-height: 1.55; color: #4f6459; max-width: 850px; margin-top: 2.3vh; }
+  .dark .lede { color: #d5e5db; }
+  .muted { color: var(--muted); }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: .86em; }
+  .accent { color: var(--green); }
+  .yellow { color: #786315; }
+  .route {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 5vh;
+    max-width: 1080px;
+  }
+  .route-item {
+    position: relative;
+    padding: 18px 18px 17px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 14px;
+    background: rgba(255,255,255,.065);
+  }
+  .route-item + .route-item::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    width: 13px;
+    height: 1px;
+    background: rgba(255,255,255,.35);
+  }
+  .route-no { color: var(--yellow); font-family: var(--serif); font-size: clamp(19px, 1.8vw, 27px); line-height: 1; margin-bottom: 9px; }
+  .route-item strong { display: block; font-size: clamp(13px, 1.12vw, 17px); margin-bottom: 3px; }
+  .route-item span { color: #bdd5c8; font-size: clamp(10px, .86vw, 13px); line-height: 1.35; }
+  .hero-foot { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 4.2vh; color: #c1d7ca; font-size: clamp(11px, .9vw, 14px); }
+  .hero-foot b { color: var(--yellow); font-size: 1.5em; font-family: var(--serif); margin-right: 5px; }
+  .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(28px, 4.4vw, 74px); align-items: center; margin-top: 4.2vh; }
+  .split.wide-left { grid-template-columns: 1.18fr .82fr; }
+  .split.wide-right { grid-template-columns: .8fr 1.2fr; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 3.2vh; }
+  .stat {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 16px 17px;
+  }
+  .stat b { display: block; font-family: var(--serif); font-size: clamp(25px, 2.4vw, 38px); line-height: 1; color: var(--green); letter-spacing: -.02em; }
+  .stat span { display: block; margin-top: 7px; font-size: clamp(10px, .82vw, 13px); color: var(--muted); line-height: 1.3; }
+  .pipeline { display: flex; flex-direction: column; gap: 0; background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 15px; }
+  .pipe-step { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; padding: 10px 10px; position: relative; }
+  .pipe-step + .pipe-step::before { content: ""; position: absolute; top: -5px; left: 24px; height: 11px; border-left: 1px solid #9eb6a8; }
+  .pipe-no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mint); color: var(--green); font-weight: 800; font-size: 11px; }
+  .pipe-step strong { font-size: clamp(11px, .96vw, 15px); }
+  .pipe-step small { color: var(--muted); font-size: clamp(9px, .75vw, 11px); text-align: right; }
+  .callout {
+    border-left: 5px solid var(--yellow);
+    border-radius: 0 12px 12px 0;
+    background: var(--yellow-2);
+    padding: 15px 18px;
+    color: #51471d;
+    font-size: clamp(11px, .95vw, 15px);
+    line-height: 1.45;
+  }
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: clamp(16px, 1.5vw, 23px);
+  }
+  .card.soft { background: var(--mint-2); }
+  .card h3 { color: var(--ink); margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: clamp(11px, .9vw, 14px); line-height: 1.45; }
+  .card .tagline { display: block; margin-top: 12px; color: var(--green); font-weight: 800; font-size: clamp(10px, .8vw, 12px); text-transform: uppercase; letter-spacing: .07em; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .storage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4vh; }
+  .storage-card { position: relative; padding: 20px; border-radius: 15px; background: var(--paper-2); border: 1px solid var(--line); min-height: 210px; }
+  .storage-card.hot { background: var(--mint); border-color: #b3cdbc; }
+  .storage-card.warm { background: #fff6c7; border-color: #ead778; }
+  .storage-card h3 { font-family: var(--serif); font-size: clamp(20px, 1.8vw, 29px); margin-bottom: 10px; }
+  .storage-card p { color: #4f6459; font-size: clamp(11px, .9vw, 14px); line-height: 1.45; }
+  .storage-card ul { margin: 10px 0 0; padding-left: 16px; color: #4f6459; font-size: clamp(10px, .83vw, 13px); line-height: 1.55; }
+  .tag { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(47,93,80,.1); color: var(--green); font-size: clamp(9px, .72vw, 11px); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .query-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: stretch; margin-top: 4.5vh; }
+  .query-node { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 110px; padding: 14px 11px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper-2); text-align: center; }
+  .query-node.hot { background: var(--green); border-color: var(--green); color: #fff; }
+  .query-node.hot small { color: #cfe1d7; }
+  .query-node + .query-node::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    width: 10px;
+    border-top: 1px solid #8ca99a;
+  }
+  .query-node strong { font-size: clamp(11px, .9vw, 14px); line-height: 1.18; }
+  .query-node small { margin-top: 6px; color: var(--muted); font-size: clamp(9px, .72vw, 11px); line-height: 1.25; }
+  .query-node em { display: inline-flex; align-self: center; margin-bottom: 6px; color: var(--green); font-family: var(--serif); font-style: normal; font-weight: 700; font-size: 15px; }
+  .query-node.hot em { color: var(--yellow); }
+  .three-row { display: grid; grid-template-columns: 1fr 1fr .92fr; gap: 13px; margin-top: 4vh; }
+  .panel-chat { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .panel-chat.abstain { background: #f6ece6; border-color: #d8b9a8; }
+  .panel-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; color: var(--green); font-size: clamp(10px, .8vw, 12px); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+  .panel-chat.abstain .panel-label { color: #8a503b; }
+  .bubble { background: var(--mint-2); border: 1px solid #c7d9ce; border-radius: 12px 12px 12px 3px; padding: 13px 14px; font-size: clamp(11px, .9vw, 14px); line-height: 1.5; color: #314b40; }
+  .panel-chat.abstain .bubble { background: #fff7f1; border-color: #dfc6b8; color: #5c4033; }
+  .citation { display: inline-flex; vertical-align: baseline; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 2px; border-radius: 5px; background: var(--yellow); color: #423812; font-size: .72em; font-weight: 800; }
+  .source-line { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: clamp(10px, .8vw, 12px); }
+  .source-line b { color: var(--green); font-weight: 800; }
+  .decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .decision { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .decision b { display: block; font-family: var(--serif); color: var(--green); font-size: clamp(22px, 2vw, 31px); line-height: 1; margin-bottom: 6px; }
+  .decision span { color: var(--muted); font-size: clamp(9px, .75vw, 11px); }
+  .ops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-top: 3.2vh; }
+  .ops-card { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper-2); }
+  .ops-no { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--mint); color: var(--green); font-weight: 800; font-size: 12px; }
+  .ops-card strong { display: block; font-size: clamp(11px, .9vw, 14px); margin-bottom: 4px; }
+  .ops-card p { color: var(--muted); font-size: clamp(10px, .8vw, 12px); line-height: 1.4; }
+  .incident { display: grid; grid-template-columns: 1.08fr .92fr; gap: 42px; align-items: center; margin-top: 4vh; }
+  .timeline { display: flex; flex-direction: column; gap: 0; border-left: 2px solid #b8cbbf; padding-left: 21px; }
+  .time-item { position: relative; padding: 0 0 19px; }
+  .time-item:last-child { padding-bottom: 0; }
+  .time-item::before { content: ""; position: absolute; left: -27px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--green); }
+  .time-item strong { display: block; font-size: clamp(11px, .9vw, 14px); margin-bottom: 3px; }
+  .time-item span { color: var(--muted); font-size: clamp(10px, .8vw, 12px); line-height: 1.4; }
+  .nodes-visual { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .node-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0; }
+  .node { flex: 1; text-align: center; padding: 13px 8px; border-radius: 11px; background: var(--mint); color: var(--green); font-size: clamp(10px, .8vw, 12px); font-weight: 800; border: 1px solid #b4cdbd; }
+  .node.down { background: #f3e5df; border-color: #d9b9a8; color: #945843; }
+  .node-line { height: 1px; flex: .25; background: #9eb7a9; }
+  .cluster-state { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: clamp(10px, .82vw, 12px); font-weight: 800; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #3b9b63; box-shadow: 0 0 0 4px rgba(59,155,99,.15); }
+  .closing-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; margin-top: 5vh; }
+  .big-stats { display: flex; flex-direction: column; gap: 14px; }
+  .big-stat { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 12px; }
+  .big-stat b { font-family: var(--serif); color: var(--yellow); font-size: clamp(30px, 3.4vw, 53px); line-height: 1; min-width: 110px; }
+  .big-stat span { color: #c9ddd1; font-size: clamp(11px, .92vw, 14px); }
+  .quote { font-family: var(--serif); font-size: clamp(23px, 2.6vw, 40px); line-height: 1.22; letter-spacing: -.02em; }
+  .quote em { color: var(--yellow); font-style: normal; }
+  .footnote { color: var(--muted); font-size: clamp(9px, .76vw, 11px); line-height: 1.4; }
+  .dark .footnote { color: #a9c1b3; }
+  .journey { display: flex; flex-direction: column; gap: clamp(6px, .7vh, 10px); margin-top: 3.2vh; }
+  .journey-row { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: stretch; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
+  .journey-row.docs { border-left: 4px solid var(--green); }
+  .journey-row.queries { border-left: 4px solid #6b9bb1; }
+  .journey-row.cases { border-left: 4px solid var(--yellow); }
+  .journey-row.scraping { border-left: 4px solid #9a9484; }
+  .journey-label { display: flex; flex-direction: column; justify-content: center; }
+  .journey-label b { color: var(--ink); font-size: clamp(10px, .82vw, 13px); }
+  .journey-label span { color: var(--muted); font-size: clamp(8px, .68vw, 10px); margin-top: 2px; }
+  .journey-track { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .journey-node { flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid #d2ddd5; border-radius: 8px; background: #fff; color: #304b3f; text-align: center; font-size: clamp(8px, .68vw, 10.5px); line-height: 1.18; }
+  .journey-node small { display: block; margin-top: 2px; color: var(--muted); font-size: .8em; }
+  .journey-node.end { background: var(--green); border-color: var(--green); color: #fff; font-weight: 800; }
+  .journey-node.end small { color: #c9ddd1; }
+  .journey-arrow { flex: 0 0 auto; color: #6f9183; font-size: clamp(11px, 1vw, 15px); line-height: 1; }
+  .journey-note { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 2.4vh; }
+  .journey-key { color: var(--muted); font-size: clamp(9px, .74vw, 11px); line-height: 1.4; }
+  .journey-key b { color: var(--green); }
+  @media (max-height: 680px) {
+    .slide { padding-top: 7vh; padding-bottom: 8vh; }
+    .lede { margin-top: 1.4vh; }
+    .route, .split, .storage-grid, .query-flow, .three-row, .incident, .journey { margin-top: 2.4vh; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+  <section class="slide dark active" aria-label="Portada">
+    <div class="inner">
+      <div class="eyebrow">Flujos de datos · Reto 1</div>
+      <h1 class="display">Del PDF a una respuesta <em>con fuente.</em></h1>
+      <p class="lede">Así viaja un dato: se prepara, se indexa, se busca y solo se convierte en respuesta cuando hay evidencia suficiente para citarla.</p>
+      <div class="route">
+        <div class="route-item"><div class="route-no">01</div><strong>Fuente</strong><span>Guía, protocolo, ficha o web oficial.</span></div>
+        <div class="route-item"><div class="route-no">02</div><strong>Fragmento</strong><span>Texto limpio, localizable y con metadatos.</span></div>
+        <div class="route-item"><div class="route-no">03</div><strong>Búsqueda</strong><span>Semántica, palabras clave o híbrida.</span></div>
+        <div class="route-item"><div class="route-no">04</div><strong>Respuesta</strong><span>Redactada con citas o bloqueada por falta de evidencia.</span></div>
+      </div>
+      <div class="hero-foot"><span><b>128</b> documentos activos</span><span><b>2.863</b> fragmentos</span><span><b>23</b> categorías NEAE</span><span><b>100 %</b> local</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Recorrido general">
+    <div class="inner">
+      <div class="eyebrow">La idea en una frase</div>
+      <h2>Un documento se convierte en un texto que se puede buscar. Una pregunta, en una respuesta que se puede comprobar.</h2>
+      <div class="split wide-left">
+        <div class="stack">
+          <div class="card soft">
+            <h3>Primero se entiende la estructura</h3>
+            <p>Cada guía conserva título, organismo, tipo de documento, necesidad educativa y enlace original. El texto se convierte a un formato limpio antes de dividirse.</p>
+            <span class="tagline">Trazabilidad desde el origen</span>
+          </div>
+          <div class="card">
+            <h3>Después se recupera, no se improvisa</h3>
+            <p>La pregunta activa una búsqueda sobre fragmentos reales. El sistema ordena los candidatos, selecciona los más relevantes y trabaja solo con ellos.</p>
+            <span class="tagline">La respuesta siempre vuelve a la fuente</span>
+          </div>
+        </div>
+        <div class="callout" style="font-size:clamp(15px,1.4vw,21px);padding:25px 26px">
+          <strong style="display:block;font-family:var(--serif);font-size:1.45em;line-height:1.2;margin-bottom:10px;color:var(--ink)">La regla del sistema</strong>
+          Sin fragmento no hay respuesta.<br>Sin fuente no se acepta.<br>Sin evidencia suficiente, se abstiene.
+          <div style="margin-top:18px;font-size:.82em">Esa decisión es parte del producto, no un fallo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Preparación de los documentos">
+    <div class="inner">
+      <div class="eyebrow">01 · Preparación</div>
+      <h2>Los documentos se convierten en una colección que se puede consultar y actualizar.</h2>
+      <div class="split wide-left">
+        <div>
+          <div class="stat-grid">
+            <div class="stat"><b>128</b><span>documentos activos</span></div>
+            <div class="stat"><b>2.863</b><span>fragmentos indexados</span></div>
+            <div class="stat"><b>23</b><span>categorías de necesidad</span></div>
+          </div>
+          <p class="lede" style="margin-top:3.2vh">La preparación es incremental: si un documento no cambia, no se reprocesa. Si cambia, se actualiza su versión y se vuelve a indexar.</p>
+          <div class="callout" style="margin-top:2.6vh">Cada fragmento hereda el documento del que procede. Por eso una respuesta puede enseñar exactamente de dónde sale.</div>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-step"><span class="pipe-no">1</span><strong>Fuentes oficiales</strong><small>web · PDF</small></div>
+          <div class="pipe-step"><span class="pipe-no">2</span><strong>Extracción y limpieza</strong><small>texto útil</small></div>
+          <div class="pipe-step"><span class="pipe-no">3</span><strong>Metadatos</strong><small>organismo · tipo · necesidad</small></div>
+          <div class="pipe-step"><span class="pipe-no">4</span><strong>Troceo</strong><small>fragmentos con contexto</small></div>
+          <div class="pipe-step"><span class="pipe-no">5</span><strong>Representación numérica</strong><small>1.024 dimensiones</small></div>
+          <div class="pipe-step"><span class="pipe-no">6</span><strong>Índice incremental</strong><small>Elasticsearch</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Dónde vive cada dato">
+    <div class="inner">
+      <div class="eyebrow">02 · Almacenamiento</div>
+      <h2>Cada dato se guarda en un sitio distinto y cumple una función clara.</h2>
+      <div class="storage-grid">
+        <div class="storage-card hot">
+          <span class="tag">Búsqueda</span>
+          <h3>Elasticsearch</h3>
+          <p>Guarda el texto troceado y sus vectores. Responde a búsquedas semánticas, por palabras clave e híbridas.</p>
+          <ul><li>Índice de fragmentos</li><li>Filtros por necesidad y organismo</li><li>Alta disponibilidad de 3 nodos</li></ul>
+        </div>
+        <div class="storage-card warm">
+          <span class="tag">Trazabilidad</span>
+          <h3>PostgreSQL</h3>
+          <p>Conserva el catálogo documental: fuentes, licencias, ejecuciones y relación entre documentos y necesidades.</p>
+          <ul><li>Historial reproducible</li><li>Integridad y checksum</li><li>Datos sensibles identificados</li></ul>
+        </div>
+        <div class="storage-card">
+          <span class="tag">Flujo</span>
+          <h3>Kafka + Logstash</h3>
+          <p>Transportan eventos de consulta, scraping y casos. Logstash aplica reglas y escribe en los destinos adecuados.</p>
+          <ul><li>Procesamiento desacoplado</li><li>Eventos idempotentes</li><li>Salida a índices con retención</li></ul>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:3.5vh">Los datos de uso y las conversaciones no forman parte de la colección de guías: tienen su propio recorrido, su propio índice y su propia política de retención.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Flujo de consulta">
+    <div class="inner">
+      <div class="eyebrow">03 · Consulta</div>
+      <h2>La pregunta pasa por seis pasos hasta convertirse en respuesta.</h2>
+      <div class="query-flow">
+        <div class="query-node"><em>01</em><strong>Pregunta</strong><small>en lenguaje natural</small></div>
+        <div class="query-node"><em>02</em><strong>Interfaz</strong><small>filtros y contexto</small></div>
+        <div class="query-node"><em>03</em><strong>Decisión</strong><small>elige la búsqueda</small></div>
+        <div class="query-node hot"><em>04</em><strong>Búsqueda</strong><small>semántica + palabras clave</small></div>
+        <div class="query-node"><em>05</em><strong>Reordenación</strong><small>mejora el orden</small></div>
+        <div class="query-node"><em>06</em><strong>Respuesta</strong><small>citas y fuentes clicables</small></div>
+      </div>
+      <div class="split" style="margin-top:4.5vh;align-items:start">
+        <div class="card">
+          <h3>Qué entra en la decisión</h3>
+          <p>La consulta puede incluir una necesidad educativa, un organismo, un tipo de documento o un rango de fechas. El sistema puede buscar, contar o comparar periodos antes de responder.</p>
+        </div>
+        <div class="decision-grid">
+          <div class="decision"><b>30</b><span>candidatos iniciales</span></div>
+          <div class="decision"><b>5</b><span>fragmentos finales</span></div>
+          <div class="decision"><b>0,95</b><span>umbral operativo de evidencia</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="La búsqueda se adapta">
+    <div class="inner">
+      <div class="eyebrow">04 · Búsqueda</div>
+      <h2>La búsqueda cambia según la pregunta.</h2>
+      <div class="split wide-right">
+        <div class="card soft">
+          <span class="tag">Máximo 4 pasos</span>
+          <h3 style="font-family:var(--serif);font-size:clamp(25px,2.4vw,37px);margin-top:14px;line-height:1.08">Buscar, contar, comparar y volver a buscar si hace falta.</h3>
+          <p style="margin-top:14px">Cada paso queda registrado: herramienta usada, argumentos, mejor puntuación y tiempo. Así se puede revisar por qué el sistema llegó a una respuesta.</p>
+        </div>
+        <div class="stack">
+          <div class="card"><h3>Buscar documentos</h3><p>Recupera fragmentos sobre una necesidad, organismo o tema concreto.</p></div>
+          <div class="card"><h3>Contar y resumir</h3><p>Ofrece una visión agregada cuando la pregunta pide volumen o distribución.</p></div>
+          <div class="card"><h3>Comparar periodos</h3><p>Contrasta actividad o resultados entre dos ventanas temporales.</p></div>
+          <div class="card"><h3>Responder con criterio</h3><p>Si la evidencia no supera el umbral, el sistema se detiene y lo explica.</p></div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:3.2vh">La autonomía está acotada: el sistema decide cómo buscar, pero no decide inventar. La respuesta final sigue anclada a fragmentos recuperados.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Respuesta y abstención">
+    <div class="inner">
+      <div class="eyebrow">05 · Salida</div>
+      <h2>Una respuesta útil enseña su evidencia. Una respuesta responsable sabe callarse.</h2>
+      <div class="split" style="margin-top:4.5vh">
+        <div class="panel-chat">
+          <div class="panel-label"><span>Respuesta con evidencia</span><span>Lista para revisar</span></div>
+          <div class="bubble">La adaptación de acceso al centro debe revisarse al inicio del curso y quedar recogida en el plan de actuación individualizado <span class="citation">1</span>. Cuando cambien las barreras físicas o sensoriales, procede actualizar la medida <span class="citation">2</span>.</div>
+          <div class="source-line"><b>Fuentes</b><span>[1] Guía de respuesta educativa · [2] Protocolo de accesibilidad</span></div>
+          <div class="source-line" style="color:var(--green);font-weight:700">Ver fragmento original · 0,97 de relevancia</div>
+        </div>
+        <div class="panel-chat abstain">
+          <div class="panel-label"><span>Cuando no hay evidencia</span><span>Sin fuente suficiente</span></div>
+          <div class="bubble">No he encontrado evidencia suficiente en las guías disponibles para responder con seguridad. Puedo buscar por otra necesidad educativa, por organismo o por tipo de documento.</div>
+          <div class="source-line"><b>Qué ocurre</b><span>No se genera una respuesta inventada.</span></div>
+          <div class="source-line" style="color:#8a503b;font-weight:700">Mejor no responder que inventar una cita</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:3.5vh">
+        <div class="card"><h3>Fuente visible</h3><p>El fragmento original está a un clic y conserva su documento de procedencia.</p></div>
+        <div class="card"><h3>Decisión explicada</h3><p>La interfaz distingue respuesta, abstención y motivo de la abstención.</p></div>
+        <div class="card"><h3>Revisión humana</h3><p>El sistema orienta; la decisión educativa sigue siendo de la persona.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Operación visible">
+    <div class="inner">
+      <div class="eyebrow">06 · Operación</div>
+      <h2>Los datos también se vigilan después de la respuesta.</h2>
+      <div class="ops-grid">
+        <div class="ops-card"><span class="ops-no">D</span><div><strong>Dashboards</strong><p>Casos, consultas, infraestructura y actividad de scraping en paneles separados.</p></div></div>
+        <div class="ops-card"><span class="ops-no">A</span><div><strong>Alertas</strong><p>RAM, CPU, disco y falta de datos. El umbral de memoria se ajustó al 85 %.</p></div></div>
+        <div class="ops-card"><span class="ops-no">I</span><div><strong>Ciclo de vida</strong><p>Dos políticas de retención con fases hot, warm, cold, delete y rollover; 90 días.</p></div></div>
+        <div class="ops-card"><span class="ops-no">C</span><div><strong>Clúster de 3 nodos</strong><p>Roles separados, TLS, réplicas y un failover probado con node-2 detenido.</p></div></div>
+      </div>
+      <div class="split" style="margin-top:4vh;align-items:start">
+        <div class="callout">La vigilancia no es un extra: permite detectar una alerta, comprobar una política y defender una decisión operativa con capturas y consultas reproducibles.</div>
+        <div class="card soft">
+          <h3>Qué queda documentado</h3>
+          <p>La captura del incidente, el JSON de la regla, la consulta de comprobación y el resultado final. Cada afirmación técnica tiene una evidencia localizable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Prueba de alta disponibilidad">
+    <div class="inner">
+      <div class="eyebrow">07 · Resiliencia</div>
+      <h2>Qué pasa cuando un nodo se cae.</h2>
+      <div class="incident">
+        <div class="timeline">
+          <div class="time-item"><strong>Estado inicial</strong><span>Tres nodos activos; clúster en verde y réplicas repartidas.</span></div>
+          <div class="time-item"><strong>Se detiene node-2</strong><span>El clúster entra en un estado transitorio esperado mientras reorganiza réplicas.</span></div>
+          <div class="time-item"><strong>La plataforma sigue</strong><span>Node-1 y node-3 mantienen el servicio; el chatbot responde con normalidad.</span></div>
+          <div class="time-item"><strong>Recuperación</strong><span>Node-2 vuelve, el clúster se estabiliza y la alta disponibilidad queda demostrada.</span></div>
+        </div>
+        <div class="nodes-visual">
+          <div class="cluster-state"><span class="dot"></span> Clúster operativo</div>
+          <div class="node-row"><div class="node">node-1<br>activo</div><div class="node-line"></div><div class="node down">node-2<br>detenido</div><div class="node-line"></div><div class="node">node-3<br>activo</div></div>
+          <p class="footnote">Evidencia: capturas 01–05 del bloque de evidencias. El servicio se comprobó durante la caída y después de la recuperación.</p>
+          <div class="callout" style="margin-top:18px">No es teoría: la caída está documentada y el servicio siguió respondiendo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Recorrido completo del dato">
+    <div class="inner">
+      <div class="eyebrow">08 · Recorrido completo</div>
+      <h2>El recorrido completo de cada dato.</h2>
+      <div class="journey">
+        <div class="journey-row docs">
+          <div class="journey-label"><b>Documentos</b><span>guías y protocolos</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Web y PDF<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Limpieza<small>texto útil</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Trozos<small>con contexto</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Representación<small>1.024 dimensiones</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Elasticsearch<small>texto y vectores</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Respuesta<small>fin: con cita</small></div>
+          </div>
+        </div>
+        <div class="journey-row queries">
+          <div class="journey-label"><b>Consultas</b><span>lo que se pregunta</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Pregunta<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Interfaz<small>filtros</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Búsqueda<small>semántica + claves</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Respuesta<small>a la persona</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Registro<small>índice de consultas</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Kibana<small>fin: 90 días</small></div>
+          </div>
+        </div>
+        <div class="journey-row cases">
+          <div class="journey-label"><b>Casos</b><span>seguimiento</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Formulario<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Kafka<small>evento</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Logstash<small>reglas</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">PostgreSQL<small>catálogo</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Índice de casos<small>Elasticsearch</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Panel<small>fin: seguimiento</small></div>
+          </div>
+        </div>
+        <div class="journey-row scraping">
+          <div class="journey-label"><b>Actividad web</b><span>scraping</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Scraping<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Logstash<small>reglas</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Índice temporal<small>actividad</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Retención<small>política</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Borrado<small>fin: 90 días</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="journey-note">
+        <div class="journey-key"><b>Flecha</b> = paso del dato. <b>Caja verde</b> = dónde termina cada recorrido.</div>
+        <div class="callout" style="max-width:610px;padding:15px 18px;margin:0"><strong>En una frase:</strong> las guías acaban en una respuesta citada; las consultas y la actividad web se conservan 90 días; los casos acaban en un panel de seguimiento.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide dark" aria-label="Cierre">
+    <div class="inner">
+      <div class="eyebrow">Flujos de datos · cierre</div>
+      <div class="closing-grid">
+        <div>
+          <div class="quote">Un dato sin fuente<br>es una opinión.<br><em>El asistente enseña la fuente.</em></div>
+          <p class="lede">Preparar, almacenar, buscar, ordenar y citar. El flujo completo está diseñado para que la respuesta sea útil y verificable.</p>
+        </div>
+        <div class="big-stats">
+          <div class="big-stat"><b>128</b><span>documentos activos</span></div>
+          <div class="big-stat"><b>2.863</b><span>fragmentos localizables</span></div>
+          <div class="big-stat"><b>0,95</b><span>umbral de evidencia</span></div>
+          <div class="big-stat"><b>100 %</b><span>citas en la evaluación interna</span></div>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:4vh">Prototipo validado en laboratorio. La evaluación interna no sustituye un piloto con personas usuarias.</p>
+    </div>
+  </section>
+</main>
+
+<div class="hud">
+  <div class="brand"><span class="mark">N</span><span>NEAE · Flujos de datos</span></div>
+  <div class="hud-right"><span>Reto 1</span><span id="counter">01 / 11</span></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="hint">← → para navegar · F para pantalla completa</div>
+<div class="nav">
+  <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="next" type="button" aria-label="Diapositiva siguiente">→</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counter = document.getElementById("counter");
+  const bar = document.getElementById("bar");
+  let current = 0;
+
+  function render(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === current);
+      slide.setAttribute("aria-hidden", i === current ? "false" : "true");
+    });
+    document.body.classList.toggle("dark-slide", slides[current].classList.contains("dark"));
+    counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+    bar.style.width = ((current + 1) / slides.length * 100) + "%";
+    history.replaceState(null, "", "#" + (current + 1));
+  }
+
+  function go(step) { render(current + step); }
+
+  document.getElementById("prev").addEventListener("click", () => go(-1));
+  document.getElementById("next").addEventListener("click", () => go(1));
+
+  document.addEventListener("keydown", (event) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key)) {
+      event.preventDefault();
+      go(1);
+    } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+      event.preventDefault();
+      go(-1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      render(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      render(slides.length - 1);
+    } else if (event.key.toLowerCase() === "f") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  const fromHash = Number(location.hash.replace("#", ""));
+  render(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0);
+</script>
+</body>
+</html>

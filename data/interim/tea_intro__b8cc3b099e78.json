@@ -1,0 +1,138 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "tea-intro",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 13915225711563697155,
+    "filename": "tea-intro.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u201c TENGO AUTISMO, SOY \u00daNICO, SOY DIFERENTE, SOY ESPECIAL, COMO T\u00da\u201d.",
+      "text": "\u201c TENGO AUTISMO, SOY \u00daNICO, SOY DIFERENTE, SOY ESPECIAL, COMO T\u00da\u201d."
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "En este apartado de Inklusiogunea hemos recogido las estrategias e intervenciones necesarias para garantizar una respuesta pedag\u00f3gica de calidad al alumnado con Trastorno del Espectro Autista (TEA) dentro de un marco inclusivo y tomando como referencia las l\u00edneas estrat\u00e9gicas del Departamento de Educaci\u00f3n.",
+      "text": "En este apartado de Inklusiogunea hemos recogido las estrategias e intervenciones necesarias para garantizar una respuesta pedag\u00f3gica de calidad al alumnado con Trastorno del Espectro Autista (TEA) dentro de un marco inclusivo y tomando como referencia las l\u00edneas estrat\u00e9gicas del Departamento de Educaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Entorno al Trastorno del Espectro Autista existen muchos estereotipos y prejuicios tanto en la sociedad como en nuestro d\u00eda a d\u00eda. Para tratar de aclarar todas estas cuestiones se explicar\u00e1 la definici\u00f3n de este trastorno, el marco legal vigente y el marco te\u00f3rico actual. Pero tambi\u00e9n estar\u00e1n disponibles las estrategias, herramientas, protocolos y programas de intervenci\u00f3n necesarios para dar una respuesta adecuada a este alumnado.",
+      "text": "Entorno al Trastorno del Espectro Autista existen muchos estereotipos y prejuicios tanto en la sociedad como en nuestro d\u00eda a d\u00eda. Para tratar de aclarar todas estas cuestiones se explicar\u00e1 la definici\u00f3n de este trastorno, el marco legal vigente y el marco te\u00f3rico actual. Pero tambi\u00e9n estar\u00e1n disponibles las estrategias, herramientas, protocolos y programas de intervenci\u00f3n necesarios para dar una respuesta adecuada a este alumnado."
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Hoy en d\u00eda tenemos muy presente el \"autismo\" en la calle y en el mundo educativo, pero, \u00bfdesde cu\u00e1ndo tenemos conocimiento de la existencia del \"autismo\"? A veces no se puede avanzar sin saber de antemano qu\u00e9 recorrido hemos hecho ni qu\u00e9 es lo que nos ha llevado hasta aqu\u00ed. La etimolog\u00eda del t\u00e9rmino \"autismo\" tiene su origen en la Antigua Grecia, viene del t\u00e9rmino \u201cautos\u201d y su significado podr\u00eda definirse como \"por s\u00ed mismo\u201d. En el \u00e1mbito cl\u00ednico, el concepto inicial de \"autismo\" surgi\u00f3 hace m\u00e1s de un siglo como un s\u00edntoma espec\u00edfico de la esquizofrenia. En 1925 Grunya Efimovna Sukhareva public\u00f3 la primera descripci\u00f3n detallada de caracter\u00edsticas del autismo. Inicialmente utiliz\u00f3 el t\u00e9rmino \u00abpsicopat\u00eda esquizoide\u00bb, pero m\u00e1s tarde lo reemplaz\u00f3 por \u00abpsicopat\u00eda autista\u00bb para describir el cuadro cl\u00ednico de autismo. En 1938, Hans Asperger fue el primero en publicar el nombre de \"autismo\" y continu\u00f3 documentando muchas caracter\u00edsticas del mismo. Desde entonces, el \u201cautismo\u201d comenz\u00f3 a ser entendido como un trastorno del neurodesarrollo.",
+      "text": "Hoy en d\u00eda tenemos muy presente el \"autismo\" en la calle y en el mundo educativo, pero, \u00bfdesde cu\u00e1ndo tenemos conocimiento de la existencia del \"autismo\"? A veces no se puede avanzar sin saber de antemano qu\u00e9 recorrido hemos hecho ni qu\u00e9 es lo que nos ha llevado hasta aqu\u00ed. La etimolog\u00eda del t\u00e9rmino \"autismo\" tiene su origen en la Antigua Grecia, viene del t\u00e9rmino \u201cautos\u201d y su significado podr\u00eda definirse como \"por s\u00ed mismo\u201d. En el \u00e1mbito cl\u00ednico, el concepto inicial de \"autismo\" surgi\u00f3 hace m\u00e1s de un siglo como un s\u00edntoma espec\u00edfico de la esquizofrenia. En 1925 Grunya Efimovna Sukhareva public\u00f3 la primera descripci\u00f3n detallada de caracter\u00edsticas del autismo. Inicialmente utiliz\u00f3 el t\u00e9rmino \u00abpsicopat\u00eda esquizoide\u00bb, pero m\u00e1s tarde lo reemplaz\u00f3 por \u00abpsicopat\u00eda autista\u00bb para describir el cuadro cl\u00ednico de autismo. En 1938, Hans Asperger fue el primero en publicar el nombre de \"autismo\" y continu\u00f3 documentando muchas caracter\u00edsticas del mismo. Desde entonces, el \u201cautismo\u201d comenz\u00f3 a ser entendido como un trastorno del neurodesarrollo."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El t\u00e9rmino autismo como tal aparece en 1980 en los Manuales de Diagn\u00f3stico y Estad\u00edstica de Trastornos Mentales (DSM-III) como un trastorno del desarrollo . En la actualidad, el DSM-5 (2013) considera el Trastorno de Espectro Autista como un trastorno del neurodesarrollo y centra el diagn\u00f3stico en las interacciones sociales y los comportamientos repetitivos.",
+      "text": "El t\u00e9rmino autismo como tal aparece en 1980 en los Manuales de Diagn\u00f3stico y Estad\u00edstica de Trastornos Mentales (DSM-III) como un trastorno del desarrollo . En la actualidad, el DSM-5 (2013) considera el Trastorno de Espectro Autista como un trastorno del neurodesarrollo y centra el diagn\u00f3stico en las interacciones sociales y los comportamientos repetitivos."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "No obstante, la percepci\u00f3n del autismo ha cambiado con el transcurso de las d\u00e9cadas, pasando de ser un problema psicol\u00f3gico o psiqui\u00e1trico a considerarse u na condici\u00f3n del neurodesarrollo que afecta a la configuraci\u00f3n del sistema nervioso y al funcionamiento cerebral. Se caracteriza por dar lugar a dificultades para la comunicaci\u00f3n e interacci\u00f3n social y para la flexibilidad del pensamiento y de la conducta de la persona que lo presenta. (Confederaci\u00f3n Autismo Espa\u00f1a)",
+      "text": "No obstante, la percepci\u00f3n del autismo ha cambiado con el transcurso de las d\u00e9cadas, pasando de ser un problema psicol\u00f3gico o psiqui\u00e1trico a considerarse u na condici\u00f3n del neurodesarrollo que afecta a la configuraci\u00f3n del sistema nervioso y al funcionamiento cerebral. Se caracteriza por dar lugar a dificultades para la comunicaci\u00f3n e interacci\u00f3n social y para la flexibilidad del pensamiento y de la conducta de la persona que lo presenta. (Confederaci\u00f3n Autismo Espa\u00f1a)"
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Aproximaci\u00f3n hist\u00f3rica del concepto de Trastorno del Espectro Autista (fuente: ConecTea):",
+      "text": "Aproximaci\u00f3n hist\u00f3rica del concepto de Trastorno del Espectro Autista (fuente: ConecTea):"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

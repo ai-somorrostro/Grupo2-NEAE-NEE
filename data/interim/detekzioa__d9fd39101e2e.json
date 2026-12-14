@@ -1,0 +1,78 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "detekzioa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 10239311887518670946,
+    "filename": "detekzioa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Detecci\u00f3n",
+      "text": "Detecci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El diagn\u00f3stico de un Trastorno del Espectro Autista (TEA) se realiza siempre en el \u00e1mbito cl\u00ednico, a trav\u00e9s de un equipo especializado que puede incluir pediatras, neuropediatras, psiquiatras y psic\u00f3logos cl\u00ednicos, quienes utilizan entrevistas, observaciones y pruebas espec\u00edficas para identificar las caracter\u00edsticas del autismo seg\u00fan los criterios internacionales establecidos. Una vez realizado el diagn\u00f3stico cl\u00ednico, los centros escolares realizan una evaluaci\u00f3n psicopedag\u00f3gica con el fin de identificar las necesidades educativas del alumno, determinar los apoyos necesarios y establecer las adaptaciones oportunas que faciliten su inclusi\u00f3n y participaci\u00f3n en el aula. Esta evaluaci\u00f3n psicopedag\u00f3gica no diagnostica el TEA, sino que permite conocer las capacidades, dificultades y potencialidades del alumno para dise\u00f1ar un plan de intervenci\u00f3n educativa ajustado a sus caracter\u00edsticas y a su contexto escolar.",
+      "text": "El diagn\u00f3stico de un Trastorno del Espectro Autista (TEA) se realiza siempre en el \u00e1mbito cl\u00ednico, a trav\u00e9s de un equipo especializado que puede incluir pediatras, neuropediatras, psiquiatras y psic\u00f3logos cl\u00ednicos, quienes utilizan entrevistas, observaciones y pruebas espec\u00edficas para identificar las caracter\u00edsticas del autismo seg\u00fan los criterios internacionales establecidos. Una vez realizado el diagn\u00f3stico cl\u00ednico, los centros escolares realizan una evaluaci\u00f3n psicopedag\u00f3gica con el fin de identificar las necesidades educativas del alumno, determinar los apoyos necesarios y establecer las adaptaciones oportunas que faciliten su inclusi\u00f3n y participaci\u00f3n en el aula. Esta evaluaci\u00f3n psicopedag\u00f3gica no diagnostica el TEA, sino que permite conocer las capacidades, dificultades y potencialidades del alumno para dise\u00f1ar un plan de intervenci\u00f3n educativa ajustado a sus caracter\u00edsticas y a su contexto escolar."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Evaluaci\u00f3n psicopedag\u00f3gica \u2192",
+      "text": "Evaluaci\u00f3n psicopedag\u00f3gica \u2192"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

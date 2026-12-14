@@ -1,0 +1,78 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "definizioa",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 14578527422511855166,
+    "filename": "definizioa.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Definici\u00f3n",
+      "text": "Definici\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El trastorno del Espectro Autista (TEA) es una condici\u00f3n del neurodesarrollo que afecta a la configuraci\u00f3n del sistema nervioso y al funcionamiento cerebral. Se caracteriza por dar lugar a dificultades para la comunicaci\u00f3n e interacci\u00f3n social y para la flexibilidad del pensamiento y de la conducta de la persona que lo presenta.",
+      "text": "El trastorno del Espectro Autista (TEA) es una condici\u00f3n del neurodesarrollo que afecta a la configuraci\u00f3n del sistema nervioso y al funcionamiento cerebral. Se caracteriza por dar lugar a dificultades para la comunicaci\u00f3n e interacci\u00f3n social y para la flexibilidad del pensamiento y de la conducta de la persona que lo presenta."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "| Ver la infograf\u00eda | Ver la infograf\u00eda |",
+      "text": "| Ver la infograf\u00eda | Ver la infograf\u00eda |"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

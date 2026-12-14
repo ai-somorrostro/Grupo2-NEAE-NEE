@@ -1,0 +1,7713 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "DISLEXIA__b1349654583a",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 3165763011307120825,
+    "filename": "DISLEXIA__b1349654583a.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/groups/8"
+      },
+      {
+        "$ref": "#/groups/9"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/texts/34"
+      },
+      {
+        "$ref": "#/texts/35"
+      },
+      {
+        "$ref": "#/groups/12"
+      },
+      {
+        "$ref": "#/groups/13"
+      },
+      {
+        "$ref": "#/groups/14"
+      },
+      {
+        "$ref": "#/texts/40"
+      },
+      {
+        "$ref": "#/texts/41"
+      },
+      {
+        "$ref": "#/texts/42"
+      },
+      {
+        "$ref": "#/groups/16"
+      },
+      {
+        "$ref": "#/texts/50"
+      },
+      {
+        "$ref": "#/texts/51"
+      },
+      {
+        "$ref": "#/texts/52"
+      },
+      {
+        "$ref": "#/groups/17"
+      },
+      {
+        "$ref": "#/texts/62"
+      },
+      {
+        "$ref": "#/texts/63"
+      },
+      {
+        "$ref": "#/texts/64"
+      },
+      {
+        "$ref": "#/texts/65"
+      },
+      {
+        "$ref": "#/texts/66"
+      },
+      {
+        "$ref": "#/texts/67"
+      },
+      {
+        "$ref": "#/groups/22"
+      },
+      {
+        "$ref": "#/texts/73"
+      },
+      {
+        "$ref": "#/texts/74"
+      },
+      {
+        "$ref": "#/texts/75"
+      },
+      {
+        "$ref": "#/texts/76"
+      },
+      {
+        "$ref": "#/texts/77"
+      },
+      {
+        "$ref": "#/groups/23"
+      },
+      {
+        "$ref": "#/groups/24"
+      },
+      {
+        "$ref": "#/groups/25"
+      },
+      {
+        "$ref": "#/texts/92"
+      },
+      {
+        "$ref": "#/texts/93"
+      },
+      {
+        "$ref": "#/groups/26"
+      },
+      {
+        "$ref": "#/texts/96"
+      },
+      {
+        "$ref": "#/groups/27"
+      },
+      {
+        "$ref": "#/texts/101"
+      },
+      {
+        "$ref": "#/groups/28"
+      },
+      {
+        "$ref": "#/texts/107"
+      },
+      {
+        "$ref": "#/texts/108"
+      },
+      {
+        "$ref": "#/groups/29"
+      },
+      {
+        "$ref": "#/texts/112"
+      },
+      {
+        "$ref": "#/groups/30"
+      },
+      {
+        "$ref": "#/texts/115"
+      },
+      {
+        "$ref": "#/groups/31"
+      },
+      {
+        "$ref": "#/texts/124"
+      },
+      {
+        "$ref": "#/texts/125"
+      },
+      {
+        "$ref": "#/texts/126"
+      },
+      {
+        "$ref": "#/groups/32"
+      },
+      {
+        "$ref": "#/texts/140"
+      },
+      {
+        "$ref": "#/groups/33"
+      },
+      {
+        "$ref": "#/texts/145"
+      },
+      {
+        "$ref": "#/texts/146"
+      },
+      {
+        "$ref": "#/groups/34"
+      },
+      {
+        "$ref": "#/texts/150"
+      },
+      {
+        "$ref": "#/groups/35"
+      },
+      {
+        "$ref": "#/texts/154"
+      },
+      {
+        "$ref": "#/texts/155"
+      },
+      {
+        "$ref": "#/groups/36"
+      },
+      {
+        "$ref": "#/texts/159"
+      },
+      {
+        "$ref": "#/texts/160"
+      },
+      {
+        "$ref": "#/texts/161"
+      },
+      {
+        "$ref": "#/texts/162"
+      },
+      {
+        "$ref": "#/texts/163"
+      },
+      {
+        "$ref": "#/texts/164"
+      },
+      {
+        "$ref": "#/texts/165"
+      },
+      {
+        "$ref": "#/texts/166"
+      },
+      {
+        "$ref": "#/texts/167"
+      },
+      {
+        "$ref": "#/groups/37"
+      },
+      {
+        "$ref": "#/texts/171"
+      },
+      {
+        "$ref": "#/texts/172"
+      },
+      {
+        "$ref": "#/texts/173"
+      },
+      {
+        "$ref": "#/texts/174"
+      },
+      {
+        "$ref": "#/texts/175"
+      },
+      {
+        "$ref": "#/texts/176"
+      },
+      {
+        "$ref": "#/texts/177"
+      },
+      {
+        "$ref": "#/texts/178"
+      },
+      {
+        "$ref": "#/texts/179"
+      },
+      {
+        "$ref": "#/texts/180"
+      },
+      {
+        "$ref": "#/texts/181"
+      },
+      {
+        "$ref": "#/texts/182"
+      },
+      {
+        "$ref": "#/texts/183"
+      },
+      {
+        "$ref": "#/texts/184"
+      },
+      {
+        "$ref": "#/texts/185"
+      },
+      {
+        "$ref": "#/texts/186"
+      },
+      {
+        "$ref": "#/texts/187"
+      },
+      {
+        "$ref": "#/texts/188"
+      },
+      {
+        "$ref": "#/texts/189"
+      },
+      {
+        "$ref": "#/texts/190"
+      },
+      {
+        "$ref": "#/texts/191"
+      },
+      {
+        "$ref": "#/texts/192"
+      },
+      {
+        "$ref": "#/groups/38"
+      },
+      {
+        "$ref": "#/texts/197"
+      },
+      {
+        "$ref": "#/texts/198"
+      },
+      {
+        "$ref": "#/groups/39"
+      },
+      {
+        "$ref": "#/texts/202"
+      },
+      {
+        "$ref": "#/texts/203"
+      },
+      {
+        "$ref": "#/groups/40"
+      },
+      {
+        "$ref": "#/texts/206"
+      },
+      {
+        "$ref": "#/texts/207"
+      },
+      {
+        "$ref": "#/groups/41"
+      },
+      {
+        "$ref": "#/texts/213"
+      },
+      {
+        "$ref": "#/texts/214"
+      },
+      {
+        "$ref": "#/groups/42"
+      },
+      {
+        "$ref": "#/texts/220"
+      },
+      {
+        "$ref": "#/texts/221"
+      },
+      {
+        "$ref": "#/groups/43"
+      },
+      {
+        "$ref": "#/texts/226"
+      },
+      {
+        "$ref": "#/texts/227"
+      },
+      {
+        "$ref": "#/groups/44"
+      },
+      {
+        "$ref": "#/texts/232"
+      },
+      {
+        "$ref": "#/texts/233"
+      },
+      {
+        "$ref": "#/groups/45"
+      },
+      {
+        "$ref": "#/texts/238"
+      },
+      {
+        "$ref": "#/texts/239"
+      },
+      {
+        "$ref": "#/groups/46"
+      },
+      {
+        "$ref": "#/texts/245"
+      },
+      {
+        "$ref": "#/texts/246"
+      },
+      {
+        "$ref": "#/texts/247"
+      },
+      {
+        "$ref": "#/texts/248"
+      },
+      {
+        "$ref": "#/texts/249"
+      },
+      {
+        "$ref": "#/texts/250"
+      },
+      {
+        "$ref": "#/groups/47"
+      },
+      {
+        "$ref": "#/texts/254"
+      },
+      {
+        "$ref": "#/texts/255"
+      },
+      {
+        "$ref": "#/groups/48"
+      },
+      {
+        "$ref": "#/texts/261"
+      },
+      {
+        "$ref": "#/texts/262"
+      },
+      {
+        "$ref": "#/groups/49"
+      },
+      {
+        "$ref": "#/texts/267"
+      },
+      {
+        "$ref": "#/groups/50"
+      },
+      {
+        "$ref": "#/texts/272"
+      },
+      {
+        "$ref": "#/texts/273"
+      },
+      {
+        "$ref": "#/texts/274"
+      },
+      {
+        "$ref": "#/texts/275"
+      },
+      {
+        "$ref": "#/texts/276"
+      },
+      {
+        "$ref": "#/texts/277"
+      },
+      {
+        "$ref": "#/texts/278"
+      },
+      {
+        "$ref": "#/texts/279"
+      },
+      {
+        "$ref": "#/texts/280"
+      },
+      {
+        "$ref": "#/texts/281"
+      },
+      {
+        "$ref": "#/texts/282"
+      },
+      {
+        "$ref": "#/texts/283"
+      },
+      {
+        "$ref": "#/texts/284"
+      },
+      {
+        "$ref": "#/texts/285"
+      },
+      {
+        "$ref": "#/texts/286"
+      },
+      {
+        "$ref": "#/groups/51"
+      },
+      {
+        "$ref": "#/texts/290"
+      },
+      {
+        "$ref": "#/texts/291"
+      },
+      {
+        "$ref": "#/groups/52"
+      },
+      {
+        "$ref": "#/texts/297"
+      },
+      {
+        "$ref": "#/texts/298"
+      },
+      {
+        "$ref": "#/groups/53"
+      },
+      {
+        "$ref": "#/texts/303"
+      },
+      {
+        "$ref": "#/texts/304"
+      },
+      {
+        "$ref": "#/texts/305"
+      },
+      {
+        "$ref": "#/texts/306"
+      },
+      {
+        "$ref": "#/texts/307"
+      },
+      {
+        "$ref": "#/groups/54"
+      },
+      {
+        "$ref": "#/texts/312"
+      },
+      {
+        "$ref": "#/groups/55"
+      },
+      {
+        "$ref": "#/texts/319"
+      },
+      {
+        "$ref": "#/texts/320"
+      },
+      {
+        "$ref": "#/texts/321"
+      },
+      {
+        "$ref": "#/texts/322"
+      },
+      {
+        "$ref": "#/groups/56"
+      },
+      {
+        "$ref": "#/texts/326"
+      },
+      {
+        "$ref": "#/texts/327"
+      },
+      {
+        "$ref": "#/groups/57"
+      },
+      {
+        "$ref": "#/texts/333"
+      },
+      {
+        "$ref": "#/texts/334"
+      },
+      {
+        "$ref": "#/groups/58"
+      },
+      {
+        "$ref": "#/texts/339"
+      },
+      {
+        "$ref": "#/texts/340"
+      },
+      {
+        "$ref": "#/texts/341"
+      },
+      {
+        "$ref": "#/texts/342"
+      },
+      {
+        "$ref": "#/groups/59"
+      },
+      {
+        "$ref": "#/texts/345"
+      },
+      {
+        "$ref": "#/texts/346"
+      },
+      {
+        "$ref": "#/groups/60"
+      },
+      {
+        "$ref": "#/texts/351"
+      },
+      {
+        "$ref": "#/texts/352"
+      },
+      {
+        "$ref": "#/groups/61"
+      },
+      {
+        "$ref": "#/texts/358"
+      },
+      {
+        "$ref": "#/texts/359"
+      },
+      {
+        "$ref": "#/texts/360"
+      },
+      {
+        "$ref": "#/texts/361"
+      },
+      {
+        "$ref": "#/texts/362"
+      },
+      {
+        "$ref": "#/groups/62"
+      },
+      {
+        "$ref": "#/texts/365"
+      },
+      {
+        "$ref": "#/texts/366"
+      },
+      {
+        "$ref": "#/groups/63"
+      },
+      {
+        "$ref": "#/texts/371"
+      },
+      {
+        "$ref": "#/texts/372"
+      },
+      {
+        "$ref": "#/groups/64"
+      },
+      {
+        "$ref": "#/texts/378"
+      },
+      {
+        "$ref": "#/texts/379"
+      },
+      {
+        "$ref": "#/texts/380"
+      },
+      {
+        "$ref": "#/texts/381"
+      },
+      {
+        "$ref": "#/groups/65"
+      },
+      {
+        "$ref": "#/texts/392"
+      },
+      {
+        "$ref": "#/texts/393"
+      },
+      {
+        "$ref": "#/texts/394"
+      },
+      {
+        "$ref": "#/groups/66"
+      },
+      {
+        "$ref": "#/texts/397"
+      },
+      {
+        "$ref": "#/texts/398"
+      },
+      {
+        "$ref": "#/texts/399"
+      },
+      {
+        "$ref": "#/groups/67"
+      },
+      {
+        "$ref": "#/texts/402"
+      },
+      {
+        "$ref": "#/texts/403"
+      },
+      {
+        "$ref": "#/texts/404"
+      },
+      {
+        "$ref": "#/groups/68"
+      },
+      {
+        "$ref": "#/texts/406"
+      },
+      {
+        "$ref": "#/texts/407"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/12"
+        },
+        {
+          "$ref": "#/texts/13"
+        },
+        {
+          "$ref": "#/texts/14"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/texts/14"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/texts/14"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/16"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/18"
+        },
+        {
+          "$ref": "#/texts/19"
+        },
+        {
+          "$ref": "#/texts/20"
+        },
+        {
+          "$ref": "#/texts/21"
+        },
+        {
+          "$ref": "#/texts/22"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/26"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/texts/26"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/27"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/6",
+      "parent": {
+        "$ref": "#/texts/26"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/28"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/7",
+      "parent": {
+        "$ref": "#/texts/26"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/29"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/30"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/10"
+        },
+        {
+          "$ref": "#/groups/11"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/10",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/31"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/11",
+      "parent": {
+        "$ref": "#/groups/9"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/32"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/36"
+        },
+        {
+          "$ref": "#/texts/37"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/38"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/15",
+      "parent": {
+        "$ref": "#/groups/14"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/39"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/43"
+        },
+        {
+          "$ref": "#/texts/44"
+        },
+        {
+          "$ref": "#/texts/45"
+        },
+        {
+          "$ref": "#/texts/46"
+        },
+        {
+          "$ref": "#/texts/47"
+        },
+        {
+          "$ref": "#/texts/48"
+        },
+        {
+          "$ref": "#/texts/49"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/53"
+        },
+        {
+          "$ref": "#/texts/54"
+        },
+        {
+          "$ref": "#/texts/55"
+        },
+        {
+          "$ref": "#/texts/56"
+        },
+        {
+          "$ref": "#/texts/57"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/18",
+      "parent": {
+        "$ref": "#/texts/57"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/58"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/19",
+      "parent": {
+        "$ref": "#/texts/57"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/59"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/20",
+      "parent": {
+        "$ref": "#/texts/57"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/60"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/21",
+      "parent": {
+        "$ref": "#/texts/57"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/61"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/68"
+        },
+        {
+          "$ref": "#/texts/69"
+        },
+        {
+          "$ref": "#/texts/70"
+        },
+        {
+          "$ref": "#/texts/71"
+        },
+        {
+          "$ref": "#/texts/72"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/78"
+        },
+        {
+          "$ref": "#/texts/79"
+        },
+        {
+          "$ref": "#/texts/80"
+        },
+        {
+          "$ref": "#/texts/81"
+        },
+        {
+          "$ref": "#/texts/82"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/83"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/84"
+        },
+        {
+          "$ref": "#/texts/85"
+        },
+        {
+          "$ref": "#/texts/86"
+        },
+        {
+          "$ref": "#/texts/87"
+        },
+        {
+          "$ref": "#/texts/88"
+        },
+        {
+          "$ref": "#/texts/89"
+        },
+        {
+          "$ref": "#/texts/90"
+        },
+        {
+          "$ref": "#/texts/91"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/26",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/94"
+        },
+        {
+          "$ref": "#/texts/95"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/27",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/97"
+        },
+        {
+          "$ref": "#/texts/98"
+        },
+        {
+          "$ref": "#/texts/99"
+        },
+        {
+          "$ref": "#/texts/100"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/28",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/102"
+        },
+        {
+          "$ref": "#/texts/103"
+        },
+        {
+          "$ref": "#/texts/104"
+        },
+        {
+          "$ref": "#/texts/105"
+        },
+        {
+          "$ref": "#/texts/106"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/29",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/109"
+        },
+        {
+          "$ref": "#/texts/110"
+        },
+        {
+          "$ref": "#/texts/111"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/30",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/113"
+        },
+        {
+          "$ref": "#/texts/114"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/31",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/116"
+        },
+        {
+          "$ref": "#/texts/117"
+        },
+        {
+          "$ref": "#/texts/118"
+        },
+        {
+          "$ref": "#/texts/119"
+        },
+        {
+          "$ref": "#/texts/120"
+        },
+        {
+          "$ref": "#/texts/121"
+        },
+        {
+          "$ref": "#/texts/122"
+        },
+        {
+          "$ref": "#/texts/123"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/32",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/127"
+        },
+        {
+          "$ref": "#/texts/128"
+        },
+        {
+          "$ref": "#/texts/129"
+        },
+        {
+          "$ref": "#/texts/130"
+        },
+        {
+          "$ref": "#/texts/131"
+        },
+        {
+          "$ref": "#/texts/132"
+        },
+        {
+          "$ref": "#/texts/133"
+        },
+        {
+          "$ref": "#/texts/134"
+        },
+        {
+          "$ref": "#/texts/135"
+        },
+        {
+          "$ref": "#/texts/136"
+        },
+        {
+          "$ref": "#/texts/137"
+        },
+        {
+          "$ref": "#/texts/138"
+        },
+        {
+          "$ref": "#/texts/139"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/141"
+        },
+        {
+          "$ref": "#/texts/142"
+        },
+        {
+          "$ref": "#/texts/143"
+        },
+        {
+          "$ref": "#/texts/144"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/147"
+        },
+        {
+          "$ref": "#/texts/148"
+        },
+        {
+          "$ref": "#/texts/149"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/151"
+        },
+        {
+          "$ref": "#/texts/152"
+        },
+        {
+          "$ref": "#/texts/153"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/156"
+        },
+        {
+          "$ref": "#/texts/157"
+        },
+        {
+          "$ref": "#/texts/158"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/37",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/168"
+        },
+        {
+          "$ref": "#/texts/169"
+        },
+        {
+          "$ref": "#/texts/170"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/38",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/193"
+        },
+        {
+          "$ref": "#/texts/194"
+        },
+        {
+          "$ref": "#/texts/195"
+        },
+        {
+          "$ref": "#/texts/196"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/39",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/199"
+        },
+        {
+          "$ref": "#/texts/200"
+        },
+        {
+          "$ref": "#/texts/201"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/204"
+        },
+        {
+          "$ref": "#/texts/205"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/41",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/208"
+        },
+        {
+          "$ref": "#/texts/209"
+        },
+        {
+          "$ref": "#/texts/210"
+        },
+        {
+          "$ref": "#/texts/211"
+        },
+        {
+          "$ref": "#/texts/212"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/215"
+        },
+        {
+          "$ref": "#/texts/216"
+        },
+        {
+          "$ref": "#/texts/217"
+        },
+        {
+          "$ref": "#/texts/218"
+        },
+        {
+          "$ref": "#/texts/219"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/43",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/222"
+        },
+        {
+          "$ref": "#/texts/223"
+        },
+        {
+          "$ref": "#/texts/224"
+        },
+        {
+          "$ref": "#/texts/225"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/44",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/228"
+        },
+        {
+          "$ref": "#/texts/229"
+        },
+        {
+          "$ref": "#/texts/230"
+        },
+        {
+          "$ref": "#/texts/231"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/45",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/234"
+        },
+        {
+          "$ref": "#/texts/235"
+        },
+        {
+          "$ref": "#/texts/236"
+        },
+        {
+          "$ref": "#/texts/237"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/46",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/240"
+        },
+        {
+          "$ref": "#/texts/241"
+        },
+        {
+          "$ref": "#/texts/242"
+        },
+        {
+          "$ref": "#/texts/243"
+        },
+        {
+          "$ref": "#/texts/244"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/47",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/251"
+        },
+        {
+          "$ref": "#/texts/252"
+        },
+        {
+          "$ref": "#/texts/253"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/48",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/256"
+        },
+        {
+          "$ref": "#/texts/257"
+        },
+        {
+          "$ref": "#/texts/258"
+        },
+        {
+          "$ref": "#/texts/259"
+        },
+        {
+          "$ref": "#/texts/260"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/49",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/263"
+        },
+        {
+          "$ref": "#/texts/264"
+        },
+        {
+          "$ref": "#/texts/265"
+        },
+        {
+          "$ref": "#/texts/266"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/50",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/268"
+        },
+        {
+          "$ref": "#/texts/269"
+        },
+        {
+          "$ref": "#/texts/270"
+        },
+        {
+          "$ref": "#/texts/271"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/51",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/287"
+        },
+        {
+          "$ref": "#/texts/288"
+        },
+        {
+          "$ref": "#/texts/289"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/52",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/292"
+        },
+        {
+          "$ref": "#/texts/293"
+        },
+        {
+          "$ref": "#/texts/294"
+        },
+        {
+          "$ref": "#/texts/295"
+        },
+        {
+          "$ref": "#/texts/296"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/53",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/299"
+        },
+        {
+          "$ref": "#/texts/300"
+        },
+        {
+          "$ref": "#/texts/301"
+        },
+        {
+          "$ref": "#/texts/302"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/54",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/308"
+        },
+        {
+          "$ref": "#/texts/309"
+        },
+        {
+          "$ref": "#/texts/310"
+        },
+        {
+          "$ref": "#/texts/311"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/55",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/313"
+        },
+        {
+          "$ref": "#/texts/314"
+        },
+        {
+          "$ref": "#/texts/315"
+        },
+        {
+          "$ref": "#/texts/316"
+        },
+        {
+          "$ref": "#/texts/317"
+        },
+        {
+          "$ref": "#/texts/318"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/56",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/323"
+        },
+        {
+          "$ref": "#/texts/324"
+        },
+        {
+          "$ref": "#/texts/325"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/57",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/328"
+        },
+        {
+          "$ref": "#/texts/329"
+        },
+        {
+          "$ref": "#/texts/330"
+        },
+        {
+          "$ref": "#/texts/331"
+        },
+        {
+          "$ref": "#/texts/332"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/58",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/335"
+        },
+        {
+          "$ref": "#/texts/336"
+        },
+        {
+          "$ref": "#/texts/337"
+        },
+        {
+          "$ref": "#/texts/338"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/59",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/343"
+        },
+        {
+          "$ref": "#/texts/344"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/60",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/347"
+        },
+        {
+          "$ref": "#/texts/348"
+        },
+        {
+          "$ref": "#/texts/349"
+        },
+        {
+          "$ref": "#/texts/350"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/61",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/353"
+        },
+        {
+          "$ref": "#/texts/354"
+        },
+        {
+          "$ref": "#/texts/355"
+        },
+        {
+          "$ref": "#/texts/356"
+        },
+        {
+          "$ref": "#/texts/357"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/62",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/363"
+        },
+        {
+          "$ref": "#/texts/364"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/63",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/367"
+        },
+        {
+          "$ref": "#/texts/368"
+        },
+        {
+          "$ref": "#/texts/369"
+        },
+        {
+          "$ref": "#/texts/370"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/64",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/373"
+        },
+        {
+          "$ref": "#/texts/374"
+        },
+        {
+          "$ref": "#/texts/375"
+        },
+        {
+          "$ref": "#/texts/376"
+        },
+        {
+          "$ref": "#/texts/377"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/65",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/382"
+        },
+        {
+          "$ref": "#/texts/383"
+        },
+        {
+          "$ref": "#/texts/384"
+        },
+        {
+          "$ref": "#/texts/385"
+        },
+        {
+          "$ref": "#/texts/386"
+        },
+        {
+          "$ref": "#/texts/387"
+        },
+        {
+          "$ref": "#/texts/388"
+        },
+        {
+          "$ref": "#/texts/389"
+        },
+        {
+          "$ref": "#/texts/390"
+        },
+        {
+          "$ref": "#/texts/391"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/66",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/395"
+        },
+        {
+          "$ref": "#/texts/396"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/67",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/400"
+        },
+        {
+          "$ref": "#/texts/401"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/68",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/405"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "DISLEXIA",
+      "text": "DISLEXIA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "NUESTRO",
+      "text": "NUESTRO"
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "EN LA FORMACI\u00d3N PROFESIONAL",
+      "text": "EN LA FORMACI\u00d3N PROFESIONAL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Antes de empezar...",
+      "text": "Antes de empezar...",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PRESENTACI\u00d3N DEL GRUPO DISLEGI. ACTIVANDO CONOCIMIENTOS PREVIOS....",
+      "text": "PRESENTACI\u00d3N DEL GRUPO DISLEGI. ACTIVANDO CONOCIMIENTOS PREVIOS...."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "P\u00c1GINA DE RECURSOS",
+      "text": "P\u00c1GINA DE RECURSOS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00bfPor qu\u00e9 podemos leer \"bien\"?",
+      "text": "\u00bfPor qu\u00e9 podemos leer \"bien\"?"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "LECTURA",
+      "text": "LECTURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "LECTO-ESCRITURA",
+      "text": "LECTO-ESCRITURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PROCESO",
+      "text": "PROCESO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "CEREBRO: protagonista del proceso. \u00bfPara qu\u00e9 lo usamos?",
+      "text": "CEREBRO: protagonista del proceso. \u00bfPara qu\u00e9 lo usamos?"
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfC\u00d3MO LEEMOS?",
+      "text": "\u00bfC\u00d3MO LEEMOS?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "ADQUISICI\u00d3N DE INFORMACI\u00d3N: identificaci\u00f3n de palabras a trav\u00e9s de la conciencia fonol\u00f3gica.",
+      "text": "ADQUISICI\u00d3N DE INFORMACI\u00d3N: identificaci\u00f3n de palabras a trav\u00e9s de la conciencia fonol\u00f3gica.",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "PROCESAMIENTO L\u00c9XICO:",
+      "text": "PROCESAMIENTO L\u00c9XICO:",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/1"
+        },
+        {
+          "$ref": "#/groups/2"
+        }
+      ],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "dar significado a lo le\u00eddo mediante la decodificaci\u00f3n.",
+      "text": "dar significado a lo le\u00eddo mediante la decodificaci\u00f3n.",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "ESTRUCTURACI\u00d3N: colocar las palabras en la oraci\u00f3n.",
+      "text": "ESTRUCTURACI\u00d3N: colocar las palabras en la oraci\u00f3n.",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "SIGNIFICADO: obtener el significado de la oraci\u00f3n construida.",
+      "text": "SIGNIFICADO: obtener el significado de la oraci\u00f3n construida.",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfC\u00d3MO LEEMOS?",
+      "text": "\u00bfC\u00d3MO LEEMOS?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Procesos perceptivos primarios = Percepci\u00f3n de letras y palabras.",
+      "text": "Procesos perceptivos primarios = Percepci\u00f3n de letras y palabras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Entrada l\u00e9xica de palabras conocidas = Percepci\u00f3n y decodificaci\u00f3n de palabras.",
+      "text": "Entrada l\u00e9xica de palabras conocidas = Percepci\u00f3n y decodificaci\u00f3n de palabras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Procesamiento sint\u00e1ctico de oraciones = Creaci\u00f3n de relaciones entre palabras.",
+      "text": "Procesamiento sint\u00e1ctico de oraciones = Creaci\u00f3n de relaciones entre palabras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Resoluci\u00f3n de an\u00e1foras cercanas = Diferenciar entre palabras hom\u00f3fonas (como \"naiz\" y \"nahiz\").",
+      "text": "Resoluci\u00f3n de an\u00e1foras cercanas = Diferenciar entre palabras hom\u00f3fonas (como \"naiz\" y \"nahiz\").",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Realizar inferencias = Comprender una idea, vincul\u00e1ndola con conocimientos previos.",
+      "text": "Realizar inferencias = Comprender una idea, vincul\u00e1ndola con conocimientos previos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PASOS DEL PROCESO DE LECTURA",
+      "text": "PASOS DEL PROCESO DE LECTURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS",
+      "text": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS"
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "RUTA FONOLOGICA O INDIRECTA",
+      "text": "RUTA FONOLOGICA O INDIRECTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/5"
+        },
+        {
+          "$ref": "#/groups/6"
+        },
+        {
+          "$ref": "#/groups/7"
+        }
+      ],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Palabras desconocidas que no tenemos en el almac\u00e9n:",
+      "text": "Palabras desconocidas que no tenemos en el almac\u00e9n:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/5"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Percibir la palabra.",
+      "text": "Percibir la palabra.",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Analizar las letras que componen la palabra.",
+      "text": "Analizar las letras que componen la palabra.",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asignar un sonido a cada letra.",
+      "text": "Asignar un sonido a cada letra.",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/8"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Unir los sonidos. (graf.-fon.)",
+      "text": "Unir los sonidos. (graf.-fon.)",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/10"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dar significado a la palabra.",
+      "text": "Dar significado a la palabra.",
+      "enumerated": true,
+      "marker": "5."
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/11"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura.",
+      "text": "Lectura.",
+      "enumerated": true,
+      "marker": "6."
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PASOS DEL PROCESO DE LECTURA",
+      "text": "PASOS DEL PROCESO DE LECTURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS",
+      "text": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS"
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "RUTA ORTOGR\u00c1FICA, DIRECTA O LEXICAL",
+      "text": "RUTA ORTOGR\u00c1FICA, DIRECTA O LEXICAL",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/groups/12"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Palabras conocidas o utilizadas con frecuencia.",
+      "text": "Palabras conocidas o utilizadas con frecuencia.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/37",
+      "parent": {
+        "$ref": "#/groups/12"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura casi instant\u00e1nea \"a golpe de palabra\":",
+      "text": "Lectura casi instant\u00e1nea \"a golpe de palabra\":",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/38",
+      "parent": {
+        "$ref": "#/groups/13"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Conocer las representaciones gr\u00e1ficas (forma).",
+      "text": "Conocer las representaciones gr\u00e1ficas (forma).",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/39",
+      "parent": {
+        "$ref": "#/groups/15"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Asociarlas con un significado.",
+      "text": "Asociarlas con un significado.",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/40",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PASOS DEL PROCESO DE LECTURA",
+      "text": "PASOS DEL PROCESO DE LECTURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/41",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS",
+      "text": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS"
+    },
+    {
+      "self_ref": "#/texts/42",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "RUTA ORTOGR\u00c1FICA O DIRECTA",
+      "text": "RUTA ORTOGR\u00c1FICA O DIRECTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/43",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Se utilizar\u00e1 la ruta fonol\u00f3gica:",
+      "text": "Se utilizar\u00e1 la ruta fonol\u00f3gica:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/44",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura de palabra a palabra (atenci\u00f3n en la conversi\u00f3n)",
+      "text": "Lectura de palabra a palabra (atenci\u00f3n en la conversi\u00f3n)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/45",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Velocidad de lectura.",
+      "text": "Velocidad de lectura.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/46",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Comprensi\u00f3n.",
+      "text": "Comprensi\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/47",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Errores en la lectura (sil\u00e1bico, pausas...).",
+      "text": "Errores en la lectura (sil\u00e1bico, pausas...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/48",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultad para diferenciar palabras hom\u00f3fonas (lectura por sonidos).",
+      "text": "Dificultad para diferenciar palabras hom\u00f3fonas (lectura por sonidos).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/49",
+      "parent": {
+        "$ref": "#/groups/16"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Errores ortogr\u00e1ficos.",
+      "text": "Errores ortogr\u00e1ficos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/50",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PASOS DEL PROCESO DE LECTURA",
+      "text": "PASOS DEL PROCESO DE LECTURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/51",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS",
+      "text": "PERCEPCI\u00d3N DE LA PALABRA - PROCESOS L\u00c9XICOS"
+    },
+    {
+      "self_ref": "#/texts/52",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "RUTA FONOLOGICA O INDIRECTA",
+      "text": "RUTA FONOLOGICA O INDIRECTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/53",
+      "parent": {
+        "$ref": "#/groups/17"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar\u00e1 una v\u00eda visual:",
+      "text": "Utilizar\u00e1 una v\u00eda visual:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/54",
+      "parent": {
+        "$ref": "#/groups/17"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para analizar letras.",
+      "text": "Dificultades para analizar letras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/55",
+      "parent": {
+        "$ref": "#/groups/17"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultad para leer palabras desconocidas, poco frecuentes o jerga.",
+      "text": "Dificultad para leer palabras desconocidas, poco frecuentes o jerga.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/56",
+      "parent": {
+        "$ref": "#/groups/17"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura global = Diccionario vac\u00edo",
+      "text": "Lectura global = Diccionario vac\u00edo",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/57",
+      "parent": {
+        "$ref": "#/groups/17"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/18"
+        },
+        {
+          "$ref": "#/groups/19"
+        },
+        {
+          "$ref": "#/groups/20"
+        },
+        {
+          "$ref": "#/groups/21"
+        }
+      ],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "*Si no est\u00e1 guardado, cambiar\u00e1 por uno similar:",
+      "text": "*Si no est\u00e1 guardado, cambiar\u00e1 por uno similar:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/58",
+      "parent": {
+        "$ref": "#/groups/18"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Sustituciones, inversiones, omisiones, adiciones, divisiones...",
+      "text": "Sustituciones, inversiones, omisiones, adiciones, divisiones...",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/59",
+      "parent": {
+        "$ref": "#/groups/19"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Confusi\u00f3n de palabras similares (\"sarea\"-\"sugea\").",
+      "text": "Confusi\u00f3n de palabras similares (\"sarea\"-\"sugea\").",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/60",
+      "parent": {
+        "$ref": "#/groups/20"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades derivadas (\"salto\"-\"saltoka\").",
+      "text": "Dificultades derivadas (\"salto\"-\"saltoka\").",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/61",
+      "parent": {
+        "$ref": "#/groups/21"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lexicalizaciones (Leer palabras que no existen). (\"pinua\"- \"pinguda\").",
+      "text": "Lexicalizaciones (Leer palabras que no existen). (\"pinua\"- \"pinguda\").",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/62",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "cambiar\u00e1.",
+      "text": "cambiar\u00e1."
+    },
+    {
+      "self_ref": "#/texts/63",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "pasos del proceso de lectura",
+      "text": "pasos del proceso de lectura",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/64",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "FUNDAMENTO DE LA LECTURA",
+      "text": "FUNDAMENTO DE LA LECTURA"
+    },
+    {
+      "self_ref": "#/texts/65",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "PSICOL\u00d3GICOS: percepci\u00f3n, procesamiento l\u00e9xico, sint\u00e1ctico y sem\u00e1ntico.",
+      "text": "PSICOL\u00d3GICOS: percepci\u00f3n, procesamiento l\u00e9xico, sint\u00e1ctico y sem\u00e1ntico."
+    },
+    {
+      "self_ref": "#/texts/66",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "CONOCIMIENTOS: fonol\u00f3gicos, ortogr\u00e1ficos, sint\u00e1cticos, sem\u00e1nticos, conocimientos de texto y contexto.",
+      "text": "CONOCIMIENTOS: fonol\u00f3gicos, ortogr\u00e1ficos, sint\u00e1cticos, sem\u00e1nticos, conocimientos de texto y contexto."
+    },
+    {
+      "self_ref": "#/texts/67",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfC\u00d3MO LEEMOS?",
+      "text": "\u00bfC\u00d3MO LEEMOS?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/68",
+      "parent": {
+        "$ref": "#/groups/22"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Desarrollamos una habilidad espec\u00edfica.",
+      "text": "Desarrollamos una habilidad espec\u00edfica.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/69",
+      "parent": {
+        "$ref": "#/groups/22"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "La mayor\u00eda del conocimiento se transmite leyendo y escribiendo.",
+      "text": "La mayor\u00eda del conocimiento se transmite leyendo y escribiendo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/70",
+      "parent": {
+        "$ref": "#/groups/22"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Si no se aprende a leer bien, habr\u00e1 dificultades en otras \u00e1reas del conocimiento.",
+      "text": "Si no se aprende a leer bien, habr\u00e1 dificultades en otras \u00e1reas del conocimiento.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/71",
+      "parent": {
+        "$ref": "#/groups/22"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Es clave para el desarrollo educativo y personal y emocional.",
+      "text": "Es clave para el desarrollo educativo y personal y emocional.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/72",
+      "parent": {
+        "$ref": "#/groups/22"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "El 10-15% de los estudiantes tienen dificultades de aprendizaje.",
+      "text": "El 10-15% de los estudiantes tienen dificultades de aprendizaje.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/73",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQU\u00c9 ES?",
+      "text": "\u00bfQU\u00c9 ES?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/74",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Es una dificultad de aprendizaje innata con origen neurobiol\u00f3gico.",
+      "text": "Es una dificultad de aprendizaje innata con origen neurobiol\u00f3gico."
+    },
+    {
+      "self_ref": "#/texts/75",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Principalmente afecta a las habilidades ling\u00fc\u00edsticas relacionadas con la lectura-escritura; especialmente la decodificaci\u00f3n, la secuenciaci\u00f3n fonol\u00f3gica y la percepci\u00f3n de trazos de letras.",
+      "text": "Principalmente afecta a las habilidades ling\u00fc\u00edsticas relacionadas con la lectura-escritura; especialmente la decodificaci\u00f3n, la secuenciaci\u00f3n fonol\u00f3gica y la percepci\u00f3n de trazos de letras."
+    },
+    {
+      "self_ref": "#/texts/76",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Se resume en una capacidad escasa para identificar y decodificar los sonidos de las letras (=d\u00e9ficit fonol\u00f3gico).",
+      "text": "Se resume en una capacidad escasa para identificar y decodificar los sonidos de las letras (=d\u00e9ficit fonol\u00f3gico)."
+    },
+    {
+      "self_ref": "#/texts/77",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfQU\u00c9 (PUEDE) SER?",
+      "text": "\u00bfQU\u00c9 (PUEDE) SER?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/78",
+      "parent": {
+        "$ref": "#/groups/23"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Antecedentes familiares.",
+      "text": "Antecedentes familiares.",
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/79",
+      "parent": {
+        "$ref": "#/groups/23"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Inestabilidad:",
+      "text": "Inestabilidad:",
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/80",
+      "parent": {
+        "$ref": "#/groups/23"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Emocional (d\u00edas cambiantes).",
+      "text": "Emocional (d\u00edas cambiantes).",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/81",
+      "parent": {
+        "$ref": "#/groups/23"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "\u00c1rea de conocimiento (falta de solidez en el aprendizaje).",
+      "text": "\u00c1rea de conocimiento (falta de solidez en el aprendizaje).",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/82",
+      "parent": {
+        "$ref": "#/groups/23"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura: - No hay lectura en 1\u00ba de Primaria.",
+      "text": "Lectura: - No hay lectura en 1\u00ba de Primaria.",
+      "enumerated": true,
+      "marker": "5."
+    },
+    {
+      "self_ref": "#/texts/83",
+      "parent": {
+        "$ref": "#/groups/24"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "En 2\u00ba no logra la velocidad adecuada.",
+      "text": "En 2\u00ba no logra la velocidad adecuada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/84",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Escritura:",
+      "text": "Escritura:",
+      "enumerated": true,
+      "marker": "4."
+    },
+    {
+      "self_ref": "#/texts/85",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Errores al copiar (precisi\u00f3n).",
+      "text": "Errores al copiar (precisi\u00f3n).",
+      "enumerated": true,
+      "marker": "5."
+    },
+    {
+      "self_ref": "#/texts/86",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lentitud = Necesidad de m\u00e1s tiempo.",
+      "text": "Lentitud = Necesidad de m\u00e1s tiempo.",
+      "enumerated": true,
+      "marker": "6."
+    },
+    {
+      "self_ref": "#/texts/87",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Problemas en la memoria operativa y de trabajo.",
+      "text": "Problemas en la memoria operativa y de trabajo.",
+      "enumerated": true,
+      "marker": "7."
+    },
+    {
+      "self_ref": "#/texts/88",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Bajo rendimiento acad\u00e9mico (desequilibrio) TIEMPO y RESULTADOS.",
+      "text": "Bajo rendimiento acad\u00e9mico (desequilibrio) TIEMPO y RESULTADOS.",
+      "enumerated": true,
+      "marker": "8."
+    },
+    {
+      "self_ref": "#/texts/89",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Rechazo a la lectura y la escritura.",
+      "text": "Rechazo a la lectura y la escritura.",
+      "enumerated": true,
+      "marker": "9."
+    },
+    {
+      "self_ref": "#/texts/90",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Impacto en la autoestima: frustraci\u00f3n, ira, tristeza, ansiedad,...",
+      "text": "Impacto en la autoestima: frustraci\u00f3n, ira, tristeza, ansiedad,...",
+      "enumerated": true,
+      "marker": "10."
+    },
+    {
+      "self_ref": "#/texts/91",
+      "parent": {
+        "$ref": "#/groups/25"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades que se mantienen en el tiempo; PERSISTENCIA con intervenciones/apoyo.",
+      "text": "Dificultades que se mantienen en el tiempo; PERSISTENCIA con intervenciones/apoyo.",
+      "enumerated": true,
+      "marker": "11."
+    },
+    {
+      "self_ref": "#/texts/92",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "CARACTER\u00cdSTICAS",
+      "text": "CARACTER\u00cdSTICAS",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/93",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PRECISI\u00d3N:",
+      "text": "PRECISI\u00d3N:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/94",
+      "parent": {
+        "$ref": "#/groups/26"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Confusi\u00f3n de letras con peque\u00f1as diferencias gr\u00e1ficas (m/n - d/b - j/g - 7/T - 6-9...).",
+      "text": "Confusi\u00f3n de letras con peque\u00f1as diferencias gr\u00e1ficas (m/n - d/b - j/g - 7/T - 6-9...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/95",
+      "parent": {
+        "$ref": "#/groups/26"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Inversi\u00f3n, adici\u00f3n, eliminaci\u00f3n o sustituci\u00f3n de letras o s\u00edlabas enteras.",
+      "text": "Inversi\u00f3n, adici\u00f3n, eliminaci\u00f3n o sustituci\u00f3n de letras o s\u00edlabas enteras.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/96",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ESCRITURA:",
+      "text": "ESCRITURA:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/97",
+      "parent": {
+        "$ref": "#/groups/27"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para escribir (desordenado, falta de orden, incomprensible).",
+      "text": "Dificultades para escribir (desordenado, falta de orden, incomprensible).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/98",
+      "parent": {
+        "$ref": "#/groups/27"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para estructurar y planificar textos.",
+      "text": "Dificultades para estructurar y planificar textos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/99",
+      "parent": {
+        "$ref": "#/groups/27"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Vocabulario escaso y pocos adjetivos.",
+      "text": "Vocabulario escaso y pocos adjetivos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/100",
+      "parent": {
+        "$ref": "#/groups/27"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Graf\u00eda \"mala\" (disgraf\u00eda) y ortograf\u00eda con errores (disortograf\u00eda).",
+      "text": "Graf\u00eda \"mala\" (disgraf\u00eda) y ortograf\u00eda con errores (disortograf\u00eda).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/101",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "RITMO:",
+      "text": "RITMO:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/102",
+      "parent": {
+        "$ref": "#/groups/28"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Leer despacio y con dificultad (esfuerzo excesivo).",
+      "text": "Leer despacio y con dificultad (esfuerzo excesivo).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/103",
+      "parent": {
+        "$ref": "#/groups/28"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Falta de entonaci\u00f3n y ritmo (- reglas de puntuaci\u00f3n)",
+      "text": "Falta de entonaci\u00f3n y ritmo (- reglas de puntuaci\u00f3n)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/104",
+      "parent": {
+        "$ref": "#/groups/28"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Volver atr\u00e1s, saltar l\u00edneas, de derecha a izquierda...",
+      "text": "Volver atr\u00e1s, saltar l\u00edneas, de derecha a izquierda...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/105",
+      "parent": {
+        "$ref": "#/groups/28"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura sil\u00e1bica o palabra por palabra (+info. desconocida).",
+      "text": "Lectura sil\u00e1bica o palabra por palabra (+info. desconocida).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/106",
+      "parent": {
+        "$ref": "#/groups/28"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Necesidad de m\u00e1s tiempo para realizar las actividades",
+      "text": "Necesidad de m\u00e1s tiempo para realizar las actividades",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/107",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "SE\u00d1ALES DE ALERTA",
+      "text": "SE\u00d1ALES DE ALERTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/108",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ORTOGRAF\u00cdA:",
+      "text": "ORTOGRAF\u00cdA:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/109",
+      "parent": {
+        "$ref": "#/groups/29"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Errores arbitrarios en la ortograf\u00eda (b/v, rr/r, y/ll, c/k)",
+      "text": "Errores arbitrarios en la ortograf\u00eda (b/v, rr/r, y/ll, c/k)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/110",
+      "parent": {
+        "$ref": "#/groups/29"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Habilidad limitada para deletrear.",
+      "text": "Habilidad limitada para deletrear.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/111",
+      "parent": {
+        "$ref": "#/groups/29"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Muchos errores, diversos y que se mantienen durante mucho tiempo.",
+      "text": "Muchos errores, diversos y que se mantienen durante mucho tiempo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/112",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "COMPRENSI\u00d3N:",
+      "text": "COMPRENSI\u00d3N:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/113",
+      "parent": {
+        "$ref": "#/groups/30"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No entender lo le\u00eddo (+ info. no literal).",
+      "text": "No entender lo le\u00eddo (+ info. no literal).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/114",
+      "parent": {
+        "$ref": "#/groups/30"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Oralmente; menos dificultades.",
+      "text": "Oralmente; menos dificultades.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/115",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "DIFICULTADES ESPEC\u00cdFICAS:",
+      "text": "DIFICULTADES ESPEC\u00cdFICAS:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/116",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Secuencializaci\u00f3n (tablas de multiplicar, meses, estaciones...).",
+      "text": "Secuencializaci\u00f3n (tablas de multiplicar, meses, estaciones...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/117",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Idiomas extranjeros (no entendido).",
+      "text": "Idiomas extranjeros (no entendido).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/118",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Memoria operativa para el trabajo (+ memoria a corto plazo).",
+      "text": "Memoria operativa para el trabajo (+ memoria a corto plazo).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/119",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para situarse en el tiempo y el espacio.",
+      "text": "Dificultades para situarse en el tiempo y el espacio.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/120",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Afectaci\u00f3n en la motivaci\u00f3n --> actitud de abandono.",
+      "text": "Afectaci\u00f3n en la motivaci\u00f3n --> actitud de abandono.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/121",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Baja autoestima, ansiedad, nerviosismo...",
+      "text": "Baja autoestima, ansiedad, nerviosismo...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/122",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cambios de actitud notables (inhibici\u00f3n, depresi\u00f3n, irritabilidad...)",
+      "text": "Cambios de actitud notables (inhibici\u00f3n, depresi\u00f3n, irritabilidad...)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/123",
+      "parent": {
+        "$ref": "#/groups/31"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Generalmente, bajo rendimiento acad\u00e9mico.",
+      "text": "Generalmente, bajo rendimiento acad\u00e9mico.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/124",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ALGUNAS NOTAS:",
+      "text": "ALGUNAS NOTAS:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/125",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "SE\u00d1ALES DE ALERTA",
+      "text": "SE\u00d1ALES DE ALERTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/126",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "LECTURA Y ESCRITURA",
+      "text": "LECTURA Y ESCRITURA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/127",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Bajo nivel en trabajos escritos, comparado con sus capacidades en la conversaci\u00f3n oral.",
+      "text": "Bajo nivel en trabajos escritos, comparado con sus capacidades en la conversaci\u00f3n oral.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/128",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Presentaci\u00f3n incompleta, sucia o desordenada de los trabajos escritos.",
+      "text": "Presentaci\u00f3n incompleta, sucia o desordenada de los trabajos escritos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/129",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evita ejercicios escritos o parece que no le gustan.",
+      "text": "Evita ejercicios escritos o parece que no le gustan.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/130",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Estructura de oraci\u00f3n incorrecta o desordenada.",
+      "text": "Estructura de oraci\u00f3n incorrecta o desordenada.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/131",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para planificar: secuencia \"desordenada\" de ideas/hechos, confusi\u00f3n con el tiempo.",
+      "text": "Dificultades para planificar: secuencia \"desordenada\" de ideas/hechos, confusi\u00f3n con el tiempo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/132",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tendencia a invertir n\u00fameros y letras (b/d, p/q, 2/5, 6/9...).",
+      "text": "Tendencia a invertir n\u00fameros y letras (b/d, p/q, 2/5, 6/9...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/133",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Uso incorrecto o limitado de la puntuaci\u00f3n.",
+      "text": "Uso incorrecto o limitado de la puntuaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/134",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "En cuanto a la ortograf\u00eda, falta de solidez; escribe la misma palabra de varias formas.",
+      "text": "En cuanto a la ortograf\u00eda, falta de solidez; escribe la misma palabra de varias formas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/135",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Confusi\u00f3n del orden al leer o deletrear (opsitale/ospitale, tigre/trigea...).",
+      "text": "Confusi\u00f3n del orden al leer o deletrear (opsitale/ospitale, tigre/trigea...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/136",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Lectura lenta, dubitativa, imprecisa y sin expresi\u00f3n.",
+      "text": "Lectura lenta, dubitativa, imprecisa y sin expresi\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/137",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tendencia a perder el lugar mientras lee; dificultades para leer de izquierda a derecha.",
+      "text": "Tendencia a perder el lugar mientras lee; dificultades para leer de izquierda a derecha.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/138",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Inversiones (azpi/zazpi, ezin/zein...).",
+      "text": "Inversiones (azpi/zazpi, ezin/zein...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/139",
+      "parent": {
+        "$ref": "#/groups/32"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Omisi\u00f3n de palabras o s\u00edlabas (quitar o a\u00f1adir palabras).",
+      "text": "Omisi\u00f3n de palabras o s\u00edlabas (quitar o a\u00f1adir palabras).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/140",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ALGUNAS NOTAS:",
+      "text": "ALGUNAS NOTAS:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/141",
+      "parent": {
+        "$ref": "#/groups/33"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades con la secuencia ordenada, tablas de multiplicar, d\u00edas para empezar, meses, etc.",
+      "text": "Dificultades con la secuencia ordenada, tablas de multiplicar, d\u00edas para empezar, meses, etc.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/142",
+      "parent": {
+        "$ref": "#/groups/33"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Confusi\u00f3n con s\u00edmbolos matem\u00e1ticos, (x/+).",
+      "text": "Confusi\u00f3n con s\u00edmbolos matem\u00e1ticos, (x/+).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/143",
+      "parent": {
+        "$ref": "#/groups/33"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para entender el significado del valor posicional.",
+      "text": "Dificultades para entender el significado del valor posicional.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/144",
+      "parent": {
+        "$ref": "#/groups/33"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades para leer/entender el lenguaje matem\u00e1tico.",
+      "text": "Dificultades para leer/entender el lenguaje matem\u00e1tico.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/145",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "SE\u00d1ALES DE ALERTA",
+      "text": "SE\u00d1ALES DE ALERTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/146",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ARITM\u00c9TICA Y TIEMPO",
+      "text": "ARITM\u00c9TICA Y TIEMPO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/147",
+      "parent": {
+        "$ref": "#/groups/34"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Confusi\u00f3n con el lenguaje y la direcci\u00f3n posicional (antes/despu\u00e9s, arriba/abajo, x/y...).",
+      "text": "Confusi\u00f3n con el lenguaje y la direcci\u00f3n posicional (antes/despu\u00e9s, arriba/abajo, x/y...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/148",
+      "parent": {
+        "$ref": "#/groups/34"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Problemas relacionados con la hora y la gesti\u00f3n del tiempo o conceptos vinculados al tiempo (ayer/hoy/ma\u00f1ana, planificar...).",
+      "text": "Problemas relacionados con la hora y la gesti\u00f3n del tiempo o conceptos vinculados al tiempo (ayer/hoy/ma\u00f1ana, planificar...).",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/149",
+      "parent": {
+        "$ref": "#/groups/34"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Dificultades con la secuenciaci\u00f3n y las direcciones procedimentales; tambi\u00e9n en la copia y el dise\u00f1o.",
+      "text": "Dificultades con la secuenciaci\u00f3n y las direcciones procedimentales; tambi\u00e9n en la copia y el dise\u00f1o.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/150",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ALGUNOS INDICIOS:",
+      "text": "ALGUNOS INDICIOS:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/151",
+      "parent": {
+        "$ref": "#/groups/35"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Falta de orden y confusi\u00f3n en tareas diarias.",
+      "text": "Falta de orden y confusi\u00f3n en tareas diarias.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/152",
+      "parent": {
+        "$ref": "#/groups/35"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar estrategias de evasi\u00f3n; buscar entre los materiales, afilar el l\u00e1piz...",
+      "text": "Utilizar estrategias de evasi\u00f3n; buscar entre los materiales, afilar el l\u00e1piz...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/153",
+      "parent": {
+        "$ref": "#/groups/35"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Falta de resistencia al trabajar; d\u00edas muy buenos y muy malos.",
+      "text": "Falta de resistencia al trabajar; d\u00edas muy buenos y muy malos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/154",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "SE\u00d1ALES DE ALERTA",
+      "text": "SE\u00d1ALES DE ALERTA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/155",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "COMPORTAMIENTO",
+      "text": "COMPORTAMIENTO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/156",
+      "parent": {
+        "$ref": "#/groups/36"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Parece estar alerta, cansado o no atento, adem\u00e1s de perder la atenci\u00f3n con facilidad.",
+      "text": "Parece estar alerta, cansado o no atento, adem\u00e1s de perder la atenci\u00f3n con facilidad.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/157",
+      "parent": {
+        "$ref": "#/groups/36"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Esfuerzo enorme y pocos resultados en el trabajo; frustraci\u00f3n provocada por los fracasos.",
+      "text": "Esfuerzo enorme y pocos resultados en el trabajo; frustraci\u00f3n provocada por los fracasos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/158",
+      "parent": {
+        "$ref": "#/groups/36"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Puede asumir el rol de \"payaso\" en el aula, con actitudes disruptivas.",
+      "text": "Puede asumir el rol de \"payaso\" en el aula, con actitudes disruptivas.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/159",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "DISLEXIA Y AUTOESTIMA",
+      "text": "DISLEXIA Y AUTOESTIMA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/160",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El no detectar la dislexia puede provocar un malestar emocional o f\u00edsico grave.",
+      "text": "El no detectar la dislexia puede provocar un malestar emocional o f\u00edsico grave."
+    },
+    {
+      "self_ref": "#/texts/161",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Confusi\u00f3n: sobre las dificultades y habilidades que tienen. No entienden completamente qu\u00e9 es la dislexia, c\u00f3mo afecta, qu\u00e9 implica, qu\u00e9 pueden hacer ellos...",
+      "text": "Confusi\u00f3n: sobre las dificultades y habilidades que tienen. No entienden completamente qu\u00e9 es la dislexia, c\u00f3mo afecta, qu\u00e9 implica, qu\u00e9 pueden hacer ellos..."
+    },
+    {
+      "self_ref": "#/texts/162",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ira: provocada por la frustraci\u00f3n de no entender la dislexia, tanto por parte de ellos mismos como de otras personas.",
+      "text": "Ira: provocada por la frustraci\u00f3n de no entender la dislexia, tanto por parte de ellos mismos como de otras personas."
+    },
+    {
+      "self_ref": "#/texts/163",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Inferioridad: adem\u00e1s de sentir que sus esfuerzos son in\u00fatiles, sienten que el \u00e9xito depende del azar. Tienen una autoestima baja y realizan comparaciones desfavorables con los dem\u00e1s.",
+      "text": "Inferioridad: adem\u00e1s de sentir que sus esfuerzos son in\u00fatiles, sienten que el \u00e9xito depende del azar. Tienen una autoestima baja y realizan comparaciones desfavorables con los dem\u00e1s."
+    },
+    {
+      "self_ref": "#/texts/164",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ansiedad: los fracasos pasados les hacen pensar que volver\u00e1n a fallar.",
+      "text": "Ansiedad: los fracasos pasados les hacen pensar que volver\u00e1n a fallar."
+    },
+    {
+      "self_ref": "#/texts/165",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Desaliento: \"\u00bfpor qu\u00e9 asumir esa tarea?\" quieren rendirse.",
+      "text": "Desaliento: \"\u00bfpor qu\u00e9 asumir esa tarea?\" quieren rendirse."
+    },
+    {
+      "self_ref": "#/texts/166",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Depresi\u00f3n: se internaliza la tristeza. Pueden sentirse solos, con miedo a que los dem\u00e1s no los entiendan. No se sienten lo suficientemente bien. Acuden a rechazar.",
+      "text": "Depresi\u00f3n: se internaliza la tristeza. Pueden sentirse solos, con miedo a que los dem\u00e1s no los entiendan. No se sienten lo suficientemente bien. Acuden a rechazar."
+    },
+    {
+      "self_ref": "#/texts/167",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00bfPOR D\u00d3NDE EMPEZAR LA INTERVENCI\u00d3N?",
+      "text": "\u00bfPOR D\u00d3NDE EMPEZAR LA INTERVENCI\u00d3N?",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/168",
+      "parent": {
+        "$ref": "#/groups/37"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "\u00bfD\u00d3NDE EST\u00c1N LOS PECES? (\u00bfCU\u00c1NTOS TIENEN LAS ESCUELAS DE MI ALUMNADO DIFICULTADES DE APRENDIZAJE?)",
+      "text": "\u00bfD\u00d3NDE EST\u00c1N LOS PECES? (\u00bfCU\u00c1NTOS TIENEN LAS ESCUELAS DE MI ALUMNADO DIFICULTADES DE APRENDIZAJE?)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/169",
+      "parent": {
+        "$ref": "#/groups/37"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "\u00bfQU\u00c9 ES EL \u00c1RBOL? (\u00bfCU\u00c1LES DE LOS MATERIALES PRESENTADOS SER\u00c1N/PUEDEN SER CAUSAS?)",
+      "text": "\u00bfQU\u00c9 ES EL \u00c1RBOL? (\u00bfCU\u00c1LES DE LOS MATERIALES PRESENTADOS SER\u00c1N/PUEDEN SER CAUSAS?)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/170",
+      "parent": {
+        "$ref": "#/groups/37"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "\u00bfQU\u00c9 PUEDO HACER PARA QUE EL CONTENIDO LLEGUE A LA MAYOR\u00cdA DE LOS ALUMNOS?",
+      "text": "\u00bfQU\u00c9 PUEDO HACER PARA QUE EL CONTENIDO LLEGUE A LA MAYOR\u00cdA DE LOS ALUMNOS?",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/171",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "IMAGEN",
+      "text": "IMAGEN"
+    },
+    {
+      "self_ref": "#/texts/172",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Percepci\u00f3n",
+      "text": "Percepci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/173",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Lenguaje y s\u00edmbolos",
+      "text": "Lenguaje y s\u00edmbolos"
+    },
+    {
+      "self_ref": "#/texts/174",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Comprensi\u00f3n",
+      "text": "Comprensi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/175",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PRINCIPIOS Y PAUTAS DUA",
+      "text": "PRINCIPIOS Y PAUTAS DUA",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/176",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "ACTIVIDAD Y EXPRESI\u00d3N",
+      "text": "ACTIVIDAD Y EXPRESI\u00d3N"
+    },
+    {
+      "self_ref": "#/texts/177",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Expresi\u00f3n",
+      "text": "Expresi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/178",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Funciones de apoyo al compromiso",
+      "text": "Funciones de apoyo al compromiso"
+    },
+    {
+      "self_ref": "#/texts/179",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Curiosidad",
+      "text": "Curiosidad"
+    },
+    {
+      "self_ref": "#/texts/180",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Persistencia",
+      "text": "Persistencia"
+    },
+    {
+      "self_ref": "#/texts/181",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Auto-regulaci\u00f3n",
+      "text": "Auto-regulaci\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/182",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Tabla CAST",
+      "text": "Tabla CAST",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/183",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "4-5 Expresi\u00f3n",
+      "text": "4-5 Expresi\u00f3n"
+    },
+    {
+      "self_ref": "#/texts/184",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Gu\u00eda para el Dise\u00f1o Universal para el Aprendizaje",
+      "text": "Gu\u00eda para el Dise\u00f1o Universal para el Aprendizaje",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/185",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "El objetivo de DUA es fomentar la iniciativa de los estudiantes, una iniciativa \u00fatil y reflexiva, provista de recursos, aut\u00e9ntica, estrat\u00e9gica y orientada a la acci\u00f3n.",
+      "text": "El objetivo de DUA es fomentar la iniciativa de los estudiantes, una iniciativa \u00fatil y reflexiva, provista de recursos, aut\u00e9ntica, estrat\u00e9gica y orientada a la acci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/186",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar de varias maneras para el Compromiso",
+      "text": "Dise\u00f1ar de varias maneras para el Compromiso",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/187",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Dise\u00f1a de varias maneras",
+      "text": "Dise\u00f1a de varias maneras"
+    },
+    {
+      "self_ref": "#/texts/188",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para representar",
+      "text": "Para representar",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/189",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Dise\u00f1a de varias maneras",
+      "text": "Dise\u00f1a de varias maneras"
+    },
+    {
+      "self_ref": "#/texts/190",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para aplicar y expresar",
+      "text": "Para aplicar y expresar",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/191",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/192",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dar cabida a los intereses y la identidad (7)",
+      "text": "Dar cabida a los intereses y la identidad (7)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/193",
+      "parent": {
+        "$ref": "#/groups/38"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Optimizar las opciones para elegir y la autonom\u00eda (7.1)",
+      "text": "Optimizar las opciones para elegir y la autonom\u00eda (7.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/194",
+      "parent": {
+        "$ref": "#/groups/38"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Optimizar la relevancia, el valor y la autenticidad (7.2)",
+      "text": "Optimizar la relevancia, el valor y la autenticidad (7.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/195",
+      "parent": {
+        "$ref": "#/groups/38"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la alegr\u00eda y el juego (7.3)",
+      "text": "Fomentar la alegr\u00eda y el juego (7.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/196",
+      "parent": {
+        "$ref": "#/groups/38"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar los sesgos, amenazas y distracciones (7.4)",
+      "text": "Abordar los sesgos, amenazas y distracciones (7.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/197",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/198",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la percepci\u00f3n (1)",
+      "text": "Para la percepci\u00f3n (1)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/199",
+      "parent": {
+        "$ref": "#/groups/39"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar las opciones para personalizar la presentaci\u00f3n de la informaci\u00f3n (1.1)",
+      "text": "Fomentar las opciones para personalizar la presentaci\u00f3n de la informaci\u00f3n (1.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/200",
+      "parent": {
+        "$ref": "#/groups/39"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar m\u00faltiples modos de detectar la informaci\u00f3n (1.2)",
+      "text": "Fomentar m\u00faltiples modos de detectar la informaci\u00f3n (1.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/201",
+      "parent": {
+        "$ref": "#/groups/39"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Representar diversas perspectivas e identidades con autenticidad (1.3)",
+      "text": "Representar diversas perspectivas e identidades con autenticidad (1.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/202",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/203",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la interacci\u00f3n (4)",
+      "text": "Para la interacci\u00f3n (4)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/204",
+      "parent": {
+        "$ref": "#/groups/40"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adaptar y respetar los m\u00e9todos de respuesta, navegaci\u00f3n y movimiento (4.1)",
+      "text": "Adaptar y respetar los m\u00e9todos de respuesta, navegaci\u00f3n y movimiento (4.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/205",
+      "parent": {
+        "$ref": "#/groups/40"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Optimizar la disponibilidad de materiales, tecnolog\u00eda y herramientas accesibles y de apoyo (4.2)",
+      "text": "Optimizar la disponibilidad de materiales, tecnolog\u00eda y herramientas accesibles y de apoyo (4.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/206",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/207",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para fomentar el esfuerzo y la continuidad en el trabajo (8)",
+      "text": "Para fomentar el esfuerzo y la continuidad en el trabajo (8)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/208",
+      "parent": {
+        "$ref": "#/groups/41"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aclarar el significado y prop\u00f3sito de los objetivos (8.1)",
+      "text": "Aclarar el significado y prop\u00f3sito de los objetivos (8.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/209",
+      "parent": {
+        "$ref": "#/groups/41"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Optimizar los desaf\u00edos y el apoyo (8.2)",
+      "text": "Optimizar los desaf\u00edos y el apoyo (8.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/210",
+      "parent": {
+        "$ref": "#/groups/41"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la colaboraci\u00f3n, la interdependencia mutua y el aprendizaje colectivo (8.3)",
+      "text": "Fomentar la colaboraci\u00f3n, la interdependencia mutua y el aprendizaje colectivo (8.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/211",
+      "parent": {
+        "$ref": "#/groups/41"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la pertenencia al grupo y la comunidad (8.4)",
+      "text": "Fomentar la pertenencia al grupo y la comunidad (8.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/212",
+      "parent": {
+        "$ref": "#/groups/41"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Proporcionar retroalimentaci\u00f3n orientada a la acci\u00f3n (8.5)",
+      "text": "Proporcionar retroalimentaci\u00f3n orientada a la acci\u00f3n (8.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/213",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/214",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para los idiomas y s\u00edmbolos (2)",
+      "text": "Para los idiomas y s\u00edmbolos (2)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/215",
+      "parent": {
+        "$ref": "#/groups/42"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aclarar el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "text": "Aclarar el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/216",
+      "parent": {
+        "$ref": "#/groups/42"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "text": "Fomentar la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/217",
+      "parent": {
+        "$ref": "#/groups/42"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar la comprensi\u00f3n y el respeto entre idiomas y dialectos (2.3)",
+      "text": "Abordar la comprensi\u00f3n y el respeto entre idiomas y dialectos (2.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/218",
+      "parent": {
+        "$ref": "#/groups/42"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar los sesgos en el uso del idioma y los s\u00edmbolos (2.4)",
+      "text": "Abordar los sesgos en el uso del idioma y los s\u00edmbolos (2.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/219",
+      "parent": {
+        "$ref": "#/groups/42"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar diversos medios para proporcionar ejemplos (2.5)",
+      "text": "Utilizar diversos medios para proporcionar ejemplos (2.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/220",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/221",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para expresar y comunicar (5)",
+      "text": "Para expresar y comunicar (5)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/222",
+      "parent": {
+        "$ref": "#/groups/43"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar diversos medios para la comunicaci\u00f3n (5.1)",
+      "text": "Utilizar diversos medios para la comunicaci\u00f3n (5.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/223",
+      "parent": {
+        "$ref": "#/groups/43"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar diversas herramientas para construir, componer y crear (5.2)",
+      "text": "Utilizar diversas herramientas para construir, componer y crear (5.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/224",
+      "parent": {
+        "$ref": "#/groups/43"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Construir competencias para pr\u00e1cticas y actividades con apoyo graduado (5.3)",
+      "text": "Construir competencias para pr\u00e1cticas y actividades con apoyo graduado (5.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/225",
+      "parent": {
+        "$ref": "#/groups/43"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar los sesgos relacionados con la expresi\u00f3n y la comunicaci\u00f3n (5.4)",
+      "text": "Abordar los sesgos relacionados con la expresi\u00f3n y la comunicaci\u00f3n (5.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/226",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/227",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para las capacidades emocionales (9)",
+      "text": "Para las capacidades emocionales (9)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/228",
+      "parent": {
+        "$ref": "#/groups/44"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Anticipar expectativas, creencias y motivaciones (9.1)",
+      "text": "Anticipar expectativas, creencias y motivaciones (9.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/229",
+      "parent": {
+        "$ref": "#/groups/44"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Desarrollar la conciencia de uno mismo y de los dem\u00e1s (9.2)",
+      "text": "Desarrollar la conciencia de uno mismo y de los dem\u00e1s (9.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/230",
+      "parent": {
+        "$ref": "#/groups/44"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la reflexi\u00f3n individual y grupal (9.3)",
+      "text": "Fomentar la reflexi\u00f3n individual y grupal (9.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/231",
+      "parent": {
+        "$ref": "#/groups/44"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar la empat\u00eda y las pr\u00e1cticas restaurativas (9.4)",
+      "text": "Abordar la empat\u00eda y las pr\u00e1cticas restaurativas (9.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/232",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/233",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para construir conocimiento (3)",
+      "text": "Para construir conocimiento (3)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/234",
+      "parent": {
+        "$ref": "#/groups/45"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Relacionar el conocimiento previo con nuevos aprendizajes (3.1)",
+      "text": "Relacionar el conocimiento previo con nuevos aprendizajes (3.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/235",
+      "parent": {
+        "$ref": "#/groups/45"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Destacar y explorar patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "text": "Destacar y explorar patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/236",
+      "parent": {
+        "$ref": "#/groups/45"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar diversos enfoques para adquirir conocimientos y generar significado (3.3)",
+      "text": "Abordar diversos enfoques para adquirir conocimientos y generar significado (3.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/237",
+      "parent": {
+        "$ref": "#/groups/45"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ampliar la transferencia y generalizaci\u00f3n (3.4)",
+      "text": "Ampliar la transferencia y generalizaci\u00f3n (3.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/238",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1a opciones",
+      "text": "Dise\u00f1a opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/239",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Estrategias para desarrollar(6)",
+      "text": "Estrategias para desarrollar(6)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/240",
+      "parent": {
+        "$ref": "#/groups/46"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establece objetivos significativos (6.1)",
+      "text": "Establece objetivos significativos (6.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/241",
+      "parent": {
+        "$ref": "#/groups/46"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Antic\u00edpate a los retos y haz planes para ellos (6.2)",
+      "text": "Antic\u00edpate a los retos y haz planes para ellos (6.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/242",
+      "parent": {
+        "$ref": "#/groups/46"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Organiza la informaci\u00f3n y los recursos (6.3)",
+      "text": "Organiza la informaci\u00f3n y los recursos (6.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/243",
+      "parent": {
+        "$ref": "#/groups/46"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mejora la capacidad de monitorizar el progreso (6.4)",
+      "text": "Mejora la capacidad de monitorizar el progreso (6.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/244",
+      "parent": {
+        "$ref": "#/groups/46"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cuestiona las pr\u00e1cticas excluyentes (6.5)",
+      "text": "Cuestiona las pr\u00e1cticas excluyentes (6.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/245",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "1. MODELO",
+      "text": "1. MODELO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/246",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "2. MODELO",
+      "text": "2. MODELO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/247",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "3. MODELO",
+      "text": "3. MODELO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/248",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PERCEPCI\u00d3N",
+      "text": "PERCEPCI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/249",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1a opciones",
+      "text": "Dise\u00f1a opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/250",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la percepci\u00f3n(1)",
+      "text": "Para la percepci\u00f3n(1)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/251",
+      "parent": {
+        "$ref": "#/groups/47"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomenta las opciones para personalizar la forma de presentar la informaci\u00f3n (1.1)",
+      "text": "Fomenta las opciones para personalizar la forma de presentar la informaci\u00f3n (1.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/252",
+      "parent": {
+        "$ref": "#/groups/47"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomenta m\u00faltiples formas de percibir la informaci\u00f3n (1.2)",
+      "text": "Fomenta m\u00faltiples formas de percibir la informaci\u00f3n (1.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/253",
+      "parent": {
+        "$ref": "#/groups/47"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Representa diversas perspectivas e identidades con autenticidad (1.3)",
+      "text": "Representa diversas perspectivas e identidades con autenticidad (1.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/254",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1a opciones",
+      "text": "Dise\u00f1a opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/255",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para el lenguaje y los s\u00edmbolos(2)",
+      "text": "Para el lenguaje y los s\u00edmbolos(2)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/256",
+      "parent": {
+        "$ref": "#/groups/48"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aclara el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "text": "Aclara el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/257",
+      "parent": {
+        "$ref": "#/groups/48"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomenta la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "text": "Fomenta la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/258",
+      "parent": {
+        "$ref": "#/groups/48"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aborda la comprensi\u00f3n y el respeto entre lenguas y dialectos (2.3)",
+      "text": "Aborda la comprensi\u00f3n y el respeto entre lenguas y dialectos (2.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/259",
+      "parent": {
+        "$ref": "#/groups/48"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aborda los sesgos en el uso del lenguaje y los s\u00edmbolos (2.4)",
+      "text": "Aborda los sesgos en el uso del lenguaje y los s\u00edmbolos (2.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/260",
+      "parent": {
+        "$ref": "#/groups/48"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utiliza diversos medios para dar ejemplos (2.5)",
+      "text": "Utiliza diversos medios para dar ejemplos (2.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/261",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1a opciones",
+      "text": "Dise\u00f1a opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/262",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para construir conocimiento(3)",
+      "text": "Para construir conocimiento(3)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/263",
+      "parent": {
+        "$ref": "#/groups/49"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Conecta conocimientos previos con nuevos aprendizajes (3.1)",
+      "text": "Conecta conocimientos previos con nuevos aprendizajes (3.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/264",
+      "parent": {
+        "$ref": "#/groups/49"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Destaca y explora patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "text": "Destaca y explora patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/265",
+      "parent": {
+        "$ref": "#/groups/49"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aborda diversos m\u00e9todos para aprender y crear significado (3.3)",
+      "text": "Aborda diversos m\u00e9todos para aprender y crear significado (3.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/266",
+      "parent": {
+        "$ref": "#/groups/49"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ampl\u00eda la transferencia y generalizaci\u00f3n (3.4)",
+      "text": "Ampl\u00eda la transferencia y generalizaci\u00f3n (3.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/267",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ACCESIBILIDAD: Formatos",
+      "text": "ACCESIBILIDAD: Formatos",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/268",
+      "parent": {
+        "$ref": "#/groups/50"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Interlineado: +",
+      "text": "Interlineado: +",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/269",
+      "parent": {
+        "$ref": "#/groups/50"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tipograf\u00eda: Arial, Verdana, Century Gothic...",
+      "text": "Tipograf\u00eda: Arial, Verdana, Century Gothic...",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/270",
+      "parent": {
+        "$ref": "#/groups/50"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fondo y contraste.",
+      "text": "Fondo y contraste.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/271",
+      "parent": {
+        "$ref": "#/groups/50"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Usa color/negrita.",
+      "text": "Usa color/negrita.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/272",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ACCESIBILIDAD: Del texto al habla",
+      "text": "ACCESIBILIDAD: Del texto al habla",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/273",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "ACCESIBILIDAD:",
+      "text": "ACCESIBILIDAD:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/274",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Conciencia fonol\u00f3gica",
+      "text": "Conciencia fonol\u00f3gica",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/275",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "NUEVO L\u00c9XICO",
+      "text": "NUEVO L\u00c9XICO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/276",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Marca ortogr\u00e1fica de las palabras (repetici\u00f3n de palabras)",
+      "text": "Marca ortogr\u00e1fica de las palabras (repetici\u00f3n de palabras)"
+    },
+    {
+      "self_ref": "#/texts/277",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "V\u00cdAS DE COMUNICACI\u00d3N",
+      "text": "V\u00cdAS DE COMUNICACI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/278",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://www.youtube.com/watch?v=47BVYgw7IFU",
+      "text": "https://www.youtube.com/watch?v=47BVYgw7IFU",
+      "hyperlink": "https://www.youtube.com/watch?v=47BVYgw7IFU"
+    },
+    {
+      "self_ref": "#/texts/279",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://www.youtube.com/shorts/-0wx75MCXZc",
+      "text": "https://www.youtube.com/shorts/-0wx75MCXZc",
+      "hyperlink": "https://es.educaplay.com/recursos-educativos/2759601-eguzki_sistema.html"
+    },
+    {
+      "self_ref": "#/texts/280",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://sites.google.com/site/zientziak1dbh/gaiak/1-unibertsoa-eta-eguzkisistema/1-4-eguzki-sistema?authuser=0",
+      "text": "https://sites.google.com/site/zientziak1dbh/gaiak/1-unibertsoa-eta-eguzkisistema/1-4-eguzki-sistema?authuser=0",
+      "hyperlink": "https://es.educaplay.com/recursos-educativos/2759601-eguzki_sistema.html"
+    },
+    {
+      "self_ref": "#/texts/281",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://www.symbaloo.com/mix/eguzkisistema",
+      "text": "https://www.symbaloo.com/mix/eguzkisistema",
+      "hyperlink": "https://www.symbaloo.com/mix/eguzkisistema"
+    },
+    {
+      "self_ref": "#/texts/282",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://play.google.com/store/apps/details?id=cmu.physics.galaxy&hl=eu&gl=US",
+      "text": "https://play.google.com/store/apps/details?id=cmu.physics.galaxy&hl=eu&gl=US",
+      "hyperlink": "https://es.educaplay.com/recursos-educativos/4792366-unibertsoa.html"
+    },
+    {
+      "self_ref": "#/texts/283",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://es.educaplay.com/recursos-educativos/4855885-eguzki_sistema.html",
+      "text": "https://es.educaplay.com/recursos-educativos/4855885-eguzki_sistema.html",
+      "hyperlink": "https://es.educaplay.com/recursos-educativos/2759601-eguzki_sistema.html"
+    },
+    {
+      "self_ref": "#/texts/284",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "LENGUAJES",
+      "text": "LENGUAJES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/285",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1a opciones",
+      "text": "Dise\u00f1a opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/286",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la percepci\u00f3n(1)",
+      "text": "Para la percepci\u00f3n(1)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/287",
+      "parent": {
+        "$ref": "#/groups/51"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Opciones para personalizar la forma de presentar la informaci\u00f3n (1.1)",
+      "text": "Opciones para personalizar la forma de presentar la informaci\u00f3n (1.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/288",
+      "parent": {
+        "$ref": "#/groups/51"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar m\u00faltiples formas de detectar la informaci\u00f3n (1.2)",
+      "text": "Fomentar m\u00faltiples formas de detectar la informaci\u00f3n (1.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/289",
+      "parent": {
+        "$ref": "#/groups/51"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Representar diversas perspectivas e identidades con autenticidad (1.3)",
+      "text": "Representar diversas perspectivas e identidades con autenticidad (1.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/290",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/291",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para idiomas y s\u00edmbolos(2)",
+      "text": "Para idiomas y s\u00edmbolos(2)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/292",
+      "parent": {
+        "$ref": "#/groups/52"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aclarar el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "text": "Aclarar el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/293",
+      "parent": {
+        "$ref": "#/groups/52"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "text": "Fomentar la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/294",
+      "parent": {
+        "$ref": "#/groups/52"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar la comprensi\u00f3n y el respeto entre idiomas y dialectos (2.3)",
+      "text": "Abordar la comprensi\u00f3n y el respeto entre idiomas y dialectos (2.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/295",
+      "parent": {
+        "$ref": "#/groups/52"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tratar los sesgos en el uso del idioma y los s\u00edmbolos (2.4)",
+      "text": "Tratar los sesgos en el uso del idioma y los s\u00edmbolos (2.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/296",
+      "parent": {
+        "$ref": "#/groups/52"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar diversos medios para proporcionar ejemplos (2.5)",
+      "text": "Utilizar diversos medios para proporcionar ejemplos (2.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/297",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/298",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para construir conocimiento(3)",
+      "text": "Para construir conocimiento(3)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/299",
+      "parent": {
+        "$ref": "#/groups/53"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Relacionar conocimientos previos con nuevos aprendizajes (3.1)",
+      "text": "Relacionar conocimientos previos con nuevos aprendizajes (3.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/300",
+      "parent": {
+        "$ref": "#/groups/53"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Destacar y explorar patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "text": "Destacar y explorar patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/301",
+      "parent": {
+        "$ref": "#/groups/53"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar diversos enfoques para aprender y generar significado (3.3)",
+      "text": "Abordar diversos enfoques para aprender y generar significado (3.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/302",
+      "parent": {
+        "$ref": "#/groups/53"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ampliar la transferencia y generalizaci\u00f3n (3.4)",
+      "text": "Ampliar la transferencia y generalizaci\u00f3n (3.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/303",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "TIEMPO DE LECTURA:",
+      "text": "TIEMPO DE LECTURA:"
+    },
+    {
+      "self_ref": "#/texts/304",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "+25%",
+      "text": "+25%"
+    },
+    {
+      "self_ref": "#/texts/305",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "VOCABULARIO:",
+      "text": "VOCABULARIO:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/306",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "GLOSARIO",
+      "text": "GLOSARIO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/307",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "-ed (verbo): verbos que terminan en -ed:",
+      "text": "-ed (verbo): verbos que terminan en -ed:"
+    },
+    {
+      "self_ref": "#/texts/308",
+      "parent": {
+        "$ref": "#/groups/54"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "stab+b(ed) =",
+      "text": "stab+b(ed) =",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/309",
+      "parent": {
+        "$ref": "#/groups/54"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "scratch(ed) =",
+      "text": "scratch(ed) =",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/310",
+      "parent": {
+        "$ref": "#/groups/54"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "flapp(ed)= (aleteo)",
+      "text": "flapp(ed)= (aleteo)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/311",
+      "parent": {
+        "$ref": "#/groups/54"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "climb(ed)=",
+      "text": "climb(ed)=",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/312",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "*verbo irregular: bit=",
+      "text": "*verbo irregular: bit="
+    },
+    {
+      "self_ref": "#/texts/313",
+      "parent": {
+        "$ref": "#/groups/55"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "join=",
+      "text": "join=",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/314",
+      "parent": {
+        "$ref": "#/groups/55"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "through= (a trav\u00e9s de)",
+      "text": "through= (a trav\u00e9s de)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/315",
+      "parent": {
+        "$ref": "#/groups/55"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "knife=",
+      "text": "knife=",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/316",
+      "parent": {
+        "$ref": "#/groups/55"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "roof=",
+      "text": "roof=",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/317",
+      "parent": {
+        "$ref": "#/groups/55"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "mistress=",
+      "text": "mistress=",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/318",
+      "parent": {
+        "$ref": "#/groups/55"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "noise=",
+      "text": "noise=",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/319",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "IDIOMAS:",
+      "text": "IDIOMAS:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/320",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "COMPRENSI\u00d3N",
+      "text": "COMPRENSI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/321",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/322",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la percepci\u00f3n (1)",
+      "text": "Para la percepci\u00f3n (1)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/323",
+      "parent": {
+        "$ref": "#/groups/56"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Opciones para personalizar la forma de presentar la informaci\u00f3n (1.1)",
+      "text": "Opciones para personalizar la forma de presentar la informaci\u00f3n (1.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/324",
+      "parent": {
+        "$ref": "#/groups/56"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar m\u00faltiples formas de detectar la informaci\u00f3n (1.2)",
+      "text": "Fomentar m\u00faltiples formas de detectar la informaci\u00f3n (1.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/325",
+      "parent": {
+        "$ref": "#/groups/56"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Representar diversas perspectivas e identidades con autenticidad (1.3)",
+      "text": "Representar diversas perspectivas e identidades con autenticidad (1.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/326",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/327",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para idiomas y s\u00edmbolos(2)",
+      "text": "Para idiomas y s\u00edmbolos(2)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/328",
+      "parent": {
+        "$ref": "#/groups/57"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aclarar el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "text": "Aclarar el vocabulario, los s\u00edmbolos y las estructuras ling\u00fc\u00edsticas (2.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/329",
+      "parent": {
+        "$ref": "#/groups/57"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "text": "Fomentar la descodificaci\u00f3n de textos, notaci\u00f3n matem\u00e1tica y s\u00edmbolos (2.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/330",
+      "parent": {
+        "$ref": "#/groups/57"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar la comprensi\u00f3n y el respeto entre idiomas y dialectos (2.3)",
+      "text": "Abordar la comprensi\u00f3n y el respeto entre idiomas y dialectos (2.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/331",
+      "parent": {
+        "$ref": "#/groups/57"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Tratar los sesgos en el uso del idioma y los s\u00edmbolos (2.4)",
+      "text": "Tratar los sesgos en el uso del idioma y los s\u00edmbolos (2.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/332",
+      "parent": {
+        "$ref": "#/groups/57"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar diversos medios para proporcionar ejemplos (2.5)",
+      "text": "Utilizar diversos medios para proporcionar ejemplos (2.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/333",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/334",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para construir conocimiento(3)",
+      "text": "Para construir conocimiento(3)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/335",
+      "parent": {
+        "$ref": "#/groups/58"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Relacionar conocimientos previos con nuevos aprendizajes (3.1)",
+      "text": "Relacionar conocimientos previos con nuevos aprendizajes (3.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/336",
+      "parent": {
+        "$ref": "#/groups/58"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Destacar y explorar patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "text": "Destacar y explorar patrones, caracter\u00edsticas cr\u00edticas, ideas principales y relaciones (3.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/337",
+      "parent": {
+        "$ref": "#/groups/58"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Abordar diversos enfoques para aprender y generar significado (3.3)",
+      "text": "Abordar diversos enfoques para aprender y generar significado (3.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/338",
+      "parent": {
+        "$ref": "#/groups/58"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ampliar la transferencia y generalizaci\u00f3n (3.4)",
+      "text": "Ampliar la transferencia y generalizaci\u00f3n (3.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/339",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "MEMORIA:",
+      "text": "MEMORIA:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/340",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "EXPRESI\u00d3N",
+      "text": "EXPRESI\u00d3N",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/341",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/342",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la interacci\u00f3n (4)",
+      "text": "Para la interacci\u00f3n (4)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/343",
+      "parent": {
+        "$ref": "#/groups/59"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adaptar y respetar m\u00e9todos de respuesta, navegaci\u00f3n y movimiento (4.1)",
+      "text": "Adaptar y respetar m\u00e9todos de respuesta, navegaci\u00f3n y movimiento (4.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/344",
+      "parent": {
+        "$ref": "#/groups/59"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Optimizar la accesibilidad a materiales, tecnolog\u00eda y herramientas de apoyo (4.2)",
+      "text": "Optimizar la accesibilidad a materiales, tecnolog\u00eda y herramientas de apoyo (4.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/345",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/346",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para expresar y comunicar (5)",
+      "text": "Para expresar y comunicar (5)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/347",
+      "parent": {
+        "$ref": "#/groups/60"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utiliza m\u00faltiples medios para la comunicaci\u00f3n (5.1)",
+      "text": "Utiliza m\u00faltiples medios para la comunicaci\u00f3n (5.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/348",
+      "parent": {
+        "$ref": "#/groups/60"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utiliza diversas herramientas para construir, componer y crear (5.2)",
+      "text": "Utiliza diversas herramientas para construir, componer y crear (5.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/349",
+      "parent": {
+        "$ref": "#/groups/60"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Construye competencias para pr\u00e1cticas y actividades, con apoyo graduado (5.3)",
+      "text": "Construye competencias para pr\u00e1cticas y actividades, con apoyo graduado (5.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/350",
+      "parent": {
+        "$ref": "#/groups/60"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aborda los sesgos relacionados con la expresi\u00f3n y la comunicaci\u00f3n (5.4)",
+      "text": "Aborda los sesgos relacionados con la expresi\u00f3n y la comunicaci\u00f3n (5.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/351",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/352",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Estrategias para desarrollar(6)",
+      "text": "Estrategias para desarrollar(6)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/353",
+      "parent": {
+        "$ref": "#/groups/61"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establece objetivos significativos (6.1)",
+      "text": "Establece objetivos significativos (6.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/354",
+      "parent": {
+        "$ref": "#/groups/61"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Antic\u00edpate a los retos y planif\u00edcalos para ellos (6.2)",
+      "text": "Antic\u00edpate a los retos y planif\u00edcalos para ellos (6.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/355",
+      "parent": {
+        "$ref": "#/groups/61"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Organiza la informaci\u00f3n y los recursos (6.3)",
+      "text": "Organiza la informaci\u00f3n y los recursos (6.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/356",
+      "parent": {
+        "$ref": "#/groups/61"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mejora la capacidad de monitorizar el progreso (6.4)",
+      "text": "Mejora la capacidad de monitorizar el progreso (6.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/357",
+      "parent": {
+        "$ref": "#/groups/61"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cuestiona las pr\u00e1cticas excluyentes (6.5)",
+      "text": "Cuestiona las pr\u00e1cticas excluyentes (6.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/358",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "EXPRESIONES ALTERNATIVAS:",
+      "text": "EXPRESIONES ALTERNATIVAS:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/359",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "https://www.youtube.com/shorts/-0wx75MCXZc",
+      "text": "https://www.youtube.com/shorts/-0wx75MCXZc",
+      "hyperlink": "https://www.youtube.com/shorts/-0wx75MCXZc"
+    },
+    {
+      "self_ref": "#/texts/360",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "FUNCI\u00d3N CUMPLIDA.",
+      "text": "FUNCI\u00d3N CUMPLIDA.",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/361",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/362",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para la interacci\u00f3n (4)",
+      "text": "Para la interacci\u00f3n (4)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/363",
+      "parent": {
+        "$ref": "#/groups/62"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Adapta y respeta los m\u00e9todos de respuesta, navegaci\u00f3n y movimiento (4.1)",
+      "text": "Adapta y respeta los m\u00e9todos de respuesta, navegaci\u00f3n y movimiento (4.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/364",
+      "parent": {
+        "$ref": "#/groups/62"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Optimiza la accesibilidad a materiales, tecnolog\u00eda y herramientas de apoyo e inclusivos (4.2)",
+      "text": "Optimiza la accesibilidad a materiales, tecnolog\u00eda y herramientas de apoyo e inclusivos (4.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/365",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/366",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Para expresar y comunicar (5)",
+      "text": "Para expresar y comunicar (5)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/367",
+      "parent": {
+        "$ref": "#/groups/63"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utiliza m\u00faltiples medios para la comunicaci\u00f3n (5.1)",
+      "text": "Utiliza m\u00faltiples medios para la comunicaci\u00f3n (5.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/368",
+      "parent": {
+        "$ref": "#/groups/63"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utiliza diversas herramientas para construir, componer y crear (5.2)",
+      "text": "Utiliza diversas herramientas para construir, componer y crear (5.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/369",
+      "parent": {
+        "$ref": "#/groups/63"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Construye competencias para pr\u00e1cticas y actividades, con apoyo graduado (5.3)",
+      "text": "Construye competencias para pr\u00e1cticas y actividades, con apoyo graduado (5.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/370",
+      "parent": {
+        "$ref": "#/groups/63"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Aborda los sesgos relacionados con la expresi\u00f3n y la comunicaci\u00f3n (5.4)",
+      "text": "Aborda los sesgos relacionados con la expresi\u00f3n y la comunicaci\u00f3n (5.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/371",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Dise\u00f1ar opciones",
+      "text": "Dise\u00f1ar opciones",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/372",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Estrategias para desarrollar(6)",
+      "text": "Estrategias para desarrollar(6)",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/373",
+      "parent": {
+        "$ref": "#/groups/64"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establece objetivos significativos (6.1)",
+      "text": "Establece objetivos significativos (6.1)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/374",
+      "parent": {
+        "$ref": "#/groups/64"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Antic\u00edpate a los retos y planif\u00edcalos para ellos (6.2)",
+      "text": "Antic\u00edpate a los retos y planif\u00edcalos para ellos (6.2)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/375",
+      "parent": {
+        "$ref": "#/groups/64"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Organiza la informaci\u00f3n y los recursos (6.3)",
+      "text": "Organiza la informaci\u00f3n y los recursos (6.3)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/376",
+      "parent": {
+        "$ref": "#/groups/64"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mejora la capacidad de monitorizar el progreso (6.4)",
+      "text": "Mejora la capacidad de monitorizar el progreso (6.4)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/377",
+      "parent": {
+        "$ref": "#/groups/64"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Cuestiona las pr\u00e1cticas excluyentes (6.5)",
+      "text": "Cuestiona las pr\u00e1cticas excluyentes (6.5)",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/378",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "PLANIFICACI\u00d3N:",
+      "text": "PLANIFICACI\u00d3N:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/379",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "COMPROMISO",
+      "text": "COMPROMISO",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/380",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": ".",
+      "text": "."
+    },
+    {
+      "self_ref": "#/texts/381",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "pautas",
+      "text": "pautas",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/382",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Garantizar seguridad y atenci\u00f3n.",
+      "text": "Garantizar seguridad y atenci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/383",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Ofrecer capacidad de elecci\u00f3n y autonom\u00eda.",
+      "text": "Ofrecer capacidad de elecci\u00f3n y autonom\u00eda.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/384",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Integrar contenidos/m\u00e9todos que puedan ser importantes para ellos.",
+      "text": "Integrar contenidos/m\u00e9todos que puedan ser importantes para ellos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/385",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Supervisar objetivos y proceso.",
+      "text": "Supervisar objetivos y proceso.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/386",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Establecer diferentes niveles de reto.",
+      "text": "Establecer diferentes niveles de reto.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/387",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Crear comunidad y colaboraci\u00f3n.",
+      "text": "Crear comunidad y colaboraci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/388",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Utilizar diferentes tipos de feedback.",
+      "text": "Utilizar diferentes tipos de feedback.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/389",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Conocer, definir y activar las fuentes de motivaci\u00f3n propias.",
+      "text": "Conocer, definir y activar las fuentes de motivaci\u00f3n propias.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/390",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Evitar la ansiedad y conocer recursos para estar tranquilo.",
+      "text": "Evitar la ansiedad y conocer recursos para estar tranquilo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/391",
+      "parent": {
+        "$ref": "#/groups/65"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Fomentar la autoevaluaci\u00f3n y la reflexi\u00f3n.",
+      "text": "Fomentar la autoevaluaci\u00f3n y la reflexi\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/392",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "01",
+      "text": "01"
+    },
+    {
+      "self_ref": "#/texts/393",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00bfQU\u00c9 ES el aprendizaje?",
+      "text": "\u00bfQU\u00c9 ES el aprendizaje?"
+    },
+    {
+      "self_ref": "#/texts/394",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ofrecer diferentes formas de acceder a la informaci\u00f3n y al conocimiento.",
+      "text": "Ofrecer diferentes formas de acceder a la informaci\u00f3n y al conocimiento."
+    },
+    {
+      "self_ref": "#/texts/395",
+      "parent": {
+        "$ref": "#/groups/66"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Diferentes formas de percibir y comprender la informaci\u00f3n.",
+      "text": "Diferentes formas de percibir y comprender la informaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/396",
+      "parent": {
+        "$ref": "#/groups/66"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Opciones para acceder a la informaci\u00f3n para el aprendizaje -> transferencia",
+      "text": "Opciones para acceder a la informaci\u00f3n para el aprendizaje -> transferencia",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/397",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "CONCLUSIONES",
+      "text": "CONCLUSIONES",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/398",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "02",
+      "text": "02"
+    },
+    {
+      "self_ref": "#/texts/399",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Ofrecer m\u00faltiples recursos de acci\u00f3n y expresi\u00f3n como alternativas para mostrar lo que saben los estudiantes.",
+      "text": "Ofrecer m\u00faltiples recursos de acci\u00f3n y expresi\u00f3n como alternativas para mostrar lo que saben los estudiantes."
+    },
+    {
+      "self_ref": "#/texts/400",
+      "parent": {
+        "$ref": "#/groups/67"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Expresar lo aprendido.",
+      "text": "Expresar lo aprendido.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/401",
+      "parent": {
+        "$ref": "#/groups/67"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Forma de interactuar con ellos.",
+      "text": "Forma de interactuar con ellos.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/402",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "03",
+      "text": "03"
+    },
+    {
+      "self_ref": "#/texts/403",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "\u00bfQU\u00c9 ES el aprendizaje?",
+      "text": "\u00bfQU\u00c9 ES el aprendizaje?"
+    },
+    {
+      "self_ref": "#/texts/404",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Para aprovechar los recursos de muchos estudiantes, ofrecer retos adecuados y aumentar la motivaci\u00f3n.",
+      "text": "Para aprovechar los recursos de muchos estudiantes, ofrecer retos adecuados y aumentar la motivaci\u00f3n."
+    },
+    {
+      "self_ref": "#/texts/405",
+      "parent": {
+        "$ref": "#/groups/68"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "No hay un \u00fanico modo.",
+      "text": "No hay un \u00fanico modo.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/406",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "\u00a1GRACIAS!",
+      "text": "\u00a1GRACIAS!",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/407",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "disleg@gmail.com",
+      "text": "disleg@gmail.com",
+      "hyperlink": "mailto:disleg@gmail.com"
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}

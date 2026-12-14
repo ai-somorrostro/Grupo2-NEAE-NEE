@@ -1,0 +1,268 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.12.0",
+  "name": "sordoceguera-intro",
+  "origin": {
+    "mimetype": "text/markdown",
+    "binary_hash": 12142309911429229672,
+    "filename": "sordoceguera-intro.md"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        },
+        {
+          "$ref": "#/texts/6"
+        },
+        {
+          "$ref": "#/texts/7"
+        },
+        {
+          "$ref": "#/texts/8"
+        },
+        {
+          "$ref": "#/texts/9"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "title",
+      "prov": [],
+      "orig": "Sordoceguera",
+      "text": "Sordoceguera"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Una persona con sordoceguera presenta la combinaci\u00f3n de dos discapacidades, visual y auditiva. Esta combinaci\u00f3n genera necesidades de comunicaci\u00f3n con entidad propia (no pueden identificarse como la suma de las necesidades vinculadas a la discapacidad auditiva m\u00e1s las necesidades de la discapacidad visual) que condicionan la manera de percibir y desenvolverse en su entorno.",
+      "text": "Una persona con sordoceguera presenta la combinaci\u00f3n de dos discapacidades, visual y auditiva. Esta combinaci\u00f3n genera necesidades de comunicaci\u00f3n con entidad propia (no pueden identificarse como la suma de las necesidades vinculadas a la discapacidad auditiva m\u00e1s las necesidades de la discapacidad visual) que condicionan la manera de percibir y desenvolverse en su entorno."
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "Seg\u00fan acuerdo de la Comisi\u00f3n Estatal De Coordinaci\u00f3n y Seguimiento de la Valoraci\u00f3n del Grado de Discapacidad, en sesi\u00f3n plenaria (27 de junio de 2013) y en consideraci\u00f3n a la definici\u00f3n de \u201cPersonas con sordoceguera\u201d de la Ley 27/2007, se determina sordoceguera si concurren las dos condiciones siguientes:",
+      "text": "Seg\u00fan acuerdo de la Comisi\u00f3n Estatal De Coordinaci\u00f3n y Seguimiento de la Valoraci\u00f3n del Grado de Discapacidad, en sesi\u00f3n plenaria (27 de junio de 2013) y en consideraci\u00f3n a la definici\u00f3n de \u201cPersonas con sordoceguera\u201d de la Ley 27/2007, se determina sordoceguera si concurren las dos condiciones siguientes:"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A. Existencia de un d\u00e9ficit visual y auditivo combinado acreditado con los correspondientes informes m\u00e9dicos, con alguna de las siguientes cuantificaciones:",
+      "text": "A. Existencia de un d\u00e9ficit visual y auditivo combinado acreditado con los correspondientes informes m\u00e9dicos, con alguna de las siguientes cuantificaciones:"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "A.1. Disminuci\u00f3n de funciones visuales tras tratamiento y/o correcci\u00f3n refractaria:",
+      "text": "A.1. Disminuci\u00f3n de funciones visuales tras tratamiento y/o correcci\u00f3n refractaria:"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "la agudeza visual sea igual o inferior a 0,1",
+      "text": "la agudeza visual sea igual o inferior a 0,1",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "campo visual sea igual o inferior a 10\u00ba desde el punto de vista de fijaci\u00f3n.",
+      "text": "campo visual sea igual o inferior a 10\u00ba desde el punto de vista de fijaci\u00f3n.",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "deficiencia auditiva binaural superior a 43 dB de media en las frecuencias del habla. A.2. Disminuci\u00f3n de funciones visuales tras tratamiento y/o correcci\u00f3n refractaria:",
+      "text": "deficiencia auditiva binaural superior a 43 dB de media en las frecuencias del habla. A.2. Disminuci\u00f3n de funciones visuales tras tratamiento y/o correcci\u00f3n refractaria:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "la agudeza visual sea igual o inferior a 0,1",
+      "text": "la agudeza visual sea igual o inferior a 0,1",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "deficiencia auditiva binaural superior a 70 dB de media en las frecuencias del habla. B. Que la actividad de comunicaci\u00f3n de la persona con d\u00e9ficit visual y auditivo combinado, situada en un entorno con una iluminaci\u00f3n y sonido normales, presente alguno de los siguientes funcionamientos:",
+      "text": "deficiencia auditiva binaural superior a 70 dB de media en las frecuencias del habla. B. Que la actividad de comunicaci\u00f3n de la persona con d\u00e9ficit visual y auditivo combinado, situada en un entorno con una iluminaci\u00f3n y sonido normales, presente alguno de los siguientes funcionamientos:",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "B.1. Usuario de lengua de signos: tiene dificultades derivadas de su discapacidad visual para comprender mensajes, manteniendo los par\u00e1metros conversacionales habituales en el uso de esta lengua (velocidad, par\u00e1metros formacionales de la lengua de signos, distancia, etc.).",
+      "text": "B.1. Usuario de lengua de signos: tiene dificultades derivadas de su discapacidad visual para comprender mensajes, manteniendo los par\u00e1metros conversacionales habituales en el uso de esta lengua (velocidad, par\u00e1metros formacionales de la lengua de signos, distancia, etc.)."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "B.2. Usuario de lengua oral: la persona tiene dificultades para comprender mensajes manteniendo los par\u00e1metros conversacionales habituales (frente al interlocutor a un metro de distancia de \u00e9ste, a intensidad adecuada, etc.).",
+      "text": "B.2. Usuario de lengua oral: la persona tiene dificultades para comprender mensajes manteniendo los par\u00e1metros conversacionales habituales (frente al interlocutor a un metro de distancia de \u00e9ste, a intensidad adecuada, etc.)."
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "B.3. Cuando, independientemente del sistema de comunicaci\u00f3n utilizado, la persona deba recurrir al tacto como apoyo para comprender los mensajes.",
+      "text": "B.3. Cuando, independientemente del sistema de comunicaci\u00f3n utilizado, la persona deba recurrir al tacto como apoyo para comprender los mensajes."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "B.4. Cuando la persona no se comunica, no tiene sistema de comunicaci\u00f3n formal o se comunica precariamente de forma oral o signada.",
+      "text": "B.4. Cuando la persona no se comunica, no tiene sistema de comunicaci\u00f3n formal o se comunica precariamente de forma oral o signada."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {}
+}
