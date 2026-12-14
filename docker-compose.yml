@@ -1,14 +1,30 @@
-# Servicios del pipeline NEAE para pruebas en local (Docker Desktop)
-#   docker compose up -d      levantar
-#   docker compose ps         ver el estado
-#   docker compose down       parar (los datos de PostgreSQL se conservan)
-#   docker compose down -v    parar y BORRAR los datos de PostgreSQL
+# Todo el proyecto NEAE con un solo comando, en el servidor GPU (g2-gpu):
+#   docker compose up -d --build   levantar (la primera vez construye las imágenes)
+#   docker compose ps              ver el estado
+#   docker compose logs -f api     ver lo que pasa en un servicio
+#   docker compose down            parar (los datos de PostgreSQL se conservan)
+#   docker compose down -v         parar y BORRAR los datos de PostgreSQL
 #
-# Antes de la primera vez: copiar .env.example a .env y poner una contraseña.
+# Antes de la primera vez: copiar .env.example a .env y rellenarlo, y poner el
+# certificado de Elasticsearch en certs/http_ca.crt (ninguno de los dos se sube a git).
 #
-# Desde tu PC (productor, consumidor):  Kafka en localhost:9092 · PostgreSQL en localhost:5432
-# Interfaces web:                        Kafka UI  http://localhost:8080
-#                                        Adminer   http://localhost:8081  (PostgreSQL)
+# Qué se lanza aquí:
+#   Kafka (+ Zookeeper, creación de topics y Kafka UI) y PostgreSQL (+ Adminer)
+#   api                   API de búsqueda y agente (FastAPI, GPU)       http://servidor:8000/docs
+#   frontend              página del chatbot (Streamlit)                http://servidor:8501
+#   consumidor-postgres   neae.eventos -> PostgreSQL
+#   producer-casos        qwen inventa casos de aula sin parar -> topic casos_uso
+#   consumer-casos        casos_uso -> data/casos/casos_simulados.json + Logstash (Kibana)
+#
+# Qué NO se lanza aquí (está en las VMs del clúster ELK y se conecta con el .env):
+#   Elasticsearch (3 nodos), Logstash y Kibana. Tampoco Ollama, que ya corre en el servidor
+#   GPU, ni Prefect, que lanza el pipeline nocturno desde el venv.
+#
+# La API, el frontend y el productor de casos usan la red del servidor (network_mode: host)
+# porque Ollama solo escucha en 127.0.0.1:11434. Por eso llegan a Kafka por localhost:9092.
+# Los demás contenedores van por la red de Docker (kafka:29092, postgres:5432).
+#
+# Interfaces web:  Kafka UI  http://servidor:8080   ·   Adminer  http://servidor:8081  (PostgreSQL)
 
 services:
   zookeeper:
@@ -102,6 +118,132 @@ services:
       - postgres
     ports:
       - "8081:8080"
+
+  # ------------------------------------------------------------------ chatbot
+  # API de búsqueda NEAE (la misma que api/docker-compose.yml). Tarda ~2 min en cargar los modelos.
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      args:
+        UID: ${API_UID:-1001}               # id -u del usuario g2 en el servidor
+    image: neae-api
+    container_name: neae-api
+    env_file: .env                         # ES_*, API_CLAVE, API_ORIGENES... (nunca dentro de la imagen)
+    environment:
+      HF_HOME: /hf
+      HF_HUB_OFFLINE: "1"                  # usa los modelos ya descargados, sin ir a internet
+      ES_CA_CERT: /certs/http_ca.crt       # ruta DENTRO del contenedor (manda sobre el .env)
+      OLLAMA_HOST: http://localhost:11434  # /preguntar: Ollama del servidor
+    volumes:
+      - ${HOME}/.cache/huggingface:/hf     # caché de modelos del servidor (pplx y reranker)
+      - ./certs/http_ca.crt:/certs/http_ca.crt:ro
+    network_mode: host                     # para llegar a Ollama (127.0.0.1:11434); la API queda en el 8000
+    # GPU por CDI: el servidor es un contenedor LXC y el modo clásico (--gpus) no funciona.
+    devices:
+      - nvidia.com/gpu=all
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s                   # cargar los modelos tarda
+      retries: 3
+
+  # Página del chatbot. Llama a la API y redacta la respuesta con qwen en Ollama.
+  frontend:
+    build:
+      context: .
+      dockerfile: fronted/Dockerfile
+      args:
+        UID: ${API_UID:-1001}
+    image: neae-frontend
+    container_name: neae_frontend
+    depends_on:
+      api:
+        condition: service_healthy         # espera a que la API haya cargado los modelos
+      kafka:
+        condition: service_healthy
+    env_file: .env                         # API_CLAVE, REGISTRO_ELASTIC, LOGSTASH_URL...
+    environment:
+      API_URL: http://localhost:8000
+      OLLAMA_HOST: http://localhost:11434
+      KAFKA_BOOTSTRAP: localhost:9092      # «Compartir un caso de aula» -> topic casos_uso
+    volumes:
+      - ./data:/app/data                   # conversaciones guardadas y casos (si Kafka no responde)
+    network_mode: host                     # Streamlit queda en el puerto 8501 del servidor
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ Kafka -> PostgreSQL
+  # Guarda en PostgreSQL los documentos que anuncia el pipeline (kafka/productor_eventos.py)
+  consumidor-postgres:
+    build:
+      context: .
+      dockerfile: kafka/Dockerfile
+      args:
+        UID: ${API_UID:-1001}
+    image: neae-kafka
+    container_name: neae_consumidor_postgres
+    command: ["python", "kafka/consumidor_postgres.py"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully   # los topics ya existen
+      postgres:
+        condition: service_healthy
+    env_file: .env                         # POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
+    environment:
+      KAFKA_BOOTSTRAP: kafka:29092         # dentro de Docker (manda sobre el .env)
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    volumes:
+      - ./data/clean:/app/data/clean:ro    # chunks_limpios.json
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ casos de uso en tiempo real
+  # qwen inventa casos de aula sin parar y los manda al topic casos_uso (~2 por minuto)
+  producer-casos:
+    build:
+      context: .
+      dockerfile: kafka/Dockerfile
+      args:
+        UID: ${API_UID:-1001}
+    image: neae-kafka                      # la misma imagen que consumidor-postgres
+    container_name: neae_producer_casos
+    working_dir: /app/casos_uso            # producer_continuo importa producer_casos
+    command: ["python", "producer_continuo.py", "--pausa", "${PAUSA_CASOS:-10}"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP: localhost:9092
+      OLLAMA_CASOS: http://127.0.0.1:11434 # Ollama del servidor (sin túnel SSH)
+    volumes:
+      - ./data/clean:/app/data/clean:ro    # documentos en los que se basan los casos
+      - ./data/casos:/app/data/casos:ro    # para saber qué necesidades tienen menos casos
+    network_mode: host                     # para llegar a Ollama (127.0.0.1:11434)
+    restart: unless-stopped
+
+  # Comprueba cada caso, lo guarda en data/casos/casos_simulados.json y lo manda a Logstash
+  consumer-casos:
+    build:
+      context: .
+      dockerfile: kafka/Dockerfile
+      args:
+        UID: ${API_UID:-1001}
+    image: neae-kafka
+    container_name: neae_consumer_casos
+    working_dir: /app/casos_uso
+    command: ["python", "consumer_casos.py"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP: kafka:29092
+      LOGSTASH_CASOS_URL: ${LOGSTASH_CASOS_URL:-http://192.168.136.213:8080}
+    volumes:
+      - ./data/clean:/app/data/clean:ro
+      - ./data/casos:/app/data/casos
+    restart: unless-stopped
 
 volumes:
   pgdata:

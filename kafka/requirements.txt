@@ -1,0 +1,9 @@
+# Dependencias de los programas de Kafka en Docker: consumidor Kafka -> PostgreSQL (kafka/)
+# y productor y consumidor de casos de uso (casos_uso/).
+# Versiones fijadas a las del venv del clúster para que se comporte igual.
+confluent-kafka==2.16.2
+psycopg[binary]==3.3.10
+polars==2.2.0
+python-dotenv==1.2.4
+requests==2.34.2            # consumer_casos manda cada caso a Logstash
+ollama==0.6.4               # producer_continuo pide los casos a qwen
