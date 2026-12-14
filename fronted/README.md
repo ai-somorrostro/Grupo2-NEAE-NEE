@@ -39,6 +39,7 @@ son inventadas para la prueba y no salen de los documentos del proyecto.
 |----------------------------|----------|
 | `app.py`                   | La página: portada, conversación y caja de pregunta. Llama a `chatbot.asistente.responder()`. |
 | `demo.py`                  | Modo de prueba con respuestas de ejemplo (ver arriba). |
+| `panel.py`                 | Panel de casos de aula en tiempo real (`streamlit run panel.py --server.port 8502`). Ver `casos_uso/README.md`, apartado 7. |
 | `estilo.css`               | Letras, maquetación y detalles visuales encima del tema. |
 | `.streamlit/config.toml`   | Colores base del tema de Streamlit. |
 
