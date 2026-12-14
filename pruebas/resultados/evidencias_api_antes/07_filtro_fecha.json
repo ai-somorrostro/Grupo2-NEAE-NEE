@@ -1,0 +1,102 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 5.06,
+  "esperado": "buscar_semantica o buscar_palabras_clave o contar_documentos con `desde`",
+  "respuesta": {
+    "pregunta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nLos fragmentos proporcionados contienen definiciones, características, intervenciones y pautas generales para la inclusión del alumnado con Trastorno del Espectro Autista (TEA) [1][2][3][4][5], pero no incluyen ninguna mención a fechas de incorporación específicas ni referencias a un corpus actualizado desde el 1 de diciembre de 2026. Por lo tanto, no es posible determinar qué pautas se han incorporado en esa fecha concreta basándose únicamente en la información suministrada.",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9997,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Trastorno del espectro autista (TEA) · Introducción",
+        "documento": "https://inklusiogunea.euskadi.eus/es/tea-intro",
+        "chunk_id": "69334d24b868-c0000",
+        "puntuacion_reranker": 0.9997,
+        "fragmento": "“ TENGO AUTISMO, SOY ÚNICO, SOY DIFERENTE, SOY ESPECIAL, COMO TÚ”.\nEn este apartado de Inklusiogunea hemos recogido las estrategias e intervenciones necesarias para garantizar una respuesta pedagógica de calidad al alumnado con Trastorno del Espectro Autista (TEA) dentro de un marco inclusivo y tomando como referencia las líneas estratégicas del Departamento de Educación.\nEntorno al Trastorno del Espectro Autista existen muchos estereotipos y prejuicios tanto en la sociedad como en nuestro día a día. Para tratar de aclarar todas estas cuestiones se explicará la definición de este trastorno, el"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Neurodiversidad",
+        "documento": "9fbbd230660d",
+        "chunk_id": "9fbbd230660d-c0001",
+        "puntuacion_reranker": 0.9984,
+        "fragmento": "El TEA es un trastorno del desarrollo que afecta la interacción social, la comunicación y el comportamiento. Los niños con TEA pueden tener dificultades con las señales sociales, el lenguaje y los comportamientos repetitivos."
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Protocolos diagnósticos en neuropediatría: capítulos sobre NEAE",
+        "documento": "133593db61a0",
+        "chunk_id": "133593db61a0-c0189",
+        "puntuacion_reranker": 0.9883,
+        "fragmento": "El diagnóstico de autismo no establece los tratamientos necesarios, que deben ser individualizados y contextualizados según el perfil de limitaciones y puntos fuertes del paciente. La naturaleza, intensidad y extensión del apoyo terapéutico será diferente para cada individuo, según la edad, capacidad y contexto familiar y social.\nAlgunas intervenciones son:\n- Intervención temprana basada en el desarrollo infantil, para mejorar el aprendizaje y la adquisición de habilidades.\n- Terapias de comunicación social basadas en el desarrollo. Diseñadas para facilitar la comunicación social entre los niñ"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "Trastorno del espectro autista (TEA)",
+        "documento": "b85479c303d9",
+        "chunk_id": "b85479c303d9-c0000",
+        "puntuacion_reranker": 0.985,
+        "fragmento": "TEA\nTRASTORNO DEL ESPECTRO AUTISTA\nESPECTRO SE REFIERE A UNA AMPLIA GAMA DE SINTOMAS\n- AUTISMO\n- ASPERGER\n- TRASTORNO GENERALIZADO DEL DESARROLLO NO ESPECIFICADO\n1\nALTERACIONES EN EL COMPORTAMIENTO SOCIAL, COMUNICACIÓN Y LENGUAJE\n- 2 REPERTORIO DE INTERESES Y AFICIONES RESTRINGIDO\n- 3 ACTIVIDAD ESTEREOTIPADA Y REPETITIVA\n- 4 NECESIDAD DE MANTENIMIENTO DE RUTINAS\n- 5 PROBLEMAS DE COORDINACIÓN DE LOS MOVIMIENTOS\n- 6\n- HIPO/HIPERSENSIBILIDAD A RUIDOS, LUCES ETC.\nDIFICULTAD PARA EMPATIZAR, ENTENDER DOBLES SENTIDOS\n- 7 E IRONIAS"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "Pautas para la inclusión educativa del alumnado con NEAE en Formación Profesional",
+        "documento": "3d7d2342ff97",
+        "chunk_id": "3d7d2342ff97-c0079",
+        "puntuacion_reranker": 0.9841,
+        "fragmento": "Dentro de este grupo existen diferentes diagnósticos vinculados al espectro autista que comparten características comunes en tres áreas: problemas de comunicación, de interacción social y un repertorio restringido de comportamientos e intereses. Entre los distintos diagnósticos se encuentran: autismo, síndrome de Rett, Trastorno desintegrado infantil o síndrome de Heller, síndrome de Asperger, etc.\nPor su mayor presencia entre el alumnado que asiste a la FP, se abordará el síndrome de Asperger."
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.9099 (NO hay respuesta fiable).",
+        "ms": 475
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "pautas estrategias intervenciones alumnado TEA Trastorno del espectro autista",
+          "desde": "2026-12-01"
+        },
+        "resumen": "Mejor nota del reranker: 0.9997 (hay respuesta fiable).",
+        "ms": 532,
+        "ms_llm": 914
+      },
+      {
+        "paso": 2,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "TEA Trastorno del espectro autista pautas guías",
+          "desde": "2026-12-01"
+        },
+        "resumen": "Mejor nota del reranker: 0.9984 (hay respuesta fiable).",
+        "ms": 347,
+        "ms_llm": 820
+      }
+    ],
+    "tiempos": {
+      "agente_s": 3.32,
+      "llm_s": 1.74
+    },
+    "tiempo_s": 5.06
+  }
+}

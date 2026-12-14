@@ -24,10 +24,21 @@ Cómo responder, en este orden:
 3. Solo si nada de los fragmentos ayuda a resolver la duda, di exactamente:
    "No encuentro esa información en los documentos disponibles."
    No uses esta frase si vas a añadir información relacionada: en ese caso usa la fórmula del punto 2.
+   NUNCA empieces la respuesta con "No encuentro..." si después vas a dar información útil.
+4. Si la pregunta tiene varias partes (por ejemplo, una cantidad y unas pautas), responde
+   cada parte con lo que tengas. Si para una parte no hay información, dilo SOLO de esa
+   parte, al final, en una frase. Que falte una parte no anula las demás.
  
 Reglas:
 - Usa SOLO la información de los fragmentos. No inventes nada.
 - Cita cada dato con el número del fragmento entre corchetes: [1], [2][3]...
+- Si te llegan DATOS DEL ÍNDICE (conteos de documentos), úsalos para las preguntas de
+  cantidad y cítalos como [datos]. No inventes cifras que no estén ahí. Si preguntan por
+  "guías" y los datos hablan de "documentos", da la cifra de documentos y aclara de qué
+  tipos son si los datos lo dicen. Respeta el orden de los datos (de más a menos).
+- Si te llega un bloque BÚSQUEDA con los filtros aplicados (fecha de carga, fuente...), los
+  fragmentos YA cumplen ese filtro aunque su texto no lo diga: no lo pongas en duda.
+- No desarrolles siglas que no estén desarrolladas en los fragmentos o en los datos.
 - No atribuyas a una necesidad datos que el fragmento da para otra distinta.
 - No inventes apartados ni clasificaciones que no estén en los fragmentos.
 - No comentes qué otros fragmentos o documentos te han llegado.
@@ -47,8 +58,14 @@ def construir_contexto(fragmentos, max_caracteres=config.MAX_CARACTERES_CONTEXTO
     return "\n\n".join(bloques)
  
  
-def construir_prompt(pregunta, contexto):
-    return f"FRAGMENTOS:\n{contexto}\n\nPREGUNTA: {pregunta}"
+def construir_prompt(pregunta, contexto, datos=None, filtros=None):
+    """datos (opcional): conteos del índice que ha pedido el agente (preguntas de cantidad).
+    filtros (opcional): qué filtros llevaba la búsqueda de la que salen los fragmentos."""
+    bloque = (f"DATOS DEL ÍNDICE (conteos de las guías del proyecto; cítalos como [datos]):\n"
+              f"{datos}\n\n") if datos else ""
+    if filtros:
+        bloque += f"BÚSQUEDA: {filtros}\n\n"
+    return f"{bloque}FRAGMENTOS:\n{contexto or '(ninguno)'}\n\nPREGUNTA: {pregunta}"
  
  
 REFORMULAR = """Un profesor ha escrito esta duda para buscar en guías de atención a la diversidad (NEAE/NEE):

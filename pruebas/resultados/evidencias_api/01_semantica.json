@@ -1,0 +1,80 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "Tengo un alumno que no para quieto en clase y se distrae con todo, ¿qué puedo hacer en el aula?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 4.88,
+  "esperado": "búsqueda inicial",
+  "respuesta": {
+    "pregunta": "Tengo un alumno que no para quieto en clase y se distrae con todo, ¿qué puedo hacer en el aula?",
+    "respuesta": "No hay pautas específicas para \"no parar quieto\" combinado con distracción general en los documentos, pero estas pautas generales sirven:\n\nPara gestionar la **distracción** y la necesidad de movimiento, puedes aplicar las siguientes estrategias basadas en los fragmentos:\n*   **Entorno estructurado:** Busca un lugar que facilite el contacto visual y evite distractores [3].\n*   **Permitir el movimiento:** Es una medida recomendada para este tipo de alumnado [3].\n*   **Reducción de estímulos:** Modifica la organización espacial del aula para controlar estímulos como luz, ruido o contacto inesperado que puedan distraerle [1].\n*   **Instrucciones claras y breves:** Ofrece instrucciones presentadas en pasos secuenciados, libres de ambigüedades, y asegúrate de que se siguen [2][3].\n*   **Soporte visual:** Acompaña las explicaciones orales con apoyos visuales para ayudar a mantener la atención [3].\n*   **Señales sutiles:** Acorda una señal discreta para captar su atención cuando sea necesario [3].\n\nPara gestionar el **movimiento** (no parar quieto), los documentos sugieren:\n*   Permitir explícitamente que el alumno se mueva en clase [3].\n*   No demandar que se quede quieto, sino adaptar las expectativas a sus necesidades [1].",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9924,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Síndrome de Tourette: dossier informativo para profesionales del ámbito educativo",
+        "documento": "5ccfb822ae2b",
+        "chunk_id": "5ccfb822ae2b-c0015",
+        "puntuacion_reranker": 0.9924,
+        "fragmento": "De forma general, será necesario el establecimiento de una serie de estrategias educativas específicas, entre las que cabe destacar:\n- Informar a los compañeros/as acerca del trastorno de Tourette.\n- Animar al alumno con trastorno de Tourette a que proporcione sus propias explicaciones.\n- No demande que se quede quieto o que no haga algo.\n- Modificar la organización espacial del aula para controlar estímulos como luz, ruido, contacto inesperado…\n- Ayude al niño/a a reconocer la fatiga y los estímulos internos y externos\n- Reducir las tareas escritas y estructurar las actividades en pasos secue"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Disarmonía evolutiva psicótica (infografía FP)",
+        "documento": "ca5ccc5d2d35",
+        "chunk_id": "ca5ccc5d2d35-c0000",
+        "puntuacion_reranker": 0.9868,
+        "fragmento": "GUÍA DOCENTE DE FP\nDisharmonía Evolutiva Psicótica\n*\"Ofrecer estructura y calma para anclar la mente a la realidad del aula.\"*\n¿QUÉ ES?\nMANIFESTACIÓN EN AULA / TALLER\n\nUn cuadro complejo del desarrollo donde coexisten fallos en la estructuración del pensamiento,\nangustia masiva y fragilidad en la percepción de la realidad\n.\n\nNo implica incapacidad, sino una forma de\n\nprocesamiento vulnerable al estrés, con tendencia a la desorganización cuando aumenta la presión.\nPautas Clave de Actuación en el Aula 1. Instrucciones hiperestructuradas\nDesconexión / Rigidez:\nMomentos de pensamiento desorganizad"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Dificultades de atención (TDAH) en la Formación Profesional",
+        "documento": "6c25980887c6",
+        "chunk_id": "6c25980887c6-c0024",
+        "puntuacion_reranker": 0.9784,
+        "fragmento": "- Ubicación del estudiante (facilitar el contacto visual, evitar distractores…).\n- Acordar una señal sutil para captar la atención.\n- Entorno estructurado, con rutinas estables y predecibles.\n- Asegurar que se siguen las instrucciones.\n- Soporte visual en las explicaciones orales.\n- Dar las instrucciones de forma individualizada.\n- Fomentar el uso de agendas (ayudar si es necesario).\n- Permitir el movimiento.\n- Fomentar la motivación → destacando la utilidad del contenido, explicando situaciones reales."
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "Protocolo para la implementación de los sistemas aumentativos y alternativos de comunicación (SAAC)",
+        "documento": "e330d00439e2",
+        "chunk_id": "e330d00439e2-c0034",
+        "puntuacion_reranker": 0.9669,
+        "fragmento": "¿Es capaz de mantener la atención en las tareas?\nFrecuencia: □ Casi siempre □ A veces □ Pocas veces □ Casi nunca\nAyudas: □ No necesita □ Oral □ Gesto\n- [ ] □ Ayuda física □ No responde\n- [ ] Entorno: □ Casa\n- [ ] □ Centro educativo\nInterlocutores: □ Familia □ Profesores-as □ Conocidos □ Desconocidos\nDistractibilidad- ¿se distrae por los estímulos del entorno? (ruido, actividad, personas, etc).\nFrecuencia: □ Casi siempre □ A veces □ Pocas veces □ Casi nunca\nAyudas: □ No necesita □ Oral □ Gesto\n- [ ] □ Ayuda física □ No responde\n- [ ] Entorno: □ Casa\n- [ ] □ Centro educativo\nInterlocutores: □ Fa"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "El alumnado con autismo en la Formación Profesional",
+        "documento": "0a3211375485",
+        "chunk_id": "0a3211375485-c0008",
+        "puntuacion_reranker": 0.9149,
+        "fragmento": "- Barreras adicionales: Dificultad para leer el lenguaje corporal de sus compañeros/as (aburrimiento, interés, duda) mientras explica.\n- Posibles Ajustes: * Formato de Guión: Estructura tipo \"Elevator Pitch\" con tiempos marcados (30 segundos para el problema, 1 minuto para la solución).\n- Uso de Prototipos: Permitir que el alumnado se apoye en un objeto físico o maqueta para desviar la atención visual del público hacia el objeto.\nTDAH"
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "Tengo un alumno que no para quieto en clase y se distrae con todo, ¿qué puedo hacer en el aula?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.9924 (hay respuesta fiable).",
+        "ms": 1007
+      }
+    ],
+    "tiempos": {
+      "agente_s": 1.47,
+      "llm_s": 3.36
+    },
+    "tiempo_s": 4.83
+  }
+}

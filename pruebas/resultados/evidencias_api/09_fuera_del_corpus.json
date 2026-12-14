@@ -1,0 +1,63 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Cuál es la receta tradicional de la paella valenciana?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 2.48,
+  "esperado": "abstenerse",
+  "respuesta": {
+    "pregunta": "¿Cuál es la receta tradicional de la paella valenciana?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.",
+    "abstencion": true,
+    "mejor_nota_reranker": 0.0022,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Protocolo para los centros educativos de la CAPV en el acompañamiento al alumnado trans y a sus familias",
+        "documento": "e607062f2f81",
+        "chunk_id": "e607062f2f81-c0000",
+        "puntuacion_reranker": 0.0022,
+        "fragmento": "2º, Abril 2024\n@ Administración de la Comunidad Autónoma del País Vasco Departamento de Educación\nInternet\nhttps://www.euskadi.eus/publicaciones"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Plan marco para el desarrollo de una escuela inclusiva 2019-2022",
+        "documento": "cac8be4b5ec8",
+        "chunk_id": "cac8be4b5ec8-c0009",
+        "puntuacion_reranker": 0.0006,
+        "fragmento": "Nuestro punto de partida es el reconocimiento del camino desarrollado por el sistema educativo vasco hasta el momento y lo aprendido en el mismo. Han sido muchas y variadas las medidas que se han adoptado para impulsar una escuela inclusiva y ofrecer una respuesta adecuada a la diversidad.\nDestacamos algunas que de manera más directa van a influir en este nuevo plan estratégico:"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Protocolo de prevención y actuación en el ámbito educativo ante situaciones de posible desprotección y cualquier forma de violencia contra la infancia y la adolescencia",
+        "documento": "6b73a536699a",
+        "chunk_id": "6b73a536699a-c0003",
+        "puntuacion_reranker": 0.0005,
+        "fragmento": "Eusko Jaurlaritzaren Argitalpen Zerbitzu Nagusia Servicio Central de Publicaciones del Gobierno Vasco C/Donostia-San Sebastian, 1, 01010 VITORIA-GASTEIZ\nImpresión\nServicio de Imprenta y Reprografía del Gobierno Vasco."
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Cuál es la receta tradicional de la paella valenciana?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.0022 (NO hay respuesta fiable).",
+        "ms": 462
+      }
+    ],
+    "tiempos": {
+      "agente_s": 2.48
+    },
+    "tiempo_s": 2.48
+  }
+}

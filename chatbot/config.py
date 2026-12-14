@@ -31,7 +31,8 @@ MODELO_RERANKER = "Qwen/Qwen3-Reranker-0.6B"
 
 # --- Límites
 NUM_RESULTADOS = 5      # cuántos fragmentos devuelve cada búsqueda
-MAX_PASOS = 4           # cuántas búsquedas puede hacer el agente como máximo
+MAX_PASOS = 4           # cuántas veces puede el agente pedir herramientas al LLM como máximo
+AGENTE = _bool("AGENTE", True)   # el LLM elige cómo buscar (chatbot/agente.py); False = búsqueda fija
 
 # --- Generación de la respuesta
 MAX_CARACTERES_CONTEXTO = 12000   # tope de texto que le pasamos al LLM (~3.000 tokens)
@@ -56,3 +57,8 @@ API_TIMEOUT = float(os.getenv("API_TIMEOUT", "60"))
 # --- 2ª oportunidad: si la primera búsqueda no llega al umbral, reformular y reintentar
 MULTICONSULTA = _bool("MULTICONSULTA", True)                # activa el reintento con reformulaciones
 REINTENTO_MIN = float(os.getenv("REINTENTO_MIN", "0.80"))   # solo si la nota está cerca del umbral
+
+# --- Registro de consultas en ELK (Logstash -> data stream neae-consultas-activo)
+REGISTRO_ELASTIC = _bool("REGISTRO_ELASTIC", False)
+LOGSTASH_URL = os.getenv("LOGSTASH_URL", "http://192.168.136.213:8081")
+REGISTRO_TIMEOUT = float(os.getenv("REGISTRO_TIMEOUT", "3"))

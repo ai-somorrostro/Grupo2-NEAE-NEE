@@ -1,0 +1,9 @@
+# Solo entra en la imagen lo que necesita la API: nada de datos, secretos ni entornos
+*
+!api/
+!scripts/05_embeddings.py
+!chatbot/
+!config/diccionario_necesidades.csv
+chatbot/__pycache__
+api/__pycache__
+api/test_api.py

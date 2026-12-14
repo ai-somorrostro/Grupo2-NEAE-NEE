@@ -5,6 +5,7 @@ output {
       api_key => "TU_ID_API_KEY:TU_SECRETO_API_KEY"
       ssl_verification_mode => "none"
       index => "neae-casos-g2"
+      document_id => "%{[chunk_id]}"
     }
   }
 }

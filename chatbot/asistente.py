@@ -4,14 +4,17 @@ asistente.py · La función principal del chatbot
 responder(pregunta) une todas las piezas. El frontend (Streamlit) solo llama a
 esta función, así que no necesita saber cómo funciona por dentro.
 
-Modo API (por defecto): la búsqueda la hace la API de Elasticsearch
+Modo agente (por defecto): el LLM decide cómo buscar (semántica, palabras clave, filtros
+o conteos) con las herramientas de chatbot/agente.py, que llaman a la API. Queda una
+traza de cada herramienta usada. Con AGENTE=0 en el .env se usa la búsqueda fija de antes.
+Modo API sin agente: la búsqueda la hace la API de Elasticsearch
 (pplx + kNN + reranker). El chatbot solo redacta la respuesta con Ollama.
 Modo local (fallback): si la API falla y USAR_FALLBACK_LOCAL está activo,
 busca en data/clean/chunks_limpios.json con BM25 + embeddings + reranker.
 """
 import time
 
-from chatbot import cliente_api, config
+from chatbot import cliente_api, config, registro_elastic
 from chatbot.generador import generar_respuesta, pregunta_completa
 
 NO_ENCONTRADO = "No encuentro esa información en los documentos disponibles."
@@ -99,7 +102,47 @@ def precargar():
         print(f"AVISO: no se pudo calentar el LLM: {e}")
 
 
-def responder(pregunta, tipo_necesidad=None, historial=None):
+def resolver_con_agente(pregunta, motor, tipo_necesidad=None):
+    """
+    RAG agéntico: el agente elige las herramientas (chatbot/agente.py), después se decide
+    si hay respuesta fiable y el LLM la redacta con los fragmentos y los conteos.
+    `motor` ejecuta las búsquedas: la API por HTTP (chatbot) o su buscador (la propia API).
+    """
+    from chatbot import agente
+
+    tiempos = {}
+    t = time.time()
+    hallado = agente.buscar(pregunta, motor, tipo_necesidad)
+    tiempos["agente_s"] = round(time.time() - t, 2)
+    hay, ordenados, mejor, umbral = agente.decidir(hallado)
+    datos = agente.texto_estadisticas(hallado)
+    filtros = agente.texto_filtros(hallado) if hay else ""
+
+    if hay or datos:
+        fragmentos = ordenados[:config.NUM_RESULTADOS] if hay else []
+        t = time.time()
+        respuesta = generar_respuesta(pregunta, fragmentos, datos or None, filtros or None)
+        tiempos["llm_s"] = round(time.time() - t, 2)
+        abstencion = False
+    else:
+        respuesta = NO_ENCONTRADO
+        fragmentos = ordenados[:3]          # se enseñan igual, para ver por qué
+        abstencion = True
+
+    return {
+        "respuesta": respuesta,
+        "abstencion": abstencion,
+        "fragmentos": fragmentos,
+        "mejor_nota_reranker": mejor,
+        "umbral": umbral,
+        "busquedas": [b["consulta"] for b in hallado["busquedas"]],
+        "estadisticas": hallado["estadisticas"],
+        "traza": hallado["traza"],
+        "tiempos": tiempos,
+    }
+
+
+def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
     """tipo_necesidad (opcional): busca solo en las guías de esa necesidad. Solo lo
     aplica la API; el buscador local de respaldo no tiene ese dato y lo ignora.
     historial (opcional): [(pregunta, respuesta), ...] de la conversación, para entender
@@ -114,7 +157,27 @@ def responder(pregunta, tipo_necesidad=None, historial=None):
     tiempos = {"memoria_s": tiempos_memoria} if historial else {}
     busquedas = [pregunta]
 
-    if config.USAR_API:
+    if config.USAR_API and config.AGENTE:
+        try:
+            r = resolver_con_agente(pregunta, cliente_api.MotorAPI(), tipo_necesidad)
+        except Exception as e:
+            if not config.USAR_FALLBACK_LOCAL:
+                raise
+            print(f"AVISO: API no disponible ({e}). Uso el buscador local.")
+        else:
+            tiempos.update(r.pop("tiempos"))
+            resultado_final = {
+                "pregunta": original,
+                "pregunta_entendida": pregunta if pregunta != original else None,
+                **r,
+                "tipo_necesidad": filtro,
+                "tiempos": tiempos,
+                "tiempo_s": round(time.time() - inicio, 2),
+            }
+            registro_elastic.registrar(resultado_final, sesion_id)
+            return resultado_final
+
+    if config.USAR_API and not config.AGENTE:
         try:
             t = time.time()
             resultado, busquedas = _buscar_api(pregunta, tipo_necesidad)
@@ -148,7 +211,7 @@ def responder(pregunta, tipo_necesidad=None, historial=None):
     for nombre, ms in (resultado.get("ms") or {}).items():
         tiempos[f"api_{nombre}_ms"] = ms
 
-    return {
+    resultado_final = {
         "pregunta": original,
         "pregunta_entendida": pregunta if pregunta != original else None,   # memoria
         "busquedas": busquedas,
@@ -161,6 +224,8 @@ def responder(pregunta, tipo_necesidad=None, historial=None):
         "tiempos": tiempos,
         "tiempo_s": round(time.time() - inicio, 2),
     }
+    registro_elastic.registrar(resultado_final, sesion_id)
+    return resultado_final
 
 
 # Para probarlo desde la terminal:  python -m chatbot.asistente "tu pregunta"
@@ -176,4 +241,9 @@ if __name__ == "__main__":
     print("\nFuentes:")
     for numero, f in enumerate(resultado["fragmentos"], start=1):
         print(f"  [{numero}] {f['titulo_documento']}  (reranker {f['puntuacion_reranker']})")
+    if resultado.get("traza"):
+        print("\nTraza del agente:")
+        for paso in resultado["traza"]:
+            print(f"  paso {paso['paso']} · {paso['herramienta']} {paso.get('argumentos', '')}"
+                  f" -> {paso.get('resumen') or paso.get('error')}  ({paso.get('ms')} ms)")
     print(f"\nTiempos: {resultado['tiempos']}  · total {resultado['tiempo_s']} s")
