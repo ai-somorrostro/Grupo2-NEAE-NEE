@@ -29,6 +29,17 @@ class ElasticFalso:
     def search(self, index, **cuerpo):
         self.ultima = cuerpo
         self.todas = getattr(self, "todas", []) + [cuerpo]
+        if "aggs" in cuerpo and "periodos" in cuerpo["aggs"]:
+            return {"hits": {"total": {"value": 120}},
+                    "aggregations": {"documentos": {"value": 9}, "periodos": {"buckets": [
+                        {"key": 1, "key_as_string": "2026-11", "doc_count": 40,
+                         "documentos": {"value": 3},
+                         "grupos": {"buckets": [{"key": "tea", "doc_count": 40,
+                                                 "documentos": {"value": 3}}]}},
+                        {"key": 2, "key_as_string": "2026-12", "doc_count": 80,
+                         "documentos": {"value": 6},
+                         "grupos": {"buckets": [{"key": "tdah", "doc_count": 80,
+                                                 "documentos": {"value": 6}}]}}]}}}
         if "aggs" in cuerpo and "grupos" in cuerpo["aggs"]:
             return {"hits": {"total": {"value": 120}},
                     "aggregations": {"documentos": {"value": 9}, "grupos": {"buckets": [
@@ -150,6 +161,56 @@ def test_estadisticas():
                                                               "documentos": 6}
     assert es.ultima["aggs"]["grupos"]["aggs"]["documentos"] == {"cardinality": {"field": "doc_id"}}
     assert malo.status_code == 422                       # solo campos permitidos
+
+
+def test_estadisticas_con_fechas():
+    c, es = cliente()
+    with c:
+        r = c.get("/estadisticas", params={"campo": "organismo", "desde": "2026-12-01",
+                                           "hasta": "2026-12-31"}, headers={"X-API-Key": CLAVE})
+        al_reves = c.get("/estadisticas", params={"desde": "2026-12-31", "hasta": "2026-12-01"},
+                         headers={"X-API-Key": CLAVE})
+        mala = c.get("/estadisticas", params={"desde": "ayer"}, headers={"X-API-Key": CLAVE})
+    assert r.status_code == 200
+    assert {"range": {"cargado_en": {"gte": "2026-12-01", "lte": "2026-12-31"}}} in \
+        es.ultima["query"]["bool"]["filter"]
+    assert al_reves.status_code == 422 and mala.status_code == 422
+
+
+def test_buscar_rango_de_fechas_al_reves():
+    with cliente()[0] as c:
+        r = c.post("/buscar", json={"pregunta": "pautas TDAH", "desde": "2026-12-31",
+                                    "hasta": "2026-12-01"}, headers={"X-API-Key": CLAVE})
+    assert r.status_code == 422
+
+
+def test_evolucion_por_mes_y_necesidad():
+    c, es = cliente()
+    with c:
+        r = c.get("/evolucion", params={"intervalo": "month", "campo": "tipo_necesidad",
+                                        "desde": "2026-11-01", "organismo": "gobierno_vasco"},
+                  headers={"X-API-Key": CLAVE})
+    d = r.json()
+    assert r.status_code == 200
+    assert [p["periodo"] for p in d["periodos"]] == ["2026-11", "2026-12"]
+    assert d["periodos"][1] == {"periodo": "2026-12", "fragmentos": 80, "documentos": 6,
+                                "grupos": [{"valor": "tdah", "fragmentos": 80, "documentos": 6}]}
+    hist = es.ultima["aggs"]["periodos"]
+    assert hist["date_histogram"]["field"] == "cargado_en"
+    assert hist["date_histogram"]["calendar_interval"] == "month"
+    assert hist["date_histogram"]["extended_bounds"] == {"min": "2026-11-01"}
+    assert hist["aggs"]["grupos"]["terms"]["field"] == "tipo_necesidad"
+    filtro = es.ultima["query"]["bool"]["filter"]
+    assert {"term": {"organismo": "gobierno_vasco"}} in filtro
+    assert {"range": {"cargado_en": {"gte": "2026-11-01"}}} in filtro
+
+
+def test_evolucion_valida_parametros():
+    with cliente()[0] as c:
+        for params in ({"intervalo": "trimestre"}, {"campo": "texto"}):
+            assert c.get("/evolucion", params=params,
+                         headers={"X-API-Key": CLAVE}).status_code == 422
+        assert c.get("/evolucion").status_code == 401
 
 
 def test_preguntar_exige_clave():

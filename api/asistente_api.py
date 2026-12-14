@@ -26,13 +26,21 @@ class MotorDirecto:
         self.buscador = buscador
 
     def buscar(self, consulta, k=5, tipo_necesidad=None, modo="semantica",
-               tipo_documento=None, organismo=None):
+               tipo_documento=None, organismo=None, desde=None, hasta=None):
         r = self.buscador.buscar(consulta, k, tipo_necesidad, modo=modo,
-                                 tipo_documento=tipo_documento, organismo=organismo)
+                                 tipo_documento=tipo_documento, organismo=organismo,
+                                 desde=desde, hasta=hasta)
         return {**r, "fragmentos": [_mapear(f) for f in r["fragmentos"]]}
 
-    def estadisticas(self, campo, tipo_necesidad=None, tipo_documento=None, organismo=None):
-        return self.buscador.estadisticas(campo, tipo_necesidad, tipo_documento, organismo)
+    def estadisticas(self, campo, tipo_necesidad=None, tipo_documento=None, organismo=None,
+                     desde=None, hasta=None):
+        return self.buscador.estadisticas(campo, tipo_necesidad, tipo_documento, organismo,
+                                          desde, hasta)
+
+    def evolucion(self, intervalo="month", campo=None, tipo_necesidad=None, tipo_documento=None,
+                  organismo=None, desde=None, hasta=None):
+        return self.buscador.evolucion(intervalo, campo, tipo_necesidad, tipo_documento,
+                                       organismo, desde, hasta)
 
 
 def responder_con_buscador(buscador, pregunta, tipo_necesidad=None):

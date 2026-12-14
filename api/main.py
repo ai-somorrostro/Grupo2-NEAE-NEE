@@ -10,6 +10,9 @@ Endpoints:
                       modo semantica / palabras_clave / hibrida y filtros
   GET  /necesidades   tipos de necesidad del índice y sus chunks         (X-API-Key)
   GET  /estadisticas  conteos por necesidad, tipo de documento o fuente  (X-API-Key)
+                      (con desde/hasta: solo lo cargado en ese rango de fechas)
+  GET  /evolucion     comparativa entre periodos: lo cargado por día,    (X-API-Key)
+                      semana, mes o año, opcionalmente repartido por un campo
   POST /preguntar     el asistente completo: agente + LLM -> respuesta,  (X-API-Key)
                       fuentes y traza de las herramientas usadas
   GET  /docs          documentación interactiva (la genera FastAPI)
@@ -134,6 +137,13 @@ def crear_app(buscador=None, cfg=None):
         log.exception("Error de Elasticsearch: %s", e)    # el detalle va al log, no al cliente
         return HTTPException(status_code=503, detail="El buscador no está disponible ahora mismo")
 
+    def comprobar_rango(desde, hasta):
+        if desde and hasta and desde > hasta:
+            raise HTTPException(status_code=422, detail="'desde' no puede ser posterior a 'hasta'")
+
+    def iso(fecha):
+        return fecha.isoformat() if fecha else None
+
     @app.get("/salud")
     def salud():
         b = app.state.buscador
@@ -146,12 +156,12 @@ def crear_app(buscador=None, cfg=None):
 
     @app.post("/buscar", response_model=Resultado, dependencies=[Depends(comprobar_clave)])
     def buscar(p: Pregunta):
+        comprobar_rango(p.desde, p.hasta)
         try:
             return app.state.buscador.buscar(
                 p.pregunta.strip(), p.k, p.tipo_necesidad, modo=p.modo,
                 tipo_documento=p.tipo_documento, organismo=p.organismo,
-                desde=p.desde.isoformat() if p.desde else None,
-                hasta=p.hasta.isoformat() if p.hasta else None)
+                desde=iso(p.desde), hasta=iso(p.hasta))
         except HTTPException:
             raise
         except Exception as e:
@@ -172,11 +182,35 @@ def crear_app(buscador=None, cfg=None):
                            "origen"] = "tipo_necesidad",
             tipo_necesidad: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
             tipo_documento: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
-            organismo: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$")):
+            organismo: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
+            desde: Optional[date] = Query(None, description="cargados desde esta fecha"),
+            hasta: Optional[date] = Query(None, description="cargados hasta esta fecha")):
         """Agregación: fragmentos y documentos distintos por cada valor de `campo`."""
+        comprobar_rango(desde, hasta)
         try:
             return app.state.buscador.estadisticas(campo, tipo_necesidad, tipo_documento,
-                                                   organismo)
+                                                   organismo, iso(desde), iso(hasta))
+        except Exception as e:
+            raise elastic_caido(e)
+
+    @app.get("/evolucion", dependencies=[Depends(comprobar_clave)])
+    def evolucion(
+            intervalo: Literal["day", "week", "month", "year"] = "month",
+            campo: Optional[Literal["tipo_necesidad", "tipo_documento", "organismo", "publico",
+                                    "origen"]] = None,
+            tipo_necesidad: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
+            tipo_documento: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
+            organismo: Optional[str] = Query(None, pattern=r"^[a-z0-9_]{1,40}$"),
+            desde: Optional[date] = Query(None, description="cargados desde esta fecha"),
+            hasta: Optional[date] = Query(None, description="cargados hasta esta fecha")):
+        """
+        Comparativa entre periodos (date_histogram sobre la fecha de carga en el índice):
+        fragmentos y documentos distintos por periodo y, con `campo`, repartidos por él.
+        """
+        comprobar_rango(desde, hasta)
+        try:
+            return app.state.buscador.evolucion(intervalo, campo, tipo_necesidad, tipo_documento,
+                                                organismo, iso(desde), iso(hasta))
         except Exception as e:
             raise elastic_caido(e)
 

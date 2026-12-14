@@ -38,16 +38,30 @@ class MotorFalso:
         self.llamadas = []
 
     def buscar(self, consulta, k=5, tipo_necesidad=None, modo="semantica",
-               tipo_documento=None, organismo=None):
+               tipo_documento=None, organismo=None, desde=None, hasta=None):
         self.llamadas.append((consulta, modo, tipo_necesidad, tipo_documento, organismo))
+        self.fechas = getattr(self, "fechas", []) + [(desde, hasta)]
         nota = self.notas.get(consulta, 0.1)
         return {"hay_respuesta": nota >= 0.95, "puntuacion_max": nota, "umbral": 0.95,
                 "fragmentos": [{"chunk_id": f"{consulta}-1", "titulo_documento": "Guía",
                                 "texto": "texto", "puntuacion_reranker": nota}], "ms": {}}
 
-    def estadisticas(self, campo, tipo_necesidad=None, tipo_documento=None, organismo=None):
+    def estadisticas(self, campo, tipo_necesidad=None, tipo_documento=None, organismo=None,
+                     desde=None, hasta=None):
+        self.conteos = getattr(self, "conteos", []) + [(campo, desde, hasta)]
         return {"campo": campo, "total_documentos": 9, "total_fragmentos": 120,
                 "grupos": [{"valor": "tdah", "documentos": 6, "fragmentos": 80}]}
+
+    def evolucion(self, intervalo="month", campo=None, tipo_necesidad=None, tipo_documento=None,
+                  organismo=None, desde=None, hasta=None):
+        self.evoluciones = getattr(self, "evoluciones", []) + [
+            (intervalo, campo, tipo_necesidad, desde, hasta)]
+        return {"intervalo": intervalo, "campo": campo, "total_documentos": 9,
+                "total_fragmentos": 120, "periodos": [
+                    {"periodo": "2026-11", "documentos": 3, "fragmentos": 40,
+                     "grupos": [{"valor": "tea", "documentos": 2, "fragmentos": 30}]},
+                    {"periodo": "2026-12", "documentos": 6, "fragmentos": 80,
+                     "grupos": [{"valor": "tdah", "documentos": 6, "fragmentos": 80}]}]}
 
 
 @pytest.fixture(autouse=True)
@@ -128,6 +142,65 @@ def test_conteos(monkeypatch):
     monkeypatch.setattr(agente.ollama, "chat", llm)
     r = agente.buscar("¿Cuántas guías hay de TDAH?", MotorFalso({}))
     assert r["estadisticas"] and "6 documentos" in agente.texto_estadisticas(r)
+
+
+def test_busqueda_con_filtro_por_fecha(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="novedades TEA",
+                             desde="2026-12-01", hasta="2026-12-31")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    motor = MotorFalso({})
+    r = agente.buscar("¿Qué se ha añadido de TEA en diciembre?", motor)
+    assert motor.fechas == [(None, None), ("2026-12-01", "2026-12-31")]
+    assert r["traza"][1]["argumentos"]["desde"] == "2026-12-01"
+
+
+@pytest.mark.parametrize("args, error", [
+    ({"desde": "ayer"}, "AAAA-MM-DD"),
+    ({"desde": "2026-12-31", "hasta": "2026-12-01"}, "posterior"),
+])
+def test_fechas_malas_se_le_cuentan_al_llm(monkeypatch, args, error):
+    llm = LLMFalso([[llamada("contar_documentos", agrupar_por="tipo_necesidad", **args)]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    motor = MotorFalso({})
+    r = agente.buscar("¿Cuántas guías hay?", motor)
+    # al montar las instrucciones se cuentan tipo_documento y organismo; el conteo pedido no llega
+    assert error in r["traza"][1]["error"]
+    assert all(c[0] != "tipo_necesidad" for c in getattr(motor, "conteos", []))
+    assert error in llm.mensajes[1][-1]["content"]        # el LLM ve el error y puede corregir
+
+
+def test_los_filtros_vacios_no_se_aplican(monkeypatch):
+    llm = LLMFalso([[llamada("contar_documentos", agrupar_por="publico", desde="null",
+                             hasta="")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    motor = MotorFalso({})
+    agente.buscar("¿Para qué público hay guías?", motor)
+    assert motor.conteos[-1] == ("publico", None, None)
+
+
+def test_comparar_periodos(monkeypatch):
+    llm = LLMFalso([[llamada("comparar_periodos", intervalo="mes", agrupar_por="tipo_necesidad",
+                             desde="2026-11-01")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    motor = MotorFalso({})
+    r = agente.buscar("¿Se cargaron más guías en noviembre o en diciembre?", motor,
+                      tipo_necesidad="tdah")
+    assert motor.evoluciones == [("month", "tipo_necesidad", "tdah", "2026-11-01", None)]
+    texto = agente.texto_estadisticas(r)
+    assert "2026-11: 3 documentos" in texto and "2026-12: 6 documentos" in texto
+    assert r["traza"][1]["herramienta"] == "comparar_periodos" and "error" not in r["traza"][1]
+
+
+def test_intervalo_desconocido(monkeypatch):
+    llm = LLMFalso([[llamada("comparar_periodos", intervalo="trimestre")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("¿Cómo ha crecido el corpus?", MotorFalso({}))
+    assert "intervalo" in r["traza"][1]["error"]
+
+
+def test_las_instrucciones_llevan_la_fecha_de_hoy():
+    from datetime import date
+    assert date.today().isoformat() in agente._instrucciones(MotorFalso({}))
 
 
 # --- Filtro de datos personales del registro (riesgo R1) ---
