@@ -50,7 +50,8 @@ MAX_CARACTERES_CHUNK = 1500
 UMBRAL_DUPLICADO = 0.5        # parecido (Jaccard de palabras) a partir del cual se descarta
 CAMPOS = ["chunk_id", "doc_id", "origen", "simulado", "tipo_documento", "tipo_necesidad",
           "nombre_necesidad", "subtipo", "publico", "sensible", "etapa", "curso", "titulo",
-          "problema", "solucion", "resultado", "fuentes", "texto", "modelo", "fecha"]
+          "problema", "solucion", "resultado", "fuentes", "texto", "modelo", "fecha", "fecha_hora"]
+OPCIONALES = ["chunk_id", "fecha_hora"]   # los pone guardar_caso() si no vienen
 
 # Formato que se le exige al modelo (Ollama lo fuerza con "format")
 ESQUEMA_MODELO = {
@@ -273,7 +274,7 @@ def escribir_casos(casos, ruta=SALIDA):
 def guardar_caso(caso, casos):
     """Comprueba el caso (venga de donde venga: modelo, web...) y lo añade a la lista `casos`
     con su chunk_id. Devuelve el motivo si no se añade, o None. No escribe el fichero."""
-    faltan = [c for c in CAMPOS if c not in caso and c != "chunk_id"]
+    faltan = [c for c in CAMPOS if c not in caso and c not in OPCIONALES]
     if faltan:
         return f"faltan campos: {faltan}"
     if caso["etapa"] not in ETAPAS:
@@ -292,6 +293,8 @@ def guardar_caso(caso, casos):
                if c["chunk_id"].startswith(f"{prefijo}-{caso['tipo_necesidad']}-")]
     caso = {c: caso.get(c) for c in CAMPOS}            # mismo orden de campos siempre
     caso["chunk_id"] = f"{prefijo}-{caso['tipo_necesidad']}-{max(numeros, default=0) + 1:04d}"
+    # Hora exacta en que se guarda: para ver en Kibana cada caso en su minuto (tiempo real)
+    caso["fecha_hora"] = caso["fecha_hora"] or datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     casos.append(caso)
     return None
 

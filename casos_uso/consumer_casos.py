@@ -107,6 +107,7 @@ try:
             print(f"Necesidad: {casos[-1]['nombre_necesidad']}")
             print(f"Curso: {casos[-1]['curso']}")
             print(f"Título: {casos[-1]['titulo']}")
+            print(f"Hora: {casos[-1]['fecha_hora']}")
             error_logstash = enviar_a_logstash(casos[-1])
             if error_logstash:
                 print(f"AVISO: no se pudo enviar a Logstash ({error_logstash})")
