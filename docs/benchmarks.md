@@ -406,7 +406,7 @@ La regla se fijó **antes** de ejecutar el benchmark (`benchmark/README.md`): se
 
 ## 7. Limitaciones: lo que NO demuestran estos números
 
-Hay que ser honestos con esto, sobre todo si se cuenta en la memoria o en la presentación.
+Estos resultados tienen límites que conviene tener en cuenta al interpretarlos.
 
 1. **El juez es un LLM, no una persona.** Las notas de fidelidad, utilidad y citas las pone `gemma4:31b`. Un LLM puede equivocarse o ser demasiado blando. Las notas automáticas (responde, se abstiene, hechos, cita) son más objetivas, pero más simples.
 2. **El juez Gemma está sesgado a favor de gemma4.** Por eso la tabla marca `juez_pariente = sí (ojo)` y no elegimos gemma4 por su nota del juez.

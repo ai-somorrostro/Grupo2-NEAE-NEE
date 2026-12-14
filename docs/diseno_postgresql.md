@@ -1,6 +1,6 @@
 # Diseño de la base de datos PostgreSQL · Preparación de datos NEAE
 
-9 dic 2026 · Aimar · Reto 1 DataMind · Grupo 2
+Reto 1 · DataMind
 
 ## Objetivo
 
