@@ -146,7 +146,31 @@ concretos. Cada fallo, su causa y el cambio aplicado:
 | Conteo correcto, pero "no encuentro esa información exacta"; lista desordenada y TEL desarrollado mal | Los conteos iban por fragmentos, con códigos y sin decir qué es un "documento" | Conteos ordenados por documentos, con el nombre del diccionario y la aclaración de tipos |
 | Desarrolla "PTI" como algo que no es y busca eso | El modelo expande siglas por su cuenta | Instrucción y pista fija: buscar las siglas tal cual con palabras clave |
 
-Tras reconstruir la API se repite la ejecución para comparar con la anterior.
+Segunda ejecución con estos cambios
+([`evidencias_api/resumen.md`](../pruebas/resultados/evidencias_api/resumen.md)):
+
+| Consulta | Antes | Después de la 1.ª ronda |
+|---|---|---|
+| ¿Cuántas guías hay sobre TDAH? | Cuenta 4, pero dice "no encuentro" | "Hay 4 documentos [datos]" y aclara qué tipos incluyen |
+| ¿Qué necesidades tienen más documentos? | Desordenado y TEL mal desarrollado | General 32, TEA 20, salud mental 19, en orden |
+| ¿Qué es el PTI (Gobierno Vasco)? | Inventa el significado | Sigue desarrollando la sigla al buscar, pero ya no lo inventa en la respuesta |
+| Pautas de TEA desde el 1-12-2026 | Usa el filtro; el redactor dice "no encuentro" | Esta vez no usa el filtro: escribe la fecha dentro de la consulta |
+| Cuántas guías de dislexia + adaptaciones | No cuenta | Cuenta (2), pero hace una sola búsqueda fiable y `decidir()` pide dos |
+| Comparativa por meses | Correcta | Correcta, pero un paso con `desde` daba **error 400** en `/evolucion` |
+
+La evaluación de 48 preguntas no empeora: decisión correcta 98 % igual que antes; "hechos
+clave" pasa de 80 % a 77 % por tres preguntas que se mueven en ambos sentidos con respuestas
+correctas redactadas con otras palabras (la métrica busca palabras exactas).
+
+Conclusión: las instrucciones en el prompt no bastan con un modelo de 9B; lo que se cumple
+siempre es lo que hace el código. Segunda ronda:
+
+| Fallo | Cambio |
+|---|---|
+| No usa el filtro de fecha | `fechas_de()` lee la fecha de la pregunta ("1 de diciembre de 2026", "15/11/2026", "a partir de marzo de 2025") y su papel (desde/hasta), y se la da al agente ya en AAAA-MM-DD como pista fija |
+| Cantidad + otra parte con una sola búsqueda | Si la inicial no basta, la pista de CANTIDAD pide contar y DOS búsquedas |
+| Abre con "No encuentro…" y luego da información citada | `quitar_no_encuentro_inicial()` quita esa primera frase si detrás hay citas `[n]` o `[datos]`; si no hay citas (abstención real) no se toca |
+| Error 400 en `/evolucion` con mes/año y `desde` | Los límites del histograma (`extended_bounds`) se recortan al formato del intervalo (2026-12, 2026) |
 
 ## 4. Riesgos, privacidad, seguridad y sesgos
 

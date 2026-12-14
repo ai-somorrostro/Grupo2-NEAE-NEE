@@ -279,6 +279,53 @@ def test_resolver_pasa_datos_y_filtros_al_redactor(monkeypatch):
     assert "desde 2026-12-01" in recibido["fi"]
 
 
+# --- Segunda ronda (pruebas/resultados/evidencias_api) ---
+
+@pytest.mark.parametrize("pregunta, esperado", [
+    ("¿Qué pautas sobre TEA se han incorporado desde el 1 de diciembre de 2026?",
+     [("desde", "2026-12-01")]),
+    ("Documentos añadidos a partir de marzo de 2025", [("desde", "2025-03-01")]),
+    ("¿Qué había hasta el 15/11/2026?", [("hasta", "2026-11-15")]),
+    ("Guías cargadas antes de 2026-10-31", [("hasta", "2026-10-31")]),
+    ("¿Qué pasó el 3 de mayo de 2026?", [(None, "2026-05-03")]),
+    ("Fecha imposible 31/02/2026", []),
+    ("¿Qué pautas hay para TDAH?", []),
+])
+def test_fechas_de_la_pregunta(pregunta, esperado):
+    assert agente.fechas_de(pregunta) == esperado
+
+
+def test_pista_de_fecha_para_el_agente(monkeypatch):
+    llm = LLMFalso([])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    agente.buscar("¿Qué pautas sobre TEA se han incorporado desde el 1 de diciembre de 2026?",
+                  MotorFalso({}))
+    assert 'desde="2026-12-01"' in llm.mensajes[0][1]["content"]
+
+
+def test_pista_de_cantidad_pide_dos_busquedas_si_la_inicial_no_basta(monkeypatch):
+    llm = LLMFalso([])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    agente.buscar("¿Cuántas guías hay sobre dislexia y qué adaptaciones proponen?", MotorFalso({}))
+    assert "DOS búsquedas" in llm.mensajes[0][1]["content"]
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("No encuentro esa información específica sobre X, pero sí hay pautas. Permitir el "
+     "movimiento [3].", "Permitir el movimiento [3]."),
+    ("No encuentro esa información en los documentos disponibles.\n\nHay 2 documentos [datos].",
+     "Hay 2 documentos [datos]."),
+    ("No encuentro esa información en los documentos disponibles.",
+     "No encuentro esa información en los documentos disponibles."),
+    ("No encuentro esa información. Los fragmentos no hablan del PTI.",
+     "No encuentro esa información. Los fragmentos no hablan del PTI."),
+    ("Permitir el movimiento [1]. No encuentro más.", "Permitir el movimiento [1]. No encuentro más."),
+])
+def test_quitar_no_encuentro_inicial(texto, esperado):
+    from chatbot.generador import quitar_no_encuentro_inicial
+    assert quitar_no_encuentro_inicial(texto) == esperado
+
+
 # --- Filtro de datos personales del registro (riesgo R1) ---
 
 from chatbot.anonimizar import anonimizar  # noqa: E402

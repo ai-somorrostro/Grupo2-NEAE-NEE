@@ -227,7 +227,11 @@ class Buscador:
         histograma = {"field": "cargado_en", "calendar_interval": intervalo,
                       "format": INTERVALOS[intervalo], "min_doc_count": 0}
         if desde or hasta:
-            histograma["extended_bounds"] = {k: v for k, v in (("min", desde), ("max", hasta)) if v}
+            # extended_bounds se lee con el "format" del histograma (yyyy-MM, yyyy...): una fecha
+            # completa con intervalo mes daba error 400. Se recorta al formato del intervalo.
+            largo = len(INTERVALOS[intervalo])
+            histograma["extended_bounds"] = {k: str(v)[:largo] for k, v in
+                                             (("min", desde), ("max", hasta)) if v}
         sub = {"documentos": {"cardinality": {"field": "doc_id"}}}
         if campo:
             sub["grupos"] = {"terms": {"field": campo, "size": 20},
