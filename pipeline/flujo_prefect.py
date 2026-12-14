@@ -16,7 +16,7 @@ Convierte los scripts 01-06 en un flow de Prefect. Cada fase es una task:
       ├── transformacion
       ├── integracion
       └── dataset_final         si la validación falla, el flow falla
-  ├── embeddings          (05)  EmbeddingGemma 2, incremental      · reintentos
+  ├── embeddings          (05)  pplx-embed-context, incremental    · reintentos
   ├── cargar_elastic      (06)  índice neae-chunks, incremental    · reintentos
   └── publicar_kafka      (07)  productor: eventos nuevo/modificado/borrado -> topic neae.eventos · reintentos
 

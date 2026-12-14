@@ -17,6 +17,8 @@ revisar junto al código.
 | [`../elastic/config/README.md`](../elastic/config/README.md) | Configuración de los 3 nodos, Kibana y Logstash, y la prueba de caída de nodo. |
 | [`../elastic/ilm/README.md`](../elastic/ilm/README.md) | Políticas ILM, index templates, alias, data stream e índices históricos. |
 | [`../api/README_api.md`](../api/README_api.md) | API FastAPI de recuperación y filtros. |
+| [`../scripts/README.md`](../scripts/README.md) | Ingesta: scraping, conversión, imágenes, troceo, limpieza, embeddings y carga, paso a paso. |
+| [`../chatbot/README.md`](../chatbot/README.md) | Chatbot RAG agéntico: recorrido de una pregunta, módulos, configuración y pruebas. |
 | [`../benchmark/README.md`](../benchmark/README.md) | Metodología y resultados de los benchmarks. |
 | [`../casos_uso/README.md`](../casos_uso/README.md) | Kafka, Prefect, casos sintéticos y dashboards. |
 | [`../pruebas/resultados/evaluacion.md`](../pruebas/resultados/evaluacion.md) | Evaluación final del chatbot. |
