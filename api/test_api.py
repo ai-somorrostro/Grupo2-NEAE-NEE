@@ -198,11 +198,22 @@ def test_evolucion_por_mes_y_necesidad():
     hist = es.ultima["aggs"]["periodos"]
     assert hist["date_histogram"]["field"] == "cargado_en"
     assert hist["date_histogram"]["calendar_interval"] == "month"
-    assert hist["date_histogram"]["extended_bounds"] == {"min": "2026-11-01"}
+    # los límites van en el formato del intervalo (con la fecha completa ES daba 400)
+    assert hist["date_histogram"]["extended_bounds"] == {"min": "2026-11"}
     assert hist["aggs"]["grupos"]["terms"]["field"] == "tipo_necesidad"
     filtro = es.ultima["query"]["bool"]["filter"]
     assert {"term": {"organismo": "gobierno_vasco"}} in filtro
     assert {"range": {"cargado_en": {"gte": "2026-11-01"}}} in filtro
+
+
+def test_evolucion_limites_en_formato_del_intervalo():
+    for intervalo, esperado in (("year", "2020"), ("month", "2020-01"), ("day", "2020-01-01")):
+        c, es = cliente()
+        with c:
+            c.get("/evolucion", params={"intervalo": intervalo, "desde": "2020-01-01",
+                                        "hasta": "2026-12-31"}, headers={"X-API-Key": CLAVE})
+        limites = es.ultima["aggs"]["periodos"]["date_histogram"]["extended_bounds"]
+        assert limites["min"] == esperado and len(limites["max"]) == len(esperado)
 
 
 def test_evolucion_valida_parametros():

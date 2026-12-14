@@ -326,6 +326,39 @@ def _argumentos(llamada):
 
 
 _CANTIDAD = re.compile(r"\bcu[aá]nt[oa]s?\b|\bn[uú]mero de\b", re.IGNORECASE)
+_MESES = {m: i for i, m in enumerate(
+    ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+     "septiembre", "octubre", "noviembre", "diciembre"), start=1)}
+_FECHA_TEXTO = re.compile(
+    r"(?:(?P<dia>\d{1,2})\s+de\s+)?(?P<mes>" + "|".join(_MESES) + r")(?:\s+de(?:l)?)?\s+(?P<anio>\d{4})"
+    r"|(?P<iso>\d{4}-\d{2}-\d{2})"
+    r"|(?P<d>\d{1,2})/(?P<m>\d{1,2})/(?P<a>\d{4})", re.IGNORECASE)
+_ANTES_DESDE = re.compile(r"(desde|a partir|después|despues|tras)\W*(el|del|de|la)?\W*$", re.IGNORECASE)
+_ANTES_HASTA = re.compile(r"(hasta|antes)\W*(el|del|de|la)?\W*$", re.IGNORECASE)
+
+
+def fechas_de(pregunta):
+    """
+    Fechas escritas en la pregunta, en AAAA-MM-DD, con su papel: [("desde", "2026-12-01"), ...].
+    El papel sale de la palabra de delante ("desde", "a partir de", "hasta", "antes de");
+    si no hay, es None. "diciembre de 2026" sin día cuenta como el día 1.
+    """
+    encontradas = []
+    for m in _FECHA_TEXTO.finditer(pregunta):
+        try:
+            if m["iso"]:
+                fecha = date.fromisoformat(m["iso"])
+            elif m["a"]:
+                fecha = date(int(m["a"]), int(m["m"]), int(m["d"]))
+            else:
+                fecha = date(int(m["anio"]), _MESES[m["mes"].lower()], int(m["dia"] or 1))
+        except ValueError:
+            continue
+        antes = pregunta[max(0, m.start() - 20):m.start()]
+        papel = ("desde" if _ANTES_DESDE.search(antes) else
+                 "hasta" if _ANTES_HASTA.search(antes) else None)
+        encontradas.append((papel, fecha.isoformat()))
+    return encontradas
 _SIGLAS = re.compile(r"\b[A-ZÁÉÍÓÚÑ]{2,6}\b")
 
 
@@ -333,8 +366,17 @@ def _pistas(pregunta, inicial):
     """Avisos fijos para el agente: el modelo pequeño a veces se salta estos casos."""
     pistas = []
     if _CANTIDAD.search(pregunta):
-        pistas.append("La pregunta pide una CANTIDAD: usa contar_documentos (y además una "
-                      "búsqueda si también pregunta otra cosa).")
+        otra = ("además una búsqueda" if inicial["hay_respuesta"] else
+                "además DOS búsquedas distintas (hacen falta dos fiables para usar sus fragmentos)")
+        pistas.append(f"La pregunta pide una CANTIDAD: usa contar_documentos, y {otra} si "
+                      f"también pregunta otra cosa.")
+    for papel, fecha in fechas_de(pregunta):
+        if papel:
+            pistas.append(f"La pregunta tiene una fecha: pon {papel}=\"{fecha}\" en las "
+                          f"herramientas (es un filtro, NO la escribas dentro de la consulta).")
+        else:
+            pistas.append(f"La pregunta menciona la fecha {fecha}: si se refiere a cuándo se "
+                          f"incorporaron los documentos, úsala como filtro desde/hasta.")
     siglas = sorted(set(_SIGLAS.findall(pregunta)))
     if siglas and not inicial["hay_respuesta"]:
         pistas.append(f"La pregunta tiene siglas ({', '.join(siglas)}): búscalas tal cual con "
