@@ -14,12 +14,13 @@ from chatbot.contexto import (CONTEXTUALIZAR, REFORMULAR, SISTEMA, construir_con
                               construir_prompt)
  
  
-def generar_respuesta(pregunta, fragmentos):
-    """Devuelve el texto de la respuesta escrita por el LLM a partir de los fragmentos."""
+def generar_respuesta(pregunta, fragmentos, datos=None):
+    """Devuelve el texto de la respuesta escrita por el LLM a partir de los fragmentos
+    (y de los conteos del índice, si el agente los ha pedido)."""
     contexto = construir_contexto(fragmentos)
     mensajes = [
         {"role": "system", "content": SISTEMA},
-        {"role": "user", "content": construir_prompt(pregunta, contexto)},
+        {"role": "user", "content": construir_prompt(pregunta, contexto, datos)},
     ]
     respuesta = ollama.chat(
         model=config.MODELO_LLM,

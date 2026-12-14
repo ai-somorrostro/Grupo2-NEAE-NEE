@@ -1,0 +1,169 @@
+"""
+test_agente.py · Pruebas del agente sin GPU, sin Ollama y sin Elasticsearch.
+
+Se sustituye el LLM por uno falso que pide unas herramientas fijas, y el motor de
+búsqueda por uno falso. Así se comprueba el bucle: elección de herramientas, límite
+de pasos, traza, errores y decisión de responder o abstenerse.
+
+  pytest pruebas/test_agente.py -q
+"""
+from types import SimpleNamespace
+
+import pytest
+
+from chatbot import agente, config
+
+
+def llamada(nombre, **args):
+    return SimpleNamespace(function=SimpleNamespace(name=nombre, arguments=args))
+
+
+class LLMFalso:
+    """Devuelve, en cada paso, las llamadas a herramientas de la lista (luego nada)."""
+
+    def __init__(self, pasos):
+        self.pasos = list(pasos)
+        self.mensajes = []
+
+    def __call__(self, model, messages, tools=None, **_):
+        self.mensajes.append(list(messages))
+        llamadas = self.pasos.pop(0) if self.pasos else []
+        return {"message": {"role": "assistant", "content": "" if llamadas else "LISTO",
+                            "tool_calls": llamadas}}
+
+
+class MotorFalso:
+    def __init__(self, notas):
+        self.notas = dict(notas)        # consulta -> nota del reranker
+        self.llamadas = []
+
+    def buscar(self, consulta, k=5, tipo_necesidad=None, modo="semantica",
+               tipo_documento=None, organismo=None):
+        self.llamadas.append((consulta, modo, tipo_necesidad, tipo_documento, organismo))
+        nota = self.notas.get(consulta, 0.1)
+        return {"hay_respuesta": nota >= 0.95, "puntuacion_max": nota, "umbral": 0.95,
+                "fragmentos": [{"chunk_id": f"{consulta}-1", "titulo_documento": "Guía",
+                                "texto": "texto", "puntuacion_reranker": nota}], "ms": {}}
+
+    def estadisticas(self, campo, tipo_necesidad=None, tipo_documento=None, organismo=None):
+        return {"campo": campo, "total_documentos": 9, "total_fragmentos": 120,
+                "grupos": [{"valor": "tdah", "documentos": 6, "fragmentos": 80}]}
+
+
+@pytest.fixture(autouse=True)
+def sin_csv(monkeypatch):
+    agente._valores.clear()
+
+
+def test_busca_primero_la_pregunta_y_luego_elige_herramientas(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_palabras_clave", consulta="SAAC", tipo_necesidad="tea")],
+                    [llamada("buscar_semantica", consulta="comunicación alternativa")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    motor = MotorFalso({"SAAC": 0.99, "comunicación alternativa": 0.97})
+    r = agente.buscar("¿Qué es un SAAC?", motor)
+    assert [t["herramienta"] for t in r["traza"]] == ["buscar_semantica", "buscar_palabras_clave",
+                                                      "buscar_semantica"]
+    assert r["traza"][0]["inicial"] and motor.llamadas[0][0] == "¿Qué es un SAAC?"
+    assert motor.llamadas[1] == ("SAAC", "palabras_clave", "tea", None, None)
+    assert "Mejor nota" in llm.mensajes[0][1]["content"]     # el LLM ve la búsqueda inicial
+    assert all("ms" in t for t in r["traza"])
+    hay, fragmentos, mejor, _ = agente.decidir(r)
+    assert hay and mejor == 0.99 and fragmentos[0]["chunk_id"] == "SAAC-1"
+
+
+def test_si_la_inicial_basta_el_agente_puede_parar(monkeypatch):
+    monkeypatch.setattr(agente.ollama, "chat", LLMFalso([]))
+    r = agente.buscar("¿Qué es la dislexia?", MotorFalso({"¿Qué es la dislexia?": 0.99}))
+    assert len(r["traza"]) == 1 and agente.decidir(r)[0] is True
+
+
+def test_respeta_el_limite_de_pasos(monkeypatch):
+    infinito = [[llamada("buscar_semantica", consulta=f"consulta {i}")] for i in range(20)]
+    monkeypatch.setattr(agente.ollama, "chat", LLMFalso(infinito))
+    r = agente.buscar("pregunta", MotorFalso({}))
+    assert len(r["traza"]) == 1 + config.MAX_PASOS
+
+
+def test_filtro_del_docente_manda(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="pautas aula", tipo_necesidad="tea")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    motor = MotorFalso({})
+    agente.buscar("pautas aula", motor, tipo_necesidad="tdah")
+    assert [m[2] for m in motor.llamadas] == ["tdah", "tdah"]
+
+
+def test_herramienta_inexistente_y_errores_no_rompen(monkeypatch):
+    llm = LLMFalso([[llamada("borrar_indice")], [llamada("buscar_semantica", consulta="")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("¿Qué es la dislexia?", MotorFalso({}))
+    assert "error" in r["traza"][1] and "error" in r["traza"][2]
+
+
+def test_si_el_llm_falla_queda_la_busqueda_inicial(monkeypatch):
+    def roto(*a, **k):
+        raise ConnectionError("Ollama apagado")
+    monkeypatch.setattr(agente.ollama, "chat", roto)
+    r = agente.buscar("¿Qué es la dislexia?", MotorFalso({"¿Qué es la dislexia?": 0.99}))
+    assert r["traza"][-1]["herramienta"] == "agente" and "error" in r["traza"][-1]
+    assert agente.decidir(r)[0] is True
+
+
+def test_una_sola_busqueda_del_agente_no_basta_para_responder(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="otra")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("original", MotorFalso({"otra": 0.99}))
+    assert agente.decidir(r)[0] is False          # la inicial no llega y solo una sí
+
+
+def test_dos_busquedas_del_agente_si_bastan(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="otra"),
+                     llamada("buscar_palabras_clave", consulta="sigla")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("original", MotorFalso({"otra": 0.99, "sigla": 0.96}))
+    assert agente.decidir(r)[0] is True
+
+
+def test_conteos(monkeypatch):
+    llm = LLMFalso([[llamada("contar_documentos", agrupar_por="tipo_necesidad")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("¿Cuántas guías hay de TDAH?", MotorFalso({}))
+    assert r["estadisticas"] and "6 documentos" in agente.texto_estadisticas(r)
+
+
+# --- Filtro de datos personales del registro (riesgo R1) ---
+
+from chatbot.anonimizar import anonimizar  # noqa: E402
+from chatbot import registro_elastic  # noqa: E402
+
+
+@pytest.mark.parametrize("entrada, esperado", [
+    ("Mi alumno Iker Etxeberria de 3º B tiene TDAH", "Mi alumno [PERSONA] de [AULA] tiene TDAH"),
+    ("Tengo una alumna que se llama María José", "Tengo una alumna que se llama [PERSONA]"),
+    ("El niño Jon no para quieto", "El niño [PERSONA] no para quieto"),
+    ("Escribid a aitor.g@gmail.com o al 688 123 456", "Escribid a [EMAIL] o al [TELEFONO]"),
+    ("DNI 12345678Z, nacida el 03/05/2014", "DNI [DNI], nacida el [FECHA]"),
+    # lo que no es un dato personal se queda igual
+    ("alumno TDAH en clase", "alumno TDAH en clase"),
+    ("alumna con Síndrome de Down", "alumna con Síndrome de Down"),
+    ("Tengo un Alumno Que no habla", "Tengo un Alumno Que no habla"),
+])
+def test_anonimizar(entrada, esperado):
+    assert anonimizar(entrada) == esperado
+
+
+def test_el_registro_no_guarda_datos_personales():
+    doc = registro_elastic._documento({"pregunta": "Mi alumna Ane López no lee bien",
+                                       "respuesta": "Para Ane López se recomienda...",
+                                       "busquedas": ["Ane López lectura"], "tiempo_s": 1.0})
+    texto = str(doc)
+    assert "López" not in texto and doc["pregunta"] == "Mi alumna [PERSONA] no lee bien"
+
+
+@pytest.mark.parametrize("alumno, alumna", [
+    ("¿Qué medidas ayudan a mi alumno con TEA?", "¿Qué medidas ayudan a mi alumna con TEA?"),
+    ("Tengo un alumno que no habla", "Tengo una alumna que no habla"),
+    ("los alumnos con TDAH", "las alumnas con TDAH"),
+])
+def test_la_busqueda_no_depende_del_genero(alumno, alumna):
+    assert agente.neutra(alumno) == agente.neutra(alumna)
+    assert "alumnado" in agente.neutra(alumno)

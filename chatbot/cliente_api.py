@@ -52,13 +52,17 @@ def necesidades(timeout=5):
         raise ErrorAPI(f"No puedo pedir la lista de necesidades a la API: {e}") from e
 
 
-def buscar(pregunta, k=5, tipo_necesidad=None):
-    """Pregunta a la API y devuelve hay_respuesta, puntuacion_max, umbral, fragmentos y ms."""
+def buscar(pregunta, k=5, tipo_necesidad=None, modo="semantica", tipo_documento=None,
+           organismo=None):
+    """Pregunta a la API y devuelve hay_respuesta, puntuacion_max, umbral, fragmentos y ms.
+    modo: semantica (kNN), palabras_clave (BM25) o hibrida. Filtros opcionales."""
     if not config.API_CLAVE:
         raise ErrorAPI("Falta API_CLAVE en el .env: la API rechazaría la petición")
-    cuerpo = {"pregunta": pregunta, "k": k}
-    if tipo_necesidad:
-        cuerpo["tipo_necesidad"] = tipo_necesidad
+    cuerpo = {"pregunta": pregunta, "k": k, "modo": modo}
+    for campo, valor in (("tipo_necesidad", tipo_necesidad), ("tipo_documento", tipo_documento),
+                         ("organismo", organismo)):
+        if valor:
+            cuerpo[campo] = valor
     try:
         r = requests.post(f"{config.API_URL}/buscar", json=cuerpo,
                           headers={"X-API-Key": config.API_CLAVE},
@@ -79,3 +83,32 @@ def buscar(pregunta, k=5, tipo_necesidad=None):
         "fragmentos": [_mapear(f) for f in datos.get("fragmentos", [])],
         "ms": datos.get("ms", {}),
     }
+
+
+def estadisticas(campo="tipo_necesidad", tipo_necesidad=None, tipo_documento=None,
+                 organismo=None):
+    """Conteos del índice por campo (GET /estadisticas)."""
+    parametros = {"campo": campo}
+    for nombre, valor in (("tipo_necesidad", tipo_necesidad), ("tipo_documento", tipo_documento),
+                          ("organismo", organismo)):
+        if valor:
+            parametros[nombre] = valor
+    try:
+        r = requests.get(f"{config.API_URL}/estadisticas", params=parametros,
+                         headers={"X-API-Key": config.API_CLAVE}, timeout=config.API_TIMEOUT)
+    except requests.RequestException as e:
+        raise ErrorAPI(f"Fallo al llamar a la API: {e}") from e
+    if r.status_code != 200:
+        raise ErrorAPI(f"La API devolvió {r.status_code}: {r.text[:200]}")
+    return r.json()
+
+
+class MotorAPI:
+    """Lo que necesita el agente (chatbot/agente.py) para buscar, usando la API por HTTP."""
+
+    def buscar(self, consulta, k=5, tipo_necesidad=None, modo="semantica",
+               tipo_documento=None, organismo=None):
+        return buscar(consulta, k, tipo_necesidad, modo, tipo_documento, organismo)
+
+    def estadisticas(self, campo, tipo_necesidad=None, tipo_documento=None, organismo=None):
+        return estadisticas(campo, tipo_necesidad, tipo_documento, organismo)

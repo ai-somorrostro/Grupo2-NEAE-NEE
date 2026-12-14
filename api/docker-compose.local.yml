@@ -9,6 +9,10 @@ services:
   api:
     environment:
       HF_HUB_OFFLINE: "0"                  # la primera vez hay que descargar los modelos
+      OLLAMA_HOST: http://host.docker.internal:11434   # Ollama del PC (para /preguntar)
+    network_mode: bridge                   # en Docker Desktop la red del anfitrión no sirve
+    ports:
+      - "8000:8000"
     volumes: !override
       - hf-cache:/hf
       - ../certs/http_ca.crt:/certs/http_ca.crt:ro   # mismo sitio que en el clúster: certs/ del repo

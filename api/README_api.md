@@ -12,8 +12,10 @@ pregunta ─▶ pplx-embed-context ─▶ Elasticsearch (kNN, 20 candidatos) ─
 | Método | Ruta | Clave | Qué hace |
 | --- | --- | --- | --- |
 | GET | `/salud` | no | Estado, índice y número de chunks |
-| POST | `/buscar` | sí | Pregunta → fragmentos + `hay_respuesta` |
+| POST | `/buscar` | sí | Pregunta → fragmentos + `hay_respuesta` (semántica, palabras clave o híbrida, con filtros) |
 | GET | `/necesidades` | sí | Tipos de necesidad del índice y sus chunks |
+| GET | `/estadisticas` | sí | Cuántos documentos y fragmentos hay por necesidad, tipo, fuente, público u origen |
+| POST | `/preguntar` | sí | El asistente completo: agente + reranker + respuesta del LLM con citas y traza |
 | GET | `/docs` | no | Documentación interactiva |
 
 La clave va en la cabecera `X-API-Key`.
@@ -24,8 +26,38 @@ curl -s -X POST http://192.168.136.227:8000/buscar \
   -d '{"pregunta": "¿Qué adaptaciones hay para un alumno con TDAH?", "k": 5}'
 ```
 
-`hay_respuesta` es `true` si el mejor fragmento supera el umbral del reranker (0.988, sacado
-del benchmark). Si es `false`, el modelo de respuesta debe decir que no tiene esa información.
+`hay_respuesta` es `true` si el mejor fragmento supera el umbral del reranker (0.988 en el
+benchmark; en el clúster `RERANKER_UMBRAL=0.95`). Si es `false`, el modelo de respuesta debe
+decir que no tiene esa información.
+
+### Modos de búsqueda y filtros (`POST /buscar`)
+
+| Campo | Valores | Para qué |
+|---|---|---|
+| `modo` | `semantica` (por defecto), `palabras_clave`, `hibrida` | kNN con embeddings; BM25 con tolerancia a erratas (siglas, nombres exactos); las dos juntas |
+| `tipo_necesidad` | código del diccionario (`tdah`, `tea`...) | solo esa necesidad |
+| `tipo_documento` | `guia`, `protocolo`, `ficha`, `web`... | solo ese tipo |
+| `organismo` | `gobierno_vasco`, `orientacion`, `otros`... | solo esa fuente |
+| `desde`, `hasta` | fechas `AAAA-MM-DD` | cargados en el índice en ese periodo |
+
+Todos los modos pasan por el reranker, así que el umbral vale igual. Las consultas de
+Elasticsearch que hay detrás están en [`elastic/consultas.md`](../elastic/consultas.md).
+
+```bash
+curl -s -X POST http://192.168.136.227:8000/buscar -H "X-API-Key: $API_CLAVE"   -H "Content-Type: application/json"   -d '{"pregunta": "protocolo SAAC", "modo": "palabras_clave", "tipo_documento": "protocolo"}'
+
+curl -s "http://192.168.136.227:8000/estadisticas?campo=tipo_documento" -H "X-API-Key: $API_CLAVE"
+```
+
+### El asistente completo (`POST /preguntar`)
+
+Usa el agente de [`chatbot/agente.py`](../chatbot/agente.py) con el buscador de la propia API y
+el LLM de Ollama (`OLLAMA_HOST`). Devuelve `respuesta`, `abstencion`, `fuentes`, `traza` (cada
+herramienta que ha usado el agente, con sus argumentos, resultado y milisegundos) y `tiempos`.
+
+```bash
+curl -s -X POST http://192.168.136.227:8000/preguntar -H "X-API-Key: $API_CLAVE"   -H "Content-Type: application/json" -d '{"pregunta": "¿Qué es un SAAC y cuándo se usa?"}'
+```
 
 ## Configuración (`.env` de la raíz)
 

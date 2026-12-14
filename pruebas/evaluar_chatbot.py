@@ -18,8 +18,10 @@ Para cada pregunta mide:
  
 Uso (en el clúster, desde la raíz del repo):
     python -m pruebas.evaluar_chatbot
+    python -m pruebas.evaluar_chatbot agente     (guarda evaluacion_agente.csv / .md)
 Tarda unos minutos. Deja el detalle en pruebas/resultados/evaluacion.csv
 y un resumen en pruebas/resultados/evaluacion.md (para la memoria del reto).
+Con AGENTE=0 en el entorno se evalúa la búsqueda fija (sin agente), para comparar.
 """
 import csv
 import json
@@ -68,6 +70,8 @@ def evaluar(caso, debe_responder):
         "nota_reranker": r["mejor_nota_reranker"],
         "tiempo_s": r["tiempo_s"],
         "busquedas": " | ".join(r.get("busquedas", [])),
+        # herramientas que eligió el agente, en orden (vacío si se usa la búsqueda fija)
+        "herramientas": " > ".join(p["herramienta"] for p in r.get("traza") or []),
         "respuesta": r["respuesta"].replace("\n", " ")[:500],
     }
  
@@ -78,6 +82,8 @@ def media(filas, campo):
  
  
 def main():
+    import sys
+    sufijo = f"_{sys.argv[1]}" if len(sys.argv) > 1 else ""
     with open(CASOS, encoding="utf-8") as f:
         casos = json.load(f)["casos"]
     preguntas = [dict(c, grupo=c["bloque"]) for c in casos]
@@ -93,7 +99,7 @@ def main():
         print(f"[{i:>2}/{len(preguntas)}] {marca} {fila['grupo']:<16} {fila['tiempo_s']:>5}s  {caso['consulta'][:70]}")
  
     SALIDA.mkdir(parents=True, exist_ok=True)
-    with open(SALIDA / "evaluacion.csv", "w", newline="", encoding="utf-8") as f:
+    with open(SALIDA / f"evaluacion{sufijo}.csv", "w", newline="", encoding="utf-8") as f:
         escritor = csv.DictWriter(f, fieldnames=list(filas[0].keys()))
         escritor.writeheader()
         escritor.writerows(filas)
@@ -112,7 +118,7 @@ def main():
     lineas += ["", f"## Fallos de decisión ({len(fallos)})", ""]
     lineas += [f"- **{f['grupo']}** (debía {'responder' if f['debe_responder'] else 'callarse'}, "
                f"nota {f['nota_reranker']}): {f['pregunta']}" for f in fallos] or ["Ninguno."]
-    (SALIDA / "evaluacion.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    (SALIDA / f"evaluacion{sufijo}.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
     print("\n" + "\n".join(lineas))
  
  

@@ -15,6 +15,9 @@ RUN pip install --no-cache-dir -r api/requirements.txt
 # La API usa cargar_modelo y codificar_consulta del 05 (mismo embedding que el índice)
 COPY scripts/05_embeddings.py scripts/05_embeddings.py
 COPY api/*.py api/
+# /preguntar reutiliza el agente y el generador del chatbot
+COPY chatbot/*.py chatbot/
+COPY config/diccionario_necesidades.csv config/diccionario_necesidades.csv
 
 # Sin root dentro del contenedor (mismo UID que el usuario g2, para leer la caché de modelos)
 ARG UID=1001
