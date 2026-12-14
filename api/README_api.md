@@ -89,6 +89,21 @@ herramienta que ha usado el agente, con sus argumentos, resultado y milisegundos
 curl -s -X POST http://192.168.136.227:8000/preguntar -H "X-API-Key: $API_CLAVE"   -H "Content-Type: application/json" -d '{"pregunta": "¿Qué es un SAAC y cuándo se usa?"}'
 ```
 
+### Evidencias de consultas y trazas
+
+[`pruebas/evidencias_api.py`](../pruebas/evidencias_api.py) lanza contra la API en marcha una
+pregunta pensada para cada herramienta del agente (semántica, palabras clave, filtro por fuente
+y por fecha, conteos, comparativa entre periodos, una pregunta con varias partes y una fuera del
+corpus) y comprueba la validación (sin clave → 401, datos malos → 422):
+
+```bash
+python -m pruebas.evidencias_api --logs neae-api
+```
+
+Deja en `pruebas/resultados/evidencias_api/` un JSON por consulta (petición sin la clave,
+respuesta y traza del agente), `resumen.md` (qué herramientas usó el agente en cada consulta y si
+hizo lo esperado) y `api.log` (los logs del contenedor mientras se lanzaban las consultas).
+
 ## Configuración (`.env` de la raíz)
 
 Usa las mismas variables de Elasticsearch que el 06 (`ES_URL`, `ES_API_KEY`, `ES_CA_CERT`,
