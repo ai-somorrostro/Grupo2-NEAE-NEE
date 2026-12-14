@@ -90,7 +90,7 @@ PUT _ilm/policy/politica-scraping-neae-g2
         "actions": {
           "set_priority": { "priority": 100 },
           "rollover": {
-            "max_age": "7d",
+            "max_age": "1d",
             "max_primary_shard_size": "10gb"
           }
         }
@@ -117,6 +117,10 @@ PUT _ilm/policy/politica-scraping-neae-g2
   }
 }
 ```
+
+El hot de `politica-scraping-neae-g2` debe tener `max_age: "1d"`. Si en el clúster
+aparece `7d`, la política no se ha aplicado correctamente: hay que actualizar la
+fase hot, no la fase warm.
 
 ```json
 PUT _ilm/policy/politica-consultas-chatbot-g2

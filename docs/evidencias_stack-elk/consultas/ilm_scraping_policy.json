@@ -1,0 +1,61 @@
+{
+  "politica-scraping-neae-g2": {
+    "version": 3,
+    "modified_date": "2026-12-14T15:36:49.936Z",
+    "policy": {
+      "phases": {
+        "warm": {
+          "min_age": "7d",
+          "actions": {
+            "forcemerge": {
+              "max_num_segments": 1
+            },
+            "readonly": {},
+            "set_priority": {
+              "priority": 50
+            }
+          }
+        },
+        "cold": {
+          "min_age": "30d",
+          "actions": {
+            "set_priority": {
+              "priority": 0
+            }
+          }
+        },
+        "hot": {
+          "min_age": "0ms",
+          "actions": {
+            "set_priority": {
+              "priority": 100
+            },
+            "rollover": {
+              "max_age": "1d",
+              "max_primary_shard_size": "10gb"
+            }
+          }
+        },
+        "delete": {
+          "min_age": "90d",
+          "actions": {
+            "delete": {
+              "delete_searchable_snapshot": true
+            }
+          }
+        }
+      }
+    },
+    "in_use_by": {
+      "indices": [
+        "scraping-neae-000002",
+        "scraping-neae-2026.12.13",
+        "scraping-neae-000001"
+      ],
+      "data_streams": [],
+      "composable_templates": [
+        "plantilla-scraping-neae-g2"
+      ]
+    }
+  }
+}

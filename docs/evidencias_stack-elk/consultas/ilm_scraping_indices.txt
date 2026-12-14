@@ -1,0 +1,10 @@
+health status index                    uuid pri rep docs.count docs.deleted store.size pri.store.size
+green  open   scraping-neae-000001      3wIEqVX3Q6-jnSbFPdX8_g 1 1 0 0 516b 258b
+green  open   scraping-neae-000002      Yvk_tFEpTV6HwPhsnX7DIQ 1 1 0 0 454b 227b
+green  open   scraping-neae-2026.12.04  1nQmzd79SmySFdtKcoeocQ 1 1 1 0 19.6kb 9.8kb
+green  open   scraping-neae-2026.12.07  iSWNmygPQDWb7VShgBWpJw 1 1 61 0 133.9kb 66.9kb
+green  open   scraping-neae-2026.12.08  bilmsn9rQ1OxXa-OxUytXA 1 1 58 0 111.2kb 55.6kb
+green  open   scraping-neae-2026.12.09  2oIOsQJ6S0mVVIlMuODJQA 1 1 58 0 85.1kb 42.5kb
+green  open   scraping-neae-2026.12.10  NlNQlawjQVSV7zZgwjFz-Q 1 1 58 0 85.1kb 42.5kb
+green  open   scraping-neae-2026.12.11  WwEu4YW8ScK6ncb78hYa1A 1 1 58 0 109.2kb 54.6kb
+green  open   scraping-neae-2026.12.13  zJ0dyAjtTMiOySchtFOP8g 1 1 0 0 498b 249b

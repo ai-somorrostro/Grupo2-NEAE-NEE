@@ -1,0 +1,40 @@
+{
+  "indices": {
+    ".ds-neae-consultas-activo-2026.12.09-000001": {
+      "index": ".ds-neae-consultas-activo-2026.12.09-000001",
+      "managed": true,
+      "policy": "politica-consultas-chatbot-g2",
+      "index_creation_date_millis": 1796819959632,
+      "time_since_index_creation": "5.1d",
+      "lifecycle_date_millis": 1796819959632,
+      "age": "5.1d",
+      "age_in_millis": 441295859,
+      "phase": "hot",
+      "phase_time_millis": 1796819960944,
+      "action": "rollover",
+      "action_time_millis": 1796819961344,
+      "step": "check-rollover-ready",
+      "step_time_millis": 1796819961344,
+      "phase_execution": {
+        "policy": "politica-consultas-chatbot-g2",
+        "phase_definition": {
+          "min_age": "0ms",
+          "actions": {
+            "set_priority": {
+              "priority": 100
+            },
+            "rollover": {
+              "max_age": "7d",
+              "max_primary_shard_docs": 200000000,
+              "min_docs": 1,
+              "max_primary_shard_size": "10gb"
+            }
+          }
+        },
+        "version": 1,
+        "modified_date_in_millis": 1796818647332
+      },
+      "skip": false
+    }
+  }
+}

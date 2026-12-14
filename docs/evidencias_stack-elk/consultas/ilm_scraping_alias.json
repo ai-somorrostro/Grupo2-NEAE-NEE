@@ -1,0 +1,16 @@
+{
+  "scraping-neae-000002": {
+    "aliases": {
+      "scraping-neae": {
+        "is_write_index": true
+      }
+    }
+  },
+  "scraping-neae-000001": {
+    "aliases": {
+      "scraping-neae": {
+        "is_write_index": false
+      }
+    }
+  }
+}
