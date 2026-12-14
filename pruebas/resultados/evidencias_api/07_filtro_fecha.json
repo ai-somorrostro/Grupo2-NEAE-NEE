@@ -1,0 +1,100 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 5.02,
+  "esperado": "buscar_semantica o buscar_palabras_clave o contar_documentos con `desde`",
+  "respuesta": {
+    "pregunta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nLos fragmentos proporcionados contienen pautas generales sobre la intervención con alumnado con Trastorno del Espectro Autista (TEA), como el uso de metodologías estructuradas (TEACCH/DUA), materiales visuales, guiones sociales y la importancia del lenguaje y la comunicación [1][2][4]. Sin embargo, ninguno de los textos incluye una fecha específica de incorporación al corpus ni menciona que estos contenidos hayan sido añadidos desde el 1 de diciembre de 2026. Por tanto, no es posible confirmar si se han incorporado nuevas pautas en esa fecha concreta basándonos únicamente en la información actual.",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9985,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Propuestas inclusivas para la intervención con el alumnado con NEAE",
+        "documento": "d1500f40e379",
+        "chunk_id": "d1500f40e379-c0125",
+        "puntuacion_reranker": 0.9985,
+        "fragmento": "El alumnado con Trastorno de Espectro de Autismo (en adelante en la TEA) tiene necesidades especiales en todas las etapas educativas, desde la Educación Infantil hasta el final de su itinerario. Nuestro trabajo deberá basarse en el LENGUAJE y la COMUNICACIÓN y los aprendizajes curriculares. Todo esto inmerso en una educación inclusiva y personalizada de calidad.\nSean cuales sean las características de este alumnado, deberemos basar nuestra intervención en las fortalezas y debilidades de cada uno.\nTeniendo en cuenta las COMPETENCIAS, la competencia para comunicarse verbalmente, sin palabras y d"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "TEA · Definición",
+        "documento": "https://inklusiogunea.euskadi.eus/es/definizioa",
+        "chunk_id": "31fd7eea8945-c0000",
+        "puntuacion_reranker": 0.9797,
+        "fragmento": "El trastorno del Espectro Autista (TEA) es una condición del neurodesarrollo que afecta a la configuración del sistema nervioso y al funcionamiento cerebral. Se caracteriza por dar lugar a dificultades para la comunicación e interacción social y para la flexibilidad del pensamiento y de la conducta de la persona que lo presenta.\n| Ver la infografía | Ver la infografía |"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Entender y atender los trastornos del aprendizaje (Navarra, 2012)",
+        "documento": "a4940f3479e9",
+        "chunk_id": "a4940f3479e9-c0004",
+        "puntuacion_reranker": 0.9196,
+        "fragmento": "- ] Proporcionar al profesorado información básica sobre la naturaleza de los trastornos de aprendizaje (TA), de forma que le ayude a comprender las características y necesidades educativas que pueden presentar algunos de sus alumnos y alumnas.\n- ] Ofrecer pautas y estrategias que orienten y apoyen al profesorado en la realización de los ajustes metodológicos y de evaluación que propicien el éxito escolar de todo su alumnado.\n- El capítulo II se centrará en el primer objetivo, proporcionando información sobre los TA y los signos que pueden alertar sobre su existencia. →\n→\n→\n- Los capítulos III"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "TEA · Guiones sociales (infografía)",
+        "documento": "3e8bf521bf49",
+        "chunk_id": "3e8bf521bf49_p001_i04-c00",
+        "puntuacion_reranker": 0.867,
+        "fragmento": ">> ¿QUÉ SON?\nLas historias sociales ayudan a que las personas con TEA comprendan situaciones cotidianas a través de un guión con instrucciones sobre qué, cuándo y cómo actuar.\n>> ¿PARA QUÉ SON NECESARIOS?\nPara que el alumnado, de una forma práctica, comprenda, interiorice y generalice las situaciones del día a día.\n- Habilidades sociales: pedir perdón, el “no” como respuesta...\n- Actividades diarias: celebraciones, salidas, ir al médico, ir a la peluquería..."
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "TEA · Escolarización",
+        "documento": "https://inklusiogunea.euskadi.eus/es/eskolaratze-garaian",
+        "chunk_id": "47a27fc802e0-c0000",
+        "puntuacion_reranker": 0.852,
+        "fragmento": "La etapa escolar es un periodo clave en el desarrollo de todo niño, y para el alumnado con Trastorno del Espectro Autista (TEA) representa una oportunidad fundamental para favorecer su aprendizaje, socialización y participación en la comunidad. Durante esta etapa, es esencial comprender sus características, necesidades educativas y estilos de aprendizaje para poder ofrecer una respuesta educativa ajustada, flexible e inclusiva. La escuela, como espacio de desarrollo personal y social, desempeña un papel crucial en la detección temprana de las necesidades de apoyo, en la implementación de metod"
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Qué pautas sobre TEA se han incorporado al corpus desde el 1 de diciembre de 2026?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.9099 (NO hay respuesta fiable).",
+        "ms": 457
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "TEA desde 2026-12-01"
+        },
+        "resumen": "Mejor nota del reranker: 0.9797 (hay respuesta fiable).",
+        "ms": 370,
+        "ms_llm": 815
+      },
+      {
+        "paso": 2,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "pautas estrategias intervenciones alumnado TEA desde 2026-12-01"
+        },
+        "resumen": "Mejor nota del reranker: 0.9985 (hay respuesta fiable).",
+        "ms": 512,
+        "ms_llm": 670
+      }
+    ],
+    "tiempos": {
+      "agente_s": 3.08,
+      "llm_s": 1.93
+    },
+    "tiempo_s": 5.01
+  }
+}

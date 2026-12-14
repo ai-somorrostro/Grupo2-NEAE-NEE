@@ -1,0 +1,73 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Cuántas guías hay sobre dislexia y qué adaptaciones proponen para los exámenes?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 4.55,
+  "esperado": "contar_documentos",
+  "respuesta": {
+    "pregunta": "¿Cuántas guías hay sobre dislexia y qué adaptaciones proponen para los exámenes?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nAunque el índice indica que existen 2 documentos relacionados con la dislexia [datos], no se han proporcionado los fragmentos de texto necesarios para conocer las adaptaciones específicas propuestas para los exámenes ni para confirmar si esos documentos son guías o de otro tipo.",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9941,
+    "umbral": 0.95,
+    "fuentes": [],
+    "estadisticas": [
+      {
+        "campo": "tipo_necesidad",
+        "total_fragmentos": 10,
+        "total_documentos": 2,
+        "grupos": [
+          {
+            "valor": "dislexia",
+            "fragmentos": 10,
+            "documentos": 2
+          }
+        ]
+      }
+    ],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Cuántas guías hay sobre dislexia y qué adaptaciones proponen para los exámenes?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.8808 (NO hay respuesta fiable).",
+        "ms": 510
+      },
+      {
+        "paso": 1,
+        "herramienta": "contar_documentos",
+        "argumentos": {
+          "agrupar_por": "tipo_necesidad",
+          "tipo_necesidad": "dislexia"
+        },
+        "resumen": "Total: 2 documentos y 10 fragmentos («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen). Por tipo_necesidad, de más a menos documentos: dislexia (Dislexia): 2 documentos (10 fragmentos)",
+        "ms": 5
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "adaptaciones exámenes dislexia evaluación pruebas",
+          "tipo_necesidad": "dislexia"
+        },
+        "resumen": "Mejor nota del reranker: 0.9941 (hay respuesta fiable).",
+        "ms": 180,
+        "ms_llm": 1383
+      }
+    ],
+    "tiempos": {
+      "agente_s": 3.64,
+      "llm_s": 0.91
+    },
+    "tiempo_s": 4.55
+  }
+}

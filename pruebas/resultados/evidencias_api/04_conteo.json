@@ -1,0 +1,104 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Cuántas guías hay sobre TDAH en el corpus?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 2.88,
+  "esperado": "contar_documentos",
+  "respuesta": {
+    "pregunta": "¿Cuántas guías hay sobre TDAH en el corpus?",
+    "respuesta": "Según los datos del índice, hay **4 documentos** relacionados con el TDAH [datos]. Estos documentos incluyen guías, protocolos, fichas y otros tipos de recursos (como webs o presentaciones) que se han dividido en un total de 37 fragmentos [datos].",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.9526,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Pautas para la inclusión educativa del alumnado con NEAE en Formación Profesional",
+        "documento": "3d7d2342ff97",
+        "chunk_id": "3d7d2342ff97-c0103",
+        "puntuacion_reranker": 0.9526,
+        "fragmento": "contenido del tema aunque presente faltas de ortografía o mala letra, ya que podría ser debido a una disgrafía o disortografía.\n- Autoevaluación: Es importante desarrollar las habilidades de autorregulación. Podemos proponer a este alumnado que evalúe su propio grado de desempeño y reflexione sobre posibles vías futuras de mejora.\nPara una mayor profundización en las medidas de apoyo a este alumnado se recomienda consultar especialmente al guía de: DOMÉNECH, A. Y PASTOR, M. (2019),\"TDAH: Trastorno por Déficit de Atención e Hiperactividad. Una guía para la atención educativa en los Ciclos Forma"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Dificultades de atención (TDAH) en la Formación Profesional",
+        "documento": "6c25980887c6",
+        "chunk_id": "6c25980887c6-c0000",
+        "puntuacion_reranker": 0.9433,
+        "fragmento": "Dificultades de atención en la Formación Profesional\nMaite Redondo Zaballos\nEquipo NeureClinic\n16 de abril de 2026\n- Trastorno por Déficit de Atención e Hiperactividad (TDAH) + Dificultades en las Funciones Ejecutivas (FFEE)\n- Ejemplos de casos reales\n2. ¿Qué se puede hacer en el contexto académico?\n- Generalidades\n- Medidas: generales y específicas\n- Ejemplos de medidas\n¿Qué es el TDAH?\nEs una dificultad específica de atención y/o de hiperactividad-impulsividad, de origen neurobiológico.\nTDA\nDéficit de atención"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Protocolos diagnósticos en neuropediatría: capítulos sobre NEAE",
+        "documento": "133593db61a0",
+        "chunk_id": "133593db61a0-c0194",
+        "puntuacion_reranker": 0.7058,
+        "fragmento": "Concepción Escofet Soteras (1) , Manuel Antonio Fernández Fernández (2) , Carme Torrents Fenoy (1) , Fernando Martín del Valle (3) , Gonzalo Ros Cervera (4) , Irene Sofía Machado Casas (5)\n(1) Unidad de Neuropediatría. Hospital de Sabadell. Corporación Sanitaria Parc Taulí. Sabadell. Barcelona (2) Instituto Andaluz de Neurología Pediátrica. Sevilla (3) Hospital Universitario Severo Ochoa. Leganés. Madrid (4) Hospital Universitario del Vinalopó. Elche. Alicante (5) Hospital Universitario San Cecilio. Granada\nEscofet Soteras C, Fernández Fernández MA, Torrents Fenoy C, Martín del Valle F, Ros Ce"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "Pautas para la inclusión educativa del alumnado con NEAE en Formación Profesional",
+        "documento": "3d7d2342ff97",
+        "chunk_id": "3d7d2342ff97-c0097",
+        "puntuacion_reranker": 0.5156,
+        "fragmento": "Características, 1 = Según el Manual Diagnóstico y Estadístico de los Trastornos Mentales (DSM- 5) y el Manual de Clasificación Internacional de Enfermedades (CIE-10, el Déficit de Atención e Hiperactividad (TDAH) es un trastorno del neurodesarrollo que se inicia en la infancia y que se mantiene a lo largo de la edad adulta. El trastorno presenta tres características: Hiperactividad, Impulsividad e Inatención, pudiendo cambiar en el transcurso evolutivo y manteniéndose en la edad adulta como síndrome completo o parcial (Doménech y Pastor, 2019). No todas las personas con TDAH manifiestan los m"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "Propuestas inclusivas para la intervención con el alumnado con NEAE",
+        "documento": "d1500f40e379",
+        "chunk_id": "d1500f40e379-c0085",
+        "puntuacion_reranker": 0.3775,
+        "fragmento": "El Trastorno por Falta de Atención/Hiperactividad (TDAH) es un trastorno neurobiológico crónico. La dificultad de mantener la atención voluntaria ante las actividades académicas y diarias está asociada al descontrol de los impulsos.\nLos estudios neuropsicológicos han demostrado que los niños y niñas con TDAH presentan alteraciones en las funciones ejecutivas que generan dificultades en la organización, planificación y priorización de la respuesta, así como falta de atención y precipitación de la respuesta. En el ámbito socioemocional también pueden presentar alteraciones multinivel.\nLa caracte"
+      }
+    ],
+    "estadisticas": [
+      {
+        "campo": "tipo_necesidad",
+        "total_fragmentos": 37,
+        "total_documentos": 4,
+        "grupos": [
+          {
+            "valor": "tdah",
+            "fragmentos": 37,
+            "documentos": 4
+          }
+        ]
+      }
+    ],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Cuántas guías hay sobre TDAH en el corpus?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.9526 (hay respuesta fiable).",
+        "ms": 481
+      },
+      {
+        "paso": 1,
+        "herramienta": "contar_documentos",
+        "argumentos": {
+          "agrupar_por": "tipo_necesidad",
+          "tipo_necesidad": "tdah"
+        },
+        "resumen": "Total: 4 documentos y 37 fragmentos («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen). Por tipo_necesidad, de más a menos documentos: tdah (Trastorno por déficit de atención e hiperactividad): 4 documentos (37 fragmentos)",
+        "ms": 3,
+        "ms_llm": 885
+      }
+    ],
+    "tiempos": {
+      "agente_s": 1.56,
+      "llm_s": 1.32
+    },
+    "tiempo_s": 2.88
+  }
+}
