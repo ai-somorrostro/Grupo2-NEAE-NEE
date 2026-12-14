@@ -203,6 +203,82 @@ def test_las_instrucciones_llevan_la_fecha_de_hoy():
     assert date.today().isoformat() in agente._instrucciones(MotorFalso({}))
 
 
+# --- Mejoras tras las evidencias de la API (pruebas/resultados/evidencias_api_antes) ---
+
+def test_conteos_ordenados_por_documentos_y_con_nombre():
+    e = {"campo": "tipo_necesidad", "total_documentos": 31, "total_fragmentos": 900, "grupos": [
+        {"valor": "general", "documentos": 5, "fragmentos": 800},
+        {"valor": "tea", "documentos": 20, "fragmentos": 72},
+        {"valor": "tel", "documentos": 6, "fragmentos": 24}]}
+    texto = agente._resumen_estadisticas(e)
+    assert texto.index("tea") < texto.index("tel") < texto.index("general")   # por documentos
+    assert "tel (Trastorno específico del lenguaje)" in texto                # nombre real
+    assert "guías" in texto                                                  # qué es un documento
+
+
+def test_pista_de_cantidad_aunque_la_inicial_sea_fiable(monkeypatch):
+    llm = LLMFalso([])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    pregunta = "¿Cuántas guías hay sobre dislexia y qué adaptaciones proponen?"
+    agente.buscar(pregunta, MotorFalso({pregunta: 0.99}))
+    assert "CANTIDAD" in llm.mensajes[0][1]["content"]
+
+
+def test_pista_de_siglas_solo_si_la_inicial_no_basta(monkeypatch):
+    llm = LLMFalso([])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    agente.buscar("¿Qué es el PTI?", MotorFalso({}))
+    agente.buscar("¿Qué es un SAAC?", MotorFalso({"¿Qué es un SAAC?": 0.99}))
+    assert "PTI" in llm.mensajes[0][1]["content"].split("siglas")[-1]
+    assert "siglas (" not in llm.mensajes[1][1]["content"]
+
+
+def test_el_redactor_sabe_que_la_busqueda_iba_filtrada_por_fecha(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="pautas TEA", desde="2026-12-01"),
+                     llamada("buscar_palabras_clave", consulta="TEA", desde="2026-12-01")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("¿Qué pautas de TEA se han añadido desde diciembre?",
+                      MotorFalso({"pautas TEA": 0.99, "TEA": 0.98}))
+    assert agente.decidir(r)[0] is True
+    texto = agente.texto_filtros(r)
+    assert "desde 2026-12-01" in texto and "ya ha aplicado" in texto
+
+
+def test_sin_filtro_comun_no_se_dice_nada(monkeypatch):
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="pautas TEA", desde="2026-12-01"),
+                     llamada("buscar_palabras_clave", consulta="TEA")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    r = agente.buscar("pregunta", MotorFalso({"pautas TEA": 0.99, "TEA": 0.98}))
+    assert agente.texto_filtros(r) == ""
+
+
+def test_el_filtro_del_docente_llega_al_redactor(monkeypatch):
+    monkeypatch.setattr(agente.ollama, "chat", LLMFalso([]))
+    r = agente.buscar("pautas aula", MotorFalso({"pautas aula": 0.99}), tipo_necesidad="tea")
+    assert "tea (Trastorno del espectro autista)" in agente.texto_filtros(r)
+
+
+def test_el_prompt_del_redactor_lleva_los_filtros():
+    from chatbot.contexto import SISTEMA, construir_prompt
+    prompt = construir_prompt("¿qué hay nuevo?", "[1] Guía\ntexto", None, "Todos los fragmentos...")
+    assert "BÚSQUEDA: Todos los fragmentos..." in prompt
+    assert "varias partes" in SISTEMA and "NUNCA empieces" in SISTEMA
+
+
+def test_resolver_pasa_datos_y_filtros_al_redactor(monkeypatch):
+    from chatbot import asistente
+    llm = LLMFalso([[llamada("buscar_semantica", consulta="pautas TEA", desde="2026-12-01"),
+                     llamada("buscar_semantica", consulta="autismo aula", desde="2026-12-01"),
+                     llamada("contar_documentos", agrupar_por="tipo_necesidad")]])
+    monkeypatch.setattr(agente.ollama, "chat", llm)
+    recibido = {}
+    monkeypatch.setattr(asistente, "generar_respuesta",
+                        lambda p, f, d=None, fi=None: recibido.update(d=d, fi=fi) or "ok")
+    r = asistente.resolver_con_agente("pregunta", MotorFalso({"pautas TEA": 0.99, "autismo aula": 0.97}))
+    assert r["respuesta"] == "ok" and "documentos" in recibido["d"]
+    assert "desde 2026-12-01" in recibido["fi"]
+
+
 # --- Filtro de datos personales del registro (riesgo R1) ---
 
 from chatbot.anonimizar import anonimizar  # noqa: E402
