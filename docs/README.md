@@ -9,19 +9,24 @@ revisar junto al código.
 | --- | --- |
 | [`GUIA_COMPLETA.md`](./GUIA_COMPLETA.md) | Guía funcional de todas las piezas del proyecto, del dato a la respuesta. |
 | [`diseno_postgresql.md`](./diseno_postgresql.md) | Modelo relacional, decisiones de diseño, carga desde Kafka y consultas de seguimiento. |
-| [`riesgos_y_ia_responsable.md`](./riesgos_y_ia_responsable.md) | Matriz de riesgos, RGPD, AI Act, seguridad, sesgos y estado de las evidencias. |
+| [`riesgos_y_ia_responsable.md`](./riesgos_y_ia_responsable.md) | Matriz de riesgos, RGPD, AI Act, seguridad, sesgos y evidencias de cada medida. |
 | [`preguntas_sesgo.json`](./preguntas_sesgo.json) | Batería de 10 parejas contrafactuales para evaluar sesgo de género. |
 | [`memoria_mia.md`](./memoria_mia.md) | Memoria MIA (5 páginas): problema, diseño, evaluación, riesgos e IA responsable. |
 | [`benchmarks.md`](./benchmarks.md) | Benchmarks explicados: qué modelos se probaron, resultados y por qué se eligieron. |
 | [`estrategia_inferencia.md`](./estrategia_inferencia.md) | Estrategia de inferencia local en las dos fases: qué modelo corre dónde, precisión, lotes y presupuesto de GPU. |
+| [`evidencias_stack-elk/evidencias.md`](./evidencias_stack-elk/evidencias.md) | Capturas del clúster ELK: nodos, prueba de caída de un nodo y API keys. |
 | [`../elastic/consultas.md`](../elastic/consultas.md) | Todas las consultas a Elasticsearch del proyecto, listas para Dev Tools. |
 | [`../elastic/config/README.md`](../elastic/config/README.md) | Configuración de los 3 nodos, Kibana y Logstash, y la prueba de caída de nodo. |
 | [`../elastic/ilm/README.md`](../elastic/ilm/README.md) | Políticas ILM, index templates, alias, data stream e índices históricos. |
-| [`../api/README_api.md`](../api/README_api.md) | API FastAPI de recuperación y filtros. |
+| [`../elastic/logstash/README.md`](../elastic/logstash/README.md) | Los tres pipelines de Logstash: entradas, filtros (grok) y salidas. |
+| [`../api/README.md`](../api/README.md) | API FastAPI de recuperación y filtros. |
 | [`../scripts/README.md`](../scripts/README.md) | Ingesta: scraping, conversión, imágenes, troceo, limpieza, embeddings y carga, paso a paso. |
 | [`../chatbot/README.md`](../chatbot/README.md) | Chatbot RAG agéntico: recorrido de una pregunta, módulos, configuración y pruebas. |
+| [`../fronted/README.md`](../fronted/README.md) | Página del chatbot en Streamlit: cómo se arranca y cómo está pensada. |
+| [`../kafka/README.md`](../kafka/README.md) | Eventos de documentos en Kafka y el consumidor que los guarda en PostgreSQL. |
+| [`../postgres/README.md`](../postgres/README.md) | Cómo se crea y se consulta la base de datos PostgreSQL. |
 | [`../benchmark/README.md`](../benchmark/README.md) | Metodología y resultados de los benchmarks. |
-| [`../casos_uso/README.md`](../casos_uso/README.md) | Kafka, Prefect, casos sintéticos y dashboards. |
+| [`../casos_uso/README.md`](../casos_uso/README.md) | Casos de aula en tiempo real: Kafka, Prefect, Logstash y dashboards. |
 | [`../pruebas/resultados/evaluacion.md`](../pruebas/resultados/evaluacion.md) | Evaluación final del chatbot. |
 
 ## Mapa de evidencias

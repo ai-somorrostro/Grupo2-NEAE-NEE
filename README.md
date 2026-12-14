@@ -46,7 +46,8 @@ Frontend Streamlit ──▶ API FastAPI ──▶ pplx-embed-context + kNN
 | `frontend/` | Versión anterior del frontend; se conserva por compatibilidad. |
 | `casos_uso/` | Casos sintéticos, Kafka, Prefect y dashboards de casos. |
 | `benchmark/` | Comparativas de embeddings, rerankers, visión y respuestas. |
-| `pruebas/` | Evaluación del chatbot y resultados. |
+| `pruebas/` | Evaluación del chatbot, pruebas de seguridad y sesgo, y sus resultados. |
+| `Dashboards_ELK/` | Dashboards de Kibana exportados (NDJSON) para importarlos. |
 | `docs/` | Documentación técnica y funcional. |
 
 ## Lanzar todo con Docker (servidor GPU)
@@ -69,7 +70,7 @@ y Kafka UI (`http://localhost:8080`). Si también se quiere ver la API o Adminer
 
 ### 2. Preparar la carpeta (solo la primera vez)
 
-En el servidor el proyecto está clonado en `~/docker`:
+En el servidor el repositorio está clonado en la carpeta `~/docker`:
 
 ```bash
 cd ~/docker
@@ -211,26 +212,29 @@ La evaluación del chatbot está en
 
 ## Documentación
 
+Cada carpeta tiene su README con la explicación de lo que hay dentro:
+
+| Tema | README |
+|---|---|
+| Ingesta de datos, paso a paso | [`scripts/README.md`](scripts/README.md) |
+| Kafka y el consumidor de PostgreSQL | [`kafka/README.md`](kafka/README.md) |
+| Base de datos PostgreSQL | [`postgres/README.md`](postgres/README.md) |
+| API de búsqueda | [`api/README.md`](api/README.md) |
+| Chatbot RAG agéntico | [`chatbot/README.md`](chatbot/README.md) |
+| Página del chatbot (Streamlit) | [`fronted/README.md`](fronted/README.md) |
+| Casos de uso en tiempo real y dashboards | [`casos_uso/README.md`](casos_uso/README.md) |
+| Benchmarks de modelos | [`benchmark/README.md`](benchmark/README.md) |
+| Clúster de Elasticsearch, Kibana y Logstash | [`elastic/config/README.md`](elastic/config/README.md) |
+| Pipelines de Logstash | [`elastic/logstash/README.md`](elastic/logstash/README.md) |
+| ILM, plantillas y retención | [`elastic/ilm/README.md`](elastic/ilm/README.md) |
+
+Y en [`docs/`](docs/README.md), los documentos generales:
+
 - [`docs/GUIA_COMPLETA.md`](docs/GUIA_COMPLETA.md): guía funcional de todo el proyecto.
-- [`docs/README.md`](docs/README.md): índice de documentación y mapa de evidencias.
 - [`docs/diseno_postgresql.md`](docs/diseno_postgresql.md): diseño de PostgreSQL.
 - [`docs/riesgos_y_ia_responsable.md`](docs/riesgos_y_ia_responsable.md): riesgos,
-  privacidad, seguridad, sesgos y AI Act.
-- [`docs/preguntas_sesgo.json`](docs/preguntas_sesgo.json): banco de pruebas de
-  sesgo de género.
-- [`elastic/ilm/README.md`](elastic/ilm/README.md): ILM, templates y retención.
-- [`api/README_api.md`](api/README_api.md): API de búsqueda.
-- [`scripts/README.md`](scripts/README.md): ingesta de datos, paso a paso.
-- [`chatbot/README.md`](chatbot/README.md): chatbot RAG agéntico.
-- [`casos_uso/README.md`](casos_uso/README.md): Kafka, Prefect y dashboards.
-- [`benchmark/README.md`](benchmark/README.md): benchmarks de modelos.
-- [`docs/estrategia_inferencia.md`](docs/estrategia_inferencia.md): estrategia de
-  inferencia local en el procesamiento de documentos y en las respuestas.
-
-## Estado
-
-El proyecto incluye la ingesta documental, la carga en Elasticsearch, el asistente
-RAG, la API, el frontend, los dashboards, las políticas ILM y la documentación de
-riesgos y bases de datos. Las pruebas de seguridad y de sesgo están descritas en
-[`docs/riesgos_y_ia_responsable.md`](docs/riesgos_y_ia_responsable.md) y sus resultados en
-[`pruebas/resultados/seguridad_sesgo.md`](pruebas/resultados/seguridad_sesgo.md).
+  privacidad, seguridad, sesgos y AI Act. Los resultados de las pruebas están en
+  [`pruebas/resultados/seguridad_sesgo.md`](pruebas/resultados/seguridad_sesgo.md).
+- [`docs/benchmarks.md`](docs/benchmarks.md): los benchmarks explicados para quien no los ha seguido.
+- [`docs/estrategia_inferencia.md`](docs/estrategia_inferencia.md): qué modelo corre dónde y cómo.
+- [`docs/memoria_mia.md`](docs/memoria_mia.md): memoria del módulo de Modelos de IA.

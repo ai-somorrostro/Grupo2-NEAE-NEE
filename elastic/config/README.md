@@ -1,7 +1,7 @@
-# Configuración del clúster ELK (Grupo 2)
+# Configuración del clúster ELK
 
-Copias de la configuración real del clúster, tomadas el 13/12/2026 de las máquinas. Sirven
-para documentar el despliegue y para volver a montarlo igual. Los secretos no están aquí.
+Copias de la configuración real del clúster, sacadas de las máquinas. Sirven para documentar
+el despliegue y para volver a montarlo igual. Los secretos no están aquí.
 
 | Archivo | Máquina | Ruta en la máquina |
 |---|---|---|
@@ -48,7 +48,7 @@ antes de pasar al siguiente).
 
 ## Prueba de caída de un nodo
 
-Se paró `node-2` con el clúster en verde: pasó a amarillo, el chatbot siguió respondiendo,
+Para comprobar que el clúster aguanta la caída de un nodo, se paró `node-2` con el clúster en verde: pasó a amarillo, el chatbot siguió respondiendo,
 volvió a verde con 2 nodos al recolocar las réplicas y, al arrancar `node-2` otra vez, quedó
 en verde con 3 nodos. Las capturas están en
 [`docs/evidencias_stack-elk/evidencias.md`](../../docs/evidencias_stack-elk/evidencias.md).

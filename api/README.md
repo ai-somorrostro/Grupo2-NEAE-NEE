@@ -130,14 +130,17 @@ En un portátil, se copia del clúster con `scp` a `certs\http_ca.crt` dentro de
 
 ## Arrancar con Docker
 
+En el servidor GPU la API se levanta junto con todo lo demás con el `docker-compose.yml` de la
+raíz (servicio `api`, ver el [README principal](../README.md)). Para levantar solo la API:
+
 ```bash
-# Clúster (GPU por CDI)
+# Servidor (GPU por CDI)
 docker compose -f api/docker-compose.yml up -d --build
 # Portátil con Docker Desktop y GPU NVIDIA
 docker compose -f api/docker-compose.yml -f api/docker-compose.local.yml up -d --build
 ```
 
-## Arrancar sin Docker (en el clúster)
+## Arrancar sin Docker (en el servidor)
 
 ```bash
 source .venv/bin/activate
@@ -145,7 +148,7 @@ pip install -r requirements.txt
 uvicorn main:crear_app --factory --app-dir api --host 0.0.0.0 --port 8000
 ```
 
-Tarda unos segundos en cargar los modelos. Para dejarla en marcha, dentro de tmux.
+Tarda en cargar los modelos en la GPU. Para que siga en marcha al cerrar la sesión ssh, se lanza dentro de `tmux`.
 
 ## Pruebas
 

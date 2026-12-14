@@ -226,7 +226,7 @@ La búsqueda hace:
 3. reranking con `Qwen3-Reranker-0.6B`;
 4. devolución de los mejores fragmentos y `hay_respuesta` según el umbral 0.988.
 
-Los detalles están en `api/README_api.md`.
+Los detalles están en `api/README.md`.
 
 ## 8. Chatbot
 

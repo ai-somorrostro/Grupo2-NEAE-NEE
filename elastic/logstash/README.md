@@ -1,4 +1,4 @@
-# Logstash (Grupo 2)
+# Logstash
 
 Logstash 9.5.7 corre en la máquina **g2-logstash-kibana (192.168.136.213)**, junto a Kibana.
 Tiene tres pipelines, declarados en [`pipelines.yml`](pipelines.yml). Cada uno está en su
@@ -65,10 +65,10 @@ Formato de cada línea:
    **`_grok_scraping_fallo`**, para encontrarla en Kibana (`tags : _grok_scraping_fallo`)
    en vez de perderla.
 3. **`date`**: convierte `fecha` (hora de Madrid, con o sin milisegundos, o ISO8601) en
-   `@timestamp`, y `mutate copy` deja `fecha` también en ISO8601. Antes `fecha` llegaba como
-   `2026-12-13 03:00:12,345`, que no cumple el formato `strict_date_optional_time` de la
-   plantilla: es la causa más probable del fallo de bulk que se vio el 12/12.
-   Si la fecha no se puede leer, etiqueta `_fecha_scraping_fallo`.
+   `@timestamp`, y `mutate copy` deja `fecha` también en ISO8601. Hace falta porque el
+   formato del log (`2026-12-13 03:00:12,345`) no cumple el `strict_date_optional_time` de la
+   plantilla, y Elasticsearch rechazaría el documento. Si la fecha no se puede leer, pone la
+   etiqueta `_fecha_scraping_fallo`.
 4. **`mutate uppercase`** de `nivel` (INFO, WARNING, ERROR...).
 5. **Segundo `grok`**, sobre el campo `url`: saca `dominio` (`inklusiogunea.eus`, sin
    `www.`) y `seccion` (primer tramo de la ruta, p. ej. `tdah`). Así en Kibana se puede ver
@@ -182,8 +182,9 @@ actualiza en vez de duplicarse.
 
 ## Cómo probar los filtros en local
 
-Se han probado con la imagen oficial `docker.elastic.co/logstash/logstash:9.5.7`: los mismos
-`01-input` y `10-filter`, el host cambiado a `0.0.0.0` y la salida a `stdout`:
+Los filtros se pueden probar sin tocar el clúster con la imagen oficial
+`docker.elastic.co/logstash/logstash:9.5.7`: los mismos `01-input` y `10-filter`, el host
+cambiado a `0.0.0.0` y la salida a `stdout`, para ver cada evento por pantalla:
 
 ```bash
 # 20-output.conf de prueba en cada carpeta:
@@ -200,17 +201,18 @@ curl -XPOST localhost:18081 -H 'Content-Type: application/json' \
   -d '{"pregunta":"Mi alumna [PERSONA] tiene 7 años y está en 2º de Primaria","modelo":"qwen3.6:35b-a3b"}'
 ```
 
-Resultados de la prueba (14/12/2026): las 5 líneas de log válidas se separaron bien (200,
-301, 404, 503 y una línea sin URL), la línea basura quedó con `_grok_scraping_fallo`, y en
-consultas salieron bien la etapa (también en euskera: "Lehen Hezkuntza" → Primaria, "DBH" →
-ESO), la edad (`7 años`, `12 urte`), el marcador anonimizado y el modelo.
+Con estas pruebas, las líneas de log con URL (200, 301, 404, 503) y sin URL se separan en sus
+campos, una línea que no sigue el formato queda con `_grok_scraping_fallo`, y en las consultas
+salen la etapa (también en euskera: "Lehen Hezkuntza" → Primaria, "DBH" → ESO), la edad
+(`7 años`, `12 urte`), el marcador anonimizado y el modelo.
 
-## Para aplicarlo en la máquina de Logstash
+## Cómo llevar un cambio a la máquina de Logstash
 
 1. Copiar los `10-filter_*.conf` a `~/stack-elk/logstash-9.5.7/config/<pipeline>/`.
 2. Reiniciar Logstash (`logstash.yml` es el de fábrica, sin recarga automática).
-3. Aplicar las plantillas actualizadas (`PUT _index_template/...`) para que `dominio`,
-   `seccion`, `resultado`, `edad`, `dato_anonimizado`, `modelo_familia` y `modelo_variante`
-   tengan su tipo. Sin ese paso también funciona (el mapping es dinámico), pero los
-   textos se indexarían como `text` + `keyword`. Las plantillas solo afectan a los índices
-   nuevos (el de scraping de mañana, o el siguiente rollover del data stream).
+3. Si el cambio añade campos, aplicar también las plantillas (`PUT _index_template/...`) para
+   que tengan su tipo (por ejemplo `dominio`, `seccion`, `resultado`, `edad`,
+   `dato_anonimizado`, `modelo_familia` y `modelo_variante`). Sin plantilla también funciona,
+   porque el mapping es dinámico, pero los textos se indexan como `text` + `keyword`. Las
+   plantillas solo afectan a los índices nuevos: el siguiente índice diario de scraping o el
+   siguiente rollover del data stream.
