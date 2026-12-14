@@ -1,0 +1,40 @@
+{
+  "indices": {
+    "scraping-neae-000002": {
+      "index": "scraping-neae-000002",
+      "managed": true,
+      "policy": "politica-scraping-neae-g2",
+      "index_creation_date_millis": 1797261744747,
+      "time_since_index_creation": "31.07m",
+      "lifecycle_date_millis": 1797261744747,
+      "age": "31.07m",
+      "age_in_millis": 1864768,
+      "phase": "hot",
+      "phase_time_millis": 1797261744957,
+      "action": "rollover",
+      "action_time_millis": 1797261745558,
+      "step": "check-rollover-ready",
+      "step_time_millis": 1797261745558,
+      "phase_execution": {
+        "policy": "politica-scraping-neae-g2",
+        "phase_definition": {
+          "min_age": "0ms",
+          "actions": {
+            "set_priority": {
+              "priority": 100
+            },
+            "rollover": {
+              "max_age": "1d",
+              "max_primary_shard_docs": 200000000,
+              "min_docs": 1,
+              "max_primary_shard_size": "10gb"
+            }
+          }
+        },
+        "version": 3,
+        "modified_date_in_millis": 1797262609936
+      },
+      "skip": false
+    }
+  }
+}

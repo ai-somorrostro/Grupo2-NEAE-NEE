@@ -1,0 +1,127 @@
+{
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 9,
+      "relation": "eq"
+    },
+    "max_score": 1,
+    "hits": [
+      {
+        "_index": "alertas-reto1",
+        "_id": "lNu5aqIB3CUKkWdcmAp7",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-1",
+          "group": "g2-es-node-1",
+          "value": "{\"condition0\":\"69.3%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "ldu5aqIB3CUKkWdcmAqM",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-2",
+          "group": "g2-es-node-2",
+          "value": "{\"condition0\":\"66.7%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "ltu5aqIB3CUKkWdcmAqr",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-3",
+          "group": "g2-es-node-3",
+          "value": "{\"condition0\":\"67.3%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "l9u5aqIB3CUKkWdcmAq-",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-logstash-kibana",
+          "group": "g2-logstash-kibana",
+          "value": "{\"condition0\":\"40.5%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "y8vzc6IBsYkL__EggsPl",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-1",
+          "group": "g2-es-node-1",
+          "value": "{\"condition0\":\"85.2%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "jsKadKIBxArw8FR4JuSK",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-3",
+          "group": "g2-es-node-3",
+          "value": "{\"condition0\":\"66.1%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "kMKadKIBxArw8FR4JuSP",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-logstash-kibana",
+          "group": "g2-logstash-kibana",
+          "value": "{\"condition0\":\"42.4%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "kcKadKIBxArw8FR4JuSQ",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-1",
+          "group": "g2-es-node-1",
+          "value": "{\"condition0\":\"83.5%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      },
+      {
+        "_index": "alertas-reto1",
+        "_id": "j8KadKIBxArw8FR4JuSP",
+        "_score": 1,
+        "_source": {
+          "rule": "Alerta RAM > 85%",
+          "alert_id": "g2-es-node-2",
+          "group": "g2-es-node-2",
+          "value": "{\"condition0\":\"65.8%\"}",
+          "message": "RAM por encima del umbral"
+        }
+      }
+    ]
+  }
+}
