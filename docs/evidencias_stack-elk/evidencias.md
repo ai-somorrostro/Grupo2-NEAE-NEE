@@ -9,6 +9,7 @@ Capturas de la prueba de redundancia del clúster `g2`. El nodo detenido en la p
 | Servicio disponible durante la caída | El chatbot responde con node-2 parado | [03_failover_chatbot_responde.png](capturas/03_failover_chatbot_responde.png) |
 | Alta disponibilidad | Clúster en verde con solo node-1 y node-3 | [04_cluster_verde_sin_node2.png](capturas/04_cluster_verde_sin_node2.png) |
 | Recuperación | node-2 vuelve y el clúster queda en verde con 3 nodos | [05_cluster_recuperado_3_nodos.png](capturas/05_cluster_recuperado_3_nodos.png) |
+| Kibana con un nodo caído | Kibana apunta a los 3 nodos; con node-1 parado `/api/status` sigue en `available`, node-2 pasa a maestro y las alertas de Kibana siguen leyendo el clúster | [`kibana_nodo1_caido.txt`](consultas/kibana_nodo1_caido.txt) |
 
 ## Alertas
 

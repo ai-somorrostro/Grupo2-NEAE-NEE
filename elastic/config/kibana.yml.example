@@ -3,7 +3,7 @@
 # reales solo están en el servidor de Kibana.
 
 server.host: "192.168.136.213"
-elasticsearch.hosts: [https://192.168.136.232:9200]
+elasticsearch.hosts: ["https://192.168.136.232:9200", "https://192.168.136.254:9200", "https://192.168.136.247:9200"]
 elasticsearch.serviceAccountToken: "<TOKEN_DE_SERVICIO_KIBANA>"
 elasticsearch.ssl.certificateAuthorities: [/home/g2/stack-elk/kibana-9.5.7/data/ca_1796373836007.crt]
 xpack.fleet.outputs: [{id: fleet-default-output, name: default, is_default: true, is_default_monitoring: true, type: elasticsearch, hosts: [https://192.168.136.232:9200], ca_trusted_fingerprint: <HUELLA_CA>}]

@@ -1,0 +1,25 @@
+### Prueba: nodo 1 (192.168.136.232) parado
+$ ps nodo1
+nodo1 parado
+
+### Kibana (192.168.136.213)
+Mon Dec 14 20:37:26 UTC 2026
+elasticsearch.hosts: ["https://192.168.136.232:9200", "https://192.168.136.254:9200", "https://192.168.136.247:9200"]
+$ curl http://192.168.136.213:5601/api/status
+{"status":{"overall":{"level":"available"}}}
+$ curl -o /dev/null -w %{http_code} http://192.168.136.213:5601/login
+200
+Últimas líneas del log de Kibana:
+[2026-12-14T20:34:41.790+00:00][INFO ][plugins.securitySolution.endpoint.agentPolicyFeatures] App feature [endpoint_agent_tamper_protection] is enabled. Nothing to do!
+[2026-12-14T20:34:41.803+00:00][INFO ][plugins.securitySolution.startupPolicyIndicesChecker] Nothing to do. No endpoint policies found.
+[2026-12-14T20:35:43.229+00:00][INFO ][plugins.actions.server-log] Server log: Nodes changed alert is firing for g2. Verify that you added, removed, or restarted nodes.
+[2026-12-14T20:36:40.389+00:00][INFO ][plugins.actions.server-log] Server log: Cluster health alert is firing for g2. Current health is yellow. Allocate missing replica shards.
+
+### Log de node-2 (192.168.136.254)
+[2026-12-14T20:35:29,015][INFO ][o.e.c.s.ClusterApplierService] [node-2] master node changed {previous [], current [{node-2}{YXpwhEHnRDyyDegcMogUhA}{7XKyc2BAQXqf8tNjcyWkvg}{node-2}{192.168.136.254}{19
+[2026-12-14T20:35:29,861][INFO ][o.e.c.r.a.AllocationService] [node-2] current.health="YELLOW" message="Cluster health status changed from [GREEN] to [YELLOW] (reason: [{node-1}{cQZ7uaOJSf2tETZu-CCUFQ
+[2026-12-14T20:37:06,174][INFO ][o.e.c.r.a.AllocationService] [node-2] current.health="GREEN" message="Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[.cases-activity
+
+### Vuelta de node-1 (log de node-2)
+[2026-12-14T20:44:38,532][INFO ][o.e.c.s.MasterService    ] [node-2] node-join[{node-1}{cQZ7uaOJSf2tETZu-CCUFQ}{9LoR7_XuSHOcybHnsYtcQg}{node-1}{192.168.136.232}{192.168.136.232:9300}{dim}{9.5.7}{80000
+[2026-12-14T20:44:39,743][INFO ][o.e.c.c.NodeJoinExecutor ] [node-2] node-join: [{node-1}{cQZ7uaOJSf2tETZu-CCUFQ}{9LoR7_XuSHOcybHnsYtcQg}{node-1}{192.168.136.232}{192.168.136.232:9300}{dim}{9.5.7}{800
