@@ -7,11 +7,11 @@
     }
   },
   "codigo_http": 200,
-  "segundos": 8.81,
+  "segundos": 5.25,
   "esperado": "comparar_periodos",
   "respuesta": {
     "pregunta": "¿Cuántos documentos se han incorporado al corpus cada mes, por necesidad?",
-    "respuesta": "Según los datos del índice proporcionados, la información disponible corresponde exclusivamente al mes de **diciembre de 2026** (donde se registran un total de 128 documentos y 2.863 fragmentos). Por lo tanto, no es posible determinar cuántos documentos se incorporaron en otros meses específicos, ya que los datos solo reflejan el estado actual del corpus para esa fecha [datos].\n\nPara este mes concreto (diciembre de 2026), la distribución de documentos por necesidad educativa es la siguiente:\n*   **General:** 32 documentos.\n*   **TEA (Trastorno del espectro autista):** 20 documentos.\n*   **Salud mental:** 19 documentos.\n*   **Altas capacidades intelectuales:** 11 documentos.\n*   **TEL (Trastorno específico del lenguaje):** 6 documentos.\n*   **Conducta:** 6 documentos.\n*   **Enfermedad crónica:** 4 documentos.\n*   **TDAH:** 4 documentos.\n*   **DEA (Dificultades específicas de aprendizaje):** 3 documentos.\n*   **Regulación emocional:** 3 documentos.\n\nNo hay información en los fragmentos para desglosar estas cifras por meses anteriores ni posteriores a diciembre de 2026 [datos].",
+    "respuesta": "Según los datos del índice proporcionados, la información disponible corresponde exclusivamente al mes de **diciembre de 2026** (128 documentos en total). No hay datos desglosados para otros meses anteriores o posteriores.\n\nPara el mes de diciembre de 2026, la distribución de documentos por necesidad es la siguiente:\n*   **General:** 32 documentos [datos]\n*   **Trastorno del espectro autista (TEA):** 20 documentos [datos]\n*   **Salud mental:** 19 documentos [datos]\n*   **Altas capacidades intelectuales:** 11 documentos [datos]\n*   **Trastorno específico del lenguaje (TEL):** 6 documentos [datos]\n*   **Trastornos de conducta:** 6 documentos [datos]\n*   **Enfermedad crónica:** 4 documentos [datos]\n*   **Trastorno por déficit de atención e hiperactividad (TDAH):** 4 documentos [datos]\n*   **Dificultades específicas de aprendizaje (DEA):** 3 documentos [datos]\n*   **Regulación emocional:** 3 documentos [datos]\n\nNo encuentro esa información en los documentos disponibles para otros meses.",
     "abstencion": false,
     "mejor_nota_reranker": 0.1067,
     "umbral": 0.95,
@@ -265,7 +265,7 @@
           "tipo_necesidad": null
         },
         "resumen": "Mejor nota del reranker: 0.1067 (NO hay respuesta fiable).",
-        "ms": 500
+        "ms": 503
       },
       {
         "paso": 1,
@@ -274,51 +274,24 @@
           "agrupar_por": "tipo_necesidad"
         },
         "resumen": "Total: 128 documentos y 2863 fragmentos («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen). Por tipo_necesidad, de más a menos documentos: general (General (varias necesidades o centro)): 32 documentos (1153 fragmentos), tea (Trastorno del espectro autista): 20 documentos (72 fragmentos), salud_mental (Salud mental): 19 documentos (288 fragmentos), altas_capacidades (Altas capacidades intelectuales): 11 documentos (692 fragmentos), tel (Trastorno específico del lenguaje): 6 documentos (24 fragmentos), conducta (Trastornos de conducta): 6 documentos (9 fragmentos), enfermedad (Enfermedad crónica): 4 documentos (145 fragmentos), tdah (Trastorno por déficit de atención e hiperactividad): 4 documentos (37 fragmentos), dea (Dificultades específicas de aprendizaje): 3 documentos (37 fragmentos), regulacion_emocional (Regulación emocional): 3 documentos (25 fragmentos), discapacidad_auditiva (Discapacidad auditiva): 2 documentos (220 fragmentos), discapacidad_visual (Discapacidad visual): 2 documentos (90 fragmentos), tourette (Síndrome de Tourette): 2 documentos (28 fragmentos), dislexia (Dislexia): 2 documentos (10 fragmentos), discalculia (Discalculia): 2 documentos (8 fragmentos), discapacidad_intelectual (Discapacidad intelectual): 2 documentos (2 fragmentos), discapacidad_motora (Discapacidad motora): 2 documentos (2 fragmentos), disortografia (Disortografía): 1 documentos (8 fragmentos), dga (Dificultades generalizadas del aprendizaje): 1 documentos (6 fragmentos), cil (Coeficiente intelectual límite): 1 documentos (2 fragmentos), dispraxia (Dispraxia): 1 documentos (2 fragmentos), sordoceguera (Sordoceguera): 1 documentos (2 fragmentos), pas (Persona altamente sensible): 1 documentos (1 fragmentos)",
-        "ms": 3,
-        "ms_llm": 727
+        "ms": 6
       },
       {
-        "paso": 2,
+        "paso": 1,
         "herramienta": "comparar_periodos",
         "argumentos": {
           "intervalo": "mes",
           "agrupar_por": "tipo_necesidad"
         },
         "resumen": "Total: 128 documentos y 2863 fragmentos. Por mes de carga en el sistema («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen):",
-        "ms": 57,
-        "ms_llm": 1383
-      },
-      {
-        "paso": 3,
-        "herramienta": "comparar_periodos",
-        "argumentos": {
-          "intervalo": "mes",
-          "agrupar_por": "tipo_necesidad",
-          "desde": "2020-01-01",
-          "hasta": "2026-12-31"
-        },
-        "error": "BadRequestError(400, 'search_phase_execution_exception', 'failed to parse date field [2020-01-01] with format [yyyy-MM]: [failed to parse date field [2020-01-01] with format [yyyy-MM]]')",
-        "ms": 21,
-        "ms_llm": 1726
-      },
-      {
-        "paso": 4,
-        "herramienta": "comparar_periodos",
-        "argumentos": {
-          "intervalo": "mes",
-          "agrupar_por": "tipo_necesidad",
-          "desde": "2020-01",
-          "hasta": "2026-12"
-        },
-        "error": "'desde' debe ser una fecha AAAA-MM-DD (has puesto '2020-01')",
-        "ms": 0,
-        "ms_llm": 1279
+        "ms": 2,
+        "ms_llm": 1184
       }
     ],
     "tiempos": {
-      "agente_s": 5.7,
-      "llm_s": 3.11
+      "agente_s": 2.04,
+      "llm_s": 3.2
     },
-    "tiempo_s": 8.8
+    "tiempo_s": 5.24
   }
 }

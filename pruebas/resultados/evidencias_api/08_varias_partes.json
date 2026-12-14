@@ -7,15 +7,56 @@
     }
   },
   "codigo_http": 200,
-  "segundos": 4.55,
+  "segundos": 5.46,
   "esperado": "contar_documentos",
   "respuesta": {
     "pregunta": "¿Cuántas guías hay sobre dislexia y qué adaptaciones proponen para los exámenes?",
-    "respuesta": "No encuentro esa información en los documentos disponibles.\n\nAunque el índice indica que existen 2 documentos relacionados con la dislexia [datos], no se han proporcionado los fragmentos de texto necesarios para conocer las adaptaciones específicas propuestas para los exámenes ni para confirmar si esos documentos son guías o de otro tipo.",
+    "respuesta": "Sobre la cantidad de documentos, en el índice se indican **2 documentos** específicos sobre dislexia [datos].\n\nEn cuanto a las adaptaciones para los exámenes, los fragmentos proponen las siguientes medidas:\n*   Ampliación del tiempo en el examen.\n*   Lectura inicial del examen en voz alta por parte del profesor y, cuando sea necesario, lectura asistida.\n*   Informar sobre la estructura del examen para organizar el tiempo y recalcar las instrucciones de forma personalizada al alumno/a.\n*   Revisión del examen por parte del profesorado al finalizar para comprobar que es comprensible y se han contestado todas las preguntas.\n*   Uso del ordenador en los exámenes [1].\n\nAdemás, se sugiere evitar que la nota de un examen tenga todo el peso en la nota final y utilizar recursos como agendas o carpetas portfolio para organizar mejor la gestión del tiempo de aprendizaje y la evaluación [1].",
     "abstencion": false,
-    "mejor_nota_reranker": 0.9941,
+    "mejor_nota_reranker": 0.9974,
     "umbral": 0.95,
-    "fuentes": [],
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Dificultades en la lectura: dislexia",
+        "documento": "https://inklusiogunea.euskadi.eus/es/dislexia",
+        "chunk_id": "218310939227-c0006",
+        "puntuacion_reranker": 0.9974,
+        "fragmento": "La evaluación debe ser continua, contextual, sistemática e integral. Se debe evitar que la nota de un examen tenga todo el peso en la nota final. En este sentido, el apoyo de la evaluación en recursos como la agenda, la carpeta portfolio, los esquemas conceptuales, etc., ayudan a organizar mejor la gestión del tiempo de aprendizaje, así como la evaluación.\nPodemos utilizar variadas y complementarias formas de evaluación, adecuando esta siempre a las características de nuestro alumnado:\n- Considerar la tarea como informadora de su proceso de aprendizaje.\n- Valorar la realización diaria de las t"
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Dificultades en la lectura: dislexia",
+        "documento": "https://inklusiogunea.euskadi.eus/es/dislexia",
+        "chunk_id": "218310939227-c0002",
+        "puntuacion_reranker": 0.9689,
+        "fragmento": "Trabajar habilidades de decodificación (para mejorar en la lectura de palabras):\n- Identificación de letras (características semejantes y diferentes de pares de letras, buscar una letra determinada sobre una hoja llena de letras...)\n- Desarrollo de la vía subléxica o fonológica en edades tempranas:\n- Segmentación de las palabras en sus letras componentes (utilizando letras de plástico o de madera, unir letras para componer palabras, romper palabras en letras).\n- Segmentación de las palabras habladas en sus fonemas componentes (segmentación fonológica. Conocimiento fonológico).\n- Conversión de "
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Dificultades en la lectura: dislexia",
+        "documento": "https://inklusiogunea.euskadi.eus/es/dislexia",
+        "chunk_id": "218310939227-c0003",
+        "puntuacion_reranker": 0.9649,
+        "fragmento": "- Sintaxis . Trabajar diferentes estructuras sintácticas, trabajar el significado de los diferentes tipos de oraciones (simples y compuestas). Enseñanza explícita si se observan dificultades a este nivel.\n- Semántica . Amplitud de vocabulario. Actividades que promueven el aprendizaje de nuevo vocabulario en cada lección.\n- Lectura de textos : Se inicia con textos cortos y se va aumentando progresivamente la dificultad y el número de palabras. Creación de esquemas para mejorar la comprensión.\n- Realización de inferencias : localizar en el texto las acciones sobre las que es necesario hacer infe"
+      },
+      {
+        "numero": 4,
+        "titulo_documento": "Dificultades en la lectura: dislexia",
+        "documento": "https://inklusiogunea.euskadi.eus/es/dislexia",
+        "chunk_id": "218310939227-c0005",
+        "puntuacion_reranker": 0.8081,
+        "fragmento": "- Fomentar el interés y curiosidad por los temas.\n- Adecuar la complejidad y extensión del texto, aumentando su experiencia gratificante y exitosa.\n- Instruir de forma explícita, sistemática y directa en habilidades de comprensión.\n- Realizar prácticas de comprensión lectora en diferentes áreas y contextos.\n- Fomentar la motivación y el aprendizaje autodirigido, ofreciendo herramientas para aumentar la capacidad para enfrentarse a las tareas que implican la lectura de forma independiente.\n- Ofrecer prácticas de aprendizaje colaborativo basado en texto, que involucre a los alumnos interactuando"
+      },
+      {
+        "numero": 5,
+        "titulo_documento": "Dislexia",
+        "documento": "c30b2f5cfe56",
+        "chunk_id": "c30b2f5cfe56-c0001",
+        "puntuacion_reranker": 0.7773,
+        "fragmento": "LA DISLEXIA ES UNA DIFICULTAD ESPECÍFICA DEL APRENDIZAJE DE ORIGEN NEUROBIOLÓGICO. SE CARACTERIZA POR DIFICULTADES EN EL RECONOCIMIENTO PRECISO DE LAS PALABRAS ESCRITAS, Y DÉFICIT EN LA DECODIFICACIÓN LECTORA Y EN LA ESCRITURA."
+      }
+    ],
     "estadisticas": [
       {
         "campo": "tipo_necesidad",
@@ -40,7 +81,7 @@
           "tipo_necesidad": null
         },
         "resumen": "Mejor nota del reranker: 0.8808 (NO hay respuesta fiable).",
-        "ms": 510
+        "ms": 505
       },
       {
         "paso": 1,
@@ -50,24 +91,34 @@
           "tipo_necesidad": "dislexia"
         },
         "resumen": "Total: 2 documentos y 10 fragmentos («documentos» incluye guías, protocolos, fichas, webs, presentaciones... de cualquier tipo; «fragmentos» son los trozos en que se dividen). Por tipo_necesidad, de más a menos documentos: dislexia (Dislexia): 2 documentos (10 fragmentos)",
-        "ms": 5
+        "ms": 4
       },
       {
         "paso": 1,
         "herramienta": "buscar_semantica",
         "argumentos": {
-          "consulta": "adaptaciones exámenes dislexia evaluación pruebas",
+          "consulta": "adaptaciones exámenes dislexia evaluación",
           "tipo_necesidad": "dislexia"
         },
-        "resumen": "Mejor nota del reranker: 0.9941 (hay respuesta fiable).",
-        "ms": 180,
-        "ms_llm": 1383
+        "resumen": "Mejor nota del reranker: 0.9974 (hay respuesta fiable).",
+        "ms": 176
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "dislexia examen adaptaciones",
+          "tipo_necesidad": "dislexia"
+        },
+        "resumen": "Mejor nota del reranker: 0.9689 (hay respuesta fiable).",
+        "ms": 145,
+        "ms_llm": 2007
       }
     ],
     "tiempos": {
-      "agente_s": 3.64,
-      "llm_s": 0.91
+      "agente_s": 2.99,
+      "llm_s": 2.47
     },
-    "tiempo_s": 4.55
+    "tiempo_s": 5.46
   }
 }

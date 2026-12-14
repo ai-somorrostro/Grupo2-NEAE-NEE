@@ -7,11 +7,11 @@
     }
   },
   "codigo_http": 200,
-  "segundos": 5.95,
+  "segundos": 4.88,
   "esperado": "búsqueda inicial",
   "respuesta": {
     "pregunta": "Tengo un alumno que no para quieto en clase y se distrae con todo, ¿qué puedo hacer en el aula?",
-    "respuesta": "No encuentro esa información específica sobre \"un alumno que no para quieto\" en los documentos disponibles, pero sí hay pautas generales para alumnado con dificultades de atención (TDAH) y estrategias útiles para cualquier caso de inquietud motora o distracción.\n\nPara gestionar la inquietud motora (\"no para quieto\"), puedes aplicar las siguientes recomendaciones:\n*   **Permitir el movimiento:** Es una estrategia explícita mencionada para facilitar la concentración [3].\n*   **Modificar la organización espacial:** Ajusta el entorno para controlar estímulos como luz, ruido o contacto inesperado que puedan aumentar la inquietud [1].\n*   **Ubicación estratégica:** Coloca al estudiante en un lugar que facilite el contacto visual y evite distractores del entorno [3].\n\nPara abordar la distracción (\"se distrae con todo\"), estas son las pautas generales sugeridas:\n*   **Entorno estructurado:** Crea un aula con rutinas estables y predecibles para reducir la ansiedad y mejorar el foco [3].\n*   **Soporte visual:** Acompaña las explicaciones orales con apoyos visuales para mantener la atención [3].\n*   **Instrucciones claras:** Asegúrate de que se sigan las instrucciones, preferiblemente dándolas de forma individualizada y breve [3].\n*   **Reducción de carga cognitiva:** Reduce las tareas escritas y estructura las actividades en pasos secuenciados breves para evitar la saturación [1].\n*   **Señales sutiles:** Acorda una señal discreta con el alumno para captar su atención cuando sea necesario sin interrumpir públicamente [3].",
+    "respuesta": "No hay pautas específicas para \"no parar quieto\" combinado con distracción general en los documentos, pero estas pautas generales sirven:\n\nPara gestionar la **distracción** y la necesidad de movimiento, puedes aplicar las siguientes estrategias basadas en los fragmentos:\n*   **Entorno estructurado:** Busca un lugar que facilite el contacto visual y evite distractores [3].\n*   **Permitir el movimiento:** Es una medida recomendada para este tipo de alumnado [3].\n*   **Reducción de estímulos:** Modifica la organización espacial del aula para controlar estímulos como luz, ruido o contacto inesperado que puedan distraerle [1].\n*   **Instrucciones claras y breves:** Ofrece instrucciones presentadas en pasos secuenciados, libres de ambigüedades, y asegúrate de que se siguen [2][3].\n*   **Soporte visual:** Acompaña las explicaciones orales con apoyos visuales para ayudar a mantener la atención [3].\n*   **Señales sutiles:** Acorda una señal discreta para captar su atención cuando sea necesario [3].\n\nPara gestionar el **movimiento** (no parar quieto), los documentos sugieren:\n*   Permitir explícitamente que el alumno se mueva en clase [3].\n*   No demandar que se quede quieto, sino adaptar las expectativas a sus necesidades [1].",
     "abstencion": false,
     "mejor_nota_reranker": 0.9924,
     "umbral": 0.95,
@@ -68,13 +68,13 @@
           "tipo_necesidad": null
         },
         "resumen": "Mejor nota del reranker: 0.9924 (hay respuesta fiable).",
-        "ms": 1002
+        "ms": 1007
       }
     ],
     "tiempos": {
-      "agente_s": 1.96,
-      "llm_s": 3.92
+      "agente_s": 1.47,
+      "llm_s": 3.36
     },
-    "tiempo_s": 5.89
+    "tiempo_s": 4.83
   }
 }

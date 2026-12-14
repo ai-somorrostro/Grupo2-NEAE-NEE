@@ -7,11 +7,11 @@
     }
   },
   "codigo_http": 200,
-  "segundos": 3.54,
+  "segundos": 3.52,
   "esperado": "búsqueda inicial fiable o buscar_palabras_clave",
   "respuesta": {
     "pregunta": "¿Qué es un SAAC y cuándo se usa?",
-    "respuesta": "Un **SAAC** (Sistema Aumentativo y Alternativo de Comunicación) son formas de expresión distintas al lenguaje hablado que tienen como objetivo aumentar el nivel de expresión y/o compensar las dificultades de comunicación [3]. Se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotografías o pictogramas [1][2][3].\n\nSe usan en cualquier persona que, por cualquier causa (como parálisis cerebral, discapacidad intelectual, trastornos del espectro autista, lesiones neurológicas, etc.), no pueda satisfacer sus necesidades comunicativas solo con el habla [3]. Además, son complementarios al habla natural y no interfieren en su desarrollo; por tanto, deben introducirse a edades tempranas tan pronto como se observen dificultades en el lenguaje oral o tras un deterioro causado por una enfermedad o accidente [4][5].",
+    "respuesta": "Un **SAAC** (Sistema Aumentativo y Alternativo de Comunicación) son formas de expresión distintas al lenguaje hablado que tienen como objetivo aumentar el nivel de expresión y/o compensar las dificultades de comunicación [3]. Se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotografías o pictogramas [1][2].\n\nEstos sistemas son necesarios para cualquier persona que, por cualquier causa (como parálisis cerebral, discapacidad intelectual, trastornos del espectro autista, lesiones neurológicas, etc.), no pueda satisfacer sus necesidades comunicativas solo con el habla [3]. Además, los SAAC no son incompatibles con el habla natural; de hecho, pueden ser complementarios y contribuir a su desarrollo, por lo que no hay evidencia de que su uso impida la recuperación del habla [4][5].",
     "abstencion": false,
     "mejor_nota_reranker": 0.9995,
     "umbral": 0.95,
@@ -68,13 +68,13 @@
           "tipo_necesidad": null
         },
         "resumen": "Mejor nota del reranker: 0.9995 (hay respuesta fiable).",
-        "ms": 593
+        "ms": 537
       }
     ],
     "tiempos": {
-      "agente_s": 1.1,
-      "llm_s": 2.43
+      "agente_s": 1.07,
+      "llm_s": 2.45
     },
-    "tiempo_s": 3.53
+    "tiempo_s": 3.52
   }
 }
