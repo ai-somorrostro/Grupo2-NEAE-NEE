@@ -309,6 +309,27 @@ porque `pregunta` es de tipo `text` y Kibana no puede agruparlo. Hay una data vi
 nueva para `neae-chunks` que oculta el campo `embedding`. Se importan los dos NDJSON
 con **Overwrite** marcado.
 
+### Alertas
+
+En Kibana ya estaba la regla `Alerta RAM > 85%`. Las demás se crean con
+`elastic/kibana/crear_alertas.py`, que pide el usuario y la contraseña de Kibana:
+
+```bash
+python elastic/kibana/crear_alertas.py
+```
+
+| Regla | Qué vigila |
+|---|---|
+| `Alerta CPU > 85%` | Media de CPU de 5 minutos por nodo (`system.cpu.total.norm.pct`). |
+| `Alerta disco > 85%` | Disco más lleno de cada nodo (`system.filesystem.used.pct`). |
+| `Metricbeat sin datos (5 min)` | Que no llegue nada a `metricbeat-*`: se ha caído una VM o el beat. |
+| `Muchas consultas sin respuesta` | Más de 5 abstenciones del chatbot en la última hora. |
+
+Con la licencia Basic se avisa por dos conectores gratuitos: **Index** (`alertas-reto1`,
+guarda un documento por alerta en el índice `alertas-reto1`) y **Server log**
+(`log-servidor-reto1`, escribe la alerta en el log de Kibana). El script se puede
+lanzar más de una vez: si la regla ya existe, la actualiza.
+
 ## 11. Casos de uso
 
 El flujo de casos está en `casos_uso/`:
