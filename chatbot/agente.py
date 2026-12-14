@@ -7,9 +7,12 @@ estas herramientas:
   buscar_semantica       kNN con embeddings: entiende sinónimos y paráfrasis
   buscar_palabras_clave  BM25 con fuzziness: siglas, nombres exactos, términos técnicos
   contar_documentos      agregación: cuántas guías/fragmentos hay por necesidad, tipo o fuente
+  comparar_periodos      agregación por fechas (date_histogram): qué entró en el corpus en
+                         cada día, semana, mes o año, y repartido por necesidad, tipo o fuente
 
-Las dos búsquedas admiten filtros: por necesidad, por tipo de documento y por fuente
-(organismo). Todas pasan por el reranker, así que sus notas se pueden comparar.
+Las dos búsquedas y el conteo admiten filtros: por necesidad, por tipo de documento, por
+fuente (organismo) y por fecha (desde/hasta, la fecha en que el documento se cargó en el
+índice). Las búsquedas pasan por el reranker, así que sus notas se pueden comparar.
 
 El bucle tiene un límite de pasos (config.MAX_PASOS) y guarda una traza con cada
 herramienta usada, sus argumentos, lo que devolvió y cuánto tardó. Si el LLM no sabe
@@ -20,8 +23,10 @@ El agente solo busca: la decisión de responder o abstenerse y la redacción se 
 después, igual que antes (asistente.py y generador.py).
 
 "motor" es quien ejecuta las búsquedas de verdad. Tiene que tener:
-  motor.buscar(consulta, k, tipo_necesidad, modo, tipo_documento, organismo) -> dict
-  motor.estadisticas(campo, tipo_necesidad, tipo_documento, organismo)       -> dict
+  motor.buscar(consulta, k, tipo_necesidad, modo, tipo_documento, organismo, desde, hasta)
+  motor.estadisticas(campo, tipo_necesidad, tipo_documento, organismo, desde, hasta)
+  motor.evolucion(intervalo, campo, tipo_necesidad, tipo_documento, organismo, desde, hasta)
+(todos devuelven un dict)
 El chatbot usa la API por HTTP (cliente_api.MotorAPI); la propia API usa su buscador
 directamente (api/asistente_api.py). Así el agente no depende de dónde se ejecute.
 """
@@ -29,6 +34,7 @@ import csv
 import json
 import re
 import time
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
@@ -37,6 +43,13 @@ import ollama
 from chatbot import config
 
 RAIZ = Path(__file__).resolve().parent.parent
+
+# Filtro por fecha, igual en todas las herramientas que lo admiten
+_FECHAS = {
+    "desde": {"type": "string",
+              "description": "solo documentos cargados desde esta fecha, AAAA-MM-DD (opcional)"},
+    "hasta": {"type": "string",
+              "description": "solo documentos cargados hasta esta fecha, AAAA-MM-DD (opcional)"}}
 
 HERRAMIENTAS = [
     {"type": "function", "function": {
@@ -51,7 +64,8 @@ HERRAMIENTAS = [
             "tipo_documento": {"type": "string",
                                "description": "filtrar por tipo de documento (opcional)"},
             "organismo": {"type": "string",
-                          "description": "filtrar por la fuente que publica (opcional)"}},
+                          "description": "filtrar por la fuente que publica (opcional)"},
+            **_FECHAS},
             "required": ["consulta"]}}},
     {"type": "function", "function": {
         "name": "buscar_palabras_clave",
@@ -65,7 +79,8 @@ HERRAMIENTAS = [
             "tipo_documento": {"type": "string",
                                "description": "filtrar por tipo de documento (opcional)"},
             "organismo": {"type": "string",
-                          "description": "filtrar por la fuente que publica (opcional)"}},
+                          "description": "filtrar por la fuente que publica (opcional)"},
+            **_FECHAS},
             "required": ["consulta"]}}},
     {"type": "function", "function": {
         "name": "contar_documentos",
@@ -78,9 +93,32 @@ HERRAMIENTAS = [
                             "enum": ["tipo_necesidad", "tipo_documento", "organismo", "publico"],
                             "description": "campo por el que agrupar"},
             "tipo_necesidad": {"type": "string",
-                               "description": "contar solo esta necesidad (opcional)"}},
+                               "description": "contar solo esta necesidad (opcional)"},
+            **_FECHAS},
             "required": ["agrupar_por"]}}},
+    {"type": "function", "function": {
+        "name": "comparar_periodos",
+        "description": ("Compara periodos de tiempo: cuántos documentos y fragmentos se "
+                        "incorporaron al corpus en cada día, semana, mes o año, y opcionalmente "
+                        "repartidos por necesidad, tipo de documento o fuente. Úsala SOLO para "
+                        "preguntas sobre la evolución o las novedades del corpus: '¿qué guías "
+                        "se han añadido este mes?', '¿se cargó más en noviembre o en "
+                        "diciembre?', '¿cómo ha crecido el corpus?'."),
+        "parameters": {"type": "object", "properties": {
+            "intervalo": {"type": "string", "enum": ["dia", "semana", "mes", "año"],
+                          "description": "tamaño de cada periodo"},
+            "agrupar_por": {"type": "string",
+                            "enum": ["tipo_necesidad", "tipo_documento", "organismo", "publico"],
+                            "description": "repartir cada periodo por este campo (opcional)"},
+            "tipo_necesidad": {"type": "string",
+                               "description": "solo esta necesidad (opcional)"},
+            **_FECHAS},
+            "required": ["intervalo"]}}},
 ]
+
+# Nombre del intervalo para el LLM (en castellano) -> calendar_interval de Elasticsearch
+INTERVALOS = {"dia": "day", "día": "day", "semana": "week", "mes": "month",
+              "año": "year", "ano": "year", "anio": "year"}
 
 INSTRUCCIONES = """Eres el agente de búsqueda de un asistente para docentes sobre alumnado con
 NEAE/NEE. Tu trabajo es SOLO decidir cómo buscar en las guías, usando las herramientas.
@@ -93,6 +131,12 @@ Cómo elegir:
 - Si la pregunta nombra una necesidad concreta, añade el filtro tipo_necesidad con su código.
   Si la pregunta nombra una fuente o un tipo de documento, filtra por organismo o tipo_documento.
 - Preguntas de cantidad sobre el corpus ("¿cuántas guías...?") -> contar_documentos.
+- Preguntas sobre fechas, novedades o evolución del corpus ("¿qué se ha añadido este mes?",
+  "¿hay más guías de TEA que el mes pasado?") -> comparar_periodos, y si hace falta
+  contar_documentos o una búsqueda con desde/hasta.
+- Las fechas desde/hasta son la fecha en que el documento se CARGÓ en el sistema, no la de
+  publicación de la guía. No las uses en dudas normales del aula. Formato AAAA-MM-DD.
+  Hoy es {hoy}: con eso calcula "este mes", "la semana pasada", etc.
 - Si una búsqueda no encuentra nada fiable, prueba una vez con otras palabras o sin filtro.
 - Tienes como máximo {pasos} pasos. Cuando tengas suficiente, contesta solo "LISTO",
   sin llamar a más herramientas.
@@ -133,7 +177,8 @@ def _instrucciones(motor):
     necesidades = "\n".join(f"- {c}: {n}" + (f" ({s.replace('|', ', ')})" if s else "")
                             for c, n, s in _necesidades_csv())
     return INSTRUCCIONES.format(
-        pasos=config.MAX_PASOS, necesidades=necesidades or "(no disponibles)",
+        pasos=config.MAX_PASOS, hoy=date.today().isoformat(),
+        necesidades=necesidades or "(no disponibles)",
         tipos=", ".join(_valores_campo(motor, "tipo_documento")) or "(no disponibles)",
         organismos=", ".join(_valores_campo(motor, "organismo")) or "(no disponibles)")
 
@@ -159,6 +204,24 @@ def _limpio(valor):
     return None if valor in ("", "none", "null", "ninguno", "todas", "todos") else valor
 
 
+def _fecha(valor, nombre):
+    """Una fecha AAAA-MM-DD válida, o None si no se ha dado. Si es inválida, error para el LLM."""
+    valor = _limpio(valor)
+    if valor is None:
+        return None
+    try:
+        return date.fromisoformat(valor).isoformat()
+    except ValueError:
+        raise ValueError(f"'{nombre}' debe ser una fecha AAAA-MM-DD (has puesto '{valor}')")
+
+
+def _rango(args):
+    desde, hasta = _fecha(args.get("desde"), "desde"), _fecha(args.get("hasta"), "hasta")
+    if desde and hasta and desde > hasta:
+        raise ValueError("'desde' no puede ser posterior a 'hasta'")
+    return desde, hasta
+
+
 def _resumen_busqueda(r):
     """Lo que ve el LLM de una búsqueda: los 3 mejores, con nota y un trozo del texto."""
     if not r["fragmentos"]:
@@ -172,7 +235,23 @@ def _resumen_busqueda(r):
     return "\n".join(lineas)
 
 
+def _resumen_evolucion(e):
+    """Lo que ve el LLM de una comparativa entre periodos."""
+    if not e["periodos"]:
+        return "No hay documentos cargados en ese rango de fechas."
+    lineas = [f"Total: {e['total_documentos']} documentos y {e['total_fragmentos']} fragmentos. "
+              f"Por {e['intervalo']} (fecha de carga):"]
+    for p in e["periodos"][-24:]:                    # los periodos más recientes bastan
+        linea = f"- {p['periodo']}: {p['documentos']} documentos ({p['fragmentos']} fragmentos)"
+        if p.get("grupos"):
+            linea += "; " + ", ".join(f"{g['valor']}: {g['documentos']}" for g in p["grupos"][:10])
+        lineas.append(linea)
+    return "\n".join(lineas)
+
+
 def _resumen_estadisticas(e):
+    if "periodos" in e:
+        return _resumen_evolucion(e)
     grupos = ", ".join(f"{g['valor']}: {g['documentos']} documentos ({g['fragmentos']} fragmentos)"
                        for g in e["grupos"][:25])
     return (f"Total: {e['total_documentos']} documentos y {e['total_fragmentos']} fragmentos. "
@@ -188,16 +267,26 @@ def _ejecutar(motor, nombre, args, tipo_necesidad_usuario):
         if len(consulta) < 3:
             raise ValueError("falta la consulta")
         modo = "semantica" if nombre == "buscar_semantica" else "palabras_clave"
+        desde, hasta = _rango(args)
         r = motor.buscar(neutra(consulta), k=config.NUM_RESULTADOS,
                          tipo_necesidad=filtro_necesidad,
                          modo=modo, tipo_documento=_limpio(args.get("tipo_documento")),
-                         organismo=_limpio(args.get("organismo")))
+                         organismo=_limpio(args.get("organismo")), desde=desde, hasta=hasta)
         r["consulta"] = consulta
         return "busqueda", r, _resumen_busqueda(r)
     if nombre == "contar_documentos":
         campo = args.get("agrupar_por") or "tipo_necesidad"
-        e = motor.estadisticas(campo, tipo_necesidad=filtro_necesidad)
+        desde, hasta = _rango(args)
+        e = motor.estadisticas(campo, tipo_necesidad=filtro_necesidad, desde=desde, hasta=hasta)
         return "estadistica", e, _resumen_estadisticas(e)
+    if nombre == "comparar_periodos":
+        intervalo = INTERVALOS.get(str(args.get("intervalo") or "mes").strip().lower())
+        if intervalo is None:
+            raise ValueError("intervalo debe ser dia, semana, mes o año")
+        desde, hasta = _rango(args)
+        e = motor.evolucion(intervalo, campo=_limpio(args.get("agrupar_por")),
+                            tipo_necesidad=filtro_necesidad, desde=desde, hasta=hasta)
+        return "estadistica", e, _resumen_evolucion(e)
     raise ValueError(f"la herramienta {nombre} no existe")
 
 
@@ -229,7 +318,7 @@ def buscar(pregunta, motor, tipo_necesidad=None):
        la pregunta es simple, termina sin gastar más pasos.
     Devuelve un diccionario con:
       busquedas     resultados de cada búsqueda (la inicial primero), con su "consulta"
-      estadisticas  resultados de cada conteo
+      estadisticas  resultados de cada conteo o comparativa entre periodos
       traza         una entrada por herramienta: paso, herramienta, argumentos, resumen, ms
     """
     t = time.time()
@@ -313,5 +402,5 @@ def decidir(resultado_agente):
 
 
 def texto_estadisticas(resultado_agente):
-    """Los conteos del agente en texto, para dárselos al LLM que redacta."""
+    """Los conteos y comparativas del agente en texto, para dárselos al LLM que redacta."""
     return "\n".join(_resumen_estadisticas(e) for e in resultado_agente["estadisticas"])

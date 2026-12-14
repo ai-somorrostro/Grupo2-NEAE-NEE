@@ -207,6 +207,7 @@ def html_abstencion(resultado, nombre_filtro=None):
 NOMBRES_HERRAMIENTA = {"buscar_semantica": "Búsqueda por significado",
                        "buscar_palabras_clave": "Búsqueda por palabras clave",
                        "contar_documentos": "Conteo de documentos",
+                       "comparar_periodos": "Comparativa entre periodos",
                        "agente": "Agente"}
 
 

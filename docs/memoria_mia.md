@@ -39,7 +39,8 @@ Docente ──► Frontend (Streamlit) ──► chatbot/asistente.py
               │ 1. Búsqueda inicial con la pregunta tal cual          │
               │ 2. AGENTE (qwen3.5:9b + herramientas, máx. 4 pasos)   │
               │      buscar_semantica · buscar_palabras_clave ·       │
-              │      contar_documentos  (+ filtros)                   │
+              │      contar_documentos · comparar_periodos            │
+              │      (+ filtros por necesidad, tipo, fuente y fecha)  │
               └────────────────────────┬───────────────────────────┘
                                        ▼
                   API FastAPI (api/) ──► Elasticsearch neae-chunks (3 nodos)

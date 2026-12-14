@@ -189,7 +189,7 @@ class Buscador:
                 for b in r["aggregations"]["tipos"]["buckets"]]
 
     def estadisticas(self, campo="tipo_necesidad", tipo_necesidad=None, tipo_documento=None,
-                     organismo=None):
+                     organismo=None, desde=None, hasta=None):
         """
         Agregación para preguntas de "cuántos": cuántos fragmentos y cuántos documentos
         distintos hay por cada valor de `campo` (necesidad, tipo de documento, fuente o
@@ -199,7 +199,8 @@ class Buscador:
             raise ValueError(f"campo no permitido: {campo}")
         r = self.es.search(
             index=self.cfg.es_indice, size=0,
-            query={"bool": {"filter": filtros(tipo_necesidad, tipo_documento, organismo)}},
+            query={"bool": {"filter": filtros(tipo_necesidad, tipo_documento, organismo,
+                                              desde, hasta)}},
             aggs={"grupos": {"terms": {"field": campo, "size": 60},
                              "aggs": {"documentos": {"cardinality": {"field": "doc_id"}}}},
                   "documentos": {"cardinality": {"field": "doc_id"}}})
@@ -211,12 +212,55 @@ class Buscador:
                             "documentos": b["documentos"]["value"]}
                            for b in a["grupos"]["buckets"]]}
 
+    def evolucion(self, intervalo="month", campo=None, tipo_necesidad=None, tipo_documento=None,
+                  organismo=None, desde=None, hasta=None):
+        """
+        Comparativa entre periodos: cuántos fragmentos y documentos distintos entraron en el
+        corpus en cada periodo (date_histogram sobre `cargado_en`). Con `campo`, cada periodo
+        se reparte además por necesidad, tipo de documento, fuente... (sub-agregación terms).
+        Los periodos sin datos también salen (con 0), para que la comparación sea honesta.
+        """
+        if intervalo not in INTERVALOS:
+            raise ValueError(f"intervalo no permitido: {intervalo}")
+        if campo is not None and campo not in CAMPOS_ESTADISTICAS:
+            raise ValueError(f"campo no permitido: {campo}")
+        histograma = {"field": "cargado_en", "calendar_interval": intervalo,
+                      "format": INTERVALOS[intervalo], "min_doc_count": 0}
+        if desde or hasta:
+            histograma["extended_bounds"] = {k: v for k, v in (("min", desde), ("max", hasta)) if v}
+        sub = {"documentos": {"cardinality": {"field": "doc_id"}}}
+        if campo:
+            sub["grupos"] = {"terms": {"field": campo, "size": 20},
+                             "aggs": {"documentos": {"cardinality": {"field": "doc_id"}}}}
+        r = self.es.search(
+            index=self.cfg.es_indice, size=0,
+            query={"bool": {"filter": filtros(tipo_necesidad, tipo_documento, organismo,
+                                              desde, hasta)}},
+            aggs={"periodos": {"date_histogram": histograma, "aggs": sub},
+                  "documentos": {"cardinality": {"field": "doc_id"}}})
+        a = r["aggregations"]
+        periodos = []
+        for b in a["periodos"]["buckets"]:
+            periodo = {"periodo": b.get("key_as_string", b["key"]), "fragmentos": b["doc_count"],
+                       "documentos": b["documentos"]["value"]}
+            if campo:
+                periodo["grupos"] = [{"valor": g["key"], "fragmentos": g["doc_count"],
+                                      "documentos": g["documentos"]["value"]}
+                                     for g in b["grupos"]["buckets"]]
+            periodos.append(periodo)
+        return {"intervalo": intervalo, "campo": campo,
+                "total_fragmentos": r["hits"]["total"]["value"],
+                "total_documentos": a["documentos"]["value"], "periodos": periodos}
+
     def documentos_en_indice(self):
         return self.es.count(index=self.cfg.es_indice)["count"]
 
 
 # Campos por los que se puede agrupar en /estadisticas (todos keyword en el índice)
 CAMPOS_ESTADISTICAS = ("tipo_necesidad", "tipo_documento", "organismo", "publico", "origen")
+
+# Intervalos de /evolucion (calendar_interval de Elasticsearch) y cómo se escribe cada periodo
+INTERVALOS = {"day": "yyyy-MM-dd", "week": "yyyy-MM-dd", "month": "yyyy-MM", "year": "yyyy"}
 
 
 def filtros(tipo_necesidad=None, tipo_documento=None, organismo=None, desde=None, hasta=None):

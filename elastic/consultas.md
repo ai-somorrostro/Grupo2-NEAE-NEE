@@ -103,6 +103,43 @@ POST neae-chunks/_search
 }
 ```
 
+### 1.5 bis Comparativa entre periodos (date_histogram)
+
+**Pregunta que responde:** ¿cuántos documentos de cada necesidad se han incorporado al corpus
+cada mes? Es lo que usa la herramienta `comparar_periodos` del agente (`GET /evolucion` en la API).
+`min_doc_count: 0` y `extended_bounds` hacen que salgan también los meses sin cargas, para que la
+comparación no engañe. La sub-agregación `terms` reparte cada mes por necesidad y la
+`cardinality` cuenta documentos distintos (un documento tiene muchos fragmentos).
+
+```json
+POST neae-chunks/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": { "bool": { "filter": [ { "range": { "cargado_en": { "gte": "2026-11-01" } } } ] } },
+  "aggs": {
+    "documentos": { "cardinality": { "field": "doc_id" } },
+    "periodos": {
+      "date_histogram": {
+        "field": "cargado_en", "calendar_interval": "month", "format": "yyyy-MM",
+        "min_doc_count": 0, "extended_bounds": { "min": "2026-11-01" }
+      },
+      "aggs": {
+        "documentos": { "cardinality": { "field": "doc_id" } },
+        "grupos": {
+          "terms": { "field": "tipo_necesidad", "size": 20 },
+          "aggs": { "documentos": { "cardinality": { "field": "doc_id" } } }
+        }
+      }
+    }
+  }
+}
+```
+
+**Cómo leerlo:** cada elemento de `aggregations.periodos.buckets` es un mes (`key_as_string`),
+con `doc_count` fragmentos, `documentos.value` documentos distintos y, dentro de `grupos`, el
+reparto por necesidad.
+
 ### 1.6 Necesidades con guías (para el desplegable del frontend)
 
 ```json

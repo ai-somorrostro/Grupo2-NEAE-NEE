@@ -14,7 +14,8 @@ pregunta ─▶ pplx-embed-context ─▶ Elasticsearch (kNN, 20 candidatos) ─
 | GET | `/salud` | no | Estado, índice y número de chunks |
 | POST | `/buscar` | sí | Pregunta → fragmentos + `hay_respuesta` (semántica, palabras clave o híbrida, con filtros) |
 | GET | `/necesidades` | sí | Tipos de necesidad del índice y sus chunks |
-| GET | `/estadisticas` | sí | Cuántos documentos y fragmentos hay por necesidad, tipo, fuente, público u origen |
+| GET | `/estadisticas` | sí | Cuántos documentos y fragmentos hay por necesidad, tipo, fuente, público u origen (con `desde`/`hasta`, solo lo cargado en ese rango) |
+| GET | `/evolucion` | sí | Comparativa entre periodos: documentos y fragmentos cargados por día, semana, mes o año, opcionalmente repartidos por un campo |
 | POST | `/preguntar` | sí | El asistente completo: agente + reranker + respuesta del LLM con citas y traza |
 | GET | `/docs` | no | Documentación interactiva |
 
@@ -47,12 +48,41 @@ Elasticsearch que hay detrás están en [`elastic/consultas.md`](../elastic/cons
 curl -s -X POST http://192.168.136.227:8000/buscar -H "X-API-Key: $API_CLAVE"   -H "Content-Type: application/json"   -d '{"pregunta": "protocolo SAAC", "modo": "palabras_clave", "tipo_documento": "protocolo"}'
 
 curl -s "http://192.168.136.227:8000/estadisticas?campo=tipo_documento" -H "X-API-Key: $API_CLAVE"
+
+# lo cargado en diciembre, por fuente
+curl -s "http://192.168.136.227:8000/estadisticas?campo=organismo&desde=2026-12-01&hasta=2026-12-31" -H "X-API-Key: $API_CLAVE"
+```
+
+### Comparativa entre periodos (`GET /evolucion`)
+
+`date_histogram` sobre `cargado_en` (la fecha en que cada documento entró en el índice, no la de
+publicación de la guía). Salen también los periodos sin datos, con 0, para comparar bien.
+
+| Parámetro | Valores | Para qué |
+|---|---|---|
+| `intervalo` | `day`, `week`, `month` (por defecto), `year` | tamaño de cada periodo |
+| `campo` | `tipo_necesidad`, `tipo_documento`, `organismo`, `publico`, `origen` | reparte cada periodo por ese campo (opcional) |
+| `tipo_necesidad`, `tipo_documento`, `organismo` | como en `/buscar` | filtros |
+| `desde`, `hasta` | `AAAA-MM-DD` | rango de fechas; si `desde` es posterior a `hasta`, 422 |
+
+```bash
+curl -s "http://192.168.136.227:8000/evolucion?intervalo=month&campo=tipo_necesidad&desde=2026-11-01" -H "X-API-Key: $API_CLAVE"
+```
+
+```json
+{"intervalo": "month", "campo": "tipo_necesidad", "total_fragmentos": 120, "total_documentos": 9,
+ "periodos": [{"periodo": "2026-11", "fragmentos": 40, "documentos": 3,
+               "grupos": [{"valor": "tea", "fragmentos": 40, "documentos": 3}]},
+              {"periodo": "2026-12", "fragmentos": 80, "documentos": 6,
+               "grupos": [{"valor": "tdah", "fragmentos": 80, "documentos": 6}]}]}
 ```
 
 ### El asistente completo (`POST /preguntar`)
 
 Usa el agente de [`chatbot/agente.py`](../chatbot/agente.py) con el buscador de la propia API y
-el LLM de Ollama (`OLLAMA_HOST`). Devuelve `respuesta`, `abstencion`, `fuentes`, `traza` (cada
+el LLM de Ollama (`OLLAMA_HOST`). El agente elige entre cuatro herramientas:
+`buscar_semantica`, `buscar_palabras_clave`, `contar_documentos` y `comparar_periodos`; las tres
+primeras admiten filtros por necesidad, tipo, fuente y fechas (`desde`/`hasta`). Devuelve `respuesta`, `abstencion`, `fuentes`, `traza` (cada
 herramienta que ha usado el agente, con sus argumentos, resultado y milisegundos) y `tiempos`.
 
 ```bash
