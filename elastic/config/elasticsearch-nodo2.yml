@@ -1,4 +1,4 @@
-# elasticsearch.yml del nodo 2 (copia de ~/stack-elk/nodo2/config/elasticsearch.yml, 13/12/2026)
+# elasticsearch.yml del nodo 2 (copia de ~/stack-elk/nodo2/config/elasticsearch.yml)
 # Sin comentarios de ejemplo. No hay secretos: los certificados están en config/certs del nodo.
 
 cluster.name: g2
@@ -15,5 +15,5 @@ xpack.security.transport.ssl:
   verification_mode: certificate
   keystore.path: certs/transport.p12
   truststore.path: certs/transport.p12
-discovery.seed_hosts: ["192.168.136.232:9300"]
+discovery.seed_hosts: ["192.168.136.232:9300", "192.168.136.254:9300", "192.168.136.247:9300"]
 path.repo: ["/home/g2/snapshots"]

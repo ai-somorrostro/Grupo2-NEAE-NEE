@@ -27,28 +27,23 @@ el despliegue y para volver a montarlo igual. Los secretos no están aquí.
 
 ## Descubrimiento de nodos
 
-Cada nodo encuentra al resto así:
-
-| Nodo | Cómo encuentra al resto |
-|---|---|
-| nodo 1 | `cluster.initial_master_nodes: ["node-1"]` (solo se usa en el primer arranque) |
-| nodo 2 | `discovery.seed_hosts: ["192.168.136.232:9300"]` (solo el nodo 1) |
-| nodo 3 | `discovery.seed_hosts` con los nodos 1 y 2 |
-
-Con los tres encendidos el clúster funciona igual. La configuración más robusta es poner en
-los **tres** nodos la misma lista, para que cualquiera pueda volver a unirse aunque el nodo 1
-esté caído, y quitar `cluster.initial_master_nodes`, que solo se usa al crear el clúster:
+Los tres nodos tienen la misma lista de nodos a los que llamar al arrancar:
 
 ```yaml
 discovery.seed_hosts: ["192.168.136.232:9300", "192.168.136.254:9300", "192.168.136.247:9300"]
 ```
 
-Se aplica reiniciando los nodos **de uno en uno** (esperando a que el clúster vuelva a verde
-antes de pasar al siguiente).
+Así cualquier nodo que se reinicie encuentra a los otros dos y vuelve a unirse al clúster,
+aunque uno de ellos esté caído.
+
+El nodo 1 conserva además `cluster.initial_master_nodes: ["node-1"]`, que solo se usa la
+primera vez, para crear el clúster. Una vez creado se ignora, y Elasticsearch avisa en el log
+de que conviene quitarlo. Se quita borrando esa línea del `elasticsearch.yml` del nodo 1 y
+reiniciando solo ese nodo; antes y después, `GET _cluster/health` debe estar en verde.
 
 ## Prueba de caída de un nodo
 
-Para comprobar que el clúster aguanta la caída de un nodo, se paró `node-2` con el clúster en verde: pasó a amarillo, el chatbot siguió respondiendo,
-volvió a verde con 2 nodos al recolocar las réplicas y, al arrancar `node-2` otra vez, quedó
+Para comprobar que el clúster aguanta la caída de un nodo, se paró `node-2` con el clúster
+en verde: pasó a amarillo, el chatbot siguió respondiendo, volvió a verde con 2 nodos al recolocar las réplicas y, al arrancar `node-2` otra vez, quedó
 en verde con 3 nodos. Las capturas están en
 [`docs/evidencias_stack-elk/evidencias.md`](../../docs/evidencias_stack-elk/evidencias.md).

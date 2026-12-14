@@ -1,10 +1,11 @@
-# elasticsearch.yml del nodo 1 (copia de ~/stack-elk/nodo1/config/elasticsearch.yml, 13/12/2026)
+# elasticsearch.yml del nodo 1 (copia de ~/stack-elk/nodo1/config/elasticsearch.yml)
 # Sin comentarios de ejemplo. No hay secretos: los certificados están en config/certs del nodo.
 
 cluster.name: g2
 node.name: node-1
 node.roles: [ master, data, ingest ]
 network.host: [192.168.136.232, 127.0.0.1]
+discovery.seed_hosts: ["192.168.136.232:9300", "192.168.136.254:9300", "192.168.136.247:9300"]
 xpack.security.enabled: true
 xpack.security.enrollment.enabled: true
 xpack.security.http.ssl:
