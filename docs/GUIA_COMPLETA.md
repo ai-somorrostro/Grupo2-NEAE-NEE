@@ -294,6 +294,22 @@ Para importarlo:
 `Dashboards_ELK/dashboards_g2.ndjson` contiene los dashboards de infraestructura,
 scraping y monitorización.
 
+`Dashboards_ELK/neae-dashboards.ndjson` trae los cuatro dashboards que cubren el
+apartado de Kibana del reto. Son dashboards nuevos, no sustituyen a los anteriores:
+
+| Dashboard | Índice | Qué enseña |
+|---|---|---|
+| `NEAE · Casos` (id `neae-dash-casos`) | `neae-casos-g2` | Casos simulados y de docentes, cobertura necesidad × etapa, casos por día y últimos casos. |
+| `NEAE · Consultas` (id `neae-dash-consultas`) | `neae-consultas-activo` | Consultas por día, abstenciones, preguntas más frecuentes, tiempos de respuesta (media y percentil 95), nota del reranker, guías más citadas y herramientas del agente. |
+| `NEAE · Infraestructura` (id `neae-dash-infraestructura`) | `metricbeat-*` | Estado de cada nodo, CPU, memoria, disco y ancho de banda de entrada y de salida por VM. |
+| `NEAE · Corpus` (id `neae-dash-corpus`) | `neae-chunks` | Documentos y fragmentos por necesidad, tipo, organismo y público, y tamaño de los fragmentos. |
+
+Usa las data views que ya existen en Kibana (`neae-casos-g2`, `neae-consultas-activo`
+y `metricbeat-*`, con sus ids) y añade una nueva para `neae-chunks` que oculta el
+campo `embedding`. A la de consultas le añade el campo calculado `pregunta_frecuente`,
+porque `pregunta` es de tipo `text` y Kibana no puede agruparlo. Se importa igual que
+los otros, con **Overwrite** marcado.
+
 ## 11. Casos de uso
 
 El flujo de casos está en `casos_uso/`:
