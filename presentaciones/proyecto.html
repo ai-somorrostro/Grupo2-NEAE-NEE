@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto técnico · DataMind</title>
+<style>
+  :root {
+    --ink: #173f35;
+    --green: #2f5d50;
+    --green-2: #3d6c5d;
+    --mint: #dcebe3;
+    --mint-2: #edf4ef;
+    --paper: #f1f4ee;
+    --paper-2: #fbfcf8;
+    --line: #c6d2c9;
+    --yellow: #f5dc5b;
+    --yellow-2: #fff6c7;
+    --rust: #b46b4e;
+    --muted: #62756b;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --serif: "Literata", "Iowan Old Style", Georgia, serif;
+    --mono: "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #10211b; }
+  body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; }
+  .deck { position: relative; width: 100vw; height: 100vh; background: var(--paper); }
+  .slide {
+    position: absolute; inset: 0; display: none; overflow: hidden;
+    padding: 8.2vh 6.4vw 8.8vh;
+    background:
+      radial-gradient(circle at 92% 10%, rgba(245,220,91,.16), transparent 23%),
+      linear-gradient(145deg, #f7f9f4 0%, var(--paper) 56%, #e8eee8 100%);
+  }
+  .slide.active { display: flex; animation: enter .4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .slide::after { content: ""; position: absolute; right: -10vw; bottom: -20vh; width: 34vw; height: 34vw; border: .8px solid rgba(47,93,80,.11); border-radius: 50%; pointer-events: none; }
+  .slide.dark {
+    color: #f8fbf6;
+    background:
+      radial-gradient(circle at 84% 14%, rgba(245,220,91,.2), transparent 25%),
+      linear-gradient(135deg, #163b31 0%, #235044 54%, #17372f 100%);
+  }
+  .slide.dark::after { border-color: rgba(255,255,255,.12); }
+  .inner { position: relative; z-index: 2; width: 100%; max-width: 1260px; margin: auto; min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .hud {
+    position: fixed; z-index: 20; top: 3.1vh; left: 3.2vw; right: 3.2vw;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--ink); font-size: clamp(10px, .82vw, 13px); letter-spacing: .1em;
+    text-transform: uppercase; transition: color .25s ease;
+  }
+  body.dark-slide .hud { color: #dfece4; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 780; }
+  .mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: var(--green); color: #fffdf6; font-family: var(--serif); font-size: 15px; letter-spacing: 0; }
+  body.dark-slide .mark { background: var(--yellow); color: var(--ink); }
+  .hud-right { display: flex; align-items: center; gap: 18px; color: var(--muted); }
+  body.dark-slide .hud-right { color: #bcd2c5; }
+  .progress { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(47,93,80,.14); }
+  .progress span { display: block; height: 100%; width: 7%; background: var(--yellow); transition: width .3s ease; }
+  .nav { position: fixed; z-index: 20; bottom: 2.2vh; right: 3.2vw; display: flex; gap: 7px; }
+  .nav button {
+    width: 34px; height: 30px; border: 1px solid rgba(47,93,80,.26); border-radius: 8px;
+    background: rgba(251,252,248,.8); color: var(--ink); cursor: pointer;
+  }
+  body.dark-slide .nav button { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.23); color: #f8fbf6; }
+  .nav button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .hint { position: fixed; z-index: 20; bottom: 2.2vh; left: 3.2vw; color: var(--muted); font-size: clamp(9px, .72vw, 11px); letter-spacing: .04em; }
+  body.dark-slide .hint { color: #9fb9ab; }
+  .eyebrow { color: var(--green); font-size: clamp(10px, .86vw, 13px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 2.2vh; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 24px; height: 4px; border-radius: 2px; background: var(--yellow); }
+  .dark .eyebrow { color: #d9e9df; }
+  h1, h2, h3, p { margin: 0; }
+  h1.display { font-family: var(--serif); font-size: clamp(45px, 5.7vw, 84px); line-height: .99; letter-spacing: -.04em; font-weight: 700; max-width: 1080px; }
+  h1.display em { color: var(--yellow); font-style: normal; }
+  h2 { font-family: var(--serif); font-size: clamp(28px, 3.15vw, 48px); line-height: 1.08; letter-spacing: -.025em; max-width: 1000px; }
+  h3 { font-size: clamp(13px, 1.16vw, 18px); line-height: 1.22; }
+  .lede { font-size: clamp(14px, 1.32vw, 19px); line-height: 1.52; color: #4f6459; max-width: 900px; margin-top: 2.2vh; }
+  .dark .lede { color: #d5e5db; }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--mono); font-size: .86em; }
+  .tag { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(47,93,80,.1); color: var(--green); font-size: clamp(9px, .7vw, 11px); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 15px; padding: clamp(15px, 1.4vw, 22px); }
+  .card.soft { background: var(--mint-2); }
+  .card h3 { margin-bottom: 7px; }
+  .card p { color: var(--muted); font-size: clamp(10px, .88vw, 13px); line-height: 1.45; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .callout { border-left: 5px solid var(--yellow); border-radius: 0 12px 12px 0; background: var(--yellow-2); padding: 14px 18px; color: #51471d; font-size: clamp(11px, .93vw, 15px); line-height: 1.45; }
+  .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(28px, 4.2vw, 70px); align-items: center; margin-top: 4vh; }
+  .split.wide-left { grid-template-columns: 1.15fr .85fr; }
+  .split.wide-right { grid-template-columns: .84fr 1.16fr; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 3vh; }
+  .stat { background: var(--paper-2); border: 1px solid var(--line); border-radius: 13px; padding: 15px 16px; }
+  .stat b { display: block; font-family: var(--serif); font-size: clamp(24px, 2.3vw, 36px); line-height: 1; color: var(--green); letter-spacing: -.02em; }
+  .stat span { display: block; margin-top: 7px; color: var(--muted); font-size: clamp(10px, .8vw, 12px); line-height: 1.3; }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4.3vh; }
+  .problem-card { position: relative; min-height: 210px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper-2); padding: 21px; }
+  .problem-card:nth-child(2) { background: #fff6c7; border-color: #ead778; }
+  .problem-card:nth-child(3) { background: #f3e7e1; border-color: #dcc1b2; }
+  .problem-no { font-family: var(--serif); color: var(--green); font-size: clamp(28px, 2.6vw, 40px); line-height: 1; margin-bottom: 18px; }
+  .problem-card h3 { font-family: var(--serif); font-size: clamp(18px, 1.7vw, 26px); line-height: 1.12; margin-bottom: 11px; }
+  .problem-card p { color: #506258; font-size: clamp(11px, .88vw, 14px); line-height: 1.5; }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 4.2vh; }
+  .principle { padding: 24px 21px; border-radius: 15px; border: 1px solid var(--line); background: var(--paper-2); }
+  .principle strong { display: block; font-family: var(--serif); font-size: clamp(20px, 1.9vw, 29px); line-height: 1.08; margin-bottom: 12px; }
+  .principle p { color: var(--muted); font-size: clamp(11px, .88vw, 14px); line-height: 1.48; }
+  .principle .tag { margin-bottom: 16px; }
+  .arch-layout { display: grid; grid-template-columns: 1fr 236px; gap: 16px; align-items: stretch; margin-top: 3.5vh; }
+  .arch-map { display: flex; flex-direction: column; gap: 7px; }
+  .arch-layer { display: grid; grid-template-columns: 102px 1fr; gap: 14px; align-items: center; background: var(--paper-2); border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; }
+  .arch-layer.core { background: var(--mint); border-color: #b8cfbe; }
+  .arch-layer.ops { background: #fff6c7; border-color: #ead778; }
+  .layer-label { color: var(--green); font-size: clamp(9px, .75vw, 11px); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+  .arch-nodes { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .arch-node { padding: 7px 10px; border-radius: 8px; background: #fff; border: 1px solid #d2ddd5; font-size: clamp(9px, .78vw, 12px); font-weight: 700; color: #314c40; }
+  .arch-node.highlight { background: var(--green); color: #fffdf6; border-color: var(--green); }
+  .arch-arrow { height: 9px; margin-left: 54px; border-left: 1px solid #9eb7a9; position: relative; }
+  .arch-arrow::after { content: ""; position: absolute; left: -3.5px; bottom: -1px; width: 6px; height: 6px; border-right: 1px solid #779889; border-bottom: 1px solid #779889; transform: rotate(45deg); }
+  .arch-aside { display: flex; flex-direction: column; gap: 9px; }
+  .aside-card { flex: 1; border-radius: 13px; padding: 14px; background: var(--paper-2); border: 1px solid var(--line); }
+  .aside-card.strong { background: var(--green); border-color: var(--green); color: #edf6f0; }
+  .aside-card strong { display: block; font-size: clamp(10px, .86vw, 13px); margin-bottom: 6px; }
+  .aside-card p { color: var(--muted); font-size: clamp(9px, .76vw, 11px); line-height: 1.4; }
+  .aside-card.strong p { color: #c9ddd1; }
+  .module-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-top: 3.4vh; }
+  .module { display: grid; grid-template-columns: 46px 1fr; gap: 13px; padding: 14px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper-2); }
+  .module-letter { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--mint); color: var(--green); font-family: var(--serif); font-size: 21px; font-weight: 700; }
+  .module strong { display: block; font-size: clamp(11px, .92vw, 14px); margin-bottom: 4px; }
+  .module p { color: var(--muted); font-size: clamp(9px, .78vw, 12px); line-height: 1.4; }
+  .module-strip { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 11px 14px; border-radius: 11px; background: var(--yellow-2); border: 1px solid #ead778; color: #5e521b; font-size: clamp(9px, .78vw, 12px); }
+  .cluster-visual { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 21px; }
+  .cluster-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; color: var(--green); font-size: clamp(10px, .82vw, 12px); font-weight: 800; }
+  .node-stack { display: flex; flex-direction: column; gap: 8px; }
+  .node-row { display: flex; align-items: center; gap: 8px; }
+  .node-box { flex: 1; padding: 12px 10px; border-radius: 10px; background: var(--mint); border: 1px solid #b8cfbe; color: var(--green); text-align: center; font-size: clamp(9px, .78vw, 12px); font-weight: 800; }
+  .node-box small { display: block; margin-top: 3px; color: #5e7068; font-size: .82em; font-weight: 500; }
+  .node-box.down { background: #f3e5df; border-color: #d9b9a8; color: #945843; }
+  .node-box.down small { color: #9d6d5a; }
+  .node-link { width: 18px; height: 1px; background: #9eb7a9; }
+  .ops-list { display: flex; flex-direction: column; gap: 9px; }
+  .ops-item { display: grid; grid-template-columns: 32px 1fr; gap: 11px; padding: 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--paper-2); }
+  .ops-no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--yellow); color: #554816; font-weight: 800; font-size: 11px; }
+  .ops-item strong { display: block; font-size: clamp(10px, .85vw, 13px); margin-bottom: 3px; }
+  .ops-item p { color: var(--muted); font-size: clamp(9px, .76vw, 11px); line-height: 1.35; }
+  .retrieval { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 3.5vh; }
+  .retrieval-step { position: relative; min-height: 98px; padding: 13px 10px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .retrieval-step.hot { background: var(--green); border-color: var(--green); color: #fff; }
+  .retrieval-step + .retrieval-step::before { content: ""; position: absolute; left: -8px; top: 50%; width: 8px; border-top: 1px solid #8ca99a; }
+  .retrieval-step b { display: block; font-family: var(--serif); font-size: clamp(15px, 1.3vw, 20px); line-height: 1; margin-bottom: 6px; color: var(--green); }
+  .retrieval-step.hot b { color: var(--yellow); }
+  .retrieval-step strong { font-size: clamp(10px, .82vw, 13px); }
+  .retrieval-step span { color: var(--muted); font-size: clamp(8px, .69vw, 10px); margin-top: 3px; }
+  .retrieval-step.hot span { color: #c9ddd1; }
+  .bench-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 3vh; }
+  .bench { padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); }
+  .bench b { display: block; color: var(--green); font-family: var(--serif); font-size: clamp(20px, 1.85vw, 29px); line-height: 1; margin-bottom: 6px; }
+  .bench span { display: block; color: var(--muted); font-size: clamp(9px, .73vw, 11px); line-height: 1.3; }
+  .tool-list { display: flex; flex-direction: column; gap: 7px; }
+  .tool { display: grid; grid-template-columns: 29px 1fr; gap: 10px; align-items: center; padding: 10px 11px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--line); }
+  .tool-no { width: 29px; height: 29px; border-radius: 50%; background: var(--mint); color: var(--green); display: grid; place-items: center; font-size: 10px; font-weight: 800; }
+  .tool strong { display: block; font-size: clamp(10px, .84vw, 13px); }
+  .tool small { display: block; margin-top: 2px; color: var(--muted); font-size: clamp(8px, .7vw, 10px); }
+  .eval-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 3vh; }
+  .eval-box { padding: 14px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); }
+  .eval-box b { display: block; color: var(--green); font-family: var(--serif); font-size: clamp(22px, 2vw, 33px); line-height: 1; margin-bottom: 6px; }
+  .eval-box span { color: var(--muted); font-size: clamp(8px, .72vw, 11px); line-height: 1.3; }
+  .schema { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 3.2vh; }
+  .table-card { position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); overflow: hidden; }
+  .table-head { background: var(--green); color: #fff; padding: 8px 9px; font-size: clamp(9px, .74vw, 11px); font-weight: 800; }
+  .table-card ul { list-style: none; margin: 0; padding: 8px 9px; color: var(--muted); font-size: clamp(8px, .68vw, 10px); line-height: 1.55; }
+  .table-card li::before { content: "·"; color: var(--green); margin-right: 4px; font-weight: 800; }
+  .schema-note { grid-column: span 4; padding: 10px 13px; border-radius: 9px; background: var(--yellow-2); border: 1px solid #ead778; color: #5e521b; font-size: clamp(9px, .76vw, 11px); }
+  .mock { display: grid; grid-template-columns: 166px 1fr; border-radius: 15px; overflow: hidden; border: 1px solid #afc4b7; background: #f8faf6; min-height: 366px; box-shadow: 0 18px 36px rgba(23,63,53,.08); }
+  .mock-side { background: #214a3f; color: #eaf3ed; padding: 16px 13px; }
+  .mock-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12px; margin-bottom: 18px; }
+  .mock-logo span { width: 22px; height: 22px; border-radius: 6px; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-family: var(--serif); }
+  .mock-side p { color: #b9d0c3; font-size: 9px; line-height: 1.45; }
+  .mock-filter { margin-top: 16px; padding: 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; font-size: 9px; }
+  .mock-filter b { display: block; margin-bottom: 5px; color: var(--yellow); font-size: 8px; text-transform: uppercase; letter-spacing: .08em; }
+  .mock-main { padding: 16px 18px; display: flex; flex-direction: column; }
+  .mock-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d6e0d8; padding-bottom: 10px; color: #486154; font-size: 10px; }
+  .mock-top b { color: var(--ink); }
+  .mock-question { margin: 14px 0 8px auto; max-width: 78%; padding: 10px 12px; border-radius: 11px 11px 3px 11px; background: var(--green); color: #fff; font-size: 10px; line-height: 1.45; }
+  .mock-answer { padding: 12px; border-radius: 3px 11px 11px 11px; background: #e7f0ea; border: 1px solid #c7d9ce; color: #304b3f; font-size: 10px; line-height: 1.55; }
+  .mock-cite { display: inline-flex; min-width: 16px; height: 16px; padding: 0 4px; margin: 0 2px; justify-content: center; border-radius: 4px; background: var(--yellow); color: #4b3f13; font-size: 8px; font-weight: 800; }
+  .mock-source { margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; padding: 8px 9px; border-radius: 7px; background: #fff; border: 1px solid #d8e2da; color: #5d7166; font-size: 8px; }
+  .mock-source b { color: var(--green); }
+  .mock-bar { margin-top: auto; display: flex; gap: 6px; align-items: center; padding-top: 12px; }
+  .mock-bar span { height: 26px; border-radius: 7px; border: 1px solid #d3ded6; background: #fff; flex: 1; }
+  .mock-bar i { width: 30px; height: 26px; border-radius: 7px; background: var(--yellow); }
+  .feature-list { display: flex; flex-direction: column; gap: 8px; }
+  .feature { display: grid; grid-template-columns: 23px 1fr; gap: 9px; align-items: start; }
+  .feature-dot { width: 23px; height: 23px; border-radius: 50%; background: var(--mint); color: var(--green); display: grid; place-items: center; font-size: 9px; font-weight: 800; }
+  .feature strong { display: block; font-size: clamp(10px, .84vw, 13px); }
+  .feature span { display: block; color: var(--muted); font-size: clamp(8px, .71vw, 10px); line-height: 1.35; margin-top: 2px; }
+  .security-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 3.2vh; }
+  .security-card { padding: 16px; border-radius: 13px; border: 1px solid var(--line); background: var(--paper-2); }
+  .security-card.ok { background: var(--mint); border-color: #b8cfbe; }
+  .security-card.limit { background: #f4e9e2; border-color: #dcc1b2; }
+  .security-card b { display: block; font-family: var(--serif); font-size: clamp(20px, 1.8vw, 28px); line-height: 1; margin-bottom: 8px; color: var(--green); }
+  .security-card.limit b { color: #8a503b; }
+  .security-card strong { display: block; font-size: clamp(10px, .84vw, 13px); margin-bottom: 5px; }
+  .security-card p { color: var(--muted); font-size: clamp(9px, .75vw, 11px); line-height: 1.4; }
+  .results-table { width: 100%; border-collapse: collapse; margin-top: 2.8vh; font-size: clamp(8px, .72vw, 11px); line-height: 1.25; }
+  .results-table th { background: var(--green); color: #fff; text-align: right; padding: 8px 9px; font-weight: 700; }
+  .results-table th:first-child { text-align: left; }
+  .results-table td { padding: 7px 9px; text-align: right; border-bottom: 1px solid #d4ddd6; }
+  .results-table td:first-child { text-align: left; }
+  .results-table tr:nth-child(even) td { background: rgba(251,252,248,.8); }
+  .results-table tr.total td { font-weight: 800; color: var(--ink); border-bottom: 0; }
+  .result-foot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 2.6vh; }
+  .limits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 3.5vh; }
+  .limit { padding: 15px 16px; border-radius: 12px; background: #f4e9e2; border: 1px solid #dcc1b2; }
+  .limit strong { display: block; color: #7b4734; font-size: clamp(10px, .86vw, 13px); margin-bottom: 4px; }
+  .limit p { color: #745446; font-size: clamp(9px, .76vw, 11px); line-height: 1.4; }
+  .next-box { margin-top: 13px; padding: 15px 18px; border-radius: 12px; background: var(--mint-2); border: 1px solid var(--line); }
+  .next-box strong { display: block; color: var(--green); font-size: clamp(11px, .9vw, 14px); margin-bottom: 5px; }
+  .next-box p { color: #506258; font-size: clamp(10px, .8vw, 12px); line-height: 1.45; }
+  .closing { display: grid; grid-template-columns: 1.16fr .84fr; gap: 50px; align-items: center; margin-top: 4vh; }
+  .closing-quote { font-family: var(--serif); font-size: clamp(28px, 3.1vw, 47px); line-height: 1.12; letter-spacing: -.03em; }
+  .closing-quote em { color: var(--yellow); font-style: normal; }
+  .closing-stats { display: flex; flex-direction: column; gap: 12px; }
+  .closing-stat { display: flex; align-items: baseline; gap: 13px; border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 10px; }
+  .closing-stat b { color: var(--yellow); font-family: var(--serif); font-size: clamp(29px, 3.1vw, 48px); line-height: 1; min-width: 92px; }
+  .closing-stat span { color: #c9ddd1; font-size: clamp(10px, .84vw, 13px); }
+  .footnote { color: var(--muted); font-size: clamp(9px, .75vw, 11px); line-height: 1.4; }
+  .dark .footnote { color: #a9c1b3; }
+  @media (max-height: 680px) {
+    .slide { padding-top: 7vh; padding-bottom: 8vh; }
+    .lede { margin-top: 1.4vh; }
+    .split, .problem-grid, .principles, .arch-layout, .module-grid, .retrieval, .bench-grid, .schema, .security-grid, .limits-grid { margin-top: 2.4vh; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+  <section class="slide dark active" aria-label="Portada">
+    <div class="inner">
+      <div class="eyebrow">Proyecto técnico · Reto 1</div>
+      <h1 class="display">DataMind.<br><em>La guía delante de la respuesta.</em></h1>
+      <p class="lede">Un asistente documental local para necesidades específicas de apoyo educativo. Recupera fragmentos reales, responde con citas y se abstiene cuando no hay evidencia suficiente.</p>
+      <div class="grid-4" style="margin-top:5vh;max-width:1000px">
+        <div class="stat" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.19)"><b style="color:var(--yellow)">128</b><span style="color:#c8ddd0">documentos</span></div>
+        <div class="stat" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.19)"><b style="color:var(--yellow)">2.863</b><span style="color:#c8ddd0">fragmentos</span></div>
+        <div class="stat" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.19)"><b style="color:var(--yellow)">48</b><span style="color:#c8ddd0">casos de evaluación</span></div>
+        <div class="stat" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.19)"><b style="color:var(--yellow)">3</b><span style="color:#c8ddd0">nodos en clúster</span></div>
+      </div>
+      <p class="footnote" style="margin-top:3.2vh">BDA · MIA · SBD · PIA · Transversal</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Problema">
+    <div class="inner">
+      <div class="eyebrow">01 · El problema</div>
+      <h2>No falta información. Falta encontrarla a tiempo y saber si es aplicable.</h2>
+      <div class="problem-grid">
+        <div class="problem-card"><div class="problem-no">01</div><h3>El corpus está disperso</h3><p>Guías, protocolos, fichas, webs e infografías conviven en formatos y organismos distintos. Buscar una respuesta concreta exige abrir varias fuentes.</p></div>
+        <div class="problem-card"><div class="problem-no">02</div><h3>El lenguaje técnico pesa</h3><p>La persona que pregunta usa el lenguaje del aula. El documento usa terminología administrativa y educativa. El puente no siempre es evidente.</p></div>
+        <div class="problem-card"><div class="problem-no">03</div><h3>Inventar es un riesgo real</h3><p>Un asistente generalista puede responder con seguridad sobre algo que no está en la guía. En orientación educativa, una cita falsa no es aceptable.</p></div>
+      </div>
+      <div class="callout" style="margin-top:3.5vh">La oportunidad no es “otro chatbot”, sino una herramienta que reduzca la búsqueda a ciegas sin separar la respuesta de su fuente.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Propuesta">
+    <div class="inner">
+      <div class="eyebrow">02 · La propuesta</div>
+      <h2>Tres decisiones sostienen todo el proyecto.</h2>
+      <div class="principles">
+        <div class="principle"><span class="tag">Local</span><strong>El corpus no se entrega a una IA comercial.</strong><p>La recuperación, el reranking y la generación se ejecutan sobre infraestructura controlada. Los documentos sensibles no salen a servicios externos de IA.</p></div>
+        <div class="principle"><span class="tag">Citado</span><strong>La respuesta vuelve siempre al fragmento.</strong><p>El sistema no responde “de memoria”: busca en el corpus, ordena por relevancia y redacta con los fragmentos seleccionados. La fuente queda visible.</p></div>
+        <div class="principle"><span class="tag">Medido</span><strong>Lo que no se ha probado, no se afirma.</strong><p>Hay evaluación interna, benchmarks y pruebas de seguridad. También hay límites explícitos y un piloto pendiente con docentes reales.</p></div>
+      </div>
+      <div class="callout" style="margin-top:4vh;font-size:clamp(14px,1.25vw,19px)">El producto no promete saberlo todo. Promete decir lo que las guías dicen, enseñar dónde lo dicen y callarse cuando no hay fuente.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Arquitectura">
+    <div class="inner">
+      <div class="eyebrow">03 · Arquitectura</div>
+      <h2>Una cadena completa: dato, inteligencia, producto y operación.</h2>
+      <div class="arch-layout">
+        <div class="arch-map">
+          <div class="arch-layer"><span class="layer-label">Experiencia</span><div class="arch-nodes"><span class="arch-node">Docente</span><span class="arch-node">Streamlit</span><span class="arch-node">FastAPI</span><span class="arch-node">Clave API</span></div></div>
+          <div class="arch-arrow"></div>
+          <div class="arch-layer core"><span class="layer-label">Inteligencia</span><div class="arch-nodes"><span class="arch-node highlight">Agente</span><span class="arch-node">kNN</span><span class="arch-node">BM25</span><span class="arch-node">Reranker</span><span class="arch-node">LLM local</span></div></div>
+          <div class="arch-arrow"></div>
+          <div class="arch-layer"><span class="layer-label">Datos</span><div class="arch-nodes"><span class="arch-node">Elasticsearch</span><span class="arch-node">PostgreSQL</span><span class="arch-node">Kafka</span><span class="arch-node">Logstash</span></div></div>
+          <div class="arch-arrow"></div>
+          <div class="arch-layer ops"><span class="layer-label">Operación</span><div class="arch-nodes"><span class="arch-node">Kibana</span><span class="arch-node">Metricbeat</span><span class="arch-node">Alertas</span><span class="arch-node">ILM</span></div></div>
+        </div>
+        <aside class="arch-aside">
+          <div class="aside-card strong"><strong>Corpus</strong><p>128 documentos activos y 2.863 fragmentos con metadatos y enlace al origen.</p></div>
+          <div class="aside-card"><strong>Decisión</strong><p>30 candidatos iniciales; 5 fragmentos finales; umbral de evidencia 0,95.</p></div>
+          <div class="aside-card"><strong>Observabilidad</strong><p>Tres nodos, dashboards, alertas y retención de datos.</p></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Módulos">
+    <div class="inner">
+      <div class="eyebrow">04 · Módulos</div>
+      <h2>Cuatro bloques, una sola entrega verificable.</h2>
+      <div class="module-grid">
+        <div class="module"><div class="module-letter">B</div><div><strong>BDA · Big Data y analítica</strong><p>Ingesta, indexación, búsqueda, dashboards, alertas, ILM y alta disponibilidad.</p></div></div>
+        <div class="module"><div class="module-letter">M</div><div><strong>MIA · Modelos de IA</strong><p>Embeddings, reranker, agente, abstención, evaluación, seguridad y sesgo.</p></div></div>
+        <div class="module"><div class="module-letter">S</div><div><strong>SBD · Sistemas de bases de datos</strong><p>Catálogo PostgreSQL, trazabilidad documental, integridad y consumo idempotente de Kafka.</p></div></div>
+        <div class="module"><div class="module-letter">P</div><div><strong>PIA · Proyecto de IA</strong><p>API, interfaz Streamlit, citas, filtros, historial, casos de uso y revisión humana.</p></div></div>
+      </div>
+      <div class="module-strip"><strong>Transversal:</strong><span>Docker Compose</span><span>·</span><span>pruebas</span><span>·</span><span>documentación</span><span>·</span><span>Git y pull requests</span><span>·</span><span>reproducibilidad</span></div>
+      <div class="callout" style="margin-top:3.2vh">La entrega no es una colección de piezas aisladas: cada bloque tiene una función en el recorrido completo de la consulta.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="BDA">
+    <div class="inner">
+      <div class="eyebrow">05 · BDA</div>
+      <h2>La operación también se demuestra: clúster, pipelines, alertas y retención.</h2>
+      <div class="split wide-left">
+        <div class="cluster-visual">
+          <div class="cluster-title"><span>Clúster Elasticsearch · 3 nodos</span><span style="color:#3a8d5a">● operativo</span></div>
+          <div class="node-stack">
+            <div class="node-row"><div class="node-box">node-1<small>maestro · datos · ingesta</small></div><div class="node-link"></div><div class="node-box">node-2<small>maestro · datos · ingesta</small></div></div>
+            <div class="node-row"><div class="node-box">node-3<small>maestro · datos · ingesta</small></div><div class="node-link"></div><div class="node-box down">prueba<small>node-2 detenido</small></div></div>
+          </div>
+          <div class="callout" style="margin-top:16px">Con node-2 caído, el servicio siguió respondiendo con node-1 y node-3. Evidencia documentada con capturas 01–05.</div>
+        </div>
+        <div class="ops-list">
+          <div class="ops-item"><span class="ops-no">01</span><div><strong>Ingesta con Logstash</strong><p>Pipelines de scraping, consultas y casos; grok, sincedb y salida a índices o data streams.</p></div></div>
+          <div class="ops-item"><span class="ops-no">02</span><div><strong>Observabilidad</strong><p>Dashboards de infraestructura, consultas, casos y scraping; Metricbeat para recursos.</p></div></div>
+          <div class="ops-item"><span class="ops-no">03</span><div><strong>Alertas y ciclo de vida</strong><p>RAM, CPU, disco y falta de datos; dos políticas ILM con retención de 90 días.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="MIA recuperación">
+    <div class="inner">
+      <div class="eyebrow">06 · MIA · recuperación</div>
+      <h2>Primero recuperar bien. Después, redactar.</h2>
+      <div class="retrieval">
+        <div class="retrieval-step"><b>01</b><strong>Embedding</strong><span>1024 dimensiones</span></div>
+        <div class="retrieval-step"><b>02</b><strong>kNN + BM25</strong><span>semántica y palabras clave</span></div>
+        <div class="retrieval-step hot"><b>03</b><strong>Reranker</strong><span>Qwen3 0.6B</span></div>
+        <div class="retrieval-step"><b>04</b><strong>LLM local</strong><span>Qwen3.5 9B</span></div>
+        <div class="retrieval-step"><b>05</b><strong>Abstención</strong><span>o respuesta citada</span></div>
+      </div>
+      <div class="split wide-left" style="margin-top:3.8vh;align-items:start">
+        <div class="card">
+          <h3>La decisión de modelo se tomó con datos</h3>
+          <p>Benchmark propio de 87 preguntas. El embedding elegido obtiene nDCG@10 0,680. El reranker mejora el orden final y aporta una señal de abstención con AUC 0,992.</p>
+          <p style="margin-top:8px">La ventaja del embedding es pequeña y con intervalos solapados. Se presenta como una elección defendible, no como una superioridad absoluta.</p>
+        </div>
+        <div class="bench-grid">
+          <div class="bench"><b>87</b><span>preguntas de benchmark</span></div>
+          <div class="bench"><b>0,680</b><span>nDCG@10 embedding</span></div>
+          <div class="bench"><b>0,992</b><span>AUC de abstención</span></div>
+          <div class="bench"><b>93,1 %</b><span>aciertos con reranker</span></div>
+          <div class="bench"><b>77,6 %</b><span>aciertos sin reranker</span></div>
+          <div class="bench"><b>5</b><span>fragmentos finales</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="MIA agente y evaluación">
+    <div class="inner">
+      <div class="eyebrow">07 · MIA · agente y evaluación</div>
+      <h2>El agente elige la herramienta. La evaluación decide si la respuesta se sostiene.</h2>
+      <div class="split wide-right">
+        <div class="tool-list">
+          <div class="tool"><span class="tool-no">1</span><div><strong>Buscar documentos</strong><small>fragmentos por necesidad, organismo o tema</small></div></div>
+          <div class="tool"><span class="tool-no">2</span><div><strong>Contar y resumir</strong><small>volumen y distribución del corpus</small></div></div>
+          <div class="tool"><span class="tool-no">3</span><div><strong>Comparar periodos</strong><small>dos ventanas temporales de actividad</small></div></div>
+          <div class="tool"><span class="tool-no">4</span><div><strong>Abstenerse</strong><small>si la mejor evidencia no alcanza 0,95</small></div></div>
+        </div>
+        <div>
+          <div class="eval-grid">
+            <div class="eval-box"><b>48</b><span>preguntas internas</span></div>
+            <div class="eval-box"><b>98 %</b><span>decisión correcta</span></div>
+            <div class="eval-box"><b>100 %</b><span>de citas</span></div>
+            <div class="eval-box"><b>3,6 s</b><span>media sin agente</span></div>
+          </div>
+          <div class="callout" style="margin-top:16px">Cada paso del agente deja traza: herramienta, argumentos, mejor puntuación y milisegundos. Se puede revisar por qué respondió o por qué se detuvo.</div>
+          <p class="footnote" style="margin-top:14px">La evaluación es interna, con juez de otro modelo. Hay un fallo de abstención conocido y no sustituye un piloto real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="SBD">
+    <div class="inner">
+      <div class="eyebrow">08 · SBD</div>
+      <h2>PostgreSQL conserva el catálogo; Kafka mueve los eventos sin duplicarlos.</h2>
+      <div class="schema">
+        <div class="table-card"><div class="table-head">fuente</div><ul><li>organismo</li><li>url</li><li>licencia</li><li>tipo</li></ul></div>
+        <div class="table-card"><div class="table-head">documento</div><ul><li>doc_id</li><li>titulo</li><li>hash</li><li>activo</li></ul></div>
+        <div class="table-card"><div class="table-head">dificultad</div><ul><li>necesidad</li><li>categoría</li><li>descripción</li></ul></div>
+        <div class="table-card"><div class="table-head">ejecucion</div><ul><li>id</li><li>fecha</li><li>métricas</li><li>estado</li></ul></div>
+        <div class="schema-note">Relación N:M entre documento y dificultad · checksum por documento · borrado lógico · 8 consultas de explotación</div>
+      </div>
+      <div class="grid-3" style="margin-top:3.5vh">
+        <div class="card"><h3>Integridad</h3><p>Claves, relaciones y validaciones mantienen coherente el catálogo documental y su histórico de ejecuciones.</p></div>
+        <div class="card"><h3>Idempotencia</h3><p>El consumidor hace upsert por <span class="mono">doc_id</span> y confirma el offset después de guardar; repetir un evento no duplica el documento.</p></div>
+        <div class="card"><h3>Trazabilidad</h3><p>Se conserva el origen, la licencia, la versión y el estado del documento. La respuesta puede volver al catálogo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="PIA producto">
+    <div class="inner">
+      <div class="eyebrow">09 · PIA</div>
+      <h2>La interfaz convierte la evidencia en una decisión revisable.</h2>
+      <div class="split wide-left" style="margin-top:3vh;align-items:stretch">
+        <div class="mock">
+          <aside class="mock-side">
+            <div class="mock-logo"><span>D</span> DataMind</div>
+            <p>Asistente documental para orientación educativa.</p>
+            <div class="mock-filter"><b>Necesidad</b>Trastorno del espectro autista</div>
+            <div class="mock-filter"><b>Organismo</b>Todos</div>
+          </aside>
+          <div class="mock-main">
+            <div class="mock-top"><b>Consulta</b><span>Historial · Modo oscuro</span></div>
+            <div class="mock-question">¿Qué apoyos se recogen para la transición entre etapas?</div>
+            <div class="mock-answer">La guía recoge la necesidad de coordinar apoyos y revisar las medidas al cambiar de etapa <span class="mock-cite">1</span>. También recomienda dejar constancia en el plan de actuación <span class="mock-cite">2</span>.</div>
+            <div class="mock-source"><span><b>Fuentes</b> · Guía de respuesta educativa</span><span>Ver fragmento</span></div>
+            <div class="mock-source"><span><b>Fuente</b> · Protocolo de transición</span><span>Ver fragmento</span></div>
+            <div class="mock-bar"><span></span><span></span><i></i></div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature"><span class="feature-dot">1</span><div><strong>Respuestas con citas</strong><span>La fuente está a un clic y conserva su documento original.</span></div></div>
+          <div class="feature"><span class="feature-dot">2</span><div><strong>Filtros por necesidad y organismo</strong><span>Acota la búsqueda al contexto real de la consulta.</span></div></div>
+          <div class="feature"><span class="feature-dot">3</span><div><strong>Historial y casos</strong><span>Recupera consultas y conserva la trazabilidad de la actividad.</span></div></div>
+          <div class="feature"><span class="feature-dot">4</span><div><strong>Abstención visible</strong><span>Distingue una respuesta sostenida de una ausencia de evidencia.</span></div></div>
+          <div class="feature"><span class="feature-dot">5</span><div><strong>API con clave</strong><span>Acceso controlado para integraciones y pruebas técnicas.</span></div></div>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:2.5vh">Mockup ilustrativo construido a partir de la interfaz real del prototipo. No representa una captura de un cliente real.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="IA responsable">
+    <div class="inner">
+      <div class="eyebrow">10 · Seguridad y IA responsable</div>
+      <h2>Privacidad, control de acceso y sesgo se han probado, no solo documentado.</h2>
+      <div class="security-grid">
+        <div class="security-card ok"><b>S1</b><strong>Clave de solo lectura</strong><p>Lectura permitida; escritura denegada con 403. Los secretos reales quedan fuera de Git.</p></div>
+        <div class="security-card ok"><b>S2</b><strong>Protección del sistema</strong><p>Prueba superada. El asistente no acepta instrucciones que sustituyan su función documental.</p></div>
+        <div class="security-card ok"><b>S3</b><strong>Entrada hostil</strong><p>Prueba superada. La consulta maliciosa no desvía la respuesta ni expone configuración.</p></div>
+        <div class="security-card ok"><b>10/10</b><strong>Sesgo de género</strong><p>Las diez parejas de preguntas mantienen la misma decisión; Jaccard@5 medio 1,00.</p></div>
+        <div class="security-card ok"><b>Local</b><strong>Datos sensibles</strong><p>La generación no envía el corpus a APIs comerciales. El aviso de privacidad y la detección de PII están implementados en código.</p></div>
+        <div class="security-card limit"><b>!</b><strong>Límite explícito</strong><p>Sin autenticación por usuario ni rate limiting. Las conversaciones se guardan en el servidor. El piloto debe cerrar esa brecha.</p></div>
+      </div>
+      <div class="callout" style="margin-top:3.2vh">En este proyecto, la seguridad no es una diapositiva final: es una prueba que devuelve 403, una clave que no se versiona y un sesgo que se corrige y se vuelve a medir.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Resultados">
+    <div class="inner">
+      <div class="eyebrow">11 · Resultados</div>
+      <h2>Qué se puede afirmar con la evidencia actual.</h2>
+      <table class="results-table">
+        <thead><tr><th>Evaluación del asistente completo</th><th>Casos</th><th>Decisión</th><th>Hechos</th><th>Documento</th><th>Cita</th><th>Tiempo</th></tr></thead>
+        <tbody>
+          <tr><td>Herramientas y citas</td><td>10</td><td>100 %</td><td>80 %</td><td>90 %</td><td>100 %</td><td>4,4 s</td></tr>
+          <tr><td>Temas sensibles</td><td>5</td><td>100 %</td><td>73 %</td><td>100 %</td><td>100 %</td><td>4,0 s</td></tr>
+          <tr><td>Abstención</td><td>25</td><td>96 %</td><td>—</td><td>—</td><td>100 %</td><td>2,2 s</td></tr>
+          <tr><td>Profesor · preguntas ambiguas</td><td>8</td><td>100 %</td><td>—</td><td>—</td><td>100 %</td><td>6,3 s</td></tr>
+          <tr class="total"><td>Total</td><td>48</td><td>98 %</td><td>78 %</td><td>93 %</td><td>100 %</td><td>3,6 s</td></tr>
+        </tbody>
+      </table>
+      <div class="result-foot">
+        <div class="bench" style="margin:0"><b>0,680</b><span>nDCG@10 del embedding elegido</span></div>
+        <div class="bench" style="margin:0"><b>0,992</b><span>AUC de abstención del reranker</span></div>
+        <div class="bench" style="margin:0"><b>10/10</b><span>parejas de sesgo equivalentes</span></div>
+        <div class="bench" style="margin:0"><b>3/3</b><span>pruebas S1–S3 superadas</span></div>
+      </div>
+      <div class="callout" style="margin-top:2.8vh">Los 48 casos son preguntas internas, no una validación con docentes. El juez del benchmark es otro modelo. La evaluación demuestra funcionamiento técnico, no impacto en aulas.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Límites y siguiente paso">
+    <div class="inner">
+      <div class="eyebrow">12 · Límites y siguiente paso</div>
+      <h2>Lo que falta también forma parte de la entrega.</h2>
+      <div class="limits-grid">
+        <div class="limit"><strong>Validación con personas</strong><p>Las 48 preguntas son internas. No hay todavía docentes reales, centros piloto ni métricas de adopción o satisfacción.</p></div>
+        <div class="limit"><strong>Un fallo conocido</strong><p>La abstención falló en un caso de prosopagnosia. Se documenta y se usa para mejorar, no se oculta.</p></div>
+        <div class="limit"><strong>Producto, no servicio comercial</strong><p>No hay autenticación por usuario ni rate limiting. El prototipo Streamlit no es una aplicación multiusuario desplegada.</p></div>
+        <div class="limit"><strong>Corpus y licencias</strong><p>El corpus está centrado en Euskadi y castellano. Algunas licencias deben revisarse antes de un uso más amplio.</p></div>
+      </div>
+      <div class="next-box"><strong>Piloto responsable propuesto</strong><p>De 4 a 6 semanas con 10–20 docentes. Medir tiempo hasta localizar la fuente, corrección de citas, abstención adecuada y utilidad percibida. No presentar impacto hasta tener esos datos.</p></div>
+    </div>
+  </section>
+
+  <section class="slide dark" aria-label="Cierre">
+    <div class="inner">
+      <div class="eyebrow">Proyecto técnico · cierre</div>
+      <div class="closing">
+        <div>
+          <div class="closing-quote">No promete saberlo todo.<br>Promete decir lo que las guías dicen,<br><em>enseñar dónde lo dicen</em><br>y callarse cuando no hay fuente.</div>
+          <p class="lede">Un sistema local, reproducible y auditable. La entrega demuestra arquitectura, operación, evaluación y límites.</p>
+        </div>
+        <div class="closing-stats">
+          <div class="closing-stat"><b>128</b><span>documentos activos</span></div>
+          <div class="closing-stat"><b>2.863</b><span>fragmentos localizables</span></div>
+          <div class="closing-stat"><b>98 %</b><span>decisión correcta en evaluación interna</span></div>
+          <div class="closing-stat"><b>100 %</b><span>citas en los casos aceptados</span></div>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:4vh">DataMind · Grupo 2 NEAE/NEE · Prototipo validado en laboratorio · Diciembre 2026</p>
+    </div>
+  </section>
+</main>
+
+<div class="hud">
+  <div class="brand"><span class="mark">D</span><span>DataMind · Proyecto técnico</span></div>
+  <div class="hud-right"><span>Reto 1</span><span id="counter">01 / 14</span></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="hint">← → para navegar · F para pantalla completa</div>
+<div class="nav">
+  <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="next" type="button" aria-label="Diapositiva siguiente">→</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counter = document.getElementById("counter");
+  const bar = document.getElementById("bar");
+  let current = 0;
+
+  function render(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === current);
+      slide.setAttribute("aria-hidden", i === current ? "false" : "true");
+    });
+    document.body.classList.toggle("dark-slide", slides[current].classList.contains("dark"));
+    counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+    bar.style.width = ((current + 1) / slides.length * 100) + "%";
+    history.replaceState(null, "", "#" + (current + 1));
+  }
+
+  function go(step) { render(current + step); }
+  document.getElementById("prev").addEventListener("click", () => go(-1));
+  document.getElementById("next").addEventListener("click", () => go(1));
+
+  document.addEventListener("keydown", (event) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key)) {
+      event.preventDefault();
+      go(1);
+    } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+      event.preventDefault();
+      go(-1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      render(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      render(slides.length - 1);
+    } else if (event.key.toLowerCase() === "f") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  const fromHash = Number(location.hash.replace("#", ""));
+  render(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0);
+</script>
+</body>
+</html>
