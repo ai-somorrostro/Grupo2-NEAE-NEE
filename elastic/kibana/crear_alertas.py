@@ -104,9 +104,9 @@ REGLAS = {
 
 
 def regla(s, ident, cuerpo):
-    r = s.get(f"{KIBANA}/api/alerting/rule/{ident}")
-    for intento in range(3):   # Kibana a veces responde 503 si va cargado: se reintenta
-        if r.status_code == 200:
+    for intento in range(5):   # si Kibana va cargado responde 503 (timeout): se espera y se reintenta
+        existe = s.get(f"{KIBANA}/api/alerting/rule/{ident}").status_code == 200
+        if existe:             # puede haberse creado aunque el intento anterior diera timeout
             datos = {k: cuerpo[k] for k in ("name", "schedule", "tags", "params", "actions")}
             r = s.put(f"{KIBANA}/api/alerting/rule/{ident}", json=datos)
             accion = "actualizada"
@@ -115,8 +115,8 @@ def regla(s, ident, cuerpo):
             accion = "creada"
         if r.status_code != 503:
             break
-        time.sleep(10)
-        r = s.get(f"{KIBANA}/api/alerting/rule/{ident}")   # puede haberse creado aunque diera timeout
+        print(f"  regla {cuerpo['name']}: Kibana no contesta a tiempo, reintento en 20 s...")
+        time.sleep(20)
     if not r.ok:
         sys.exit(f"  regla {cuerpo['name']}: error {r.status_code} {r.text[:300]}")
     print(f"  regla {cuerpo['name']}: {accion}")
