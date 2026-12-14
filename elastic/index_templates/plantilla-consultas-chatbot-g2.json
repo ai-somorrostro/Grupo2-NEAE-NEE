@@ -17,6 +17,10 @@
         "fecha": { "type": "date" },
         "etapa": { "type": "keyword" },
         "neae": { "type": "keyword" },
+        "edad": { "type": "integer" },
+        "dato_anonimizado": { "type": "keyword" },
+        "modelo_familia": { "type": "keyword" },
+        "modelo_variante": { "type": "keyword" },
         "respuesta": { "type": "text" },
         "tiempo_respuesta_ms": { "type": "integer" },
         "pregunta": { "type": "text" }

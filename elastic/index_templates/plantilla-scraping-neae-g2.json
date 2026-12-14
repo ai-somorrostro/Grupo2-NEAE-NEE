@@ -20,6 +20,9 @@
         "url": { "type": "keyword" },
         "codigo_http": { "type": "integer" },
         "detalle": { "type": "text" },
+        "dominio": { "type": "keyword" },
+        "seccion": { "type": "keyword" },
+        "resultado": { "type": "keyword" },
         "message": { "type": "text" },
         "tags": { "type": "keyword" }
       }
