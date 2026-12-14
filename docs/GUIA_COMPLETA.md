@@ -294,6 +294,41 @@ Para importarlo:
 `Dashboards_ELK/dashboards_g2.ndjson` contiene los dashboards de infraestructura,
 scraping y monitorización.
 
+Para cubrir el apartado de Kibana del reto, a esos dashboards se les añadieron
+paneles debajo de los que ya había (los originales no cambian):
+
+| Dashboard | Paneles añadidos |
+|---|---|
+| `NEAE · Casos` | Casos por necesidad (simulados y de docentes), cobertura necesidad × etapa, casos nuevos por día y casos por etapa. |
+| `NEAE - Consultas` | Preguntas más frecuentes, a qué hora se usa el chatbot, tiempo de respuesta por día (media y percentil 95), en qué se va el tiempo, nota del reranker, guías más citadas y herramientas del agente. |
+| `Monitorizacion Infraestructura G2` | Tráfico de red saliente por nodo (junto al entrante, es el ancho de banda) y tabla con el estado de cada nodo. |
+| `Actividad Scraping Inklusiogunea G2` | Lo que acaba en el índice del chatbot (`neae-chunks`): fragmentos, documentos por necesidad, tipo, organismo y público, y tamaño de los fragmentos. |
+
+La data view de `neae-consultas-activo` lleva el campo calculado `pregunta_frecuente`,
+porque `pregunta` es de tipo `text` y Kibana no puede agruparlo. Hay una data view
+nueva para `neae-chunks` que oculta el campo `embedding`. Se importan los dos NDJSON
+con **Overwrite** marcado.
+
+### Alertas
+
+En Kibana ya estaban las reglas de RAM y CPU por encima del 85 %. Las demás se crean con
+`elastic/kibana/crear_alertas.py`, que pide el usuario y la contraseña de Kibana:
+
+```bash
+python elastic/kibana/crear_alertas.py
+```
+
+| Regla | Qué vigila |
+|---|---|
+| `Alerta disco > 85%` | Disco más lleno de cada nodo (`system.filesystem.used.pct`). |
+| `Metricbeat sin datos (5 min)` | Que no llegue nada a `metricbeat-*`: se ha caído una VM o el beat. |
+| `Muchas consultas sin respuesta` | Más de 5 abstenciones del chatbot en la última hora. |
+
+Con la licencia Basic se avisa por dos conectores gratuitos: **Index** (`alertas-reto1`,
+guarda un documento por alerta en el índice `alertas-reto1`) y **Server log**
+(`log-servidor-reto1`, escribe la alerta en el log de Kibana). El script se puede
+lanzar más de una vez: si la regla ya existe, la actualiza.
+
 ## 11. Casos de uso
 
 El flujo de casos está en `casos_uso/`:
