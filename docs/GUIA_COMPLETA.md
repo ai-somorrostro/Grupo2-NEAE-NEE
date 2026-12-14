@@ -226,7 +226,7 @@ La búsqueda hace:
 3. reranking con `Qwen3-Reranker-0.6B`;
 4. devolución de los mejores fragmentos y `hay_respuesta` según el umbral 0.988.
 
-Los detalles están en `api/README_api.md`.
+Los detalles están en `api/README.md`.
 
 ## 8. Chatbot
 
@@ -388,8 +388,8 @@ Puntos importantes:
 - Elasticsearch se usa por HTTPS con certificado.
 - El registro de consultas tiene retención de 90 días mediante ILM.
 - Los datos de menores no deben introducirse en el chat.
-- Queda pendiente aplicar un filtro de PII antes de registrar consultas y mostrar
-  el aviso de privacidad en la interfaz.
+- Antes de registrar una consulta se quitan los datos personales con
+  `chatbot/anonimizar.py`, y la interfaz avisa de que no se escriban datos del alumnado.
 
 ## 14. Estructura del repositorio
 

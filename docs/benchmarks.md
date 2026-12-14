@@ -108,7 +108,7 @@ Con las 22 preguntas sin respuesta pasa igual: la mitad (11) se usa para ajustar
 
 ### De dónde salen las soluciones
 
-- Las **21 primeras** preguntas las escribió Kerman a mano, en el primer benchmark.
+- Las **21 primeras** preguntas se escribieron a mano en el primer benchmark.
 - Las demás (las que empiezan por `n`) se escribieron el 9 de diciembre a partir de un chunk "semilla".
 - Una pregunta puede responderse con **muchos** chunks, no solo con el que la inspiró. Si no los marcamos todos, un modelo que encuentra otro chunk igual de bueno sale castigado sin motivo. Para marcarlos todos usamos el script `marcar_relevantes.py` (explicado abajo). Por eso ahora una pregunta tiene de 1 a 44 chunks correctos.
 - Las 22 preguntas sin respuesta se **comprobaron**: el script `comprobar_abstencion.py` verifica que sus palabras clave (por ejemplo, "insulina", "glucagón") **no aparecen** en ningún chunk.
@@ -132,7 +132,7 @@ benchmark/
 ├── README.md                 ← la ficha técnica (más corta y más técnica que este documento)
 ├── datos/                    ← las preguntas del examen
 ├── resultados/               ← las notas que salieron
-└── antiguo/                  ← el primer benchmark (el de Kerman), solo para consulta
+└── antiguo/                  ← el primer benchmark, solo para consulta
 ```
 
 ### `modelos.json`: la lista de candidatos
@@ -227,7 +227,7 @@ Compara modelos que convierten en texto las infografías, esquemas y páginas es
 
 ### `antiguo/`
 
-El primer benchmark (de Kerman), tal cual, para consulta. **No se usa.** Lo rehicimos porque tenía problemas que se explican en `benchmark/README.md` (solo 21 preguntas, preguntas "sin respuesta" que sí la tenían, timeouts que contaban como 0, se ajustaba con las mismas preguntas que se puntuaba...).
+El primer benchmark, tal cual, para consulta. **No se usa.** Lo rehicimos porque tenía problemas que se explican en `benchmark/README.md` (solo 21 preguntas, preguntas "sin respuesta" que sí la tenían, timeouts que contaban como 0, se ajustaba con las mismas preguntas que se puntuaba...).
 
 ---
 
@@ -406,7 +406,7 @@ La regla se fijó **antes** de ejecutar el benchmark (`benchmark/README.md`): se
 
 ## 7. Limitaciones: lo que NO demuestran estos números
 
-Hay que ser honestos con esto, sobre todo si se cuenta en la memoria o en la presentación.
+Estos resultados tienen límites que conviene tener en cuenta al interpretarlos.
 
 1. **El juez es un LLM, no una persona.** Las notas de fidelidad, utilidad y citas las pone `gemma4:31b`. Un LLM puede equivocarse o ser demasiado blando. Las notas automáticas (responde, se abstiene, hechos, cita) son más objetivas, pero más simples.
 2. **El juez Gemma está sesgado a favor de gemma4.** Por eso la tabla marca `juez_pariente = sí (ojo)` y no elegimos gemma4 por su nota del juez.

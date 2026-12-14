@@ -1,7 +1,7 @@
-# Configuración del clúster ELK (Grupo 2)
+# Configuración del clúster ELK
 
-Copias de la configuración real del clúster, tomadas el 13/12/2026 de las máquinas. Sirven
-para documentar el despliegue y para volver a montarlo igual. Los secretos no están aquí.
+Copias de la configuración real del clúster, sacadas de las máquinas. Sirven para documentar
+el despliegue y para volver a montarlo igual. Los secretos no están aquí.
 
 | Archivo | Máquina | Ruta en la máquina |
 |---|---|---|
@@ -25,33 +25,25 @@ para documentar el despliegue y para volver a montarlo igual. Los secretos no es
   `consultas_chatbot` (:8081) y `scraping_logs` (:8082). Su salida va a los tres nodos.
 - Réplicas: los índices del proyecto tienen 1 réplica, así que cada dato está en 2 nodos.
 
-## Mejora pendiente para la tolerancia a fallos
+## Descubrimiento de nodos
 
-El descubrimiento de nodos no es simétrico:
-
-| Nodo | Cómo encuentra al resto |
-|---|---|
-| nodo 1 | `cluster.initial_master_nodes: ["node-1"]` (solo se usa en el primer arranque) |
-| nodo 2 | `discovery.seed_hosts: ["192.168.136.232:9300"]` (solo el nodo 1) |
-| nodo 3 | `discovery.seed_hosts` con los nodos 1 y 2 |
-
-Mientras están los tres encendidos no pasa nada. Pero si el **nodo 1 está caído y se
-reinicia el nodo 2**, el nodo 2 no sabe dónde buscar al nodo 3 y no vuelve a unirse. Lo
-recomendable es poner en los **tres** nodos la misma lista y quitar
-`cluster.initial_master_nodes` (ya no hace falta, el clúster está creado):
+Los tres nodos tienen la misma lista de nodos a los que llamar al arrancar:
 
 ```yaml
 discovery.seed_hosts: ["192.168.136.232:9300", "192.168.136.254:9300", "192.168.136.247:9300"]
 ```
 
-Se aplica reiniciando los nodos **de uno en uno** (esperando a que el clúster vuelva a verde
-antes de pasar al siguiente). No se ha aplicado todavía: hay que acordarlo con el grupo.
+Así cualquier nodo que se reinicie encuentra a los otros dos y vuelve a unirse al clúster,
+aunque uno de ellos esté caído.
 
-## Prueba de caída de un nodo (cómo hacerla)
+El nodo 1 conserva además `cluster.initial_master_nodes: ["node-1"]`, que solo se usa la
+primera vez, para crear el clúster. Una vez creado se ignora, y Elasticsearch avisa en el log
+de que conviene quitarlo. Se quita borrando esa línea del `elasticsearch.yml` del nodo 1 y
+reiniciando solo ese nodo; antes y después, `GET _cluster/health` debe estar en verde.
 
-1. Comprobar que el clúster está en verde: `GET _cluster/health`.
-2. Parar un nodo que no sea el maestro (`GET _cat/nodes?v` dice cuál es el maestro, con `*`).
-3. Ver que `GET _cluster/health` pasa a **amarillo** (faltan réplicas) pero responde, y que
-   la API del chatbot sigue contestando (`GET /salud` y una pregunta).
-4. Volver a arrancar el nodo y ver que el clúster vuelve a **verde**.
-5. Guardar las capturas de cada paso para la memoria.
+## Prueba de caída de un nodo
+
+Para comprobar que el clúster aguanta la caída de un nodo, se paró `node-2` con el clúster
+en verde: pasó a amarillo, el chatbot siguió respondiendo, volvió a verde con 2 nodos al recolocar las réplicas y, al arrancar `node-2` otra vez, quedó
+en verde con 3 nodos. Las capturas están en
+[`docs/evidencias_stack-elk/evidencias.md`](../../docs/evidencias_stack-elk/evidencias.md).

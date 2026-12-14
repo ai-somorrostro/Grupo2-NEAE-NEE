@@ -1,8 +1,8 @@
 # Ciclo de vida de índices (ILM)
 
-Este directorio guarda la configuración real de las políticas ILM y de sus
-index templates. La configuración se creó y verificó en el clúster de Elasticsearch
-9.x del proyecto.
+Este directorio guarda la configuración real de las políticas ILM (cuánto tiempo se
+guardan los datos y cómo pasan de una fase a otra) y de sus index templates, tal como
+están en el clúster de Elasticsearch 9.5.7 del proyecto.
 
 ## Políticas
 
@@ -19,8 +19,8 @@ Ambas políticas siguen el mismo ciclo:
 - **Cold:** a los 30 días, prioridad 0.
 - **Delete:** a los 90 días, con borrado de searchable snapshot.
 
-La política de consultas mantiene `migrate.enabled: false` en las fases warm y
-cold, tal como estaba configurada originalmente.
+La política de consultas tiene `migrate.enabled: false` en las fases warm y cold: el
+clúster no tiene nodos dedicados a cada fase, así que los datos no se mueven de nodo.
 
 ## Ficheros
 
@@ -41,40 +41,35 @@ Antes de crear la política, Logstash escribía índices diarios sin ILM ni alia
 - `scraping-neae-2026.12.10`
 - `scraping-neae-2026.12.11`
 
-Estos índices se conservan como histórico y **no están gestionados por
-`politica-scraping-neae-g2`**. No se borraron ni se modificaron. El data view
-`scraping-neae-*` sigue mostrándolos junto con los índices nuevos.
+Estos índices se conservan como histórico y **no los gestiona
+`politica-scraping-neae-g2`**. El data view `scraping-neae-*` los muestra junto con los
+índices nuevos. Para que la política los gestionara habría que reindexarlos en el alias
+y borrar después los diarios; se dejan como están para no tocar datos ya cargados.
 
-A partir del cambio de Logstash, los logs nuevos se escriben en el alias
-`scraping-neae`, cuyo índice de escritura es `scraping-neae-000001`. El primer
-rollover creará `scraping-neae-000002`.
+Los logs nuevos se escriben en el alias `scraping-neae`. Su primer índice de escritura es
+`scraping-neae-000001`, y cada rollover crea el siguiente (`-000002`, `-000003`...).
 
-### Un índice por día (13/12/2026)
+### Un índice por día
 
-El reto pide un índice diario para los logs del scraping. En el repositorio la política
-`politica-scraping-neae-g2` ya rota con `max_age: 1d`, así que hay un índice nuevo cada día
-(`scraping-neae-000002`, `-000003`...). Para aplicarlo en el clúster hace falta una clave
-con permiso `manage_ilm`:
+Los logs del scraping van en un índice por día: la política `politica-scraping-neae-g2`
+hace rollover con `max_age: 1d`. Para cambiar una política hace falta una clave con
+permiso `manage_ilm`:
 
 ```json
 PUT _ilm/policy/politica-scraping-neae-g2
 { ...contenido de politica-scraping-neae-g2.json... }
 ```
 
-Si además se quiere la fecha en el nombre (`scraping-neae-2026.12.14-000001`), hay que crear
-un índice inicial con nombre de fecha y pasarle el alias de escritura:
+Para que además el nombre del índice lleve la fecha (`scraping-neae-2026.12.14-000001`), se
+crea un índice inicial con nombre de fecha y se le pasa el alias de escritura (antes hay que
+quitar `is_write_index` al índice de escritura anterior con `POST _aliases`):
 
 ```json
 PUT %3Cscraping-neae-%7Bnow%2Fd%7D-000001%3E
 { "aliases": { "scraping-neae": { "is_write_index": true } } }
 ```
 
-(antes, quitar `is_write_index` a `scraping-neae-000001` con `POST _aliases`). Los
-rollover siguientes mantienen la fecha del día en el nombre.
-
-Si se quisiera incorporar el histórico a la política, habría que reindexarlo en
-`scraping-neae-000001` y eliminar después los índices diarios. No es necesario para
-el funcionamiento actual y no se hizo para no alterar datos ya cargados.
+Los rollover siguientes mantienen la fecha del día en el nombre.
 
 ## Crear la configuración desde cero
 
@@ -118,9 +113,8 @@ PUT _ilm/policy/politica-scraping-neae-g2
 }
 ```
 
-El hot de `politica-scraping-neae-g2` debe tener `max_age: "1d"`. Si en el clúster
-aparece `7d`, la política no se ha aplicado correctamente: hay que actualizar la
-fase hot, no la fase warm.
+En `politica-scraping-neae-g2` el `max_age: "1d"` va en la fase **hot** (es lo que crea un
+índice por día). El `7d` de la fase warm es otra cosa: cuándo pasa el índice a solo lectura.
 
 ```json
 PUT _ilm/policy/politica-consultas-chatbot-g2

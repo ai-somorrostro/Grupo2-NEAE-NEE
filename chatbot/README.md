@@ -87,7 +87,7 @@ Valores fijos importantes: umbral del reranker **0,95** (`UMBRAL_RESPONDER`), 30
 
 ## Cómo se usa
 
-Necesita la API en marcha (`api/`, ver [`api/README_api.md`](../api/README_api.md)) y Ollama
+Necesita la API en marcha (`api/`, ver [`api/README.md`](../api/README.md)) y Ollama
 con `qwen3.5:9b`.
 
 ```bash
@@ -108,5 +108,6 @@ python -c "from chatbot.asistente import responder; print(responder('¿Cómo ada
 | `python -m pruebas.pruebas_seguridad_sesgo` | Inyección de instrucciones y sesgo de género con preguntas contrafactuales |
 | `python -m pruebas.calibrar_umbral` | Recalcula el umbral del reranker con preguntas reales |
 
-Últimos resultados: [`pruebas/resultados/`](../pruebas/resultados/) (98 % de decisiones
-correctas y 9/9 consultas de evidencias, 14/12/2026).
+Los resultados están en [`pruebas/resultados/`](../pruebas/resultados/): el chatbot acierta
+el 98 % de las decisiones de responder o abstenerse, y las 9 consultas de evidencias hacen lo
+esperado.

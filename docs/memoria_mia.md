@@ -160,7 +160,7 @@ Los riesgos priorizados y lo que está **implementado y probado**:
 **Riesgos que quedan.** El filtro de datos personales es por reglas y no detecta referencias
 indirectas ("el único niño en silla de ruedas de 3º B"), así que el aviso al docente sigue siendo
 necesario; la inyección sofisticada sin palabras obvias es difícil de detectar por reglas; y
-falta limitar el número de peticiones por usuario en la API.
+la API no limita el número de peticiones por usuario.
 
 ## 5. Privacidad, seguridad y sesgos
 
