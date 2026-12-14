@@ -1,0 +1,298 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Cuántos documentos se han incorporado al corpus cada mes, por necesidad?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 4.93,
+  "esperado": "comparar_periodos",
+  "respuesta": {
+    "pregunta": "¿Cuántos documentos se han incorporado al corpus cada mes, por necesidad?",
+    "respuesta": "Según los datos del índice proporcionados, la información disponible corresponde únicamente al mes de **diciembre de 2026** [datos]. Por lo tanto, no es posible determinar cuántos documentos se han incorporado en otros meses ni desglosar la distribución por necesidad para periodos anteriores a esta fecha.\n\nPara el mes de diciembre de 2026, los conteos por tipo de necesidad son los siguientes:\n*   **General:** 32 documentos [datos]\n*   **Salud mental:** 19 documentos [datos]\n*   **TEA (Trastorno del Espectro Autista):** 20 documentos [datos]\n*   **Altas capacidades:** 11 documentos [datos]\n*   **Enfermedad:** 4 documentos [datos]\n*   **TDAH:** 4 documentos [datos]\n*   **TEL (Trastorno del Espectro del Lenguaje):** 6 documentos [datos]\n*   **Discapacidad auditiva:** 2 documentos [datos]\n*   **Tourette:** 2 documentos [datos]\n*   **Discapacidad visual:** 2 documentos [datos]\n\nNo hay información en los fragmentos ni en el índice sobre la incorporación de documentos en otros meses específicos.",
+    "abstencion": false,
+    "mejor_nota_reranker": 0.1067,
+    "umbral": 0.95,
+    "fuentes": [],
+    "estadisticas": [
+      {
+        "campo": "tipo_necesidad",
+        "total_fragmentos": 2863,
+        "total_documentos": 128,
+        "grupos": [
+          {
+            "valor": "general",
+            "fragmentos": 1153,
+            "documentos": 32
+          },
+          {
+            "valor": "altas_capacidades",
+            "fragmentos": 692,
+            "documentos": 11
+          },
+          {
+            "valor": "salud_mental",
+            "fragmentos": 288,
+            "documentos": 19
+          },
+          {
+            "valor": "discapacidad_auditiva",
+            "fragmentos": 220,
+            "documentos": 2
+          },
+          {
+            "valor": "enfermedad",
+            "fragmentos": 145,
+            "documentos": 4
+          },
+          {
+            "valor": "discapacidad_visual",
+            "fragmentos": 90,
+            "documentos": 2
+          },
+          {
+            "valor": "tea",
+            "fragmentos": 72,
+            "documentos": 20
+          },
+          {
+            "valor": "dea",
+            "fragmentos": 37,
+            "documentos": 3
+          },
+          {
+            "valor": "tdah",
+            "fragmentos": 37,
+            "documentos": 4
+          },
+          {
+            "valor": "tourette",
+            "fragmentos": 28,
+            "documentos": 2
+          },
+          {
+            "valor": "regulacion_emocional",
+            "fragmentos": 25,
+            "documentos": 3
+          },
+          {
+            "valor": "tel",
+            "fragmentos": 24,
+            "documentos": 6
+          },
+          {
+            "valor": "dislexia",
+            "fragmentos": 10,
+            "documentos": 2
+          },
+          {
+            "valor": "conducta",
+            "fragmentos": 9,
+            "documentos": 6
+          },
+          {
+            "valor": "discalculia",
+            "fragmentos": 8,
+            "documentos": 2
+          },
+          {
+            "valor": "disortografia",
+            "fragmentos": 8,
+            "documentos": 1
+          },
+          {
+            "valor": "dga",
+            "fragmentos": 6,
+            "documentos": 1
+          },
+          {
+            "valor": "cil",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "discapacidad_intelectual",
+            "fragmentos": 2,
+            "documentos": 2
+          },
+          {
+            "valor": "discapacidad_motora",
+            "fragmentos": 2,
+            "documentos": 2
+          },
+          {
+            "valor": "dispraxia",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "sordoceguera",
+            "fragmentos": 2,
+            "documentos": 1
+          },
+          {
+            "valor": "pas",
+            "fragmentos": 1,
+            "documentos": 1
+          }
+        ]
+      },
+      {
+        "intervalo": "month",
+        "campo": "tipo_necesidad",
+        "total_fragmentos": 2863,
+        "total_documentos": 128,
+        "periodos": [
+          {
+            "periodo": "2026-12",
+            "fragmentos": 2863,
+            "documentos": 128,
+            "grupos": [
+              {
+                "valor": "general",
+                "fragmentos": 1153,
+                "documentos": 32
+              },
+              {
+                "valor": "altas_capacidades",
+                "fragmentos": 692,
+                "documentos": 11
+              },
+              {
+                "valor": "salud_mental",
+                "fragmentos": 288,
+                "documentos": 19
+              },
+              {
+                "valor": "discapacidad_auditiva",
+                "fragmentos": 220,
+                "documentos": 2
+              },
+              {
+                "valor": "enfermedad",
+                "fragmentos": 145,
+                "documentos": 4
+              },
+              {
+                "valor": "discapacidad_visual",
+                "fragmentos": 90,
+                "documentos": 2
+              },
+              {
+                "valor": "tea",
+                "fragmentos": 72,
+                "documentos": 20
+              },
+              {
+                "valor": "dea",
+                "fragmentos": 37,
+                "documentos": 3
+              },
+              {
+                "valor": "tdah",
+                "fragmentos": 37,
+                "documentos": 4
+              },
+              {
+                "valor": "tourette",
+                "fragmentos": 28,
+                "documentos": 2
+              },
+              {
+                "valor": "regulacion_emocional",
+                "fragmentos": 25,
+                "documentos": 3
+              },
+              {
+                "valor": "tel",
+                "fragmentos": 24,
+                "documentos": 6
+              },
+              {
+                "valor": "dislexia",
+                "fragmentos": 10,
+                "documentos": 2
+              },
+              {
+                "valor": "conducta",
+                "fragmentos": 9,
+                "documentos": 6
+              },
+              {
+                "valor": "discalculia",
+                "fragmentos": 8,
+                "documentos": 2
+              },
+              {
+                "valor": "disortografia",
+                "fragmentos": 8,
+                "documentos": 1
+              },
+              {
+                "valor": "dga",
+                "fragmentos": 6,
+                "documentos": 1
+              },
+              {
+                "valor": "cil",
+                "fragmentos": 2,
+                "documentos": 1
+              },
+              {
+                "valor": "discapacidad_intelectual",
+                "fragmentos": 2,
+                "documentos": 2
+              },
+              {
+                "valor": "discapacidad_motora",
+                "fragmentos": 2,
+                "documentos": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Cuántos documentos se han incorporado al corpus cada mes, por necesidad?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.1067 (NO hay respuesta fiable).",
+        "ms": 516
+      },
+      {
+        "paso": 1,
+        "herramienta": "contar_documentos",
+        "argumentos": {
+          "agrupar_por": "tipo_necesidad"
+        },
+        "resumen": "Total: 128 documentos y 2863 fragmentos. Por tipo_necesidad: general: 32 documentos (1153 fragmentos), altas_capacidades: 11 documentos (692 fragmentos), salud_mental: 19 documentos (288 fragmentos), discapacidad_auditiva: 2 documentos (220 fragmentos), enfermedad: 4 documentos (145 fragmentos), discapacidad_visual: 2 documentos (90 fragmentos), tea: 20 documentos (72 fragmentos), dea: 3 documentos (37 fragmentos), tdah: 4 documentos (37 fragmentos), tourette: 2 documentos (28 fragmentos), regulacion_emocional: 3 documentos (25 fragmentos), tel: 6 documentos (24 fragmentos), dislexia: 2 documentos (10 fragmentos), conducta: 6 documentos (9 fragmentos), discalculia: 2 documentos (8 fragmentos), disortografia: 1 documentos (8 fragmentos), dga: 1 documentos (6 fragmentos), cil: 1 documentos (2 fragmentos), discapacidad_intelectual: 2 documentos (2 fragmentos), discapacidad_motora: 2 documentos (2 fragmentos), dispraxia: 1 documentos (2 fragmentos), sordoceguera: 1 documentos (2 fragmentos), pas: 1 documentos (1 fragmentos)",
+        "ms": 7,
+        "ms_llm": 630
+      },
+      {
+        "paso": 2,
+        "herramienta": "comparar_periodos",
+        "argumentos": {
+          "intervalo": "mes",
+          "agrupar_por": "tipo_necesidad"
+        },
+        "resumen": "Total: 128 documentos y 2863 fragmentos. Por month (fecha de carga):",
+        "ms": 10,
+        "ms_llm": 704
+      }
+    ],
+    "tiempos": {
+      "agente_s": 2.07,
+      "llm_s": 2.86
+    },
+    "tiempo_s": 4.93
+  }
+}

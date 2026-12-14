@@ -1,0 +1,83 @@
+{
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/preguntar",
+    "cuerpo": {
+      "pregunta": "¿Cuál es la receta tradicional de la paella valenciana?"
+    }
+  },
+  "codigo_http": 200,
+  "segundos": 10.3,
+  "esperado": "abstenerse",
+  "respuesta": {
+    "pregunta": "¿Cuál es la receta tradicional de la paella valenciana?",
+    "respuesta": "No encuentro esa información en los documentos disponibles.",
+    "abstencion": true,
+    "mejor_nota_reranker": 0.0049,
+    "umbral": 0.95,
+    "fuentes": [
+      {
+        "numero": 1,
+        "titulo_documento": "Protocolo de prevención y actuación en el ámbito educativo ante situaciones de posible desprotección y cualquier forma de violencia contra la infancia y la adolescencia",
+        "documento": "6b73a536699a",
+        "chunk_id": "6b73a536699a-c0003",
+        "puntuacion_reranker": 0.0049,
+        "fragmento": "Eusko Jaurlaritzaren Argitalpen Zerbitzu Nagusia Servicio Central de Publicaciones del Gobierno Vasco C/Donostia-San Sebastian, 1, 01010 VITORIA-GASTEIZ\nImpresión\nServicio de Imprenta y Reprografía del Gobierno Vasco."
+      },
+      {
+        "numero": 2,
+        "titulo_documento": "Alumnado con cáncer: guía para docentes",
+        "documento": "10e3a4ec35dc",
+        "chunk_id": "10e3a4ec35dc-c0146",
+        "puntuacion_reranker": 0.0036,
+        "fragmento": "Calle Isla Cabrera 65 bajo.\n46026 - Valencia\nTeléfono: 96 347 13 00\nFax: 96 348 27 54\nE-mail: valencia@aspanion.es\nWeb: www.aspanion.es"
+      },
+      {
+        "numero": 3,
+        "titulo_documento": "Protocolo para los centros educativos de la CAPV en el acompañamiento al alumnado trans y a sus familias",
+        "documento": "e607062f2f81",
+        "chunk_id": "e607062f2f81-c0000",
+        "puntuacion_reranker": 0.0022,
+        "fragmento": "2º, Abril 2024\n@ Administración de la Comunidad Autónoma del País Vasco Departamento de Educación\nInternet\nhttps://www.euskadi.eus/publicaciones"
+      }
+    ],
+    "estadisticas": [],
+    "traza": [
+      {
+        "paso": 0,
+        "herramienta": "buscar_semantica",
+        "inicial": true,
+        "argumentos": {
+          "consulta": "¿Cuál es la receta tradicional de la paella valenciana?",
+          "tipo_necesidad": null
+        },
+        "resumen": "Mejor nota del reranker: 0.0022 (NO hay respuesta fiable).",
+        "ms": 468
+      },
+      {
+        "paso": 1,
+        "herramienta": "buscar_palabras_clave",
+        "argumentos": {
+          "consulta": "paella valenciana receta"
+        },
+        "resumen": "Mejor nota del reranker: 0.0006 (NO hay respuesta fiable).",
+        "ms": 691,
+        "ms_llm": 3638
+      },
+      {
+        "paso": 2,
+        "herramienta": "buscar_semantica",
+        "argumentos": {
+          "consulta": "comida tradicional valenciana gastronomía"
+        },
+        "resumen": "Mejor nota del reranker: 0.0049 (NO hay respuesta fiable).",
+        "ms": 492,
+        "ms_llm": 2909
+      }
+    ],
+    "tiempos": {
+      "agente_s": 10.29
+    },
+    "tiempo_s": 10.29
+  }
+}
