@@ -26,6 +26,7 @@ import argparse
 import csv
 import datetime
 import json
+import os
 import random
 import re
 import sys
@@ -37,7 +38,9 @@ SALIDA = RAIZ / "data" / "casos" / "casos_simulados.json"
 
 BACKEND = "ollama"
 MODELO = "qwen3.5:9b"
-OLLAMA = "http://127.0.0.1:11435"   # Ollama del servidor GPU, a través del túnel SSH (ver casos_uso/README.md)
+# Ollama del servidor GPU, a través del túnel SSH (ver casos_uso/README.md).
+# En Docker, dentro del servidor, se cambia con OLLAMA_CASOS (Ollama en el puerto 11434)
+OLLAMA = os.getenv("OLLAMA_CASOS", "http://127.0.0.1:11435")
 ETAPAS = {
     "infantil": "Educación Infantil (2º ciclo, 3 a 6 años)",
     "primaria": "Educación Primaria",

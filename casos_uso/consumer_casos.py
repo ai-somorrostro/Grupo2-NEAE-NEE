@@ -20,7 +20,7 @@ import requests
 
 # Configuración
 
-BOOTSTRAP_SERVERS = "localhost:9092"
+BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")   # en Docker: kafka:29092
 
 TOPIC = "casos_uso"
 

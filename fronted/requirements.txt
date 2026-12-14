@@ -1,0 +1,7 @@
+# Dependencias del frontend (solo lo que necesita la imagen de Docker).
+# Versiones fijadas a las del venv del clúster para que se comporte igual.
+streamlit==1.68.0
+requests==2.34.2
+ollama==0.6.4              # el chatbot redacta la respuesta con qwen en Ollama
+python-dotenv==1.2.4
+confluent-kafka==2.16.2    # botón «Compartir un caso de aula» (topic casos_uso)

@@ -1,9 +1,20 @@
-# Solo entra en la imagen lo que necesita la API: nada de datos, secretos ni entornos
+# Solo entra en las imágenes el código que necesitan: nada de datos, secretos ni entornos.
+# (data/ y certs/ se montan como volumen desde docker-compose.yml)
 *
+# API
 !api/
 !scripts/05_embeddings.py
 !chatbot/
 !config/diccionario_necesidades.csv
+# Frontend
+!fronted/
+# Kafka: consumidor PostgreSQL y casos de uso
+!kafka/
+!casos_uso/
+!scripts/05_generar_casos.py
 chatbot/__pycache__
 api/__pycache__
+fronted/__pycache__
+kafka/__pycache__
+casos_uso/__pycache__
 api/test_api.py

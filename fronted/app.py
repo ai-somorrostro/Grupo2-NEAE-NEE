@@ -46,7 +46,7 @@ CONVERSACIONES = CARPETA.parent / "data" / ("conversaciones_prueba" if MODO_PRUE
 MAX_CONVERSACIONES = 30   # cuántas se enseñan en la barra lateral
 # Casos de uso del profesorado: van al mismo topic de Kafka que los casos simulados
 # (casos_uso/consumer_casos.py los comprueba y los guarda en data/casos/)
-KAFKA = "localhost:9092"
+KAFKA = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
 TOPIC_CASOS = "casos_uso"
 
 # scripts/05_generar_casos.py tiene las etapas y las funciones para comprobar y guardar

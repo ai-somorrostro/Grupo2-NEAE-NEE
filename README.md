@@ -49,6 +49,37 @@ Frontend Streamlit ──▶ API FastAPI ──▶ pplx-embed-context + kNN
 | `pruebas/` | Evaluación del chatbot y resultados. |
 | `docs/` | Documentación técnica y funcional. |
 
+## Lanzar todo con Docker (servidor GPU)
+
+En el servidor GPU (g2-gpu), desde la raíz del repo, un solo comando levanta todo lo nuestro:
+
+```bash
+cp .env.example .env            # y rellenarlo (claves de Elastic, API_CLAVE, PostgreSQL...)
+mkdir -p certs && cp ~/certs/http_ca.crt certs/   # certificado de Elasticsearch
+docker compose up -d --build
+docker compose ps
+```
+
+| Servicio | Qué hace | Dónde |
+|---|---|---|
+| `api` | API de búsqueda y agente (FastAPI, GPU). Tarda ~2 min en cargar los modelos. | `:8000/docs` |
+| `frontend` | Página del chatbot (Streamlit). Arranca cuando la API está lista. | `:8501` |
+| `kafka`, `zookeeper`, `kafka-init` | Kafka y sus topics (`neae.eventos`, `neae.errores`, `casos_uso`). | `:9092` |
+| `postgres` | Base de datos de documentos. | `:5432` |
+| `consumidor-postgres` | `neae.eventos` → PostgreSQL. | |
+| `producer-casos` | qwen inventa casos de aula sin parar → `casos_uso`. | |
+| `consumer-casos` | `casos_uso` → `data/casos/casos_simulados.json` + Logstash (Kibana). | |
+| `kafka-ui`, `adminer` | Interfaces web de Kafka y PostgreSQL. | `:8080`, `:8081` |
+
+Elasticsearch, Logstash y Kibana **no** van en el compose: están en las VMs del clúster ELK
+y los contenedores se conectan a ellos con las variables del `.env` (`ES_URL`, `ES_API_KEY_API`,
+`LOGSTASH_URL`, `LOGSTASH_CASOS_URL`). Tampoco Ollama, que ya corre en el servidor, ni Prefect.
+La API, el frontend y el productor de casos usan la red del servidor (`network_mode: host`)
+porque Ollama solo escucha en `127.0.0.1:11434`.
+
+Para ver lo que pasa: `docker compose logs -f frontend` (o el servicio que sea).
+Para parar: `docker compose down`.
+
 ## Arranque rápido
 
 ### 1. Preparar el entorno
@@ -65,8 +96,10 @@ En `.env`, rellena como mínimo `POSTGRES_PASSWORD`, `ES_API_KEY`, `ES_CA_CERT`,
 
 ### 2. Levantar Kafka, PostgreSQL y las interfaces
 
+En un PC sin GPU NVIDIA se levantan solo estos servicios (la API necesita la GPU del servidor):
+
 ```bash
-docker compose up -d
+docker compose up -d kafka kafka-init postgres kafka-ui adminer
 ```
 
 - Kafka UI: `http://localhost:8080`

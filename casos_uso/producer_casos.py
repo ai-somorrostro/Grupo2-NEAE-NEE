@@ -13,6 +13,7 @@ from confluent_kafka import Producer
 
 import importlib.util
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 
 # Configuración
 
-BOOTSTRAP_SERVERS = "localhost:9092"
+BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")   # en Docker: kafka:29092
 TOPIC = "casos_uso"
 
 # Cargamos scripts/05_generar_casos.py
