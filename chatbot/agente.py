@@ -127,10 +127,14 @@ No respondas a la pregunta: otro paso redactará la respuesta con lo que encuent
 Cómo elegir:
 - Duda práctica o pregunta con palabras coloquiales -> buscar_semantica.
 - Siglas, nombres propios de protocolos, programas o normas -> buscar_palabras_clave
-  (puedes combinarla con buscar_semantica).
+  (puedes combinarla con buscar_semantica). Busca las siglas TAL CUAL: no las desarrolles
+  si no sabes con seguridad qué significan en las guías (inventar el significado lleva a
+  buscar otra cosa).
 - Si la pregunta nombra una necesidad concreta, añade el filtro tipo_necesidad con su código.
   Si la pregunta nombra una fuente o un tipo de documento, filtra por organismo o tipo_documento.
 - Preguntas de cantidad sobre el corpus ("¿cuántas guías...?") -> contar_documentos.
+  Si además piden otra cosa ("¿cuántas guías hay de X y qué proponen?"), usa
+  contar_documentos Y una búsqueda: hay que cubrir todas las partes de la pregunta.
 - Preguntas sobre fechas, novedades o evolución del corpus ("¿qué se ha añadido este mes?",
   "¿hay más guías de TEA que el mes pasado?") -> comparar_periodos, y si hace falta
   contar_documentos o una búsqueda con desde/hasta.
@@ -235,16 +239,36 @@ def _resumen_busqueda(r):
     return "\n".join(lineas)
 
 
+_NOMBRE_INTERVALO = {"day": "día", "week": "semana", "month": "mes", "year": "año"}
+_AVISO_DOCUMENTOS = ("(«documentos» incluye guías, protocolos, fichas, webs, presentaciones... "
+                     "de cualquier tipo; «fragmentos» son los trozos en que se dividen)")
+
+
+def _nombre(campo, valor):
+    """El valor de un campo con el nombre completo de la necesidad, si es tipo_necesidad."""
+    if campo == "tipo_necesidad":
+        nombre = next((n for c, n, _ in _necesidades_csv() if c == valor), None)
+        if nombre:
+            return f"{valor} ({nombre})"
+    return str(valor)
+
+
+def _por_documentos(grupos):
+    return sorted(grupos, key=lambda g: (-g["documentos"], -g["fragmentos"]))
+
+
 def _resumen_evolucion(e):
     """Lo que ve el LLM de una comparativa entre periodos."""
     if not e["periodos"]:
         return "No hay documentos cargados en ese rango de fechas."
+    intervalo = _NOMBRE_INTERVALO.get(e["intervalo"], e["intervalo"])
     lineas = [f"Total: {e['total_documentos']} documentos y {e['total_fragmentos']} fragmentos. "
-              f"Por {e['intervalo']} (fecha de carga):"]
+              f"Por {intervalo} de carga en el sistema {_AVISO_DOCUMENTOS}:"]
     for p in e["periodos"][-24:]:                    # los periodos más recientes bastan
         linea = f"- {p['periodo']}: {p['documentos']} documentos ({p['fragmentos']} fragmentos)"
         if p.get("grupos"):
-            linea += "; " + ", ".join(f"{g['valor']}: {g['documentos']}" for g in p["grupos"][:10])
+            linea += "; " + ", ".join(f"{_nombre(e.get('campo'), g['valor'])}: {g['documentos']}"
+                                      for g in _por_documentos(p["grupos"])[:10])
         lineas.append(linea)
     return "\n".join(lineas)
 
@@ -252,10 +276,11 @@ def _resumen_evolucion(e):
 def _resumen_estadisticas(e):
     if "periodos" in e:
         return _resumen_evolucion(e)
-    grupos = ", ".join(f"{g['valor']}: {g['documentos']} documentos ({g['fragmentos']} fragmentos)"
-                       for g in e["grupos"][:25])
-    return (f"Total: {e['total_documentos']} documentos y {e['total_fragmentos']} fragmentos. "
-            f"Por {e['campo']}: {grupos}")
+    grupos = ", ".join(f"{_nombre(e['campo'], g['valor'])}: {g['documentos']} documentos "
+                       f"({g['fragmentos']} fragmentos)"
+                       for g in _por_documentos(e["grupos"])[:25])
+    return (f"Total: {e['total_documentos']} documentos y {e['total_fragmentos']} fragmentos "
+            f"{_AVISO_DOCUMENTOS}. Por {e['campo']}, de más a menos documentos: {grupos}")
 
 
 def _ejecutar(motor, nombre, args, tipo_necesidad_usuario):
@@ -273,6 +298,9 @@ def _ejecutar(motor, nombre, args, tipo_necesidad_usuario):
                          modo=modo, tipo_documento=_limpio(args.get("tipo_documento")),
                          organismo=_limpio(args.get("organismo")), desde=desde, hasta=hasta)
         r["consulta"] = consulta
+        r["filtros"] = {k: v for k, v in (
+            ("tipo_necesidad", filtro_necesidad), ("tipo_documento", _limpio(args.get("tipo_documento"))),
+            ("organismo", _limpio(args.get("organismo"))), ("desde", desde), ("hasta", hasta)) if v}
         return "busqueda", r, _resumen_busqueda(r)
     if nombre == "contar_documentos":
         campo = args.get("agrupar_por") or "tipo_necesidad"
@@ -297,16 +325,35 @@ def _argumentos(llamada):
     return dict(args or {})
 
 
-def _siguiente_paso(inicial):
+_CANTIDAD = re.compile(r"\bcu[aá]nt[oa]s?\b|\bn[uú]mero de\b", re.IGNORECASE)
+_SIGLAS = re.compile(r"\b[A-ZÁÉÍÓÚÑ]{2,6}\b")
+
+
+def _pistas(pregunta, inicial):
+    """Avisos fijos para el agente: el modelo pequeño a veces se salta estos casos."""
+    pistas = []
+    if _CANTIDAD.search(pregunta):
+        pistas.append("La pregunta pide una CANTIDAD: usa contar_documentos (y además una "
+                      "búsqueda si también pregunta otra cosa).")
+    siglas = sorted(set(_SIGLAS.findall(pregunta)))
+    if siglas and not inicial["hay_respuesta"]:
+        pistas.append(f"La pregunta tiene siglas ({', '.join(siglas)}): búscalas tal cual con "
+                      f"buscar_palabras_clave y no las desarrolles si no estás seguro.")
+    return pistas
+
+
+def _siguiente_paso(pregunta, inicial):
     """Qué se le pide al agente según la búsqueda inicial (alineado con decidir())."""
     if inicial["hay_respuesta"]:
-        return ("Si eso ya contesta bien a TODA la pregunta, responde solo LISTO. Si la "
-                "pregunta tiene varias partes, siglas o pide cantidades, usa las herramientas.")
-    return ("La búsqueda inicial NO ha encontrado nada fiable. Para aceptar una respuesta hacen "
-            "falta al menos DOS búsquedas tuyas que encuentren algo fiable, así que prueba al "
-            "menos dos formas distintas: por ejemplo, la pregunta reescrita con los términos "
-            "técnicos de las guías y una búsqueda por palabras clave. Si la pregunta pide "
-            "cantidades, usa contar_documentos.")
+        texto = ("Si eso ya contesta bien a TODA la pregunta, responde solo LISTO. Si la "
+                 "pregunta tiene varias partes, siglas o pide cantidades, usa las herramientas.")
+    else:
+        texto = ("La búsqueda inicial NO ha encontrado nada fiable. Para aceptar una respuesta "
+                 "hacen falta al menos DOS búsquedas tuyas que encuentren algo fiable, así que "
+                 "prueba al menos dos formas distintas: por ejemplo, la pregunta reescrita con los "
+                 "términos técnicos de las guías y una búsqueda por palabras clave. Si la "
+                 "pregunta pide cantidades, usa contar_documentos.")
+    return "\n".join([texto] + _pistas(pregunta, inicial))
 
 
 def buscar(pregunta, motor, tipo_necesidad=None):
@@ -326,6 +373,7 @@ def buscar(pregunta, motor, tipo_necesidad=None):
                            tipo_necesidad=tipo_necesidad,
                            modo="semantica")
     inicial["consulta"] = pregunta
+    inicial["filtros"] = {"tipo_necesidad": tipo_necesidad} if tipo_necesidad else {}
     busquedas, estadisticas = [inicial], []
     resumen_inicial = _resumen_busqueda(inicial)
     traza = [{"paso": 0, "herramienta": "buscar_semantica", "inicial": True,
@@ -338,7 +386,7 @@ def buscar(pregunta, motor, tipo_necesidad=None):
                         f"Pregunta del docente: {pregunta}\n\n"
                         f"Ya se ha hecho una búsqueda por significado con la pregunta tal cual:\n"
                         f"{resumen_inicial}\n\n"
-                        + _siguiente_paso(inicial))}]
+                        + _siguiente_paso(pregunta, inicial))}]
         for paso in range(1, config.MAX_PASOS + 1):
             t = time.time()
             respuesta = ollama.chat(model=config.MODELO_LLM, messages=mensajes,
@@ -384,9 +432,7 @@ def decidir(resultado_agente):
     busquedas = resultado_agente["busquedas"]
     if not busquedas:
         return False, [], None, None
-    buenas = [b for b in busquedas if b["hay_respuesta"]]
-    hay = busquedas[0]["hay_respuesta"] or len(buenas) >= 2
-    fuente = buenas if hay else busquedas
+    hay, fuente = _fuente(busquedas)
     vistos = {}
     for b in fuente:
         for f in b["fragmentos"]:
@@ -399,6 +445,40 @@ def decidir(resultado_agente):
     mejor = max((b.get("puntuacion_max") or 0) for b in busquedas)
     umbral = next((b.get("umbral") for b in busquedas if b.get("umbral") is not None), None)
     return hay, fragmentos, mejor, umbral
+
+
+def _fuente(busquedas):
+    """(hay_respuesta, búsquedas de las que salen los fragmentos). Ver decidir()."""
+    buenas = [b for b in busquedas if b["hay_respuesta"]]
+    hay = busquedas[0]["hay_respuesta"] or len(buenas) >= 2
+    return hay, (buenas if hay else busquedas)
+
+
+_TEXTO_FILTRO = {"desde": "cargados en el sistema desde {}", "hasta": "cargados hasta {}",
+                 "organismo": "de la fuente {}", "tipo_documento": "de tipo {}",
+                 "tipo_necesidad": "de la necesidad {}"}
+
+
+def texto_filtros(resultado_agente):
+    """
+    Filtros que llevaban TODAS las búsquedas de las que salen los fragmentos, en texto para
+    el redactor. Sin esto, si el agente filtra por fecha, el redactor busca la fecha dentro
+    del texto, no la encuentra y dice que no hay información. Si alguna búsqueda no llevaba
+    el filtro, no se dice nada (no se puede asegurar para todos los fragmentos).
+    """
+    busquedas = resultado_agente["busquedas"]
+    if not busquedas:
+        return ""
+    _, fuente = _fuente(busquedas)
+    comunes = dict(fuente[0].get("filtros") or {})
+    for b in fuente[1:]:
+        comunes = {k: v for k, v in comunes.items() if (b.get("filtros") or {}).get(k) == v}
+    partes = [_TEXTO_FILTRO[k].format(_nombre(k, v)) for k, v in comunes.items()
+              if k in _TEXTO_FILTRO]
+    if not partes:
+        return ""
+    return ("Todos los fragmentos son de documentos " + ", ".join(partes) + ". La búsqueda ya "
+            "ha aplicado este filtro: no hace falta que el texto del fragmento lo mencione.")
 
 
 def texto_estadisticas(resultado_agente):

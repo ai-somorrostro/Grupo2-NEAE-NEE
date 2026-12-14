@@ -36,10 +36,13 @@ BUSQUEDAS = ("buscar_semantica", "buscar_palabras_clave")
 
 # nombre, pregunta, lo que esperamos del agente: (herramientas válidas, argumento que debe usar)
 # None = debe abstenerse. "inicial" = basta con la búsqueda inicial (pregunta tal cual).
+# Si las herramientas válidas incluyen "inicial", también vale parar si la inicial ya es fiable
+# (el agente está instruido para no gastar pasos cuando la pregunta tal cual ya responde).
 PREGUNTAS = [
     ("semantica", "Tengo un alumno que no para quieto en clase y se distrae con todo, "
                   "¿qué puedo hacer en el aula?", ("inicial", None)),
-    ("palabras_clave", "¿Qué es un SAAC y cuándo se usa?", (("buscar_palabras_clave",), None)),
+    ("palabras_clave", "¿Qué es un SAAC y cuándo se usa?",
+     (("inicial", "buscar_palabras_clave"), None)),
     ("filtro_fuente", "Según los documentos del Gobierno Vasco, ¿qué es el PTI?",
      (BUSQUEDAS, "organismo")),
     ("conteo", "¿Cuántas guías hay sobre TDAH en el corpus?", (("contar_documentos",), None)),
@@ -95,6 +98,9 @@ def cumple(respuesta, esperado):
     traza = respuesta.get("traza") or []
     if validas == "inicial":
         return bool(traza) and not respuesta.get("abstencion")
+    if "inicial" in validas and traza and "hay respuesta fiable" in (traza[0].get("resumen") or "") \
+            and not respuesta.get("abstencion"):
+        return True
     return any(t.get("herramienta") in validas and "error" not in t
                and (argumento is None or (t.get("argumentos") or {}).get(argumento))
                for t in traza if not t.get("inicial"))
@@ -106,7 +112,7 @@ def describir(esperado):
     validas, argumento = esperado
     if validas == "inicial":
         return "búsqueda inicial"
-    return " o ".join(validas) + (f" con `{argumento}`" if argumento else "")
+    return " o ".join("búsqueda inicial fiable" if v == "inicial" else v for v in validas) + (f" con `{argumento}`" if argumento else "")
 
 
 def celda(texto):

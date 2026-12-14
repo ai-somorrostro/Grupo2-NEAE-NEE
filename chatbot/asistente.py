@@ -116,11 +116,12 @@ def resolver_con_agente(pregunta, motor, tipo_necesidad=None):
     tiempos["agente_s"] = round(time.time() - t, 2)
     hay, ordenados, mejor, umbral = agente.decidir(hallado)
     datos = agente.texto_estadisticas(hallado)
+    filtros = agente.texto_filtros(hallado) if hay else ""
 
     if hay or datos:
         fragmentos = ordenados[:config.NUM_RESULTADOS] if hay else []
         t = time.time()
-        respuesta = generar_respuesta(pregunta, fragmentos, datos or None)
+        respuesta = generar_respuesta(pregunta, fragmentos, datos or None, filtros or None)
         tiempos["llm_s"] = round(time.time() - t, 2)
         abstencion = False
     else:

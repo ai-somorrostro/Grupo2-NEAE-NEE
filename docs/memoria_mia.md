@@ -131,6 +131,23 @@ algunos grupos). El umbral del reranker se bajó de 0,988 (benchmark) a 0,95 por
 preguntas coloquiales era demasiado estricto; habrá que reajustarlo con preguntas reales del
 historial de Kibana (consulta "preguntas sin respuesta" en [`elastic/consultas.md`](../elastic/consultas.md)).
 
+### 3.4 De las evidencias a las mejoras
+
+[`pruebas/evidencias_api.py`](../pruebas/evidencias_api.py) lanza contra la API una pregunta
+pensada para cada herramienta del agente. La primera ejecución
+([`evidencias_api_antes/resumen.md`](../pruebas/resultados/evidencias_api_antes/resumen.md))
+mostró que el agente elegía bien la herramienta, pero que la respuesta final fallaba en casos
+concretos. Cada fallo, su causa y el cambio aplicado:
+
+| Fallo observado | Causa | Cambio |
+|---|---|---|
+| Filtra por fecha y encuentra pautas (nota 0,9997), pero responde "no encuentro" | El redactor no sabía que la búsqueda ya iba filtrada y buscaba la fecha dentro del texto | Se le pasa un bloque `BÚSQUEDA` con los filtros comunes a todos los fragmentos (`texto_filtros`) |
+| Pregunta con dos partes (cuántas guías + qué adaptaciones): ni cuenta ni responde la parte que sí tenía | Sin regla para preguntas compuestas; el agente no contaba | Regla de "responder cada parte" en el prompt y pista fija de CANTIDAD al agente |
+| Conteo correcto, pero "no encuentro esa información exacta"; lista desordenada y TEL desarrollado mal | Los conteos iban por fragmentos, con códigos y sin decir qué es un "documento" | Conteos ordenados por documentos, con el nombre del diccionario y la aclaración de tipos |
+| Desarrolla "PTI" como algo que no es y busca eso | El modelo expande siglas por su cuenta | Instrucción y pista fija: buscar las siglas tal cual con palabras clave |
+
+Tras reconstruir la API se repite la ejecución para comparar con la anterior.
+
 ## 4. Riesgos, privacidad, seguridad y sesgos
 
 Matriz completa (probabilidad × impacto) en [riesgos_y_ia_responsable.md](riesgos_y_ia_responsable.md).
