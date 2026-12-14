@@ -14,29 +14,6 @@ from chatbot.contexto import (CONTEXTUALIZAR, REFORMULAR, SISTEMA, construir_con
                               construir_prompt)
  
  
-# Solo la frase de abstención genérica, entera. "No encuentro un protocolo específico para X"
-# dice QUÉ falta y es información para el docente: esa no se toca.
-_NO_ENCUENTRO = re.compile(r"^\s*No encuentro esa información en los documentos disponibles\.(\s+|$)",
-                           re.IGNORECASE)
-_CITA = re.compile(r"\[(\d+|datos)\]")
-
-
-def quitar_no_encuentro_inicial(texto):
-    """
-    El modelo a veces abre con la frase de abstención ("No encuentro esa información en los
-    documentos disponibles.") y después da datos o pautas citadas: se contradice, y el docente
-    lee "no hay nada" y deja de leer. Si detrás de esa frase hay citas [n] o [datos], sobra y
-    se quita. Si no hay citas (abstención de verdad) o la frase explica qué es lo que falta
-    ("No encuentro un protocolo específico para..."), el texto se deja igual: quitar ese aviso
-    haría creer al docente que hay pautas específicas cuando solo hay información relacionada.
-    """
-    m = _NO_ENCUENTRO.match(texto)
-    if not m:
-        return texto
-    resto = texto[m.end():].strip()
-    return resto if _CITA.search(resto) else texto
-
-
 def generar_respuesta(pregunta, fragmentos, datos=None, filtros=None):
     """Devuelve el texto de la respuesta escrita por el LLM a partir de los fragmentos
     (y de los conteos del índice y los filtros de la búsqueda, si el agente los ha usado)."""
@@ -51,7 +28,7 @@ def generar_respuesta(pregunta, fragmentos, datos=None, filtros=None):
         think=False,                       # sin "pensar en voz alta": más rápido
         options={"temperature": config.TEMPERATURA, "num_ctx": config.VENTANA_LLM},
     )
-    return quitar_no_encuentro_inicial(respuesta["message"]["content"].strip())
+    return respuesta["message"]["content"].strip()
  
  
 def reformular(pregunta):

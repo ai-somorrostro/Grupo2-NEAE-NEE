@@ -310,26 +310,6 @@ def test_pista_de_cantidad_pide_dos_busquedas_si_la_inicial_no_basta(monkeypatch
     assert "DOS búsquedas" in llm.mensajes[0][1]["content"]
 
 
-@pytest.mark.parametrize("texto, esperado", [
-    # dice qué falta: es un aviso útil y se queda (quitarlo convertía abstenciones en respuestas)
-    ("No encuentro esa información específica sobre X, pero sí hay pautas. Permitir el "
-     "movimiento [3].", "No encuentro esa información específica sobre X, pero sí hay pautas. "
-     "Permitir el movimiento [3]."),
-    ("No encuentro un protocolo específico para la piromanía. Sí hay pautas de conducta [1].",
-     "No encuentro un protocolo específico para la piromanía. Sí hay pautas de conducta [1]."),
-    ("No encuentro esa información en los documentos disponibles.\n\nHay 2 documentos [datos].",
-     "Hay 2 documentos [datos]."),
-    ("No encuentro esa información en los documentos disponibles.",
-     "No encuentro esa información en los documentos disponibles."),
-    ("No encuentro esa información. Los fragmentos no hablan del PTI.",
-     "No encuentro esa información. Los fragmentos no hablan del PTI."),
-    ("Permitir el movimiento [1]. No encuentro más.", "Permitir el movimiento [1]. No encuentro más."),
-])
-def test_quitar_no_encuentro_inicial(texto, esperado):
-    from chatbot.generador import quitar_no_encuentro_inicial
-    assert quitar_no_encuentro_inicial(texto) == esperado
-
-
 # --- Filtro de datos personales del registro (riesgo R1) ---
 
 from chatbot.anonimizar import anonimizar  # noqa: E402

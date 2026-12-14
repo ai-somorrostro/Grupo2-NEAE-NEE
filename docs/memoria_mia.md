@@ -169,17 +169,20 @@ siempre es lo que hace el código. Segunda ronda:
 |---|---|
 | No usa el filtro de fecha | `fechas_de()` lee la fecha de la pregunta ("1 de diciembre de 2026", "15/11/2026", "a partir de marzo de 2025") y su papel (desde/hasta), y se la da al agente ya en AAAA-MM-DD como pista fija |
 | Cantidad + otra parte con una sola búsqueda | Si la inicial no basta, la pista de CANTIDAD pide contar y DOS búsquedas |
-| Abre con "No encuentro…" y luego da información citada | `quitar_no_encuentro_inicial()` quita esa primera frase si detrás hay citas `[n]` o `[datos]`; si no hay citas (abstención real) no se toca |
+| Abre con "No encuentro…" y luego da información citada | Se probó a quitar esa primera frase si detrás había citas; se retiró después (ver abajo) |
 | Error 400 en `/evolucion` con mes/año y `desde` | Los límites del histograma (`extended_bounds`) se recortan al formato del intervalo (2026-12, 2026) |
 
 Resultado de la segunda ronda: las 9 consultas de evidencias hacen lo esperado, pero la
-evaluación de 48 preguntas bajó de 98 % a 94 % de decisiones correctas. Dos preguntas que
-debían abstenerse (piromanía, síndrome de Angelman) empezaban con "No encuentro un protocolo
-específico para…" y seguían con información relacionada citada; la limpieza quitaba ese aviso
-y la respuesta parecía una pauta específica. Se acotó a la frase de abstención genérica
-exacta, que es la que se contradice con los datos citados; la que explica qué falta se deja,
-porque para el docente es información. La lección: una corrección para un caso (la #8) puede
-romper otro, y por eso cada cambio se vuelve a pasar por la batería completa.
+evaluación de 48 preguntas bajó de 98 % a 94 % de decisiones correctas. En dos preguntas que
+debían abstenerse (piromanía, síndrome de Angelman) el modelo respondía bien: "No encuentro esa
+información en los documentos disponibles." y, debajo, con citas, qué protocolos sí hay y que
+ninguno trata ese tema. La limpieza veía citas detrás, quitaba la primera frase y la abstención
+pasaba por respuesta. Primero se acotó la regla (tercera ronda), sin efecto: el texto de esas
+abstenciones explicadas y el de la consulta compuesta es el mismo patrón, y una regla sobre el
+texto no los distingue. Se quitó la limpieza (cuarta ronda): es preferible que una respuesta
+parcial empiece con "No encuentro…" a que una abstención correcta se convierta en una falsa
+pauta. La lección: una corrección para un caso puede romper otro, y por eso cada cambio se
+vuelve a pasar por la batería completa antes de darlo por bueno.
 
 ## 4. Riesgos, privacidad, seguridad y sesgos
 
