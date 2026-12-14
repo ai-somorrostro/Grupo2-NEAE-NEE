@@ -1,0 +1,109 @@
+# Ingesta de datos: de los documentos al índice
+
+Los scripts de esta carpeta convierten las guías NEAE/NEE (PDF, Word, imágenes y páginas
+web) en fragmentos limpios con su vector, listos para buscar en Elasticsearch. Cada script
+es un paso: lee lo que dejó el anterior y escribe su resultado en `data/`.
+
+En el día a día no se lanzan a mano: los orquesta **Prefect** con
+[`pipeline/flujo_prefect.py`](../pipeline/flujo_prefect.py), que llama a sus funciones, solo
+procesa lo nuevo y registra cada ejecución. Los scripts sueltos sirven para probar un paso o
+rehacer un documento concreto.
+
+Cómo se ejecuta cada modelo de IA de este pipeline (GPU, precisión, lotes) está en
+[`docs/estrategia_inferencia.md`](../docs/estrategia_inferencia.md).
+
+## El recorrido
+
+```
+Inklusiogunea (web) ─┐
+                     ├─► data/raw/ ─► 01 inventario ─► 02 convertir ─┬─► 03 trocear ─► 04 limpiar ─► 05 embeddings ─► 06 Elasticsearch
+Carpetas de guías ───┘                                ├─ 02b/02c imágenes ─┘                                 └─► Kafka ─► PostgreSQL
+                                                      └─ 02d euskera
+```
+
+| Paso | Script | Qué hace | Entrada | Salida |
+|---|---|---|---|---|
+| 00 | `00_scraping_inklusiogunea.py` | Descarga las fichas NEAE de Inklusiogunea (Gobierno Vasco) en castellano. Respeta `robots.txt` y espera entre páginas | La web | `data/raw/web/inklusiogunea/*.md` y `_indice.csv` |
+| 01 | `01_inventario.py` | Una fila por archivo: qué es, si entra o no (y por qué), cómo se convertirá y sus etiquetas (necesidad, tipo, organismo, público) | `data/raw/`, `config/etiquetas.csv` | `data/reports/inventario.csv` |
+| 02 | `02_convertir.py` | Convierte cada archivo por su ruta: `normal` (Docling, documentos con texto), `ocr` (EasyOCR) o `vlm` (modelo de visión `qwen3.5:9b` para escaneados) | Inventario, `config/forzar_ruta.csv` | `data/interim/*.json` y `*.md`, `data/reports/conversion.csv` |
+| 02b | `02b_clasificar_imagenes.py` | Recorta las imágenes de los PDF y decide con Clef-flash si son útiles o decoración | JSON de Docling, PDF originales | `data/interim/imagenes_pdf/*.png`, `data/reports/imagenes.csv` |
+| 02c | `02c_extraer_imagenes.py` | Las imágenes útiles pasan por `qwen3.5:9b`: transcripción si tienen texto, descripción si son esquemas | `imagenes.csv`, `config/decision_imagenes.csv` | `data/interim/imagenes_pdf/*.md`, `data/reports/imagenes_extraidas.csv` |
+| 02d | `02d_traducir_euskera.py` | Traduce al castellano los documentos en euskera (con correcciones revisadas a mano) | `data/interim/*.md`, `config/correcciones_traduccion.csv` | El `.md` traducido (el original queda como `.eu.md`) |
+| 03 | `03_trocear.py` | Trocea con el `HybridChunker` de Docling respetando las secciones (máx. 512 tokens) y añade la ruta de títulos | `data/interim/`, `config/titulos.csv` | `data/chunks/chunks.json`, `data/reports/chunks_resumen.csv` |
+| 04 | `04_limpiar.py` | Limpieza con **Polars** en 5 fases: carga, exploración, transformación, integración y dataset final | `chunks.json`, inventario, `config/diccionario_necesidades.csv` | `data/clean/chunks_limpios.json`, `data/reports/chunks_descartados.json`, `limpieza_resumen.csv` |
+| 05 | `05_embeddings.py` | Vectores de 1.024 dimensiones con `pplx-embed-context-v1-0.6b` (por documento, incremental) | `chunks_limpios.json` | `data/vectors/chunks_vectores.jsonl`, `data/reports/embeddings_resumen.json` |
+| 06 | `06_cargar_elastic.py` | Sube los fragmentos con su vector al índice `neae-chunks`. Incremental: indexa lo nuevo o cambiado y borra lo que ya no está | `chunks_vectores.jsonl`, `.env` | Índice `neae-chunks`, `data/reports/elastic_resumen.json` |
+| 07 | `kafka/productor_eventos.py` | Publica un evento por documento nuevo, modificado o borrado; el consumidor lo guarda en PostgreSQL | Estado del pipeline | Topic `neae.eventos` → PostgreSQL |
+
+**Resultado de la última ejecución completa:** 190 documentos convertidos (178 por la ruta
+normal y 12 por visión), 555 imágenes clasificadas (17 extraídas), 128 documentos y **2.863
+fragmentos** en el índice. La limpieza quitó 329 fragmentos: vacíos (81), duplicados (77),
+bibliografía (73), índices (49), restos en euskera (16), imágenes ya incluidas en el texto
+(16), créditos (11) y demasiado cortos (6).
+
+## Configuración (`config/`)
+
+Lo que se decide a mano está en CSV, no en el código. Si cambian, Prefect lo detecta y rehace
+lo necesario.
+
+| Fichero | Para qué |
+|---|---|
+| `etiquetas.csv` | Carpeta o archivo → necesidad, subtipo, tipo de documento, organismo, público y si es sensible. Un archivo sin etiqueta no se procesa |
+| `diccionario_necesidades.csv` | Código de cada necesidad, su nombre completo y sus sinónimos (también lo usa el chatbot) |
+| `forzar_ruta.csv` | Documentos que deben convertirse por otra ruta (por ejemplo, `vlm` si Docling saca poco texto) |
+| `decision_imagenes.csv` | Correcciones manuales a la decisión de Clef-flash (extraer o descartar) |
+| `correcciones_traduccion.csv` | Errores de la traducción del euskera revisados a mano |
+| `titulos.csv` | Título legible y URL de cada documento (lo que se cita en las respuestas) |
+
+Las credenciales (Elasticsearch, PostgreSQL, Kafka) van en el `.env` de la raíz, nunca en el
+código. Plantilla: [`.env.example`](../.env.example).
+
+## Cómo se ejecuta
+
+En el servidor con GPU, desde la raíz del repo y con el `.venv` activado. Los pasos 02, 02c y
+02d necesitan **Ollama** con `qwen3.5:9b`; el 02b, una GPU con unos 20 GB libres.
+
+```bash
+# Todo el pipeline, solo lo nuevo (lo normal)
+python pipeline/flujo_prefect.py
+
+# Variantes útiles
+python pipeline/flujo_prefect.py --desde trocear       # sin reconvertir (tras cambiar umbrales)
+python pipeline/flujo_prefect.py --desde embeddings    # solo vectores + Elasticsearch
+python pipeline/flujo_prefect.py --doc 47576d905d1c    # reprocesar un documento
+python pipeline/flujo_prefect.py --sin-kafka           # si Kafka no está arrancado
+python pipeline/flujo_prefect.py --servir              # programado, cada noche
+
+# Un paso suelto
+python scripts/02_convertir.py --doc 7d7b58567294
+python scripts/06_cargar_elastic.py --probar "¿qué adaptaciones hay para un alumno con TDAH?"
+```
+
+El índice `neae-chunks` se crea **antes**, en Kibana, con
+[`elastic/indice_neae_chunks.json`](../elastic/indice_neae_chunks.json): así la API key del
+paso 06 no necesita permisos para crear ni borrar índices.
+
+## Errores y registro
+
+- **Reintentos:** en Prefect, los pasos que dependen de algo externo (web, Ollama, GPU,
+  Elasticsearch, Kafka) se reintentan solos.
+- **Fallos aislados:** si falla Elasticsearch, Kafka se publica igualmente y el flow termina
+  como fallido al final; los vectores ya están guardados y la próxima ejecución los sube. Si la
+  web no responde, se sigue con lo descargado.
+- **Validación:** el dataset final se comprueba antes de seguir (sin `chunk_id` repetidos,
+  sin fragmentos vacíos, todos con necesidad y ninguno por encima de 512 tokens); si no pasa,
+  el flow falla y no se generan vectores ni se sube nada a medias.
+- **Registro:** cada ejecución queda en `data/reports/ejecuciones_pipeline.csv` (fecha,
+  nombre, parámetros, estado y mensaje de error) y en la interfaz de Prefect. Cada paso deja su
+  informe en `data/reports/` con lo que hizo por documento.
+
+## Herramientas que no forman parte del flujo
+
+| Script | Para qué |
+|---|---|
+| `comparar_ocr_vlm.py` | Convierte los mismos escaneados por OCR y por visión, lado a lado, para elegir la ruta |
+| `revisar_titulos.py` | Marca los títulos sospechosos (capturas, códigos, copias) y propone uno para `config/titulos.csv` |
+| `05_generar_casos.py` | Genera casos de aula simulados a partir de fragmentos reales (los usa el flujo de Kafka de `casos_uso/`) |
+
+El notebook [`notebooks/04_limpieza.ipynb`](../notebooks/04_limpieza.ipynb) enseña paso a paso
+las 5 fases de la limpieza con las mismas funciones del `04_limpiar.py`.

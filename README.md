@@ -148,6 +148,8 @@ La evaluación del chatbot está en
   sesgo de género.
 - [`elastic/ilm/README.md`](elastic/ilm/README.md): ILM, templates y retención.
 - [`api/README_api.md`](api/README_api.md): API de búsqueda.
+- [`scripts/README.md`](scripts/README.md): ingesta de datos, paso a paso.
+- [`chatbot/README.md`](chatbot/README.md): chatbot RAG agéntico.
 - [`casos_uso/README.md`](casos_uso/README.md): Kafka, Prefect y dashboards.
 - [`benchmark/README.md`](benchmark/README.md): benchmarks de modelos.
 - [`docs/estrategia_inferencia.md`](docs/estrategia_inferencia.md): estrategia de
