@@ -311,7 +311,7 @@ con **Overwrite** marcado.
 
 ### Alertas
 
-En Kibana ya estaba la regla `Alerta RAM > 85%`. Las demás se crean con
+En Kibana ya estaban las reglas de RAM y CPU por encima del 85 %. Las demás se crean con
 `elastic/kibana/crear_alertas.py`, que pide el usuario y la contraseña de Kibana:
 
 ```bash
@@ -320,7 +320,6 @@ python elastic/kibana/crear_alertas.py
 
 | Regla | Qué vigila |
 |---|---|
-| `Alerta CPU > 85%` | Media de CPU de 5 minutos por nodo (`system.cpu.total.norm.pct`). |
 | `Alerta disco > 85%` | Disco más lleno de cada nodo (`system.filesystem.used.pct`). |
 | `Metricbeat sin datos (5 min)` | Que no llegue nada a `metricbeat-*`: se ha caído una VM o el beat. |
 | `Muchas consultas sin respuesta` | Más de 5 abstenciones del chatbot en la última hora. |

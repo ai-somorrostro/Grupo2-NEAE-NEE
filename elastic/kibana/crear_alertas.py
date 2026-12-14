@@ -1,11 +1,10 @@
 """Crea en Kibana las alertas del reto (licencia Basic: conectores Index y Server log).
 
 Reglas:
-  - CPU > 85 % por nodo (Metricbeat, media de 5 min)
   - Disco > 85 % por nodo (Metricbeat, máximo de 5 min)
   - Metricbeat sin datos en 5 min (se ha caído una VM o el beat)
   - Más de 5 consultas sin respuesta en la última hora (chatbot)
-La de RAM > 85 % ya existe (la creó Alain) y no se toca.
+Las de RAM > 85 % y CPU > 85 % ya existen (las creó Alain) y no se tocan.
 
 Cada regla escribe un documento en el índice `alertas-reto1` (conector Index que ya
 existe) y una línea en el log de Kibana (conector Server log).
@@ -20,6 +19,7 @@ import getpass
 import json
 import os
 import sys
+import time
 
 import requests
 
@@ -44,9 +44,14 @@ def conector(s, ident, tipo, nombre, config):
     if r.status_code == 200:
         print(f"  conector {nombre}: ya existe")
         return
-    r = s.post(f"{KIBANA}/api/actions/connector/{ident}",
-               json={"name": nombre, "connector_type_id": tipo, "config": config, "secrets": {}})
-    r.raise_for_status()
+    for intento in range(3):   # Kibana a veces responde 503 si va cargado: se reintenta
+        r = s.post(f"{KIBANA}/api/actions/connector/{ident}",
+                   json={"name": nombre, "connector_type_id": tipo, "config": config, "secrets": {}})
+        if r.status_code != 503:
+            break
+        time.sleep(5)
+    if not r.ok:
+        sys.exit(f"  conector {nombre}: error {r.status_code} {r.text[:400]}")
     print(f"  conector {nombre}: creado")
 
 
@@ -84,9 +89,6 @@ def consulta_es(nombre, indice, consulta, comparador, umbral, tamano, unidad, me
 
 
 REGLAS = {
-    "reto1-cpu-alta": umbral_metricbeat(
-        "Alerta CPU > 85%", "avg", "system.cpu.total.norm.pct", 0.85,
-        "CPU por encima del 85 % en {{context.group}}"),
     "reto1-disco-lleno": umbral_metricbeat(
         "Alerta disco > 85%", "max", "system.filesystem.used.pct", 0.85,
         "Disco por encima del 85 % en {{context.group}}"),
@@ -103,13 +105,18 @@ REGLAS = {
 
 def regla(s, ident, cuerpo):
     r = s.get(f"{KIBANA}/api/alerting/rule/{ident}")
-    if r.status_code == 200:
-        datos = {k: cuerpo[k] for k in ("name", "schedule", "tags", "params", "actions")}
-        r = s.put(f"{KIBANA}/api/alerting/rule/{ident}", json=datos)
-        accion = "actualizada"
-    else:
-        r = s.post(f"{KIBANA}/api/alerting/rule/{ident}", json=cuerpo)
-        accion = "creada"
+    for intento in range(3):   # Kibana a veces responde 503 si va cargado: se reintenta
+        if r.status_code == 200:
+            datos = {k: cuerpo[k] for k in ("name", "schedule", "tags", "params", "actions")}
+            r = s.put(f"{KIBANA}/api/alerting/rule/{ident}", json=datos)
+            accion = "actualizada"
+        else:
+            r = s.post(f"{KIBANA}/api/alerting/rule/{ident}", json=cuerpo)
+            accion = "creada"
+        if r.status_code != 503:
+            break
+        time.sleep(10)
+        r = s.get(f"{KIBANA}/api/alerting/rule/{ident}")   # puede haberse creado aunque diera timeout
     if not r.ok:
         sys.exit(f"  regla {cuerpo['name']}: error {r.status_code} {r.text[:300]}")
     print(f"  regla {cuerpo['name']}: {accion}")
