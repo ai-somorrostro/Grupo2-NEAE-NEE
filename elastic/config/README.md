@@ -47,11 +47,9 @@ discovery.seed_hosts: ["192.168.136.232:9300", "192.168.136.254:9300", "192.168.
 Se aplica reiniciando los nodos **de uno en uno** (esperando a que el clúster vuelva a verde
 antes de pasar al siguiente). No se ha aplicado todavía: hay que acordarlo con el grupo.
 
-## Prueba de caída de un nodo (cómo hacerla)
+## Prueba de caída de un nodo (hecha)
 
-1. Comprobar que el clúster está en verde: `GET _cluster/health`.
-2. Parar un nodo que no sea el maestro (`GET _cat/nodes?v` dice cuál es el maestro, con `*`).
-3. Ver que `GET _cluster/health` pasa a **amarillo** (faltan réplicas) pero responde, y que
-   la API del chatbot sigue contestando (`GET /salud` y una pregunta).
-4. Volver a arrancar el nodo y ver que el clúster vuelve a **verde**.
-5. Guardar las capturas de cada paso para la memoria.
+Se paró `node-2` con el clúster en verde: pasó a amarillo, el chatbot siguió respondiendo,
+volvió a verde con 2 nodos al recolocar las réplicas y, al arrancar `node-2` otra vez, quedó
+en verde con 3 nodos. Las capturas están en
+[`docs/evidencias_stack-elk/evidencias.md`](../../docs/evidencias_stack-elk/evidencias.md).

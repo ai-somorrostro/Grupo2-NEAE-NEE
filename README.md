@@ -51,36 +51,75 @@ Frontend Streamlit ──▶ API FastAPI ──▶ pplx-embed-context + kNN
 
 ## Lanzar todo con Docker (servidor GPU)
 
-En el servidor GPU (g2-gpu), desde la raíz del repo, un solo comando levanta todo lo nuestro:
+Todo lo nuestro (API, chatbot, Kafka, PostgreSQL y el generador de casos) se levanta con
+un solo comando en el servidor GPU. Elasticsearch, Logstash y Kibana **no** van en el
+compose: están en las VMs del clúster ELK y los contenedores se conectan a ellos con el `.env`.
+
+### 1. Entrar al servidor con los túneles
+
+Hay que estar en la red de clase o con WireGuard. Desde el PC:
 
 ```bash
-cp .env.example .env            # y rellenarlo (claves de Elastic, API_CLAVE, PostgreSQL...)
-mkdir -p certs && cp ~/certs/http_ca.crt certs/   # certificado de Elasticsearch
-docker compose up -d --build
-docker compose ps
+ssh -p 2202 -L 8501:localhost:8501 -L 8080:localhost:8080 g2@192.168.136.227
 ```
 
-| Servicio | Qué hace | Dónde |
+Los túneles sirven para abrir en el navegador del PC el chatbot (`http://localhost:8501`)
+y Kafka UI (`http://localhost:8080`). Si también se quiere ver la API o Adminer, se añaden
+`-L 8000:localhost:8000` y `-L 8081:localhost:8081`.
+
+### 2. Preparar la carpeta (solo la primera vez)
+
+En el servidor el proyecto está clonado en `~/nahia-docker`:
+
+```bash
+cd ~/nahia-docker
+cp .env.example .env                                # y rellenarlo (claves de Elastic, API_CLAVE, PostgreSQL...)
+mkdir -p certs && cp ~/certs/http_ca.crt certs/     # certificado de Elasticsearch
+```
+
+Ni `.env` ni `certs/` se suben a git.
+
+### 3. Arrancar, ver el estado y parar
+
+Siempre desde `~/nahia-docker` y con el mismo nombre de proyecto (`-p`), para que los
+contenedores no se mezclen con los de otras carpetas:
+
+```bash
+docker compose -p grupo2-neae-nee up -d --build     # levantar (la primera vez construye las imágenes)
+docker compose -p grupo2-neae-nee ps                # ver el estado de cada servicio
+docker compose -p grupo2-neae-nee logs -f api       # ver lo que pasa (api, frontend, producer-casos...)
+docker compose -p grupo2-neae-nee down              # parar (los datos de PostgreSQL se conservan)
+```
+
+`kafka-init` aparece como `Exited (0)`: es normal, crea los topics y termina. La API tarda
+unos 2 minutos en cargar los modelos y el frontend no arranca hasta que la API está lista.
+
+### 4. Comprobar que funciona
+
+- API: `http://localhost:8000/docs` (la documentación interactiva). El endpoint de salud es
+  `/salud`; `/health` no existe y da 404.
+- Chatbot: `http://localhost:8501` (por el túnel).
+- Kafka UI: `http://localhost:8080` (por el túnel). Adminer (PostgreSQL): `:8081`.
+- Casos nuevos en Kibana: dashboard de casos, en la VM de Kibana.
+
+| Servicio | Qué hace | Puerto |
 |---|---|---|
-| `api` | API de búsqueda y agente (FastAPI, GPU). Tarda ~2 min en cargar los modelos. | `:8000/docs` |
-| `frontend` | Página del chatbot (Streamlit). Arranca cuando la API está lista. | `:8501` |
-| `kafka`, `zookeeper`, `kafka-init` | Kafka y sus topics (`neae.eventos`, `neae.errores`, `casos_uso`). | `:9092` |
-| `postgres` | Base de datos de documentos. | `:5432` |
+| `api` | API de búsqueda y agente (FastAPI, GPU). | `8000` |
+| `frontend` | Página del chatbot (Streamlit). | `8501` |
+| `kafka`, `zookeeper`, `kafka-init` | Kafka y sus topics (`neae.eventos`, `neae.errores`, `casos_uso`). | `9092` |
+| `postgres` | Base de datos de documentos. | `5432` |
 | `consumidor-postgres` | `neae.eventos` → PostgreSQL. | |
 | `producer-casos` | qwen inventa casos de aula sin parar → `casos_uso`. | |
 | `consumer-casos` | `casos_uso` → `data/casos/casos_simulados.json` + Logstash (Kibana). | |
-| `kafka-ui`, `adminer` | Interfaces web de Kafka y PostgreSQL. | `:8080`, `:8081` |
+| `kafka-ui`, `adminer` | Interfaces web de Kafka y PostgreSQL. | `8080`, `8081` |
 
-Elasticsearch, Logstash y Kibana **no** van en el compose: están en las VMs del clúster ELK
-y los contenedores se conectan a ellos con las variables del `.env` (`ES_URL`, `ES_API_KEY_API`,
-`LOGSTASH_URL`, `LOGSTASH_CASOS_URL`). Tampoco Ollama, que ya corre en el servidor, ni Prefect.
-La API, el frontend y el productor de casos usan la red del servidor (`network_mode: host`)
-porque Ollama solo escucha en `127.0.0.1:11434`.
+Fuera del compose quedan Elasticsearch (3 nodos), Logstash y Kibana, en las VMs del clúster
+(variables `ES_URL`, `ES_API_KEY_API`, `LOGSTASH_URL`, `LOGSTASH_CASOS_URL` del `.env`);
+Ollama, que ya corre en el servidor; y Prefect, que lanza el pipeline desde el venv. La API,
+el frontend y el productor de casos usan la red del servidor (`network_mode: host`) porque
+Ollama solo escucha en `127.0.0.1:11434`.
 
-Para ver lo que pasa: `docker compose logs -f frontend` (o el servicio que sea).
-Para parar: `docker compose down`.
-
-## Arranque rápido
+## Arranque sin Docker (en un PC)
 
 ### 1. Preparar el entorno
 
