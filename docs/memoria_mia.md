@@ -172,6 +172,15 @@ siempre es lo que hace el código. Segunda ronda:
 | Abre con "No encuentro…" y luego da información citada | `quitar_no_encuentro_inicial()` quita esa primera frase si detrás hay citas `[n]` o `[datos]`; si no hay citas (abstención real) no se toca |
 | Error 400 en `/evolucion` con mes/año y `desde` | Los límites del histograma (`extended_bounds`) se recortan al formato del intervalo (2026-12, 2026) |
 
+Resultado de la segunda ronda: las 9 consultas de evidencias hacen lo esperado, pero la
+evaluación de 48 preguntas bajó de 98 % a 94 % de decisiones correctas. Dos preguntas que
+debían abstenerse (piromanía, síndrome de Angelman) empezaban con "No encuentro un protocolo
+específico para…" y seguían con información relacionada citada; la limpieza quitaba ese aviso
+y la respuesta parecía una pauta específica. Se acotó a la frase de abstención genérica
+exacta, que es la que se contradice con los datos citados; la que explica qué falta se deja,
+porque para el docente es información. La lección: una corrección para un caso (la #8) puede
+romper otro, y por eso cada cambio se vuelve a pasar por la batería completa.
+
 ## 4. Riesgos, privacidad, seguridad y sesgos
 
 Matriz completa (probabilidad × impacto) en [riesgos_y_ia_responsable.md](riesgos_y_ia_responsable.md).

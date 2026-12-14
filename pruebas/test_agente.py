@@ -311,8 +311,12 @@ def test_pista_de_cantidad_pide_dos_busquedas_si_la_inicial_no_basta(monkeypatch
 
 
 @pytest.mark.parametrize("texto, esperado", [
+    # dice qué falta: es un aviso útil y se queda (quitarlo convertía abstenciones en respuestas)
     ("No encuentro esa información específica sobre X, pero sí hay pautas. Permitir el "
-     "movimiento [3].", "Permitir el movimiento [3]."),
+     "movimiento [3].", "No encuentro esa información específica sobre X, pero sí hay pautas. "
+     "Permitir el movimiento [3]."),
+    ("No encuentro un protocolo específico para la piromanía. Sí hay pautas de conducta [1].",
+     "No encuentro un protocolo específico para la piromanía. Sí hay pautas de conducta [1]."),
     ("No encuentro esa información en los documentos disponibles.\n\nHay 2 documentos [datos].",
      "Hay 2 documentos [datos]."),
     ("No encuentro esa información en los documentos disponibles.",

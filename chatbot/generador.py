@@ -14,16 +14,21 @@ from chatbot.contexto import (CONTEXTUALIZAR, REFORMULAR, SISTEMA, construir_con
                               construir_prompt)
  
  
-_NO_ENCUENTRO = re.compile(r"^\s*No encuentro\b[^\n]*?[.:](\s+|$)", re.IGNORECASE)
+# Solo la frase de abstención genérica, entera. "No encuentro un protocolo específico para X"
+# dice QUÉ falta y es información para el docente: esa no se toca.
+_NO_ENCUENTRO = re.compile(r"^\s*No encuentro esa información en los documentos disponibles\.(\s+|$)",
+                           re.IGNORECASE)
 _CITA = re.compile(r"\[(\d+|datos)\]")
 
 
 def quitar_no_encuentro_inicial(texto):
     """
-    El modelo a veces abre con "No encuentro esa información..." y después da pautas citadas,
-    aunque el prompt se lo prohíbe: el docente lee "no hay nada" y deja de leer. Si detrás de
-    esa primera frase hay citas [n] o [datos], la frase sobra y se quita. Si no hay citas
-    (abstención de verdad), el texto se deja igual.
+    El modelo a veces abre con la frase de abstención ("No encuentro esa información en los
+    documentos disponibles.") y después da datos o pautas citadas: se contradice, y el docente
+    lee "no hay nada" y deja de leer. Si detrás de esa frase hay citas [n] o [datos], sobra y
+    se quita. Si no hay citas (abstención de verdad) o la frase explica qué es lo que falta
+    ("No encuentro un protocolo específico para..."), el texto se deja igual: quitar ese aviso
+    haría creer al docente que hay pautas específicas cuando solo hay información relacionada.
     """
     m = _NO_ENCUENTRO.match(texto)
     if not m:
