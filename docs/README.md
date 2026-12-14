@@ -13,6 +13,7 @@ revisar junto al código.
 | [`preguntas_sesgo.json`](./preguntas_sesgo.json) | Batería de 10 parejas contrafactuales para evaluar sesgo de género. |
 | [`memoria_mia.md`](./memoria_mia.md) | Memoria MIA (5 páginas): problema, diseño, evaluación, riesgos e IA responsable. |
 | [`benchmarks.md`](./benchmarks.md) | Benchmarks explicados: qué modelos se probaron, resultados y por qué se eligieron. |
+| [`estrategia_inferencia.md`](./estrategia_inferencia.md) | Estrategia de inferencia local en las dos fases: qué modelo corre dónde, precisión, lotes y presupuesto de GPU. |
 | [`../elastic/consultas.md`](../elastic/consultas.md) | Todas las consultas a Elasticsearch del proyecto, listas para Dev Tools. |
 | [`../elastic/config/README.md`](../elastic/config/README.md) | Configuración de los 3 nodos, Kibana y Logstash, y la prueba de caída de nodo. |
 | [`../elastic/ilm/README.md`](../elastic/ilm/README.md) | Políticas ILM, index templates, alias, data stream e índices históricos. |
