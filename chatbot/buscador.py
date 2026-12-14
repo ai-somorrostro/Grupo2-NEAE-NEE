@@ -6,8 +6,8 @@ VERSIÓN DE PRUEBA: busca en data/clean/chunks_limpios.json, sin Elasticsearch.
   - buscar_semantica:      embeddings pplx (entiende el significado y los sinónimos)
   - buscar_hibrida:        mezcla las dos con RRF
  
-Cuando Alain conecte Elasticsearch, cambiará lo de dentro de estas funciones,
-pero tienen que seguir recibiendo y devolviendo lo mismo (el "contrato"):
+Lo de dentro de estas funciones puede cambiar (por ejemplo, para buscar en
+Elasticsearch), pero tienen que seguir recibiendo y devolviendo lo mismo (el "contrato"):
     cada resultado es un diccionario con:
     chunk_id, titulo_documento, documento, texto, texto_contexto, puntuacion
 """
@@ -108,7 +108,7 @@ def buscar_hibrida(consulta, k=config.NUM_RESULTADOS):
     Junta BM25 y embeddings con RRF (Reciprocal Rank Fusion):
     cada chunk suma 1 / (60 + posición) en cada lista donde aparece.
     No mira las notas (que tienen escalas distintas), solo las posiciones.
-    Elasticsearch tiene esto mismo ya hecho ("rrf"), así que Alain podrá usarlo.
+    Elasticsearch tiene esto mismo ya hecho ("rrf").
     """
     listas = [buscar_palabras_clave(consulta, k=config.CANDIDATOS),
               buscar_semantica(consulta, k=config.CANDIDATOS)]

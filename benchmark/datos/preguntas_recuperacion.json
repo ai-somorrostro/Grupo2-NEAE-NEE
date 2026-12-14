@@ -1,5 +1,5 @@
 {
-  "descripcion": "Preguntas CON respuesta en el corpus. Para cada una se indican los chunks y documentos que la responden. Las 21 primeras las escribió Kerman; las 'nNNN' (9 dic) se escribieron a partir de un chunk 'semilla' y los demás chunks correctos los marcó marcar_relevantes.py.",
+  "descripcion": "Preguntas CON respuesta en el corpus. Para cada una se indican los chunks y documentos que la responden. Las 21 primeras se escribieron a mano en el primer benchmark; las 'nNNN' se escribieron a partir de un chunk 'semilla' y los demás chunks correctos los marcó marcar_relevantes.py.",
   "como_se_usan": {
     "ajuste": "solo para decidir cosas (por ejemplo, el umbral de abstención del reranker)",
     "examen": "solo para dar la nota final; nunca se miran para ajustar nada"

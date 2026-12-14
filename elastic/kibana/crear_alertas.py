@@ -4,7 +4,7 @@ Reglas:
   - Disco > 85 % por nodo (Metricbeat, máximo de 5 min)
   - Metricbeat sin datos en 5 min (se ha caído una VM o el beat)
   - Más de 5 consultas sin respuesta en la última hora (chatbot)
-Las de RAM > 85 % y CPU > 85 % ya existen (las creó Alain) y no se tocan.
+Las de RAM > 85 % y CPU > 85 % ya existen en Kibana y este script no las toca.
 
 Cada regla escribe un documento en el índice `alertas-reto1` (conector Index que ya
 existe) y una línea en el log de Kibana (conector Server log).
