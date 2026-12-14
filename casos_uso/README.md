@@ -129,7 +129,7 @@ python flujo_prefect.py continuo 10            # lo mismo, como flow de Prefect
 Elige más a menudo las necesidades que tienen menos casos, y la etapa al azar.
 
 Cada caso se guarda con `fecha_hora`, la hora exacta en que llega (el campo `fecha` solo
-tiene el día). Así en Kibana y en el panel cada caso aparece en su minuto y no todos a
+tiene el día). Así en Kibana cada caso aparece en su minuto y no todos a
 las 00:00. Además, `elastic/logstash/casos_neae/10-filter_casos.conf` usa `fecha_hora`
 como `@timestamp` cuando viene; este cambio del filtro hay que copiarlo a la VM de
 Logstash (`config/casos_neae/10-filter_casos.conf`). El dashboard de abajo no lo
@@ -148,22 +148,11 @@ Está en `Dashboards_ELK/neae-casos-tiempo-real.ndjson`. Se importa igual que el
 
 Probado en un Kibana 9.5.7 local con casos reales de qwen.
 
-### Panel en el Streamlit
-
-`fronted/panel.py` enseña lo mismo con el estilo del chatbot y sin necesidad de entrar
-en Kibana. Lee `data/casos/casos_simulados.json` (lo escribe el consumer) y se actualiza
-cada 5 segundos:
-
-```bash
-cd fronted
-streamlit run panel.py --server.port 8502      # http://localhost:8502
-```
-
 ### Demo completa
 
 1. `docker compose up -d` (Kafka) y el túnel a qwen (paso 3).
 2. Terminal 1: `python consumer_casos.py`.
-3. Abrir el dashboard de Kibana y/o el panel (`http://localhost:8502`).
+3. Abrir el dashboard de Kibana.
 4. Terminal 2: `python producer_continuo.py --minutos 10` y ver cómo van entrando los casos.
 
 ## Problemas habituales
