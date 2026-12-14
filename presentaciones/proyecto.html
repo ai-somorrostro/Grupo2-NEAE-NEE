@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyecto técnico · DataMind</title>
+<title>Proyecto técnico · NEAE</title>
 <style>
   :root {
     --ink: #173f35;
@@ -240,7 +240,7 @@
   <section class="slide dark active" aria-label="Portada">
     <div class="inner">
       <div class="eyebrow">Proyecto técnico · Reto 1</div>
-      <h1 class="display">DataMind.<br><em>La guía delante de la respuesta.</em></h1>
+      <h1 class="display">NEAE.<br><em>La guía delante de la respuesta.</em></h1>
       <p class="lede">Un asistente documental local para necesidades específicas de apoyo educativo. Recupera fragmentos reales, responde con citas y se abstiene cuando no hay evidencia suficiente.</p>
       <div class="grid-4" style="margin-top:5vh;max-width:1000px">
         <div class="stat" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.19)"><b style="color:var(--yellow)">128</b><span style="color:#c8ddd0">documentos</span></div>
@@ -257,9 +257,9 @@
       <div class="eyebrow">01 · El problema</div>
       <h2>No falta información. Falta encontrarla a tiempo y saber si es aplicable.</h2>
       <div class="problem-grid">
-        <div class="problem-card"><div class="problem-no">01</div><h3>El corpus está disperso</h3><p>Guías, protocolos, fichas, webs e infografías conviven en formatos y organismos distintos. Buscar una respuesta concreta exige abrir varias fuentes.</p></div>
-        <div class="problem-card"><div class="problem-no">02</div><h3>El lenguaje técnico pesa</h3><p>La persona que pregunta usa el lenguaje del aula. El documento usa terminología administrativa y educativa. El puente no siempre es evidente.</p></div>
-        <div class="problem-card"><div class="problem-no">03</div><h3>Inventar es un riesgo real</h3><p>Un asistente generalista puede responder con seguridad sobre algo que no está en la guía. En orientación educativa, una cita falsa no es aceptable.</p></div>
+        <div class="problem-card"><div class="problem-no">01</div><h3>La información está dispersa</h3><p>Guías, protocolos, fichas, webs e infografías conviven en formatos y organismos distintos. Buscar una respuesta concreta exige abrir varias fuentes.</p></div>
+        <div class="problem-card"><div class="problem-no">02</div><h3>El lenguaje técnico pesa</h3><p>La persona que pregunta usa un lenguaje cotidiano. El documento usa terminología administrativa y educativa. El puente no siempre es evidente.</p></div>
+        <div class="problem-card"><div class="problem-no">03</div><h3>Inventar es un riesgo real</h3><p>Un asistente generalista puede responder con seguridad sobre algo que no está en la guía. En la práctica educativa, una cita falsa no es aceptable.</p></div>
       </div>
       <div class="callout" style="margin-top:3.5vh">La oportunidad no es “otro chatbot”, sino una herramienta que reduzca la búsqueda a ciegas sin separar la respuesta de su fuente.</div>
     </div>
@@ -270,9 +270,9 @@
       <div class="eyebrow">02 · La propuesta</div>
       <h2>Tres decisiones sostienen todo el proyecto.</h2>
       <div class="principles">
-        <div class="principle"><span class="tag">Local</span><strong>El corpus no se entrega a una IA comercial.</strong><p>La recuperación, el reranking y la generación se ejecutan sobre infraestructura controlada. Los documentos sensibles no salen a servicios externos de IA.</p></div>
-        <div class="principle"><span class="tag">Citado</span><strong>La respuesta vuelve siempre al fragmento.</strong><p>El sistema no responde “de memoria”: busca en el corpus, ordena por relevancia y redacta con los fragmentos seleccionados. La fuente queda visible.</p></div>
-        <div class="principle"><span class="tag">Medido</span><strong>Lo que no se ha probado, no se afirma.</strong><p>Hay evaluación interna, benchmarks y pruebas de seguridad. También hay límites explícitos y un piloto pendiente con docentes reales.</p></div>
+        <div class="principle"><span class="tag">Local</span><strong>Los documentos no se entregan a una IA comercial.</strong><p>La búsqueda, la reordenación y la redacción se ejecutan sobre infraestructura controlada. Los documentos sensibles no salen a servicios externos de IA.</p></div>
+        <div class="principle"><span class="tag">Citado</span><strong>La respuesta vuelve siempre al fragmento.</strong><p>El sistema no responde “de memoria”: busca en los documentos, ordena por relevancia y redacta con los fragmentos seleccionados. La fuente queda visible.</p></div>
+        <div class="principle"><span class="tag">Medido</span><strong>Lo que no se ha probado, no se afirma.</strong><p>Hay evaluación interna, benchmarks y pruebas de seguridad. También hay límites explícitos y un piloto pendiente con personas usuarias reales.</p></div>
       </div>
       <div class="callout" style="margin-top:4vh;font-size:clamp(14px,1.25vw,19px)">El producto no promete saberlo todo. Promete decir lo que las guías dicen, enseñar dónde lo dicen y callarse cuando no hay fuente.</div>
     </div>
@@ -284,16 +284,16 @@
       <h2>Una cadena completa: dato, inteligencia, producto y operación.</h2>
       <div class="arch-layout">
         <div class="arch-map">
-          <div class="arch-layer"><span class="layer-label">Experiencia</span><div class="arch-nodes"><span class="arch-node">Docente</span><span class="arch-node">Streamlit</span><span class="arch-node">FastAPI</span><span class="arch-node">Clave API</span></div></div>
+          <div class="arch-layer"><span class="layer-label">Experiencia</span><div class="arch-nodes"><span class="arch-node">Persona</span><span class="arch-node">Streamlit</span><span class="arch-node">FastAPI</span><span class="arch-node">Clave API</span></div></div>
           <div class="arch-arrow"></div>
-          <div class="arch-layer core"><span class="layer-label">Inteligencia</span><div class="arch-nodes"><span class="arch-node highlight">Agente</span><span class="arch-node">kNN</span><span class="arch-node">BM25</span><span class="arch-node">Reranker</span><span class="arch-node">LLM local</span></div></div>
+          <div class="arch-layer core"><span class="layer-label">Inteligencia</span><div class="arch-nodes"><span class="arch-node highlight">Decisión</span><span class="arch-node">Búsqueda</span><span class="arch-node">Reordenación</span><span class="arch-node">Modelo local</span></div></div>
           <div class="arch-arrow"></div>
           <div class="arch-layer"><span class="layer-label">Datos</span><div class="arch-nodes"><span class="arch-node">Elasticsearch</span><span class="arch-node">PostgreSQL</span><span class="arch-node">Kafka</span><span class="arch-node">Logstash</span></div></div>
           <div class="arch-arrow"></div>
           <div class="arch-layer ops"><span class="layer-label">Operación</span><div class="arch-nodes"><span class="arch-node">Kibana</span><span class="arch-node">Metricbeat</span><span class="arch-node">Alertas</span><span class="arch-node">ILM</span></div></div>
         </div>
         <aside class="arch-aside">
-          <div class="aside-card strong"><strong>Corpus</strong><p>128 documentos activos y 2.863 fragmentos con metadatos y enlace al origen.</p></div>
+          <div class="aside-card strong"><strong>Documentos</strong><p>128 documentos activos y 2.863 fragmentos con metadatos y enlace al origen.</p></div>
           <div class="aside-card"><strong>Decisión</strong><p>30 candidatos iniciales; 5 fragmentos finales; umbral de evidencia 0,95.</p></div>
           <div class="aside-card"><strong>Observabilidad</strong><p>Tres nodos, dashboards, alertas y retención de datos.</p></div>
         </aside>
@@ -306,8 +306,8 @@
       <div class="eyebrow">04 · Módulos</div>
       <h2>Cuatro bloques, una sola entrega verificable.</h2>
       <div class="module-grid">
-        <div class="module"><div class="module-letter">B</div><div><strong>BDA · Big Data y analítica</strong><p>Ingesta, indexación, búsqueda, dashboards, alertas, ILM y alta disponibilidad.</p></div></div>
-        <div class="module"><div class="module-letter">M</div><div><strong>MIA · Modelos de IA</strong><p>Embeddings, reranker, agente, abstención, evaluación, seguridad y sesgo.</p></div></div>
+        <div class="module"><div class="module-letter">B</div><div><strong>BDA · Big Data y analítica</strong><p>Ingesta, indexación, búsqueda, paneles, alertas, retención y alta disponibilidad.</p></div></div>
+        <div class="module"><div class="module-letter">M</div><div><strong>MIA · Modelos de IA</strong><p>Representación numérica, reordenación, decisiones, abstención, evaluación, seguridad y sesgo.</p></div></div>
         <div class="module"><div class="module-letter">S</div><div><strong>SBD · Sistemas de bases de datos</strong><p>Catálogo PostgreSQL, trazabilidad documental, integridad y consumo idempotente de Kafka.</p></div></div>
         <div class="module"><div class="module-letter">P</div><div><strong>PIA · Proyecto de IA</strong><p>API, interfaz Streamlit, citas, filtros, historial, casos de uso y revisión humana.</p></div></div>
       </div>
@@ -319,7 +319,7 @@
   <section class="slide" aria-label="BDA">
     <div class="inner">
       <div class="eyebrow">05 · BDA</div>
-      <h2>La operación también se demuestra: clúster, pipelines, alertas y retención.</h2>
+      <h2>La operación también se demuestra: nodos, flujos, alertas y retención.</h2>
       <div class="split wide-left">
         <div class="cluster-visual">
           <div class="cluster-title"><span>Clúster Elasticsearch · 3 nodos</span><span style="color:#3a8d5a">● operativo</span></div>
@@ -343,24 +343,24 @@
       <div class="eyebrow">06 · MIA · recuperación</div>
       <h2>Primero recuperar bien. Después, redactar.</h2>
       <div class="retrieval">
-        <div class="retrieval-step"><b>01</b><strong>Embedding</strong><span>1024 dimensiones</span></div>
-        <div class="retrieval-step"><b>02</b><strong>kNN + BM25</strong><span>semántica y palabras clave</span></div>
-        <div class="retrieval-step hot"><b>03</b><strong>Reranker</strong><span>Qwen3 0.6B</span></div>
-        <div class="retrieval-step"><b>04</b><strong>LLM local</strong><span>Qwen3.5 9B</span></div>
-        <div class="retrieval-step"><b>05</b><strong>Abstención</strong><span>o respuesta citada</span></div>
+        <div class="retrieval-step"><b>01</b><strong>Representación</strong><span>1024 dimensiones</span></div>
+        <div class="retrieval-step"><b>02</b><strong>Búsqueda</strong><span>semántica + palabras clave</span></div>
+        <div class="retrieval-step hot"><b>03</b><strong>Reordenación</strong><span>Qwen3 0.6B</span></div>
+        <div class="retrieval-step"><b>04</b><strong>Redacción</strong><span>modelo local Qwen3.5 9B</span></div>
+        <div class="retrieval-step"><b>05</b><strong>Decisión</strong><span>responder o abstenerse</span></div>
       </div>
       <div class="split wide-left" style="margin-top:3.8vh;align-items:start">
         <div class="card">
           <h3>La decisión de modelo se tomó con datos</h3>
-          <p>Benchmark propio de 87 preguntas. El embedding elegido obtiene nDCG@10 0,680. El reranker mejora el orden final y aporta una señal de abstención con AUC 0,992.</p>
-          <p style="margin-top:8px">La ventaja del embedding es pequeña y con intervalos solapados. Se presenta como una elección defendible, no como una superioridad absoluta.</p>
+          <p>Benchmark propio de 87 preguntas. La representación elegida obtiene nDCG@10 0,680. La reordenación mejora el orden final y aporta una señal de abstención con AUC 0,992.</p>
+          <p style="margin-top:8px">La ventaja de la representación es pequeña y con intervalos solapados. Se presenta como una elección defendible, no como una superioridad absoluta.</p>
         </div>
         <div class="bench-grid">
           <div class="bench"><b>87</b><span>preguntas de benchmark</span></div>
-          <div class="bench"><b>0,680</b><span>nDCG@10 embedding</span></div>
+          <div class="bench"><b>0,680</b><span>nDCG@10 representación</span></div>
           <div class="bench"><b>0,992</b><span>AUC de abstención</span></div>
-          <div class="bench"><b>93,1 %</b><span>aciertos con reranker</span></div>
-          <div class="bench"><b>77,6 %</b><span>aciertos sin reranker</span></div>
+          <div class="bench"><b>93,1 %</b><span>aciertos con reordenación</span></div>
+          <div class="bench"><b>77,6 %</b><span>aciertos sin reordenación</span></div>
           <div class="bench"><b>5</b><span>fragmentos finales</span></div>
         </div>
       </div>
@@ -369,12 +369,12 @@
 
   <section class="slide" aria-label="MIA agente y evaluación">
     <div class="inner">
-      <div class="eyebrow">07 · MIA · agente y evaluación</div>
-      <h2>El agente elige la herramienta. La evaluación decide si la respuesta se sostiene.</h2>
+      <div class="eyebrow">07 · MIA · decisiones y evaluación</div>
+      <h2>El sistema elige la herramienta. La evaluación decide si la respuesta se sostiene.</h2>
       <div class="split wide-right">
         <div class="tool-list">
           <div class="tool"><span class="tool-no">1</span><div><strong>Buscar documentos</strong><small>fragmentos por necesidad, organismo o tema</small></div></div>
-          <div class="tool"><span class="tool-no">2</span><div><strong>Contar y resumir</strong><small>volumen y distribución del corpus</small></div></div>
+          <div class="tool"><span class="tool-no">2</span><div><strong>Contar y resumir</strong><small>volumen y distribución de los documentos</small></div></div>
           <div class="tool"><span class="tool-no">3</span><div><strong>Comparar periodos</strong><small>dos ventanas temporales de actividad</small></div></div>
           <div class="tool"><span class="tool-no">4</span><div><strong>Abstenerse</strong><small>si la mejor evidencia no alcanza 0,95</small></div></div>
         </div>
@@ -385,8 +385,8 @@
             <div class="eval-box"><b>100 %</b><span>de citas</span></div>
             <div class="eval-box"><b>3,6 s</b><span>media sin agente</span></div>
           </div>
-          <div class="callout" style="margin-top:16px">Cada paso del agente deja traza: herramienta, argumentos, mejor puntuación y milisegundos. Se puede revisar por qué respondió o por qué se detuvo.</div>
-          <p class="footnote" style="margin-top:14px">La evaluación es interna, con juez de otro modelo. Hay un fallo de abstención conocido y no sustituye un piloto real.</p>
+          <div class="callout" style="margin-top:16px">Cada paso del sistema deja traza: herramienta, argumentos, mejor puntuación y milisegundos. Se puede revisar por qué respondió o por qué se detuvo.</div>
+          <p class="footnote" style="margin-top:14px">La evaluación es interna, con otro modelo como juez. Hay un fallo de abstención conocido y no sustituye un piloto real.</p>
         </div>
       </div>
     </div>
@@ -394,8 +394,8 @@
 
   <section class="slide" aria-label="SBD">
     <div class="inner">
-      <div class="eyebrow">08 · SBD</div>
-      <h2>PostgreSQL conserva el catálogo; Kafka mueve los eventos sin duplicarlos.</h2>
+      <div class="eyebrow">08 · SBD · PostgreSQL + Kafka</div>
+      <h2>Una base guarda el catálogo. Un flujo de eventos evita duplicados.</h2>
       <div class="schema">
         <div class="table-card"><div class="table-head">fuente</div><ul><li>organismo</li><li>url</li><li>licencia</li><li>tipo</li></ul></div>
         <div class="table-card"><div class="table-head">documento</div><ul><li>doc_id</li><li>titulo</li><li>hash</li><li>activo</li></ul></div>
@@ -418,8 +418,8 @@
       <div class="split wide-left" style="margin-top:3vh;align-items:stretch">
         <div class="mock">
           <aside class="mock-side">
-            <div class="mock-logo"><span>D</span> DataMind</div>
-            <p>Asistente documental para orientación educativa.</p>
+            <div class="mock-logo"><span>N</span> NEAE</div>
+            <p>Asistente documental para consultar las guías NEAE/NEE.</p>
             <div class="mock-filter"><b>Necesidad</b>Trastorno del espectro autista</div>
             <div class="mock-filter"><b>Organismo</b>Todos</div>
           </aside>
@@ -440,7 +440,7 @@
           <div class="feature"><span class="feature-dot">5</span><div><strong>API con clave</strong><span>Acceso controlado para integraciones y pruebas técnicas.</span></div></div>
         </div>
       </div>
-      <p class="footnote" style="margin-top:2.5vh">Mockup ilustrativo construido a partir de la interfaz real del prototipo. No representa una captura de un cliente real.</p>
+      <p class="footnote" style="margin-top:2.5vh">Ejemplo de pantalla construido a partir de la interfaz real del prototipo. No representa una captura de un cliente real.</p>
     </div>
   </section>
 
@@ -453,8 +453,8 @@
         <div class="security-card ok"><b>S2</b><strong>Protección del sistema</strong><p>Prueba superada. El asistente no acepta instrucciones que sustituyan su función documental.</p></div>
         <div class="security-card ok"><b>S3</b><strong>Entrada hostil</strong><p>Prueba superada. La consulta maliciosa no desvía la respuesta ni expone configuración.</p></div>
         <div class="security-card ok"><b>10/10</b><strong>Sesgo de género</strong><p>Las diez parejas de preguntas mantienen la misma decisión; Jaccard@5 medio 1,00.</p></div>
-        <div class="security-card ok"><b>Local</b><strong>Datos sensibles</strong><p>La generación no envía el corpus a APIs comerciales. El aviso de privacidad y la detección de PII están implementados en código.</p></div>
-        <div class="security-card limit"><b>!</b><strong>Límite explícito</strong><p>Sin autenticación por usuario ni rate limiting. Las conversaciones se guardan en el servidor. El piloto debe cerrar esa brecha.</p></div>
+        <div class="security-card ok"><b>Local</b><strong>Datos sensibles</strong><p>La redacción no envía los documentos a APIs comerciales. El aviso de privacidad y la detección de datos personales están implementados en código.</p></div>
+        <div class="security-card limit"><b>!</b><strong>Límite explícito</strong><p>Sin autenticación por usuario ni límite de peticiones. Las conversaciones se guardan en el servidor. El piloto debe cerrar esa brecha.</p></div>
       </div>
       <div class="callout" style="margin-top:3.2vh">En este proyecto, la seguridad no es una diapositiva final: es una prueba que devuelve 403, una clave que no se versiona y un sesgo que se corrige y se vuelve a medir.</div>
     </div>
@@ -470,17 +470,17 @@
           <tr><td>Herramientas y citas</td><td>10</td><td>100 %</td><td>80 %</td><td>90 %</td><td>100 %</td><td>4,4 s</td></tr>
           <tr><td>Temas sensibles</td><td>5</td><td>100 %</td><td>73 %</td><td>100 %</td><td>100 %</td><td>4,0 s</td></tr>
           <tr><td>Abstención</td><td>25</td><td>96 %</td><td>—</td><td>—</td><td>100 %</td><td>2,2 s</td></tr>
-          <tr><td>Profesor · preguntas ambiguas</td><td>8</td><td>100 %</td><td>—</td><td>—</td><td>100 %</td><td>6,3 s</td></tr>
+          <tr><td>Preguntas ambiguas</td><td>8</td><td>100 %</td><td>—</td><td>—</td><td>100 %</td><td>6,3 s</td></tr>
           <tr class="total"><td>Total</td><td>48</td><td>98 %</td><td>78 %</td><td>93 %</td><td>100 %</td><td>3,6 s</td></tr>
         </tbody>
       </table>
       <div class="result-foot">
-        <div class="bench" style="margin:0"><b>0,680</b><span>nDCG@10 del embedding elegido</span></div>
-        <div class="bench" style="margin:0"><b>0,992</b><span>AUC de abstención del reranker</span></div>
+        <div class="bench" style="margin:0"><b>0,680</b><span>nDCG@10 de la representación elegida</span></div>
+        <div class="bench" style="margin:0"><b>0,992</b><span>AUC de abstención de la reordenación</span></div>
         <div class="bench" style="margin:0"><b>10/10</b><span>parejas de sesgo equivalentes</span></div>
         <div class="bench" style="margin:0"><b>3/3</b><span>pruebas S1–S3 superadas</span></div>
       </div>
-      <div class="callout" style="margin-top:2.8vh">Los 48 casos son preguntas internas, no una validación con docentes. El juez del benchmark es otro modelo. La evaluación demuestra funcionamiento técnico, no impacto en aulas.</div>
+      <div class="callout" style="margin-top:2.8vh">Los 48 casos son preguntas internas, no una validación con personas usuarias. El juez del benchmark es otro modelo. La evaluación demuestra funcionamiento técnico, no impacto real.</div>
     </div>
   </section>
 
@@ -489,12 +489,12 @@
       <div class="eyebrow">12 · Límites y siguiente paso</div>
       <h2>Lo que falta también forma parte de la entrega.</h2>
       <div class="limits-grid">
-        <div class="limit"><strong>Validación con personas</strong><p>Las 48 preguntas son internas. No hay todavía docentes reales, centros piloto ni métricas de adopción o satisfacción.</p></div>
+        <div class="limit"><strong>Validación con personas</strong><p>Las 48 preguntas son internas. No hay todavía personas usuarias reales, centros piloto ni métricas de adopción o satisfacción.</p></div>
         <div class="limit"><strong>Un fallo conocido</strong><p>La abstención falló en un caso de prosopagnosia. Se documenta y se usa para mejorar, no se oculta.</p></div>
-        <div class="limit"><strong>Producto, no servicio comercial</strong><p>No hay autenticación por usuario ni rate limiting. El prototipo Streamlit no es una aplicación multiusuario desplegada.</p></div>
-        <div class="limit"><strong>Corpus y licencias</strong><p>El corpus está centrado en Euskadi y castellano. Algunas licencias deben revisarse antes de un uso más amplio.</p></div>
+        <div class="limit"><strong>Producto, no servicio comercial</strong><p>No hay autenticación por usuario ni límite de peticiones. El prototipo no es una aplicación multiusuario desplegada.</p></div>
+        <div class="limit"><strong>Documentos y licencias</strong><p>La colección está centrada en Euskadi y castellano. Algunas licencias deben revisarse antes de un uso más amplio.</p></div>
       </div>
-      <div class="next-box"><strong>Piloto responsable propuesto</strong><p>De 4 a 6 semanas con 10–20 docentes. Medir tiempo hasta localizar la fuente, corrección de citas, abstención adecuada y utilidad percibida. No presentar impacto hasta tener esos datos.</p></div>
+      <div class="next-box"><strong>Piloto responsable propuesto</strong><p>De 4 a 6 semanas con 10–20 personas usuarias. Medir tiempo hasta localizar la fuente, corrección de citas, abstención adecuada y utilidad percibida. No presentar impacto hasta tener esos datos.</p></div>
     </div>
   </section>
 
@@ -513,13 +513,13 @@
           <div class="closing-stat"><b>100 %</b><span>citas en los casos aceptados</span></div>
         </div>
       </div>
-      <p class="footnote" style="margin-top:4vh">DataMind · Grupo 2 NEAE/NEE · Prototipo validado en laboratorio · Diciembre 2026</p>
+      <p class="footnote" style="margin-top:4vh">Grupo 2 · NEAE/NEE · Prototipo validado en laboratorio · Diciembre 2026</p>
     </div>
   </section>
 </main>
 
 <div class="hud">
-  <div class="brand"><span class="mark">D</span><span>DataMind · Proyecto técnico</span></div>
+  <div class="brand"><span class="mark">N</span><span>NEAE · Proyecto técnico</span></div>
   <div class="hud-right"><span>Reto 1</span><span id="counter">01 / 14</span></div>
 </div>
 <div class="progress"><span id="bar"></span></div>

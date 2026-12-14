@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flujos de datos · DataMind</title>
+<title>Flujos de datos · NEAE</title>
 <style>
   :root {
     --ink: #173f35;
@@ -265,10 +265,28 @@
   .quote em { color: var(--yellow); font-style: normal; }
   .footnote { color: var(--muted); font-size: clamp(9px, .76vw, 11px); line-height: 1.4; }
   .dark .footnote { color: #a9c1b3; }
+  .journey { display: flex; flex-direction: column; gap: clamp(6px, .7vh, 10px); margin-top: 3.2vh; }
+  .journey-row { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: stretch; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
+  .journey-row.docs { border-left: 4px solid var(--green); }
+  .journey-row.queries { border-left: 4px solid #6b9bb1; }
+  .journey-row.cases { border-left: 4px solid var(--yellow); }
+  .journey-row.scraping { border-left: 4px solid #9a9484; }
+  .journey-label { display: flex; flex-direction: column; justify-content: center; }
+  .journey-label b { color: var(--ink); font-size: clamp(10px, .82vw, 13px); }
+  .journey-label span { color: var(--muted); font-size: clamp(8px, .68vw, 10px); margin-top: 2px; }
+  .journey-track { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .journey-node { flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid #d2ddd5; border-radius: 8px; background: #fff; color: #304b3f; text-align: center; font-size: clamp(8px, .68vw, 10.5px); line-height: 1.18; }
+  .journey-node small { display: block; margin-top: 2px; color: var(--muted); font-size: .8em; }
+  .journey-node.end { background: var(--green); border-color: var(--green); color: #fff; font-weight: 800; }
+  .journey-node.end small { color: #c9ddd1; }
+  .journey-arrow { flex: 0 0 auto; color: #6f9183; font-size: clamp(11px, 1vw, 15px); line-height: 1; }
+  .journey-note { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 2.4vh; }
+  .journey-key { color: var(--muted); font-size: clamp(9px, .74vw, 11px); line-height: 1.4; }
+  .journey-key b { color: var(--green); }
   @media (max-height: 680px) {
     .slide { padding-top: 7vh; padding-bottom: 8vh; }
     .lede { margin-top: 1.4vh; }
-    .route, .split, .storage-grid, .query-flow, .three-row, .incident { margin-top: 2.6vh; }
+    .route, .split, .storage-grid, .query-flow, .three-row, .incident, .journey { margin-top: 2.4vh; }
   }
 </style>
 </head>
@@ -278,7 +296,7 @@
     <div class="inner">
       <div class="eyebrow">Flujos de datos · Reto 1</div>
       <h1 class="display">Del PDF a una respuesta <em>con fuente.</em></h1>
-      <p class="lede">Así viaja un dato en DataMind: se prepara, se indexa, se busca y solo se convierte en respuesta cuando hay evidencia suficiente para citarla.</p>
+      <p class="lede">Así viaja un dato: se prepara, se indexa, se busca y solo se convierte en respuesta cuando hay evidencia suficiente para citarla.</p>
       <div class="route">
         <div class="route-item"><div class="route-no">01</div><strong>Fuente</strong><span>Guía, protocolo, ficha o web oficial.</span></div>
         <div class="route-item"><div class="route-no">02</div><strong>Fragmento</strong><span>Texto limpio, localizable y con metadatos.</span></div>
@@ -292,7 +310,7 @@
   <section class="slide" aria-label="Recorrido general">
     <div class="inner">
       <div class="eyebrow">La idea en una frase</div>
-      <h2>Un documento se convierte en evidencia localizable. Una pregunta se convierte en respuesta citada.</h2>
+      <h2>Un documento se convierte en un texto que se puede buscar. Una pregunta, en una respuesta que se puede comprobar.</h2>
       <div class="split wide-left">
         <div class="stack">
           <div class="card soft">
@@ -315,10 +333,10 @@
     </div>
   </section>
 
-  <section class="slide" aria-label="Preparación del corpus">
+  <section class="slide" aria-label="Preparación de los documentos">
     <div class="inner">
       <div class="eyebrow">01 · Preparación</div>
-      <h2>El corpus se convierte en una colección consultable y actualizable.</h2>
+      <h2>Los documentos se convierten en una colección que se puede consultar y actualizar.</h2>
       <div class="split wide-left">
         <div>
           <div class="stat-grid">
@@ -334,7 +352,7 @@
           <div class="pipe-step"><span class="pipe-no">2</span><strong>Extracción y limpieza</strong><small>texto útil</small></div>
           <div class="pipe-step"><span class="pipe-no">3</span><strong>Metadatos</strong><small>organismo · tipo · necesidad</small></div>
           <div class="pipe-step"><span class="pipe-no">4</span><strong>Troceo</strong><small>fragmentos con contexto</small></div>
-          <div class="pipe-step"><span class="pipe-no">5</span><strong>Embeddings</strong><small>1.024 dimensiones</small></div>
+          <div class="pipe-step"><span class="pipe-no">5</span><strong>Representación numérica</strong><small>1.024 dimensiones</small></div>
           <div class="pipe-step"><span class="pipe-no">6</span><strong>Índice incremental</strong><small>Elasticsearch</small></div>
         </div>
       </div>
@@ -344,7 +362,7 @@
   <section class="slide" aria-label="Dónde vive cada dato">
     <div class="inner">
       <div class="eyebrow">02 · Almacenamiento</div>
-      <h2>Cada dato tiene una casa distinta y una función clara.</h2>
+      <h2>Cada dato se guarda en un sitio distinto y cumple una función clara.</h2>
       <div class="storage-grid">
         <div class="storage-card hot">
           <span class="tag">Búsqueda</span>
@@ -365,26 +383,26 @@
           <ul><li>Procesamiento desacoplado</li><li>Eventos idempotentes</li><li>Salida a índices con retención</li></ul>
         </div>
       </div>
-      <div class="callout" style="margin-top:3.5vh">Los datos operativos y las conversaciones no son el corpus: tienen su propio recorrido, su propio índice y su propia política de retención.</div>
+      <div class="callout" style="margin-top:3.5vh">Los datos de uso y las conversaciones no forman parte de la colección de guías: tienen su propio recorrido, su propio índice y su propia política de retención.</div>
     </div>
   </section>
 
   <section class="slide" aria-label="Flujo de consulta">
     <div class="inner">
       <div class="eyebrow">03 · Consulta</div>
-      <h2>La pregunta atraviesa seis pasos antes de convertirse en respuesta.</h2>
+      <h2>La pregunta pasa por seis pasos hasta convertirse en respuesta.</h2>
       <div class="query-flow">
-        <div class="query-node"><em>01</em><strong>Docente</strong><small>pregunta en lenguaje natural</small></div>
+        <div class="query-node"><em>01</em><strong>Pregunta</strong><small>en lenguaje natural</small></div>
         <div class="query-node"><em>02</em><strong>Interfaz</strong><small>filtros y contexto</small></div>
-        <div class="query-node"><em>03</em><strong>Agente</strong><small>decide qué herramienta usar</small></div>
-        <div class="query-node hot"><em>04</em><strong>Búsqueda</strong><small>kNN · BM25 · híbrida</small></div>
-        <div class="query-node"><em>05</em><strong>Reranker</strong><small>ordena por relevancia real</small></div>
+        <div class="query-node"><em>03</em><strong>Decisión</strong><small>elige la búsqueda</small></div>
+        <div class="query-node hot"><em>04</em><strong>Búsqueda</strong><small>semántica + palabras clave</small></div>
+        <div class="query-node"><em>05</em><strong>Reordenación</strong><small>mejora el orden</small></div>
         <div class="query-node"><em>06</em><strong>Respuesta</strong><small>citas y fuentes clicables</small></div>
       </div>
       <div class="split" style="margin-top:4.5vh;align-items:start">
         <div class="card">
           <h3>Qué entra en la decisión</h3>
-          <p>La consulta puede incluir una necesidad educativa, un organismo, un tipo de documento o un rango de fechas. El agente puede buscar, contar o comparar periodos antes de responder.</p>
+          <p>La consulta puede incluir una necesidad educativa, un organismo, un tipo de documento o un rango de fechas. El sistema puede buscar, contar o comparar periodos antes de responder.</p>
         </div>
         <div class="decision-grid">
           <div class="decision"><b>30</b><span>candidatos iniciales</span></div>
@@ -395,10 +413,10 @@
     </div>
   </section>
 
-  <section class="slide" aria-label="El agente decide">
+  <section class="slide" aria-label="La búsqueda se adapta">
     <div class="inner">
-      <div class="eyebrow">04 · Agencia</div>
-      <h2>El agente no busca siempre igual. Elige el camino según la pregunta.</h2>
+      <div class="eyebrow">04 · Búsqueda</div>
+      <h2>La búsqueda cambia según la pregunta.</h2>
       <div class="split wide-right">
         <div class="card soft">
           <span class="tag">Máximo 4 pasos</span>
@@ -409,10 +427,10 @@
           <div class="card"><h3>Buscar documentos</h3><p>Recupera fragmentos sobre una necesidad, organismo o tema concreto.</p></div>
           <div class="card"><h3>Contar y resumir</h3><p>Ofrece una visión agregada cuando la pregunta pide volumen o distribución.</p></div>
           <div class="card"><h3>Comparar periodos</h3><p>Contrasta actividad o resultados entre dos ventanas temporales.</p></div>
-          <div class="card"><h3>Responder con criterio</h3><p>Si la evidencia no supera el umbral, el agente se detiene y lo explica.</p></div>
+          <div class="card"><h3>Responder con criterio</h3><p>Si la evidencia no supera el umbral, el sistema se detiene y lo explica.</p></div>
         </div>
       </div>
-      <div class="callout" style="margin-top:3.2vh">La autonomía está acotada: el agente decide cómo buscar, pero no decide inventar. La respuesta final sigue anclada a fragmentos recuperados.</div>
+      <div class="callout" style="margin-top:3.2vh">La autonomía está acotada: el sistema decide cómo buscar, pero no decide inventar. La respuesta final sigue anclada a fragmentos recuperados.</div>
     </div>
   </section>
 
@@ -428,10 +446,10 @@
           <div class="source-line" style="color:var(--green);font-weight:700">Ver fragmento original · 0,97 de relevancia</div>
         </div>
         <div class="panel-chat abstain">
-          <div class="panel-label"><span>Abstención explicada</span><span>Sin fuente suficiente</span></div>
+          <div class="panel-label"><span>Cuando no hay evidencia</span><span>Sin fuente suficiente</span></div>
           <div class="bubble">No he encontrado evidencia suficiente en las guías disponibles para responder con seguridad. Puedo buscar por otra necesidad educativa, por organismo o por tipo de documento.</div>
           <div class="source-line"><b>Qué ocurre</b><span>No se genera una respuesta inventada.</span></div>
-          <div class="source-line" style="color:#8a503b;font-weight:700">Mejor un silencio trazable que una cita falsa</div>
+          <div class="source-line" style="color:#8a503b;font-weight:700">Mejor no responder que inventar una cita</div>
         </div>
       </div>
       <div class="grid-3" style="margin-top:3.5vh">
@@ -445,15 +463,15 @@
   <section class="slide" aria-label="Operación visible">
     <div class="inner">
       <div class="eyebrow">06 · Operación</div>
-      <h2>El dato también se vigila después de la respuesta.</h2>
+      <h2>Los datos también se vigilan después de la respuesta.</h2>
       <div class="ops-grid">
         <div class="ops-card"><span class="ops-no">D</span><div><strong>Dashboards</strong><p>Casos, consultas, infraestructura y actividad de scraping en paneles separados.</p></div></div>
         <div class="ops-card"><span class="ops-no">A</span><div><strong>Alertas</strong><p>RAM, CPU, disco y falta de datos. El umbral de memoria se ajustó al 85 %.</p></div></div>
-        <div class="ops-card"><span class="ops-no">I</span><div><strong>Ciclo de vida</strong><p>Dos políticas ILM con hot, warm, cold, delete y rollover; retención de 90 días.</p></div></div>
+        <div class="ops-card"><span class="ops-no">I</span><div><strong>Ciclo de vida</strong><p>Dos políticas de retención con fases hot, warm, cold, delete y rollover; 90 días.</p></div></div>
         <div class="ops-card"><span class="ops-no">C</span><div><strong>Clúster de 3 nodos</strong><p>Roles separados, TLS, réplicas y un failover probado con node-2 detenido.</p></div></div>
       </div>
       <div class="split" style="margin-top:4vh;align-items:start">
-        <div class="callout">La observabilidad no es un extra: permite detectar una alerta, comprobar una política y defender una decisión operativa con capturas y consultas reproducibles.</div>
+        <div class="callout">La vigilancia no es un extra: permite detectar una alerta, comprobar una política y defender una decisión operativa con capturas y consultas reproducibles.</div>
         <div class="card soft">
           <h3>Qué queda documentado</h3>
           <p>La captura del incidente, el JSON de la regla, la consulta de comprobación y el resultado final. Cada afirmación técnica tiene una evidencia localizable.</p>
@@ -477,8 +495,83 @@
           <div class="cluster-state"><span class="dot"></span> Clúster operativo</div>
           <div class="node-row"><div class="node">node-1<br>activo</div><div class="node-line"></div><div class="node down">node-2<br>detenido</div><div class="node-line"></div><div class="node">node-3<br>activo</div></div>
           <p class="footnote">Evidencia: capturas 01–05 del bloque de evidencias. El servicio se comprobó durante la caída y después de la recuperación.</p>
-          <div class="callout" style="margin-top:18px">Tres nodos no son una promesa teórica: son una prueba de caída documentada.</div>
+          <div class="callout" style="margin-top:18px">No es teoría: la caída está documentada y el servicio siguió respondiendo.</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Recorrido completo del dato">
+    <div class="inner">
+      <div class="eyebrow">08 · Recorrido completo</div>
+      <h2>El recorrido completo de cada dato.</h2>
+      <div class="journey">
+        <div class="journey-row docs">
+          <div class="journey-label"><b>Documentos</b><span>guías y protocolos</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Web y PDF<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Limpieza<small>texto útil</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Trozos<small>con contexto</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Representación<small>1.024 dimensiones</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Elasticsearch<small>texto y vectores</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Respuesta<small>fin: con cita</small></div>
+          </div>
+        </div>
+        <div class="journey-row queries">
+          <div class="journey-label"><b>Consultas</b><span>lo que se pregunta</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Pregunta<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Interfaz<small>filtros</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Búsqueda<small>semántica + claves</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Respuesta<small>a la persona</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Registro<small>índice de consultas</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Kibana<small>fin: 90 días</small></div>
+          </div>
+        </div>
+        <div class="journey-row cases">
+          <div class="journey-label"><b>Casos</b><span>seguimiento</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Formulario<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Kafka<small>evento</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Logstash<small>reglas</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">PostgreSQL<small>catálogo</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Índice de casos<small>Elasticsearch</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Panel<small>fin: seguimiento</small></div>
+          </div>
+        </div>
+        <div class="journey-row scraping">
+          <div class="journey-label"><b>Actividad web</b><span>scraping</span></div>
+          <div class="journey-track">
+            <div class="journey-node">Scraping<small>entrada</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Logstash<small>reglas</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Índice temporal<small>actividad</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node">Retención<small>política</small></div>
+            <span class="journey-arrow">→</span>
+            <div class="journey-node end">Borrado<small>fin: 90 días</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="journey-note">
+        <div class="journey-key"><b>Flecha</b> = paso del dato. <b>Caja verde</b> = dónde termina cada recorrido.</div>
+        <div class="callout" style="max-width:610px;padding:15px 18px;margin:0"><strong>En una frase:</strong> las guías acaban en una respuesta citada; las consultas y la actividad web se conservan 90 días; los casos acaban en un panel de seguimiento.</div>
       </div>
     </div>
   </section>
@@ -488,7 +581,7 @@
       <div class="eyebrow">Flujos de datos · cierre</div>
       <div class="closing-grid">
         <div>
-          <div class="quote">Un dato sin fuente<br>es una opinión.<br><em>DataMind enseña la fuente.</em></div>
+          <div class="quote">Un dato sin fuente<br>es una opinión.<br><em>El asistente enseña la fuente.</em></div>
           <p class="lede">Preparar, almacenar, buscar, ordenar y citar. El flujo completo está diseñado para que la respuesta sea útil y verificable.</p>
         </div>
         <div class="big-stats">
@@ -498,14 +591,14 @@
           <div class="big-stat"><b>100 %</b><span>citas en la evaluación interna</span></div>
         </div>
       </div>
-      <p class="footnote" style="margin-top:4vh">Prototipo validado en laboratorio. La evaluación interna no sustituye un piloto con docentes.</p>
+      <p class="footnote" style="margin-top:4vh">Prototipo validado en laboratorio. La evaluación interna no sustituye un piloto con personas usuarias.</p>
     </div>
   </section>
 </main>
 
 <div class="hud">
-  <div class="brand"><span class="mark">D</span><span>DataMind · Flujos de datos</span></div>
-  <div class="hud-right"><span>Reto 1</span><span id="counter">01 / 10</span></div>
+  <div class="brand"><span class="mark">N</span><span>NEAE · Flujos de datos</span></div>
+  <div class="hud-right"><span>Reto 1</span><span id="counter">01 / 11</span></div>
 </div>
 <div class="progress"><span id="bar"></span></div>
 <div class="hint">← → para navegar · F para pantalla completa</div>
