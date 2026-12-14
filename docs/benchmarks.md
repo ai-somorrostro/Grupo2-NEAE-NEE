@@ -45,6 +45,7 @@ Para cada pieza comparamos varios modelos con **nuestras** guías y **nuestras**
 | Embedding | [`pplx-embed-context-v1-0.6b`](https://huggingface.co/perplexity-ai/pplx-embed-context-v1-0.6b) (Perplexity) | El que mejor encuentra los chunks correctos. Gana, pero por poco. |
 | Reranker | `qwen3-reranker-0.6b` (Qwen) | No mejora el orden, pero es el mejor para detectar "esta pregunta no tiene respuesta en las guías". |
 | LLM | `qwen3.5:9b` (alternativa: `granite-4.2-30b`) | Responde bien, cita bien, dice "no lo sé" cuando toca y es pequeño y rápido. |
+| Visión (procesamiento) | `qwen3.5:9b` | Lee bien infografías y escaneados (4,67/5); los grandes no son claramente mejores. |
 
 ---
 
@@ -200,9 +201,9 @@ Lo que hace (la técnica se llama *pooling* y es la que usan los concursos de b�
 
 Tarda un segundo. Busca en todos los chunks las palabras clave de las 22 preguntas sin respuesta. Si alguna aparece, avisa: esa pregunta no vale como "sin respuesta". En el primer benchmark esto falló (las preguntas "sin respuesta" sí tenían respuesta: implante coclear, epilepsia, disgrafía...) y por eso las rehicimos.
 
-### `3_vision.py` (nota)
+### `3_vision.py`: ¿qué modelo de visión lee mejor las imágenes de los PDF?
 
-Compara modelos que convierten en texto las infografías y esquemas de los PDF. Es independiente del resto y **no forma parte de las decisiones de este documento**: en `resultados/` no hay todavía tabla de visión. El pipeline sigue usando `qwen3.5:9b` para eso.
+Compara modelos que convierten en texto las infografías, esquemas y páginas escaneadas de los PDF (fase de procesamiento de documentos, no de respuesta). Es independiente de los demás benchmarks. Resultados y decisión en los apartados 5.4 y 6.4.
 
 ### `datos/`
 
@@ -303,6 +304,30 @@ Cómo leerla:
 - qwen3.6-35b responde poco (73 %) y cita poco. alia-40b es lento (9 s) y el juez le da notas bajas.
 - **granite cita el documento solo en el 47 %** de las respuestas, frente al 87 % de qwen3.5 y gemma4.
 
+### 5.4 Visión (`resultados/3_vision.csv`, 14/12/2026)
+
+8 imágenes difíciles (5 infografías y 3 escaneados de varias páginas). Dos jueces de familias distintas (gemma4-31b y qwen3.8-27b) puntúan de 1 a 5 cada salida **mirando la imagen**; la nota es la media de los dos. La cobertura es la parte de los términos clave de la imagen que aparecen en el texto.
+
+| Modelo | Grupo | Nota juez (1-5) | IC 95 % | Juez gemma4-31b | Juez qwen3.8-27b | Cobertura | s por imagen | VRAM (`ollama ps`) | Decisión |
+|---|---|---|---|---|---|---|---|---|---|
+| gemma4-31b | grande | 4,88 | 4,75 – 4,97 | 4,84 | 4,91 | 0,995 | 5,3 | 2,0 GB* | empata con el actual |
+| qwen3.8-27b | grande | 4,78 | 4,64 – 4,92 | 4,66 | 4,91 | 0,983 | 6,6 | 15,7 GB | empata con el actual |
+| **qwen3.5-9b** ✅ (el actual) | pequeño | **4,67** | 4,48 – 4,84 | 4,47 | 4,88 | 0,971 | 3,8 | 6,3 GB | **elegido** |
+| gemma4-12b | pequeño | 4,62 | 4,09 – 4,95 | 4,66 | 4,59 | 0,990 | 2,8 | 1,4 GB* | empata con el actual |
+| qwen3.5-4b | pequeño | 4,31 | 3,78 – 4,72 | 4,12 | 4,50 | 0,978 | 2,9 | 3,9 GB | empata con el actual |
+| qwen3-vl-8b | pequeño | – | – | – | – | – | – | – | excluido (ver abajo) |
+| granite-vision-5.0-4b | pequeño | – | – | – | – | – | – | – | no se pudo ejecutar |
+
+\* Es lo que informa Ollama (`ollama ps`), comprobado a mano: gemma4:12b sale con 1,2 GB "100 % GPU". No cuadra con un modelo de 12B, así que esas dos cifras no se usan para comparar memoria.
+
+Cómo leerla:
+
+- **Todos los que funcionaron leen bien las imágenes:** notas de 4,3 a 4,9 y cobertura de 0,97 a 1,0. Las diferencias entre ellos son pequeñas y los intervalos se solapan.
+- **Los dos grandes son algo mejores** (4,88 y 4,78), pero no lo bastante como para descartar el azar con 8 casos, y tardan más (5,3 y 6,6 s por imagen).
+- **Los dos jueces coinciden** en que el mejor es gemma4-31b. Como son de familias distintas, eso hace la nota más creíble.
+- **qwen3-vl-8b, excluido:** con `think=False` Ollama no devuelve su texto (respuestas de 2 a 11 caracteres tras 25 s generando, cobertura 0). Su nota (1,62) mediría esa incompatibilidad, no su calidad, así que no se compara.
+- **granite-vision-5.0-4b, no ejecutado:** Ollama 0.40.19 no puede leer su parte de visión (el fichero `mmproj` del GGUF de Hugging Face no es compatible).
+
 ---
 
 ## 6. Las decisiones finales y por qué
@@ -367,6 +392,15 @@ Es como un portero: solo deja pasar al LLM las preguntas que de verdad tienen re
 - Responde y se abstiene perfecto.
 - Lo recomendó el profesor.
 - Su punto débil: **cita el documento solo en el 47 %** de las respuestas. Si lo usamos, habrá que reforzar las instrucciones de citar.
+
+### 6.4 Visión: se mantiene `qwen3.5:9b`
+
+La regla se fijó **antes** de ejecutar el benchmark (`benchmark/README.md`): se mantiene el modelo actual salvo que otro sea **claramente mejor** (intervalo de confianza sin solaparse y al menos 0,3 puntos más). Cambiar de modelo obliga a reprocesar todas las imágenes del corpus y a validar otra vez el pipeline.
+
+- **Ninguno es claramente mejor.** El que más se acerca, gemma4-31b, saca 0,21 puntos más y su intervalo se solapa con el de qwen3.5-9b.
+- **Calidad por coste:** qwen3.5-9b ocupa 6,3 GB frente a 15-20 GB de los grandes y tarda 3,8 s por imagen.
+- **Ventaja práctica:** es el mismo modelo que traduce el euskera y que responde en el chatbot. Un solo modelo en disco y en la GPU para todo.
+- **gemma4-12b es una alternativa razonable** (4,62, cobertura 0,99, 2,8 s por imagen) si algún día hiciera falta un modelo más rápido para imágenes.
 
 ---
 

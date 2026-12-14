@@ -150,6 +150,8 @@ La evaluación del chatbot está en
 - [`api/README_api.md`](api/README_api.md): API de búsqueda.
 - [`casos_uso/README.md`](casos_uso/README.md): Kafka, Prefect y dashboards.
 - [`benchmark/README.md`](benchmark/README.md): benchmarks de modelos.
+- [`docs/estrategia_inferencia.md`](docs/estrategia_inferencia.md): estrategia de
+  inferencia local en el procesamiento de documentos y en las respuestas.
 
 ## Estado
 
