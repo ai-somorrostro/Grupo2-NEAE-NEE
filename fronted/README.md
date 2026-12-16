@@ -37,13 +37,15 @@ la prueba y no salen de los documentos del proyecto.
   «No encuentro esa información».
 - El filtro por necesidad también funciona: con «TDAH» elegido, una pregunta sobre dislexia no
   encuentra nada.
-- Los casos de aula solo se comprueban, no se guardan.
+- El agente de casos funciona sin LLM: reconoce la necesidad y la etapa si se nombran, y toma las
+  respuestas tal cual. Los casos solo se comprueban, no se envían ni se guardan.
 
 ## Archivos
 
 | Archivo | Qué hace |
 |---|---|
 | `app.py` | La página: portada, conversación, barra lateral y caja de pregunta. |
+| `dialogo_casos.py` | La ventana «Compartir un caso de aula»: el chat del agente y los campos del caso. |
 | `demo.py` | Modo de prueba con respuestas de ejemplo (ver arriba). |
 | `estilo.css` | Letras, maquetación y detalles visuales encima del tema. |
 | `.streamlit/config.toml` | Colores base del tema de Streamlit. |
@@ -109,11 +111,24 @@ En móvil se abre con el botón de arriba a la izquierda.
 
 ### Compartir un caso de aula
 
-El botón de arriba a la derecha abre una ventana con el mismo esquema que los casos de
-[`casos_uso/`](../casos_uso/README.md): necesidad, etapa, curso, problema, solución, medidas y
-resultado. Hay que marcar que el caso no lleva datos personales.
+El botón de arriba a la derecha abre un chat en el que un **agente** recoge el caso: el docente lo
+cuenta en castellano o en euskera y el agente le pregunta lo que falte. El flujo completo, con el
+diagrama, está en [`docs/agente_casos.md`](../docs/agente_casos.md). En resumen:
 
-El caso se comprueba con las mismas reglas que `scripts/05_generar_casos.py` (campos completos,
-en castellano y no repetido) y se manda al topic `casos_uso` de Kafka con `origen: caso_real` y
-`simulado: false`. `consumer_casos.py` lo guarda en `data/casos/casos_simulados.json` con un id
-`caso-real-...`. Si Kafka no está arrancado, se guarda directamente con las mismas reglas.
+- Pregunta como mucho 8 veces, por datos relacionados (hasta tres a la vez). Si aún falta algo,
+  abre «Corregir» con lo que ya sabe puesto y los huecos marcados con «falta».
+- Cuando está completo enseña un resumen. «Enviar» no se activa hasta marcar «Confirmo que el caso
+  es anónimo», y si se corrige hay que volver a marcarla.
+- Los nombres, DNI, emails, teléfonos, fechas y grupos se quitan antes de enseñarlo y de enviarlo.
+- Si se cierra la ventana con la X, el caso sigue ahí al volver a abrirla. «Cancelar» lo borra.
+- Si no se puede enviar, avisa y deja «Reintentar», que usa el mismo `caso_id`.
+
+| Variable (`.env`) | Qué hace |
+|---|---|
+| `USAR_AGENTE_CASOS` | `true` (por defecto): el chat. `false`: el formulario de siempre. Hay que reiniciar la página. |
+| `KAFKA_BOOTSTRAP` | Kafka al que se mandan los casos. |
+| `LOGSTASH_CASOS_URL` | Logstash al que va el registro de cada traspaso. |
+
+El **formulario** tiene los mismos campos (los dos usan `Caso`, en `chatbot/caso.py`) y manda el
+mismo JSON con `origen: caso_real`. A diferencia del agente, no quita los datos personales, y si
+Kafka no está arrancado guarda el caso directamente en `data/casos/casos_simulados.json`.

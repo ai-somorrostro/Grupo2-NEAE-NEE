@@ -14,7 +14,6 @@ Arrancar (con el .venv activado):
 """
 import csv
 import html
-import importlib.util
 import json
 import os
 import re
@@ -27,9 +26,15 @@ import streamlit as st
 
 CARPETA = Path(__file__).resolve().parent
 sys.path.insert(0, str(CARPETA.parent))          # para que Python encuentre chatbot/
+sys.path.insert(0, str(CARPETA))                 # y dialogo_casos.py
 
-from chatbot import cliente_api  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
+
+from chatbot import cliente_api, config  # noqa: E402
 from chatbot.asistente import precargar, responder  # noqa: E402
+from chatbot.caso import Caso, casos, montar_json, motivo_rechazo  # noqa: E402
+from chatbot.envio_casos import enviar_a_kafka  # noqa: E402
+from dialogo_casos import campos_del_caso, dialogo_agente  # noqa: E402
 
 EJEMPLOS = [            # (tema que se ve encima, pregunta)
     ("Dislexia", "¿Qué es la dislexia y cómo se detecta en primaria?"),
@@ -44,17 +49,6 @@ TODAS = "Todas las necesidades"
 # Conversaciones guardadas: un JSON por conversación (la carpeta está en .gitignore)
 CONVERSACIONES = CARPETA.parent / "data" / ("conversaciones_prueba" if MODO_PRUEBA else "conversaciones")
 MAX_CONVERSACIONES = 30   # cuántas se enseñan en la barra lateral
-# Casos de uso del profesorado: van al mismo topic de Kafka que los casos simulados
-# (casos_uso/consumer_casos.py los comprueba y los guarda en data/casos/)
-KAFKA = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
-TOPIC_CASOS = "casos_uso"
-
-# scripts/05_generar_casos.py tiene las etapas y las funciones para comprobar y guardar
-# casos (su nombre empieza por un número y por eso no se puede hacer "import")
-_spec = importlib.util.spec_from_file_location(
-    "generador_casos", CARPETA.parent / "scripts" / "05_generar_casos.py")
-casos = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(casos)
 
 st.set_page_config(page_title="Asistente NEAE", page_icon=":material/menu_book:",
                    layout="wide", initial_sidebar_state="auto")
@@ -253,7 +247,10 @@ def cabecera():
     with boton.container(key="compartir"):
         if st.button("Compartir un caso de aula", icon=":material/edit_note:",
                      help="Cuenta un caso real de tu aula para que el asistente aprenda de él"):
-            formulario_caso()
+            if config.USAR_AGENTE_CASOS:
+                dialogo_agente(MODO_PRUEBA)
+            else:
+                formulario_caso()
 
 
 # ------------------------------------------------------------------ conversaciones guardadas
@@ -317,28 +314,8 @@ def fecha_corta(iso):
 
 
 # ------------------------------------------------------------------ casos del profesorado
-def _lineas(texto):
-    """Una medida, síntoma o dificultad por línea (se quitan guiones y viñetas del principio)."""
-    return [linea.strip().lstrip("-•*·").strip() for linea in (texto or "").splitlines()
-            if linea.strip().lstrip("-•*·").strip()]
-
-
-def enviar_a_kafka(caso):
-    """Manda el caso al topic casos_uso. Devuelve None si Kafka lo ha recibido, o el error."""
-    try:
-        from confluent_kafka import Producer
-    except ImportError:
-        return "falta la librería confluent-kafka"
-    errores = []
-    productor = Producer({"bootstrap.servers": KAFKA, "message.timeout.ms": 5000})
-    productor.produce(TOPIC_CASOS, value=json.dumps(caso, ensure_ascii=False).encode("utf-8"),
-                      callback=lambda err, _msg: err and errores.append(str(err)))
-    pendientes = productor.flush(6)
-    if errores or pendientes:
-        return errores[0] if errores else "Kafka no ha confirmado el envío"
-    return None
-
-
+# Con USAR_AGENTE_CASOS=true (por defecto) el botón abre el chat de dialogo_casos.py. Este
+# formulario sigue aquí para USAR_AGENTE_CASOS=false.
 @st.dialog("Compartir un caso de aula", width="large")
 def formulario_caso():
     st.html("<p class='dialogo-intro'>Cuenta un caso real: qué pasaba, qué hiciste y qué "
@@ -346,63 +323,27 @@ def formulario_caso():
             "proyecto. <strong>No pongas nombres ni datos que permitan reconocer al alumno o "
             "alumna.</strong></p>")
     with st.form("caso", border=False, enter_to_submit=False):
-        uno, dos, tres = st.columns([1.4, 1, 1])
-        tipo = uno.selectbox("Necesidad", list(DICC), format_func=lambda t: DICC[t][0],
-                             index=None, placeholder="Elige una necesidad")
-        etapa = dos.selectbox("Etapa", list(casos.ETAPAS), format_func=lambda e: casos.ETAPAS[e],
-                              index=None, placeholder="Elige la etapa")
-        curso = tres.text_input("Curso", placeholder="Por ejemplo, 3º de Primaria")
-        titulo = st.text_input("Título del caso", placeholder="Por ejemplo, Anticipar los "
-                               "cambios de rutina en el aula de 2º")
-
-        st.html("<p class='dialogo-seccion'>El problema</p>")
-        problema = st.text_area("Qué pasaba en el aula", height=90)
-        uno, dos = st.columns(2)
-        sintomas = uno.text_area("Qué observabas (uno por línea)", height=110,
-                                 placeholder="Se bloqueaba al cambiar de actividad\n"
-                                             "Se tapaba los oídos con el ruido")
-        dificultades = dos.text_area("Dificultades (una por línea)", height=110,
-                                     placeholder="Seguir las instrucciones orales\n"
-                                                 "Trabajar en grupo")
-
-        st.html("<p class='dialogo-seccion'>La solución</p>")
-        solucion = st.text_area("Qué hiciste", height=90)
-        medidas = st.text_area("Medidas concretas (una por línea)", height=110,
-                               placeholder="Agenda visual con pictogramas\n"
-                                           "Avisar cinco minutos antes de cada cambio")
-        resultado = st.text_area("Qué resultado tuvo", height=80)
+        datos = campos_del_caso()
         anonimo = st.checkbox("Confirmo que el caso no incluye nombres ni datos que permitan "
                               "reconocer al alumno o alumna")
         enviado = st.form_submit_button("Enviar caso", type="primary")
 
     if not enviado:
         return
-    if not (tipo and etapa):
+    if not (datos["tipo_necesidad"] and datos["etapa"]):
         st.error("Elige la necesidad y la etapa.")
         return
     if not anonimo:
         st.error("Marca la casilla de que el caso no incluye datos personales.")
         return
-    caso = {
-        "chunk_id": None, "doc_id": "casos_uso",
-        "origen": "caso_real", "simulado": False,       # así se distingue de los de qwen
-        "tipo_documento": "caso_uso", "tipo_necesidad": tipo, "nombre_necesidad": DICC[tipo][0],
-        "subtipo": None, "publico": "docentes", "sensible": False,
-        "etapa": etapa, "curso": curso.strip(), "titulo": titulo.strip(),
-        "problema": {"descripcion": problema.strip(), "sintomas": _lineas(sintomas),
-                     "dificultades": _lineas(dificultades)},
-        "solucion": {"descripcion": solucion.strip(), "medidas": _lineas(medidas)},
-        "resultado": resultado.strip(), "fuentes": [], "texto": None,
-        "modelo": None, "fecha": date.today().isoformat(),
-    }
     # Mismas comprobaciones que hace el consumer, para avisar aquí mismo de lo que falte
-    if casos.validar(caso):
+    try:
+        caso = montar_json(Caso.model_validate(datos))
+    except ValidationError:
         st.error("Rellena todos los campos. En «Qué observabas», «Dificultades» y «Medidas» "
                  "hacen falta al menos dos líneas.")
         return
-    caso["texto"] = casos.a_texto(caso)
-    prueba = casos.leer_casos()
-    motivo = casos.guardar_caso(dict(caso), prueba)
+    motivo = motivo_rechazo(caso)
     if motivo == "no está en castellano":
         st.error("El caso tiene que estar escrito en castellano.")
         return

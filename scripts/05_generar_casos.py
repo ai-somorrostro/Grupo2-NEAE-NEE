@@ -55,6 +55,7 @@ CAMPOS = ["chunk_id", "doc_id", "origen", "simulado", "tipo_documento", "tipo_ne
           "nombre_necesidad", "subtipo", "publico", "sensible", "etapa", "curso", "titulo",
           "problema", "solucion", "resultado", "fuentes", "texto", "modelo", "fecha", "fecha_hora"]
 OPCIONALES = ["chunk_id", "fecha_hora"]   # los pone guardar_caso() si no vienen
+EXTRAS = ["caso_id", "destino"]           # solo los traen los casos del agente: se guardan si vienen
 
 # Formato que se le exige al modelo (Ollama lo fuerza con "format")
 ESQUEMA_MODELO = {
@@ -280,6 +281,8 @@ def guardar_caso(caso, casos):
     faltan = [c for c in CAMPOS if c not in caso and c not in OPCIONALES]
     if faltan:
         return f"faltan campos: {faltan}"
+    if caso.get("caso_id") and any(c.get("caso_id") == caso["caso_id"] for c in casos):
+        return "ya se había recibido (mismo caso_id)"     # reintento del frontend
     if caso["etapa"] not in ETAPAS:
         return f"etapa desconocida: {caso['etapa']}"
     motivo = validar(caso)
@@ -294,7 +297,8 @@ def guardar_caso(caso, casos):
     prefijo = "caso" if caso["simulado"] else "caso-real"
     numeros = [int(c["chunk_id"].rsplit("-", 1)[1]) for c in del_mismo_tipo
                if c["chunk_id"].startswith(f"{prefijo}-{caso['tipo_necesidad']}-")]
-    caso = {c: caso.get(c) for c in CAMPOS}            # mismo orden de campos siempre
+    extras = {c: caso[c] for c in EXTRAS if caso.get(c)}
+    caso = {c: caso.get(c) for c in CAMPOS} | extras   # mismo orden de campos siempre
     caso["chunk_id"] = f"{prefijo}-{caso['tipo_necesidad']}-{max(numeros, default=0) + 1:04d}"
     # Hora exacta en que se guarda: para ver en Kibana cada caso en su minuto (tiempo real)
     caso["fecha_hora"] = caso["fecha_hora"] or datetime.datetime.now().astimezone().isoformat(timespec="seconds")

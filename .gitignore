@@ -32,3 +32,6 @@ certs/
 # Conversaciones guardadas por el frontend del chatbot (preguntas del profesorado)
 data/conversaciones/
 data/conversaciones_prueba/
+
+# Registro de los casos enviados por el agente (también está en neae-casos-g2)
+data/casos/traspasos.jsonl
