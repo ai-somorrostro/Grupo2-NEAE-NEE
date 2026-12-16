@@ -38,6 +38,9 @@ flowchart TD
 | Redacta la siguiente pregunta | Elige por qué datos se pregunta; si la pregunta no sirve, usa una fija |
 | Señala los nombres de personas que ve | Los quita, elige el destino, envía y registra |
 
+No se ponen diagnósticos: la necesidad solo se recoge si el docente la nombra. «Tics» no basta para
+guardar Tourette, aunque en el diccionario sean sinónimos para buscar guías: se pregunta.
+
 El esquema que recibe el LLM sale de `Caso`, pero con todo opcional: con los campos obligatorios se
 vería forzado a inventar lo que el docente no ha dicho.
 

@@ -179,7 +179,8 @@ def test_si_solo_falta_el_titulo_no_se_pregunta(llm):
     assert conv.preguntas == 0 and "Agenda visual" in conv.datos["titulo"]
 
 
-@pytest.mark.parametrize("mala", ["¿En qué curso está? ¿Y qué edad tiene?", "¿Cómo se llama?", "Vale."])
+@pytest.mark.parametrize("mala", ["¿En qué curso está? ¿Y qué edad tiene?", "¿Cómo se llama?", "Vale.",
+                                  "¿En qué curso estás?"])
 def test_si_el_llm_redacta_mal_se_usa_la_pregunta_fija(llm, mala):
     llm(sin("curso"), pregunta=mala)
     conv = agente.Conversacion()
@@ -224,6 +225,17 @@ def test_valor_no_permitido_se_pregunta(llm, campo, dicho):
     conv = agente.Conversacion()
     agente.procesar_mensaje(conv, "Cuento el caso")
     assert campo not in conv.datos and preguntas(conv) == [[campo]]
+
+
+def test_tics_no_es_tourette_si_el_docente_no_lo_nombra(llm):
+    tourette = COMPLETO | {"tipo_necesidad": "tourette", "titulo": "Alumno con Síndrome de Tourette"}
+    llm(tourette, {"tipo_necesidad": "tourette"})
+    conv = agente.Conversacion()
+    agente.procesar_mensaje(conv, "Un alumno con tics que gritaba")
+    assert "tipo_necesidad" not in conv.datos and "titulo" not in conv.datos
+    assert preguntas(conv) == [["tipo_necesidad"]]
+    agente.procesar_mensaje(conv, "Tiene síndrome de Tourette")
+    assert conv.fase == "resumen" and conv.datos["tipo_necesidad"] == "tourette"
 
 
 def test_llamada_al_llm(llm):
@@ -436,6 +448,20 @@ def test_lo_que_se_escribe_al_corregir_tambien_se_anonimiza(llm, fuera):
 def test_el_curso_pierde_el_grupo_pero_no_el_nivel(llm):
     conv = hasta_resumen(llm, "Está en 2º de Primaria B", COMPLETO | {"curso": "2º de Primaria B"})
     assert conv.datos["curso"] == "2º de Primaria"
+
+
+@pytest.mark.parametrize("etapa, curso, completo", [
+    ("eso", "2º", "2º de ESO"), ("bachillerato", "2", "2º de Bachillerato"),
+    ("infantil", "5 años", "5 años"), ("primaria", "2º B", "2º de Primaria")])
+def test_el_curso_se_completa_con_la_etapa(llm, etapa, curso, completo):
+    conv = hasta_resumen(llm, extraido=COMPLETO | {"etapa": etapa, "curso": curso})
+    assert conv.datos["curso"] == completo
+
+
+def test_los_ejemplos_del_prompt_cumplen_el_esquema():
+    for _, caso in agente.EJEMPLOS:
+        esquema.CasoParcial.model_validate(caso)
+    assert "{" in agente._sistema_extraer() and "{ejemplos}" not in agente._sistema_extraer()
 
 
 def test_no_se_borran_las_necesidades_con_nombre_propio(llm):
