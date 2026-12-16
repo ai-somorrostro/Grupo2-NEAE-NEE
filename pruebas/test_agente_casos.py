@@ -188,6 +188,25 @@ def test_si_el_llm_redacta_mal_se_usa_la_pregunta_fija(llm, mala):
     assert conv.mensajes[-1][1] == agente.PREGUNTAS["curso"]
 
 
+def test_no_se_pregunta_por_un_dato_que_ya_se_sabe(llm):
+    llm(sin("tipo_necesidad"), pregunta="¿En qué curso está y qué necesidad educativa presenta?")
+    conv = agente.Conversacion()
+    agente.procesar_mensaje(conv, "Cuento el caso")
+    assert conv.mensajes[-1][1] == agente.PREGUNTAS["tipo_necesidad"]
+
+
+def test_una_descripcion_de_relleno_no_se_guarda(llm):
+    relleno = {"etapa": "eso", "problema": {"descripcion": "Es un alumno con tics."}}
+    llm(relleno, sin("problema.sintomas", "problema.dificultades"))
+    conv = agente.Conversacion()
+    agente.procesar_mensaje(conv, "Es de un alumno con tics en la ESO")
+    assert esquema.leer(conv.datos, "problema.descripcion") is None
+    # si es justo lo que se ha preguntado, sí se guarda
+    conv.campos = ["problema.descripcion", "problema.sintomas", "problema.dificultades"]
+    agente.procesar_mensaje(conv, "Se bloqueaba")
+    assert conv.datos["problema"]["descripcion"] == COMPLETO["problema"]["descripcion"]
+
+
 def test_si_el_llm_no_responde_se_avisa_y_no_se_gasta_pregunta(llm):
     llm(ConnectionError("sin Ollama"), COMPLETO)
     conv = agente.Conversacion()

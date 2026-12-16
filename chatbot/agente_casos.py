@@ -77,6 +77,10 @@ TROZOS = {
     "resultado": "qué resultado tuvo",
 }
 
+# Si la pregunta del LLM nombra uno de estos datos sin que falte, es que pregunta de más
+DELATA = {"curso": r"\bcurso\b", "etapa": r"\betapa\b", "tipo_necesidad": r"\bnecesidad",
+          "resultado": r"\bresultado"}
+
 EXTRAER = """Extraes los datos de un caso de aula que cuenta un docente del País Vasco. El docente \
 puede escribir en castellano o en euskera. Devuelve un JSON con «caso» y «nombres_propios».
 
@@ -211,7 +215,9 @@ def redactar_pregunta(campos):
         texto = _chat(PREGUNTAR, f"DATOS QUE FALTAN: {', '.join(ETIQUETAS[c] for c in campos)}\n"
                                  f"EJEMPLO: {pregunta_fija(campos)}")
         texto = texto.strip('"«» \n')
-        if 1 <= texto.count("?") <= len(campos) and len(texto) <= 300 and \
+        de_mas = any(re.search(patron, texto, re.I) for campo, patron in DELATA.items()
+                     if campo not in campos)
+        if 1 <= texto.count("?") <= len(campos) and len(texto) <= 300 and not de_mas and \
                 not re.search(r"\bse llama|\bnombre|\bapellido|\bestás\b|\beres\b", texto, re.I):
             return texto
     except Exception as e:
@@ -267,6 +273,12 @@ def _incorporar(conv, extraido):
         if valor and valor != actual:
             poner(conv.datos, campo, valor)
             cambios.append(campo)
+    # Una descripción sin ningún síntoma ni dificultad suele ser relleno («es un alumno con tics»):
+    # no se guarda, para que se pregunte qué pasaba. Si es lo que se había preguntado, vale.
+    if "problema.descripcion" in cambios and "problema.descripcion" not in conv.campos and \
+            not (leer(conv.datos, "problema.sintomas") or leer(conv.datos, "problema.dificultades")):
+        poner(conv.datos, "problema.descripcion", None)
+        cambios.remove("problema.descripcion")
     return cambios
 
 
