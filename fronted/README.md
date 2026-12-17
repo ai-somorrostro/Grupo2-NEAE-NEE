@@ -129,6 +129,10 @@ diagrama, está en [`docs/agente_casos.md`](../docs/agente_casos.md). En resumen
 | `KAFKA_BOOTSTRAP` | Kafka al que se mandan los casos. |
 | `LOGSTASH_CASOS_URL` | Logstash al que va el registro de cada traspaso. |
 
+Basta con una línea en cada lista. Lo que se observa y lo que le cuesta al alumno van en un solo
+campo, que se guarda en `problema.sintomas`; `problema.dificultades` llega vacía (solo la usan los
+casos simulados).
+
 El **formulario** tiene los mismos campos (los dos usan `Caso`, en `chatbot/caso.py`) y manda el
 mismo JSON con `origen: caso_real`. A diferencia del agente, no quita los datos personales, y si
 Kafka no está arrancado guarda el caso directamente en `data/casos/casos_simulados.json`.

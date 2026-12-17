@@ -33,7 +33,7 @@ NECESIDADES = {f["tipo_necesidad"]: f["nombre"] for f in _FILAS}
 
 # ------------------------------------------------------------------ el modelo
 Texto = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-Lista = Annotated[list[Texto], Field(min_length=2)]
+Lista = Annotated[list[Texto], Field(min_length=1)]
 
 
 class _Base(BaseModel):
@@ -42,8 +42,8 @@ class _Base(BaseModel):
 
 class Problema(_Base):
     descripcion: Texto = Field(description="Qué pasaba en el aula")
-    sintomas: Lista = Field(description="Qué observaba el docente, un elemento por conducta")
-    dificultades: Lista = Field(description="Qué le costaba al alumno o alumna, un elemento por dificultad")
+    sintomas: Lista = Field(description="Qué observaba el docente y qué le costaba al alumno o "
+                                        "alumna, un elemento por idea")
 
 
 class Solucion(_Base):
@@ -63,8 +63,8 @@ class Caso(_Base):
 
 # Los campos en el orden en que se preguntan. El título va al final: casi nunca hace falta pedirlo.
 CAMPOS = ["tipo_necesidad", "etapa", "curso", "problema.descripcion", "problema.sintomas",
-          "problema.dificultades", "solucion.descripcion", "solucion.medidas", "resultado", "titulo"]
-LISTAS = {"problema.sintomas", "problema.dificultades", "solucion.medidas"}
+          "solucion.descripcion", "solucion.medidas", "resultado", "titulo"]
+LISTAS = {"problema.sintomas", "solucion.medidas"}
 
 
 # ------------------------------------------------------------------ datos a medias
@@ -187,7 +187,8 @@ def montar_json(caso, **cambios):
         "nombre_necesidad": NECESIDADES[datos["tipo_necesidad"]],
         "subtipo": None, "publico": "docentes", "sensible": False,
         "etapa": datos["etapa"], "curso": datos["curso"], "titulo": datos["titulo"],
-        "problema": datos["problema"], "solucion": datos["solucion"],
+        # los casos simulados separan las dificultades; aquí van con los síntomas, en una sola lista
+        "problema": datos["problema"] | {"dificultades": []}, "solucion": datos["solucion"],
         "resultado": datos["resultado"], "fuentes": [], "texto": None,
         "modelo": None, "fecha": date.today().isoformat(),
     }

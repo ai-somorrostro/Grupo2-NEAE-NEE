@@ -42,14 +42,14 @@ SOLO_SI_SE_NOMBRA = {"tourette": "tourette"}       # necesidad -> palabra que ti
 # Cómo se llama cada campo en la página y la pregunta que se hace si el LLM no redacta una buena
 ETIQUETAS = {
     "tipo_necesidad": "Necesidad", "etapa": "Etapa", "curso": "Curso", "titulo": "Título",
-    "problema.descripcion": "Qué pasaba en el aula", "problema.sintomas": "Qué observabas",
-    "problema.dificultades": "Dificultades", "solucion.descripcion": "Qué hiciste",
+    "problema.descripcion": "Qué pasaba en el aula", 
+    "problema.sintomas": "Qué observabas y qué le costaba", "solucion.descripcion": "Qué hiciste",
     "solucion.medidas": "Medidas concretas", "resultado": "Qué resultado tuvo",
 }
 # Los datos que se pueden pedir juntos en una pregunta (como mucho tres)
 GRUPOS = [
     ["tipo_necesidad", "etapa", "curso"],
-    ["problema.descripcion", "problema.sintomas", "problema.dificultades"],
+    ["problema.descripcion", "problema.sintomas"],
     ["solucion.descripcion", "solucion.medidas", "resultado"],
     ["titulo"],
 ]
@@ -59,10 +59,9 @@ PREGUNTAS = {
     "curso": "¿En qué curso está?",
     "titulo": "¿Qué título corto le pondrías al caso?",
     "problema.descripcion": "¿Qué pasaba en el aula?",
-    "problema.sintomas": "¿Qué conductas observabas? Dime al menos dos.",
-    "problema.dificultades": "¿Qué cosas le costaban más? Dime al menos dos.",
+    "problema.sintomas": "¿Qué observabas y qué le costaba?",
     "solucion.descripcion": "¿Qué hiciste para ayudarle?",
-    "solucion.medidas": "¿Qué medidas concretas aplicaste? Dime al menos dos.",
+    "solucion.medidas": "¿Qué medidas concretas aplicaste?",
     "resultado": "¿Qué resultado tuvo?",
 }
 # Lo mismo en trozos, para pedir dos o tres datos en una sola pregunta
@@ -70,10 +69,9 @@ TROZOS = {
     "tipo_necesidad": "qué necesidad educativa tiene", "etapa": "en qué etapa está",
     "curso": "en qué curso está", "titulo": "qué título le pondrías",
     "problema.descripcion": "qué pasaba en el aula",
-    "problema.sintomas": "qué conductas observabas (al menos dos)",
-    "problema.dificultades": "qué le costaba más (al menos dos cosas)",
+    "problema.sintomas": "qué observabas o qué le costaba",
     "solucion.descripcion": "qué hiciste",
-    "solucion.medidas": "qué medidas concretas aplicaste (al menos dos)",
+    "solucion.medidas": "qué medidas concretas aplicaste",
     "resultado": "qué resultado tuvo",
 }
 
@@ -89,9 +87,9 @@ Reglas de «caso»:
 - Recoge TODO lo que sí dice, también si está en euskera: problema, medidas, resultado y curso.
 - Escribe siempre en castellano: si el mensaje está en euskera, tradúcelo.
 - No pongas nombres de personas, centros ni pueblos: escribe «el alumno» o «la alumna».
-- sintomas: lo que se observa (conductas). dificultades: solo lo que el docente dice que le cuesta \
-(«le costaba…», «tenía dificultad para…», «kosta egiten zitzaion…»). Si no lo dice, dificultades es \
-null, aunque puedas imaginarlas. No repitas lo mismo en las dos listas.
+- sintomas: lo que el docente observa y también lo que dice que le cuesta («le costaba…», «tenía \
+dificultad para…», «kosta egiten zitzaion…»), todo en la misma lista. Un elemento por idea, sin \
+repetir y sin añadir dificultades que no mencione.
 - medidas: cada acción concreta del docente. Un elemento por idea.
 - resultado: cómo acabó o qué cambió después, aunque no use la palabra «resultado» («al final…», \
 «terminó…», «a los dos meses…»). El resultado no es una medida.
@@ -121,15 +119,15 @@ EJEMPLOS = [
      {"tipo_necesidad": "discapacidad_visual", "etapa": "primaria", "curso": "4º de Primaria",
       "titulo": "Letra grande y primera fila para copiar de la pizarra",
       "problema": {"descripcion": "El alumno se acercaba mucho a la pizarra y le costaba copiar de ella.",
-                   "sintomas": ["Se acercaba mucho a la pizarra", "Se frotaba los ojos"],
-                   "dificultades": ["Copiar de la pizarra"]},
+                   "sintomas": ["Se acercaba mucho a la pizarra", "Se frotaba los ojos",
+                                "Le costaba copiar de la pizarra"]},
       "solucion": {"descripcion": "Le senté en la primera fila y le di las fichas con letra más grande.",
                    "medidas": ["Sentarle en la primera fila", "Darle las fichas con letra más grande"]},
       "resultado": "Ahora copia solo."}),
     ("Mi alumna de 3º de ESO con dispraxia dejaba los trabajos sin acabar.",
      {"tipo_necesidad": "dispraxia", "etapa": "eso", "curso": "3º de ESO", "titulo": None,
       "problema": {"descripcion": "La alumna dejaba los trabajos sin acabar.",
-                   "sintomas": ["Dejaba los trabajos sin acabar"], "dificultades": None},
+                   "sintomas": ["Dejaba los trabajos sin acabar"]},
       "solucion": None, "resultado": None}),
 ]
 
@@ -273,10 +271,10 @@ def _incorporar(conv, extraido):
         if valor and valor != actual:
             poner(conv.datos, campo, valor)
             cambios.append(campo)
-    # Una descripción sin ningún síntoma ni dificultad suele ser relleno («es un alumno con tics»):
+    # Una descripción sin ningún síntoma suele ser relleno («es un alumno con tics»):
     # no se guarda, para que se pregunte qué pasaba. Si es lo que se había preguntado, vale.
     if "problema.descripcion" in cambios and "problema.descripcion" not in conv.campos and \
-            not (leer(conv.datos, "problema.sintomas") or leer(conv.datos, "problema.dificultades")):
+            not leer(conv.datos, "problema.sintomas"):
         poner(conv.datos, "problema.descripcion", None)
         cambios.remove("problema.descripcion")
     return cambios

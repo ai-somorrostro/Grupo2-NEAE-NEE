@@ -182,18 +182,22 @@ def parecido(a, b):
 
 
 def validar(caso):
-    """Comprueba el contenido del caso. Devuelve el motivo por el que no vale, o None."""
+    """Comprueba el contenido del caso. Devuelve el motivo por el que no vale, o None.
+    A qwen se le piden al menos dos elementos por lista; al profesorado le basta con uno, y sus
+    dificultades van junto a los síntomas (esa lista llega vacía)."""
+    simulado = caso.get("simulado", True)
     try:
         p, s = caso["problema"], caso["solucion"]
         textos = [caso["titulo"], caso["curso"], caso["resultado"], p["descripcion"], s["descripcion"]]
-        listas = [p["sintomas"], p["dificultades"], s["medidas"]]
+        listas = [(p["sintomas"], 2 if simulado else 1), (s["medidas"], 2 if simulado else 1),
+                  (p["dificultades"], 2 if simulado else 0)]
     except (KeyError, TypeError):
         return "faltan campos"
     if not all(isinstance(t, str) and t.strip() for t in textos):
         return "campos vacíos"
-    if not all(isinstance(l, list) and len(l) >= 2 and all(isinstance(x, str) and x.strip() for x in l)
-               for l in listas):
-        return "listas con menos de 2 elementos"
+    if not all(isinstance(l, list) and len(l) >= minimo and
+               all(isinstance(x, str) and x.strip() for x in l) for l, minimo in listas):
+        return "listas con pocos elementos"
     return None
 
 
@@ -209,7 +213,7 @@ def a_texto(caso):
         f"Necesidad: {caso['nombre_necesidad']}. Etapa: {ETAPAS[caso['etapa']]}. Curso: {caso['curso']}.",
         f"Problema en el aula: {p['descripcion']}",
         "Síntomas: " + lista(p["sintomas"]),
-        "Dificultades: " + lista(p["dificultades"]),
+        *(["Dificultades: " + lista(p["dificultades"])] if p["dificultades"] else []),
         f"Solución aplicada: {s['descripcion']}",
         "Medidas: " + lista(s["medidas"]),
         f"Resultado: {caso['resultado']}",

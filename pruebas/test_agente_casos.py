@@ -24,8 +24,7 @@ COMPLETO = {
     "tipo_necesidad": "tea", "etapa": "primaria", "curso": "2º de Primaria",
     "titulo": "Anticipar los cambios de rutina",
     "problema": {"descripcion": "El alumno se bloqueaba cuando cambiaba la rutina de la clase.",
-                 "sintomas": ["Se tapaba los oídos con el ruido", "Se escondía debajo de la mesa"],
-                 "dificultades": ["Cambiar de actividad", "Trabajar en grupo con los demás"]},
+                 "sintomas": ["Se tapaba los oídos con el ruido", "Le costaba trabajar en grupo"]},
     "solucion": {"descripcion": "Le avisé de los cambios con apoyos visuales en el aula.",
                  "medidas": ["Agenda visual con pictogramas", "Avisar cinco minutos antes"]},
     "resultado": "En dos meses los bloqueos bajaron a uno por semana.",
@@ -121,12 +120,13 @@ def test_si_falta_un_dato_pregunta_solo_por_ese(llm):
 
 def test_pregunta_a_la_vez_solo_datos_relacionados(llm):
     falso = llm(sin("curso", "problema.sintomas", "solucion.medidas", "resultado"), {"curso": "2º"},
-                {"problema": {"sintomas": ["Gritaba", "Se escondía"]}}, pregunta="")
+                {"problema": {"descripcion": "Se bloqueaba", "sintomas": ["Gritaba"]}}, pregunta="")
     conv = agente.Conversacion()
     for _ in range(3):
         agente.procesar_mensaje(conv, "Cuento el caso")
-    assert preguntas(conv) == [["curso"], ["problema.sintomas"], ["solucion.medidas", "resultado"]]
-    assert conv.mensajes[-1][1] == ("¿Me cuentas qué medidas concretas aplicaste (al menos dos) "
+    assert preguntas(conv) == [["curso"], ["problema.descripcion", "problema.sintomas"],
+                               ["solucion.medidas", "resultado"]]
+    assert conv.mensajes[-1][1] == ("¿Me cuentas qué medidas concretas aplicaste "
                                     "y qué resultado tuvo?")
     assert "curso" not in falso.llamadas[-1]["messages"][1]["content"].lower()
 
@@ -145,14 +145,31 @@ def test_la_respuesta_completa_el_caso(llm):
     assert agente.PREGUNTAS["resultado"] in falso.llamadas[-1]["messages"][1]["content"]
 
 
-def test_una_lista_con_un_elemento_se_completa_sin_perderlo(llm):
+def test_basta_con_un_elemento_por_lista(llm, fuera):
     corto = sin()
     corto["solucion"]["medidas"] = ["Agenda visual con pictogramas"]
-    llm(corto, {"solucion": {"medidas": ["Avisar cinco minutos antes"]}})
+    corto["problema"]["sintomas"] = ["Se tapaba los oídos con el ruido"]
+    conv = hasta_resumen(llm, extraido=corto)
+    assert conv.preguntas == 0
+    agente.enviar(conv)
+    assert esquema.casos.guardar_caso(dict(fuera.kafka[0]), []) is None       # el consumidor también
+
+
+def test_a_los_casos_simulados_se_les_siguen_pidiendo_dos_elementos():
+    caso = esquema.montar_json(esquema.Caso.model_validate(COMPLETO)) | {"simulado": True}
+    assert esquema.casos.validar(caso) == "listas con pocos elementos"        # sin dificultades
+    caso["problema"] = caso["problema"] | {"dificultades": ["Cambiar de actividad", "Esperar"]}
+    assert esquema.casos.validar(caso) is None
+    assert "Dificultades: Cambiar de actividad; Esperar." in esquema.casos.a_texto(caso)
+
+
+def test_lo_que_se_dice_despues_se_suma_a_la_lista(llm):
+    corto = sin("resultado")
+    corto["solucion"]["medidas"] = ["Agenda visual con pictogramas"]
+    llm(corto, {"solucion": {"medidas": ["Avisar cinco minutos antes"]}, "resultado": "Fue bien"})
     conv = agente.Conversacion()
     agente.procesar_mensaje(conv, "Cuento el caso")
-    assert preguntas(conv) == [["solucion.medidas"]]
-    agente.procesar_mensaje(conv, "También le avisaba antes")
+    agente.procesar_mensaje(conv, "También le avisaba antes, y fue bien")
     assert conv.datos["solucion"]["medidas"] == COMPLETO["solucion"]["medidas"]
 
 
@@ -197,12 +214,12 @@ def test_no_se_pregunta_por_un_dato_que_ya_se_sabe(llm):
 
 def test_una_descripcion_de_relleno_no_se_guarda(llm):
     relleno = {"etapa": "eso", "problema": {"descripcion": "Es un alumno con tics."}}
-    llm(relleno, sin("problema.sintomas", "problema.dificultades"))
+    llm(relleno, sin("problema.sintomas"))
     conv = agente.Conversacion()
     agente.procesar_mensaje(conv, "Es de un alumno con tics en la ESO")
     assert esquema.leer(conv.datos, "problema.descripcion") is None
     # si es justo lo que se ha preguntado, sí se guarda
-    conv.campos = ["problema.descripcion", "problema.sintomas", "problema.dificultades"]
+    conv.campos = ["problema.descripcion", "problema.sintomas"]
     agente.procesar_mensaje(conv, "Se bloqueaba")
     assert conv.datos["problema"]["descripcion"] == COMPLETO["problema"]["descripcion"]
 
@@ -273,13 +290,13 @@ def test_llamada_al_llm(llm):
 def test_el_json_es_el_del_formulario_mas_tres_campos(llm, fuera):
     conv = hasta_resumen(llm)
     agente.enviar(conv)
-    # el JSON que montaba el formulario antes del agente, escrito a mano para que no cambie sin querer
+    # el JSON que manda el formulario, escrito a mano para que no cambie sin querer
     formulario = {
         "chunk_id": None, "doc_id": "casos_uso", "origen": "caso_real", "simulado": False,
         "tipo_documento": "caso_uso", "tipo_necesidad": "tea",
         "nombre_necesidad": "Trastorno del espectro autista", "subtipo": None,
         "publico": "docentes", "sensible": False, "etapa": "primaria", "curso": "2º de Primaria",
-        "titulo": COMPLETO["titulo"], "problema": COMPLETO["problema"],
+        "titulo": COMPLETO["titulo"], "problema": COMPLETO["problema"] | {"dificultades": []},
         "solucion": COMPLETO["solucion"], "resultado": COMPLETO["resultado"], "fuentes": [],
         "texto": None, "modelo": None, "fecha": date.today().isoformat()}
     formulario["texto"] = esquema.casos.a_texto(formulario)
@@ -369,7 +386,7 @@ def test_el_traspaso_lleva_todo_y_no_cuenta_como_caso(llm, fuera):
     agente.enviar(conv)
     t = fuera.logstash[0]
     assert t["caso_id"] == conv.caso_id and t["destino"] == "neurodesarrollo" and t["fecha_traspaso"]
-    assert t["caso"]["problema"] == COMPLETO["problema"]
+    assert t["caso"]["problema"] == COMPLETO["problema"] | {"dificultades": []}
     assert [p["accion"] for p in t["traza"]] == ["extracción", "pregunta", "extracción", "resumen", "envío"]
     # los paneles de Kibana cuentan por estos campos: un traspaso no puede llevarlos arriba
     assert not {"simulado", "etapa", "nombre_necesidad", "fecha_hora", "fecha"} & set(t)

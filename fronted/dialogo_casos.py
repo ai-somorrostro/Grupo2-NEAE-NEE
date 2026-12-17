@@ -15,7 +15,7 @@ from chatbot.caso import ETAPAS, NECESIDADES, CAMPOS, campos_que_faltan, leer
 
 
 def _lineas(texto):
-    """Una medida, síntoma o dificultad por línea (se quitan guiones y viñetas del principio)."""
+    """Una medida o un síntoma por línea (se quitan guiones y viñetas del principio)."""
     return [linea.strip().lstrip("-•*·").strip() for linea in (texto or "").splitlines()
             if linea.strip().lstrip("-•*·").strip()]
 
@@ -49,14 +49,10 @@ def campos_del_caso(datos=None, faltan=()):
     st.html("<p class='dialogo-seccion'>El problema</p>")
     problema = st.text_area(rotulo("Qué pasaba en el aula", "problema.descripcion"),
                             valor("problema.descripcion"), height=90)
-    uno, dos = st.columns(2)
-    sintomas = uno.text_area(rotulo("Qué observabas (uno por línea)", "problema.sintomas"),
-                             valor("problema.sintomas"), height=110,
-                             placeholder="Se bloqueaba al cambiar de actividad\n"
-                                         "Se tapaba los oídos con el ruido")
-    dificultades = dos.text_area(rotulo("Dificultades (una por línea)", "problema.dificultades"),
-                                 valor("problema.dificultades"), height=110,
-                                 placeholder="Seguir las instrucciones orales\nTrabajar en grupo")
+    sintomas = st.text_area(rotulo("Qué observabas y qué le costaba (una cosa por línea)",
+                                   "problema.sintomas"), valor("problema.sintomas"), height=110,
+                            placeholder="Se bloqueaba al cambiar de actividad\n"
+                                        "Le costaba seguir las instrucciones orales")
 
     st.html("<p class='dialogo-seccion'>La solución</p>")
     solucion = st.text_area(rotulo("Qué hiciste", "solucion.descripcion"),
@@ -68,8 +64,7 @@ def campos_del_caso(datos=None, faltan=()):
     resultado = st.text_area(rotulo("Qué resultado tuvo", "resultado"), valor("resultado"), height=80)
     return {
         "tipo_necesidad": tipo, "etapa": etapa, "curso": curso.strip(), "titulo": titulo.strip(),
-        "problema": {"descripcion": problema.strip(), "sintomas": _lineas(sintomas),
-                     "dificultades": _lineas(dificultades)},
+        "problema": {"descripcion": problema.strip(), "sintomas": _lineas(sintomas)},
         "solucion": {"descripcion": solucion.strip(), "medidas": _lineas(medidas)},
         "resultado": resultado.strip(),
     }

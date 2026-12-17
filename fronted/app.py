@@ -340,8 +340,7 @@ def formulario_caso():
     try:
         caso = montar_json(Caso.model_validate(datos))
     except ValidationError:
-        st.error("Rellena todos los campos. En «Qué observabas», «Dificultades» y «Medidas» "
-                 "hacen falta al menos dos líneas.")
+        st.error("Rellena todos los campos.")
         return
     motivo = motivo_rechazo(caso)
     if motivo == "no está en castellano":
