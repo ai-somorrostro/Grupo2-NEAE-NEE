@@ -12,6 +12,9 @@ borderColor = "#cbd3ca"
 font = "sans-serif"
 baseRadius = "0.6rem"
 
+[server]
+enableStaticServing = true          # sirve fronted/static/ (las fuentes, sin ir a Google Fonts)
+
 [client]
 toolbarMode = "minimal"               # sin botón "Deploy"
 

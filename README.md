@@ -205,7 +205,15 @@ streamlit run demo.py
 
 ```bash
 pytest api/test_api.py -q
+python -m pytest pruebas/test_agente.py pruebas/test_sin_fugas.py -q
 ```
+
+`pruebas/test_sin_fugas.py` comprueba que ningún dato sale del perímetro (red local y
+servidor): configuración, código, centinela de red, registro en ELK sin datos personales
+y errores de la API. La parte que pregunta al modelo real es
+`python -m pruebas.pruebas_fugas_modelo` (en el servidor, con la API en marcha). Más
+detalle en la Prueba S4 de
+[`docs/riesgos_y_ia_responsable.md`](docs/riesgos_y_ia_responsable.md).
 
 La evaluación del chatbot está en
 [`pruebas/resultados/evaluacion.md`](pruebas/resultados/evaluacion.md).
