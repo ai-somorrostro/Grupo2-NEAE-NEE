@@ -330,7 +330,7 @@ GET _cluster/state?filter_path=metadata.cluster_coordination.last_committed_conf
 | `neae-chunks` | 2.863 fragmentos de las guías con su vector de 1.024 dimensiones | Mapping propio (`elastic/indice_neae_chunks.json`) |
 | `neae-consultas-activo` | Historial del chatbot (data stream) | Template `plantilla-consultas-chatbot-g2` + ILM |
 | `scraping-neae-*` (alias `scraping-neae`) | Logs del scraping, un índice por día | Template `plantilla-scraping-neae-g2` + ILM |
-| `neae-casos-g2` | Casos de uso que llegan por Kafka | Logstash (mapping dinámico) |
+| `neae-casos-g2` | Casos de uso que llegan por Kafka y traspasos del agente de casos | Template `plantilla-casos-neae-g2` |
 | `metricbeat-*` | Métricas de las VMs | Metricbeat |
 | `alertas-reto1` | Disparos de las alertas | Conector Index de Kibana |
 
@@ -380,11 +380,12 @@ Así "metodológicas" encuentra "metodologica", y "alumnos" encuentra "alumno".
 ```
 GET _index_template/plantilla-scraping-neae-g2
 GET _index_template/plantilla-consultas-chatbot-g2
+GET _index_template/plantilla-casos-neae-g2
 ```
 
 - `plantilla-scraping-neae-g2`: para `scraping-neae-*` (el índice diario del log de
   scraping, lo que pide el enunciado). Pone 1 shard, 1 réplica, la política ILM, el alias de
-  rollover y el mapping (`codigo_http` entero, `nivel`/`dominio`/`resultado` keyword...).
+  rollover y el mapping (`codigo_http` entero, `url` keyword, `nivel`/`dominio`/`seccion`/`resultado` text + `.keyword` para no chocar con los índices diarios antiguos).
 - `plantilla-consultas-chatbot-g2`: crea el data stream de consultas con su ILM y mapping.
 
 ### Shards y réplicas ajustados al clúster

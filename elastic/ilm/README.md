@@ -99,6 +99,9 @@ crea un índice nuevo vacío, el siguiente se crea el primer día en que vuelve 
 
 ### Pasar del índice actual a uno con date math (Kibana → Dev Tools)
 
+Antes, guardar la plantilla nueva (`PUT _index_template/plantilla-scraping-neae-g2`, ver
+[`../index_templates/README.md`](../index_templates/README.md)) para que el índice nuevo la use.
+
 ```json
 // 1. Índice inicial con date math (en la URL va codificado: <scraping-neae-{now/d}-000001>)
 PUT %3Cscraping-neae-%7Bnow%2Fd%7D-000001%3E

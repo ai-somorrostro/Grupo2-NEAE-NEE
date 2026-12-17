@@ -1,5 +1,7 @@
 {
-  "index_patterns": ["neae-consultas-*"],
+  "index_patterns": [
+    "neae-consultas-*"
+  ],
   "template": {
     "settings": {
       "index": {
@@ -14,64 +16,132 @@
     },
     "mappings": {
       "properties": {
-        "@timestamp": { "type": "date" },
-        "fecha": { "type": "date" },
+        "@timestamp": {
+          "type": "date"
+        },
+        "fecha": {
+          "type": "date"
+        },
         "pregunta": {
           "type": "text",
           "fields": {
-            "keyword": { "type": "keyword", "ignore_above": 512 }
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 512
+            }
           }
         },
-        "pregunta_entendida": { "type": "text" },
-        "respuesta": { "type": "text" },
-        "abstencion": { "type": "boolean" },
-        "busquedas": { "type": "keyword", "ignore_above": 1024 },
-        "tipo_necesidad": { "type": "keyword" },
-        "herramientas": { "type": "keyword" },
-        "mejor_nota_reranker": { "type": "float" },
-        "umbral": { "type": "float" },
-        "tiempo_total_s": { "type": "float" },
-        "tiempo_respuesta_ms": { "type": "integer" },
+        "pregunta_entendida": {
+          "type": "text"
+        },
+        "respuesta": {
+          "type": "text"
+        },
+        "abstencion": {
+          "type": "boolean"
+        },
+        "busquedas": {
+          "type": "keyword",
+          "ignore_above": 1024
+        },
+        "tipo_necesidad": {
+          "type": "keyword"
+        },
+        "herramientas": {
+          "type": "keyword"
+        },
+        "mejor_nota_reranker": {
+          "type": "float"
+        },
+        "umbral": {
+          "type": "float"
+        },
+        "tiempo_total_s": {
+          "type": "float"
+        },
+        "tiempo_respuesta_ms": {
+          "type": "integer"
+        },
         "tiempos": {
           "type": "object",
           "dynamic": true,
           "properties": {
-            "agente_s": { "type": "float" },
-            "llm_s": { "type": "float" },
-            "memoria_s": { "type": "float" },
-            "api_s": { "type": "float" },
-            "busqueda_local_s": { "type": "float" }
+            "agente_s": {
+              "type": "float"
+            },
+            "llm_s": {
+              "type": "float"
+            },
+            "memoria_s": {
+              "type": "float"
+            },
+            "api_s": {
+              "type": "float"
+            },
+            "busqueda_local_s": {
+              "type": "float"
+            }
           }
         },
-        "modelo": { "type": "keyword" },
-        "modelo_familia": { "type": "keyword" },
-        "modelo_variante": { "type": "keyword" },
-        "sesion_id": { "type": "keyword" },
+        "modelo": {
+          "type": "keyword"
+        },
+        "modelo_familia": {
+          "type": "keyword"
+        },
+        "modelo_variante": {
+          "type": "keyword"
+        },
+        "sesion_id": {
+          "type": "keyword"
+        },
         "fuentes": {
           "type": "object",
           "properties": {
-            "chunk_id": { "type": "keyword" },
-            "doc_id": { "type": "keyword" },
+            "chunk_id": {
+              "type": "keyword"
+            },
+            "doc_id": {
+              "type": "keyword"
+            },
             "titulo_documento": {
               "type": "text",
               "fields": {
-                "keyword": { "type": "keyword", "ignore_above": 512 }
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 512
+                }
               }
             },
             "documento": {
               "type": "text",
               "fields": {
-                "keyword": { "type": "keyword", "ignore_above": 512 }
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 512
+                }
               }
             },
-            "puntuacion_reranker": { "type": "float" }
+            "puntuacion_reranker": {
+              "type": "float"
+            }
           }
         },
-        "etapa": { "type": "keyword" },
-        "neae": { "type": "keyword" },
-        "edad": { "type": "integer" },
-        "dato_anonimizado": { "type": "keyword" },
-        "tags": { "type": "keyword" }
+        "etapa": {
+          "type": "keyword"
+        },
+        "neae": {
+          "type": "keyword"
+        },
+        "edad": {
+          "type": "integer"
+        },
+        "dato_anonimizado": {
+          "type": "keyword"
+        },
+        "tags": {
+          "type": "keyword"
+        }
       }
     },
     "lifecycle": {
@@ -82,5 +152,9 @@
   "data_stream": {
     "hidden": false,
     "allow_custom_routing": false
+  },
+  "_meta": {
+    "descripcion": "Historial del chatbot (chatbot/registro_elastic.py -> Logstash :8081). Un campo por cada uno que envia el chatbot y por cada uno que anade el filtro de Logstash",
+    "proyecto": "neae-g2"
   }
 }

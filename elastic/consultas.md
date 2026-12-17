@@ -467,7 +467,7 @@ POST scraping-neae-*/_search
   "size": 50,
   "sort": [ { "@timestamp": "desc" } ],
   "query": { "bool": { "filter": [
-    { "terms": { "nivel": ["ERROR", "WARNING"] } },
+    { "terms": { "nivel.keyword": ["ERROR", "WARNING"] } },
     { "range": { "@timestamp": { "gte": "now-1d" } } }
   ] } },
   "_source": ["@timestamp", "nivel", "url", "codigo_http", "detalle"]

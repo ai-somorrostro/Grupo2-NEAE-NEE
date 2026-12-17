@@ -175,7 +175,7 @@ Las políticas ILM están versionadas en `elastic/ilm/` y los templates en
 | Política de scraping | `politica-scraping-neae-g2` | Aplicada al alias `scraping-neae`. |
 | Template de consultas | `plantilla-consultas-chatbot-g2` | Vinculado al data stream. |
 | Template de scraping | `plantilla-scraping-neae-g2` | Vinculado a `scraping-neae-*`. |
-| Template de casos | `plantilla-casos` | Vinculado a `neae-casos-*`; creado en clúster y versionado en `elastic/index_templates/plantilla-casos.json`. |
+| Template de casos | `plantilla-casos-neae-g2` | Vinculado a `neae-casos-g2`; versionado en `elastic/index_templates/plantilla-casos-neae-g2.json`. Cómo aplicar las plantillas: `elastic/index_templates/README.md`. |
 
 Ambas políticas hacen:
 
