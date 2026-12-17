@@ -181,6 +181,7 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .caso-resumen dt { color: var(--tinta-suave); font-weight: 600; }
 .caso-resumen dd { margin: 0; color: var(--tinta); overflow-wrap: anywhere; }
 .caso-resumen ul { margin: 0; padding-left: 1.1rem; }
+.st-key-caso_botones { margin-top: .25rem; padding-top: .8rem; border-top: 1px solid var(--raya); }
 @media (max-width: 640px) {
   .caso-resumen { grid-template-columns: 1fr; gap: .15rem; }
   .caso-resumen dd { margin-bottom: .6rem; }

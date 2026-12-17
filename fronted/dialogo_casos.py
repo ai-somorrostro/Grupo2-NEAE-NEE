@@ -103,16 +103,25 @@ def _cancelar():
     st.rerun()                      # repinta la página entera: la ventana se cierra
 
 
+def _botonera():
+    """Fila de botones: «Cancelar» a la izquierda, como texto, y lo que hace avanzar a la derecha."""
+    fila = st.container(horizontal=True, horizontal_alignment="distribute",
+                        vertical_alignment="center", key="caso_botones")
+    izquierda = fila.container(width="content")
+    derecha = fila.container(horizontal=True, horizontal_alignment="right", width="content")
+    return izquierda, derecha
+
+
 def _charla(conv):
     mensajes = st.container(key="caso_charla")
     for rol, texto in conv.mensajes:
         mensajes.html(_html_mensaje(rol, texto))
     texto = st.chat_input("Escribe aquí (sin nombres ni datos personales)", key="caso_entrada",
                           max_chars=3000)
-    uno, dos, _ = st.columns([1, 1.4, 2])
-    if uno.button("Cancelar", key="caso_cancelar", width="stretch"):
+    izquierda, derecha = _botonera()
+    if izquierda.button("Cancelar", key="caso_cancelar", type="tertiary"):
         _cancelar()
-    if dos.button("Rellenar a mano", key="caso_a_mano", width="stretch"):
+    if derecha.button("Rellenar a mano", key="caso_a_mano", icon=":material/edit_note:"):
         agente.rellenar_a_mano(conv)
         _seguir()
     if texto:
@@ -126,9 +135,9 @@ def _corregir(conv):
         st.warning(conv.aviso)
     with st.form("caso_corregir", border=False, enter_to_submit=False):
         datos = campos_del_caso(conv.datos, campos_que_faltan(conv.datos))
-        uno, dos, _ = st.columns([1.4, 1, 2])
-        guardar = uno.form_submit_button("Ver el resumen", type="primary", width="stretch")
-        cancelar = dos.form_submit_button("Cancelar", width="stretch")
+        izquierda, derecha = _botonera()
+        cancelar = izquierda.form_submit_button("Cancelar", type="tertiary")
+        guardar = derecha.form_submit_button("Ver el resumen", type="primary")
     if cancelar:
         _cancelar()
     if guardar:
@@ -144,36 +153,37 @@ def _resumen(conv):
     conv.anonimo = st.checkbox("Confirmo que el caso es anónimo: no incluye nombres ni datos que "
                                "permitan reconocer al alumno o alumna", value=conv.anonimo,
                                key=f"caso_anonimo_{len(conv.traza)}")   # otra si se corrige
-    uno, dos, tres, _ = st.columns([1, 1, 1, 1])
-    if uno.button("Enviar", key="caso_enviar", type="primary", width="stretch",
-                  disabled=not conv.anonimo):
+    izquierda, derecha = _botonera()
+    if izquierda.button("Cancelar", key="caso_cancelar", type="tertiary"):
+        _cancelar()
+    if derecha.button("Corregir", key="caso_corregir_boton", icon=":material/edit:"):
+        agente.rellenar_a_mano(conv, "")
+        _seguir()
+    if derecha.button("Enviar", key="caso_enviar", type="primary", icon=":material/send:",
+                      disabled=not conv.anonimo):
         with st.spinner("Enviando el caso…"):
             agente.enviar(conv)
         _seguir()
-    if dos.button("Corregir", key="caso_corregir_boton", width="stretch"):
-        agente.rellenar_a_mano(conv, "")
-        _seguir()
-    if tres.button("Cancelar", key="caso_cancelar", width="stretch"):
-        _cancelar()
 
 
 def _error(conv):
     st.error("No se ha podido enviar el caso: el servicio que los recibe no responde. No se ha "
              "perdido nada de lo que has escrito; vuelve a intentarlo dentro de un momento. "
              f"Si sigue fallando, avisa con este código: {conv.caso_id[:8]}.")
-    uno, dos, _ = st.columns([1, 1, 2])
-    if uno.button("Reintentar", key="caso_reintentar", type="primary", width="stretch"):
+    izquierda, derecha = _botonera()
+    if izquierda.button("Cancelar", key="caso_cancelar", type="tertiary"):
+        _cancelar()
+    if derecha.button("Reintentar", key="caso_reintentar", type="primary", icon=":material/refresh:"):
         with st.spinner("Enviando el caso…"):
             agente.enviar(conv)
         _seguir()
-    if dos.button("Cancelar", key="caso_cancelar", width="stretch"):
-        _cancelar()
 
 
 def _enviado(modo_prueba):
     st.success("Caso correcto. En el modo de prueba no se envía ni se guarda." if modo_prueba else
                "Gracias. El caso se ha enviado y se guardará con los casos de uso del proyecto.")
-    if st.button("Cerrar", key="caso_cerrar"):
+    _izquierda, derecha = _botonera()
+    if derecha.button("Cerrar", key="caso_cerrar"):
         _cancelar()
 
 
