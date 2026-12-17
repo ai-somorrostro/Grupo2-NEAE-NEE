@@ -1,0 +1,60 @@
+{
+  "index_patterns": ["neae-casos-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "fecha": {
+          "type": "date",
+          "format": "strict_date_optional_time||epoch_millis"
+        },
+        "fecha_hora": { "type": "date" },
+        "chunk_id": { "type": "keyword" },
+        "doc_id": { "type": "keyword" },
+        "origen": { "type": "keyword" },
+        "simulado": { "type": "boolean" },
+        "tipo_documento": { "type": "keyword" },
+        "tipo_necesidad": { "type": "keyword" },
+        "nombre_necesidad": {
+          "type": "text",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 256 }
+          }
+        },
+        "subtipo": { "type": "keyword" },
+        "publico": { "type": "keyword" },
+        "sensible": { "type": "boolean" },
+        "etapa": { "type": "keyword" },
+        "curso": { "type": "keyword" },
+        "titulo": {
+          "type": "text",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        },
+        "resultado": { "type": "text" },
+        "fuentes": { "type": "keyword" },
+        "texto": { "type": "text" },
+        "modelo": { "type": "keyword" },
+        "problema_descripcion": { "type": "text" },
+        "problema_sintomas": { "type": "text" },
+        "problema_dificultades": { "type": "text" },
+        "solucion_descripcion": { "type": "text" },
+        "solucion_medidas": { "type": "text" },
+        "envio_error": {
+          "type": "text",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 256 }
+          }
+        },
+        "tags": { "type": "keyword" }
+      }
+    }
+  }
+}

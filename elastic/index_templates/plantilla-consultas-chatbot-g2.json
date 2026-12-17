@@ -14,16 +14,64 @@
     },
     "mappings": {
       "properties": {
+        "@timestamp": { "type": "date" },
         "fecha": { "type": "date" },
+        "pregunta": {
+          "type": "text",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        },
+        "pregunta_entendida": { "type": "text" },
+        "respuesta": { "type": "text" },
+        "abstencion": { "type": "boolean" },
+        "busquedas": { "type": "keyword", "ignore_above": 1024 },
+        "tipo_necesidad": { "type": "keyword" },
+        "herramientas": { "type": "keyword" },
+        "mejor_nota_reranker": { "type": "float" },
+        "umbral": { "type": "float" },
+        "tiempo_total_s": { "type": "float" },
+        "tiempo_respuesta_ms": { "type": "integer" },
+        "tiempos": {
+          "type": "object",
+          "dynamic": true,
+          "properties": {
+            "agente_s": { "type": "float" },
+            "llm_s": { "type": "float" },
+            "memoria_s": { "type": "float" },
+            "api_s": { "type": "float" },
+            "busqueda_local_s": { "type": "float" }
+          }
+        },
+        "modelo": { "type": "keyword" },
+        "modelo_familia": { "type": "keyword" },
+        "modelo_variante": { "type": "keyword" },
+        "sesion_id": { "type": "keyword" },
+        "fuentes": {
+          "type": "object",
+          "properties": {
+            "chunk_id": { "type": "keyword" },
+            "doc_id": { "type": "keyword" },
+            "titulo_documento": {
+              "type": "text",
+              "fields": {
+                "keyword": { "type": "keyword", "ignore_above": 512 }
+              }
+            },
+            "documento": {
+              "type": "text",
+              "fields": {
+                "keyword": { "type": "keyword", "ignore_above": 512 }
+              }
+            },
+            "puntuacion_reranker": { "type": "float" }
+          }
+        },
         "etapa": { "type": "keyword" },
         "neae": { "type": "keyword" },
         "edad": { "type": "integer" },
         "dato_anonimizado": { "type": "keyword" },
-        "modelo_familia": { "type": "keyword" },
-        "modelo_variante": { "type": "keyword" },
-        "respuesta": { "type": "text" },
-        "tiempo_respuesta_ms": { "type": "integer" },
-        "pregunta": { "type": "text" }
+        "tags": { "type": "keyword" }
       }
     },
     "lifecycle": {
