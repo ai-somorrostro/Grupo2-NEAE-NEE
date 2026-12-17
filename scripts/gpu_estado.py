@@ -9,6 +9,7 @@ gpu_metricas) lo recoge cada 10 s como http.gpu_metricas.*:
     uso_pct          uso de la GPU (%)
     vram_usada_mb    VRAM usada (MiB)        vram_libre_mb / vram_total_mb
     vram_pct         VRAM usada sobre el total (%)
+    vram_usada_gb    VRAM usada en GB        vram_total_gb: total en GB
     temperatura_c    temperatura (°C)
     consumo_w        consumo (W)             limite_w: tope de consumo
     reloj_sm_mhz     reloj SM (MHz)          reloj_mem_mhz: reloj de memoria
@@ -108,6 +109,9 @@ def metricas_gpu():
     datos["nombre"] = partes[-1]
     usada, total = datos["vram_usada_mb"], datos["vram_total_mb"]
     datos["vram_pct"] = round(usada / total * 100, 2) if usada is not None and total else None
+    # en GB para las tarjetas del dashboard (Lens no necesita fórmulas así)
+    datos["vram_usada_gb"] = round(usada / 1024, 2) if usada is not None else None
+    datos["vram_total_gb"] = round(total / 1024, 2) if total is not None else None
     return datos
 
 

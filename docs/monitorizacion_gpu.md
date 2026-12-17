@@ -110,15 +110,16 @@ python elastic/kibana/crear_alertas.py
 
 Exportación de Kibana con **4 objetos**: las data views `metricbeat-*` y
 `neae-consultas-activo` (copias de las que ya existen), la data view nueva
-`alertas-reto1` y el dashboard **«Monitorización GPU · g2-gpu (A800)»**, con 9 paneles:
+`alertas-reto1` y el dashboard **«Monitorización GPU · g2-gpu (A800)»**, con 10 paneles:
 
 | Panel | Qué muestra |
 | --- | --- |
 | Cabecera markdown | Título del dashboard con los umbrales (90 % VRAM, 85 °C) |
 | **Alertas recientes** | Último aviso por regla: fecha, host/grupo y valor. Ordena por `fecha_alerta` (runtime field) |
-| 5 tarjetas | Uso (%), VRAM (GB, fondo verde/amarillo/rojo a partir de 36 GB), temperatura (mismo semáforo desde 80 °C), consumo (W) y peticiones del chatbot |
-| Uso y VRAM (%) | Serie de uso y de VRAM sobre el total (40960 MiB), con línea de umbral al 90 % |
-| Procesos en la GPU | PID, usuario, proceso, VRAM y tiempo activo, ordenado por VRAM |
+| 5 tarjetas | **Valor actual** (último dato) de uso (%), VRAM usada **de** total (GB, fondo verde/amarillo/rojo a partir de 36 GB), temperatura (mismo semáforo desde 80 °C) y consumo (W); y peticiones del chatbot |
+| Uso y VRAM de la GPU (%) | Serie de uso y de VRAM sobre el total, con línea de umbral al 90 %: aquí se ven los picos y la sobrecarga |
+| Temperatura y consumo de la GPU | Serie de temperatura (eje izquierdo) y consumo en W (eje derecho) |
+| Procesos en la GPU (ahora) | PID, usuario, proceso, VRAM y tiempo activo del último minuto, ordenado por VRAM |
 
 Detalles que conviene saber:
 
@@ -162,9 +163,14 @@ sudo cp ~/Grupo2-NEAE-NEE/elastic/metricbeat/metricbeat-gpu.service /etc/systemd
 sudo systemctl daemon-reload && sudo systemctl enable --now metricbeat-gpu
 journalctl -u metricbeat-gpu -f                                       # sin errores de conexión
 
-# 2b. Sin sudo: en segundo plano (hay que relanzarlo si se reinicia el servidor)
-setsid nohup ./metricbeat -e -c metricbeat.yml --path.data ./data > ~/metricbeat-gpu.log 2>&1 < /dev/null &
+# 2b. Sin sudo (así está ahora): el crontab de g2 lo arranca al encender el servidor y
+#     lo relanza cada 5 min si se ha caído. Si ya corre, el script no hace nada.
+( crontab -l 2>/dev/null; \
+  echo '@reboot ~/Grupo2-NEAE-NEE/elastic/metricbeat/arrancar_metricbeat_gpu.sh'; \
+  echo '*/5 * * * * ~/Grupo2-NEAE-NEE/elastic/metricbeat/arrancar_metricbeat_gpu.sh' ) | crontab -
+~/Grupo2-NEAE-NEE/elastic/metricbeat/arrancar_metricbeat_gpu.sh     # arrancarlo ya
 grep -o '"acked":[0-9]*' ~/metricbeat-gpu.log | tail -1              # eventos aceptados por ES
+#     (si luego se instala el servicio 2a, quitar estas dos líneas con crontab -e)
 
 # 3. Alertas (desde una máquina con el repo y acceso a Kibana)
 python elastic/kibana/crear_alertas.py
@@ -246,7 +252,8 @@ Ollama, Prefect, y **desde esta monitorización**: `gpu-estado` y `metricbeat-gp
 | Parar/levantar todo el proyecto | `docker compose down` / `docker compose up -d --build` (los recolectores no están en Docker, así que `compose down` no les afecta) |
 
 - **Si se reinicia el servidor**, comprobar tras el arranque:
-  `systemctl is-active gpu-estado metricbeat-gpu` (o `pgrep -x metricbeat`).
+  `systemctl is-active gpu-estado` y `pgrep -x metricbeat` (Metricbeat lo levanta el
+  crontab de `g2` como mucho 5 min después del arranque).
 - La RAM de este host alimenta la alerta `Alerta RAM > 85%` preexistente (ahora incluye
   `host.name: g2-gpu`).
 
