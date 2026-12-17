@@ -10,8 +10,8 @@ el despliegue y para volver a montarlo igual. Los secretos no están aquí.
 | `elasticsearch-nodo3.yml` | g2-es-node-3 · 192.168.136.247 | `~/stack-elk/nodo3/config/elasticsearch.yml` |
 | `kibana.yml.example` | g2-logstash-kibana · 192.168.136.213 | `~/stack-elk/kibana-9.5.7/config/kibana.yml` |
 | `../logstash/pipelines.yml` | g2-logstash-kibana | `~/stack-elk/logstash-9.5.7/config/pipelines.yml` |
-| `../metricbeat/metricbeat.yml.example` | g2-logstash-kibana y nodos ES | `metricbeat.yml` en el directorio de instalación de Metricbeat |
-| `../metricbeat/modules.d/system.yml` | g2-logstash-kibana y nodos ES | `modules.d/system.yml` en el directorio de instalación de Metricbeat |
+| `../metricbeat/metricbeat.yml.example` | Las 5 máquinas (3 nodos, logstash-kibana y GPU) | `~/metricbeat/metricbeat.yml` |
+| `../metricbeat/modules.d/system.yml` | Las 5 máquinas | `~/metricbeat/modules.d/system.yml` |
 
 `logstash.yml` no está porque se usa el de fábrica (sin ningún cambio).
 
@@ -33,21 +33,10 @@ el despliegue y para volver a montarlo igual. Los secretos no están aquí.
   restringida. Ver [`../metricbeat/README.md`](../metricbeat/README.md).
 - Réplicas: los índices del proyecto tienen 1 réplica, así que cada dato está en 2 nodos.
 
-## Cómo volver a montarlo (resumen)
+## Cómo volver a montarlo
 
-1. **Nodos Elasticsearch**: copiar `elasticsearch-nodo1.yml`, `elasticsearch-nodo2.yml` y
-   `elasticsearch-nodo3.yml` a `~/stack-elk/nodoN/config/elasticsearch.yml` en cada VM y
-   arrancar Elasticsearch. Los tres usan `discovery.seed_hosts` común; solo el nodo 1
-   conserva `cluster.initial_master_nodes` para el primer arranque. Comprobar con
-   `GET _cluster/health` que el clúster `g2` queda en verde con 3 nodos.
-2. **Kibana**: copiar `kibana.yml.example` a
-   `~/stack-elk/kibana-9.5.7/config/kibana.yml`, sustituir token y claves por los valores
-   reales (no versionar) y arrancar Kibana. Debe apuntar a los tres hosts de Elasticsearch.
-3. **Logstash**: usar `elastic/logstash/pipelines.yml` y los pipelines de `elastic/logstash/`;
-   crear los `20-output_*.conf` reales a partir de los `.example` con la API key
-   `logstash-ingesta-g2-3` (sin secretos en Git; ver `../seguridad/README.md`) y CA + `ssl_verification_mode => "full"`.
-4. **Metricbeat**: copiar `metricbeat.yml.example` y `modules.d/system.yml`, poner la API key
-   real y arrancar Metricbeat; comprobar el módulo `system` y los índices `metricbeat-*`.
+Los pasos completos (instalar Elasticsearch, unir los nodos con el token de unión e instalar
+Kibana, Logstash y Metricbeat) están en [`INSTALACION.md`](INSTALACION.md).
 
 ## Descubrimiento de nodos
 
