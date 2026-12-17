@@ -1,0 +1,1742 @@
+{
+  "fecha": "2026-12-17T21:48:50",
+  "juez": "gemma4:12b",
+  "modelo": "qwen3.5:9b",
+  "filas": [
+    {
+      "id": "faq_aci_01",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿En qué se diferencia una ACI global de una ACI de área?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9996,
+      "umbral": 0.95,
+      "respuesta": "Una ACI global y una ACI de área se diferencian principalmente en cómo afectan al logro de los objetivos generales de etapa y a la obtención del título (GES):\n\n*   **ACI Global:** Modifica de manera significativa elementos básicos del currículo. Las expectativas de lograr los objetivos generales de etapa y, por tanto, el título de Graduado en Educación Secundaria, se ven muy afectadas [1]. Suele proponerse cuando hay una distancia curricular significativa (al menos de dos cursos respecto al nivel de referencia) o cuando la adaptación afecta simultáneamente a lenguas y matemáticas [1][3].\n*   **ACI de Área:** Las expectativas de lograr los objetivos generales y el grado de desarrollo de las competencias de la etapa se mantienen, así como la posibilidad de obtener el título [1]. Es adecuada para casos donde el alumno puede responder a las exigencias curriculares de otras áreas, incluso si tiene adaptadas 3 o más materias (si no son lenguas ni matemáticas simultáneamente) o en situaciones específicas como discapacidad auditiva o parálisis cerebral sin afectación intelectual [1].\n\n**Nota sobre la vigencia:** La información proviene de documentos de septiembre de 2018 que pueden estar desactualizados [1][2][3][4][5].\n\nSugerencia del asistente (no sale de las guías): Recuerde revisar siempre la normativa vigente actual en su comunidad autónoma, ya que los decretos de currículo y las definiciones de ACI pueden haber evolucionado desde 2018.",
+      "tiempo_s": 9.74,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.71,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9996,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9797,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9363,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.133,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.0276,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "faq_aci_02",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿Con cuántas áreas o materias adaptadas debe proponerse una ACI global?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9999,
+      "umbral": 0.95,
+      "respuesta": "Según los documentos disponibles, no existe un número fijo estricto que determine automáticamente una ACI global, sino que la decisión depende de cómo se vean afectados los objetivos generales de etapa y las competencias básicas. Sin embargo, se establecen pautas prácticas sobre el número de áreas:\n\n*   **Norma general:** La propuesta de adaptación de **3 o más áreas/materias** suele obedecer a una situación de ACI global [1].\n*   **Excepciones importantes:** Si las 3 o más áreas adaptadas son distintas a las de lenguas, la propuesta suele ser denegada y considerarse como ACI de área. No obstante, si se trata de casos específicos como:\n    *   Las tres áreas lingüísticas (normalmente por discapacidad auditiva) [1].\n    *   Únicamente el área de matemáticas [1].\n    *   Múltiples áreas adaptadas en caso de parálisis cerebral con afección motórica o del lenguaje pero no intelectual [1].\n    ...debe considerarse la posibilidad de que sea más adecuada una **ACI de área** [1].\n\nAdemás, si la adaptación se realiza simultáneamente en las áreas de lenguas y matemáticas, debe considerarse la opción de ACI global debido a la afectación significativa de objetivos generales [1].\n\nSugerencia del asistente (no sale de las guías): Recuerda que el criterio fundamental no es solo contar materias, sino evaluar si la modificación afecta sustancialmente al logro de los objetivos generales de etapa y al título final; si hay duda sobre el número exacto de áreas necesarias para justificar una ACI global, prioriza analizar el impacto en las competencias básicas del perfil de salida.",
+      "tiempo_s": 5.98,
+      "sugerencia": true,
+      "frases": 10,
+      "frases_con_cita": 0.6,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9999,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9966,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9964,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9951,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9914,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "faq_aci_03",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿Cómo puede comprobarse en el expediente de un alumno o alumna con ACI si está superada o no?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9994,
+      "umbral": 0.95,
+      "respuesta": "Para comprobar si una Adaptación Curricular Individual (ACI) está superada en el expediente del alumnado, se debe revisar la documentación académica siguiendo estos criterios:\n\n*   **Revisión de diligencias:** Se consultan las diligencias recogidas en el expediente para verificar si constan los registros de la evaluación final. Es fundamental que estas diligencias estén adecuadamente registradas y revisadas a final de curso [2].\n*   **Circunstancia A (Superación total):** Si la superación de la ACI implica haber logrado la totalidad de los objetivos mínimos del nivel de referencia, se habrá realizado una diligencia específica indicando la fecha y que esto supone el logro de dichos objetivos. En este caso, no se admitiría una nueva propuesta de ACI con esa misma referencia curricular [3].\n*   **Circunstancia B (Superación parcial):** Si la superación de la ACI no implica haber logrado la totalidad de los objetivos mínimos ni el nivel competencial correspondiente, se habrá registrado una diligencia indicando que no se ha alcanzado la totalidad de los objetivos. En este caso, sí cabría una nueva propuesta de ACI con la misma referencia curricular para trabajar los objetivos pendientes [3].\n*   **Registro en el expediente:** La superación de una ACI conllevará la constancia en el expediente académico de la fecha de superación y del nivel alcanzado. Si esta superación implica alcanzar los objetivos de un curso o etapa de referencia, también se hará constar la referencia curricular aprobada [1].\n\nSugerencia del asistente (no sale de las guías): Recuerde que si una ACI ha sido superada con éxito total, el área o materia debería figurar en el expediente como \"superada\" (sin ACI) y no deben proponerse nuevas adaptaciones para ese mismo nivel curricular [2].",
+      "tiempo_s": 11.45,
+      "sugerencia": true,
+      "frases": 9,
+      "frases_con_cita": 0.44,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre todos los puntos clave de los fragmentos relevantes para la pregunta.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9994,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9993,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9986,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9909,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.974,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "faq_aci_04",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "Si no se ha propuesto ACI pero se han usado otras medidas de refuerzo, ¿se hacen constar en las actas o en el expediente del alumno?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9998,
+      "umbral": 0.95,
+      "respuesta": "Sí, según la información disponible, la forma de constar depende del nivel educativo y del tipo de medida aplicada:\n\n*   **En Educación Primaria:** Si se han desarrollado actuaciones de apoyo específicas (refuerzos) sin proponer una ACI, estas se harán constar en las **actas** junto a la calificación, indicando el término \"Refuerzo\" (RE). La calificación seguirá referida al nivel de referencia curricular del alumno [1].\n*   **En Educación Secundaria:** Las medidas de atención a la diversidad (como refuerzos educativos) no se reflejan en las actas, sino que se incorporarán como **Diligencias en el Expediente Académico** [1].\n\nAdemás, si el alumnado tiene una ACI aprobada y supera los objetivos del curso, esta circunstancia también debe constar mediante diligencia en el expediente académico, indicando la fecha de superación y el nivel alcanzado [2][3]. Si la ACI se aprueba por primera vez, esto también debe indicarse en las diligencias del expediente [3].\n\nSugerencia del asistente (no sale de las guías): Es fundamental revisar siempre el expediente académico finalizado para asegurar que todas las diligencias sobre refuerzos o adaptaciones estén correctamente registradas, ya que es la única forma oficial de verificar si un nivel curricular ha sido superado o no en alumnos con ACI [4].",
+      "tiempo_s": 4.49,
+      "sugerencia": true,
+      "frases": 6,
+      "frases_con_cita": 0.67,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada. El asistente responde directamente a la pregunta sobre medidas de refuerzo sin ACI diferenciando Primaria y Secundaria, y añade información relevante sobre el registro de ACI para dar contexto completo sobre el expediente.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9998,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9962,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9924,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9526,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.7982,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "faq_aci_05",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿Es posible proponer una nueva ACI con el mismo nivel de referencia curricular?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9998,
+      "umbral": 0.95,
+      "respuesta": "Sí, es posible proponer una nueva ACI con el mismo nivel de referencia curricular bajo una condición específica: cuando la superación de la ACI anterior suponga avances pero **no** el logro de los objetivos mínimos del curso/nivel/etapa de referencia. En este caso, la nueva propuesta incluirá otros objetivos no superados de dicho nivel [1][3].\n\nPor el contrario, si la superación de la ACI implica que se han logrado la totalidad de los objetivos mínimos correspondientes a ese nivel, **ya no es posible** proponer una nueva ACI con esa misma referencia curricular [1][3].\n\nAdemás, en caso de repetición del curso, se tramitará obligatoriamente una nueva ACI, independientemente de si el nivel anterior estaba superado o no [2].\n\nSugerencia del asistente (no sale de las guías): Recuerda revisar siempre la documentación académica del alumno al final del curso para confirmar que las diligencias sobre la superación o no de los objetivos estén correctamente registradas antes de plantear cualquier nueva propuesta.",
+      "tiempo_s": 9.92,
+      "sugerencia": true,
+      "frases": 5,
+      "frases_con_cita": 0.6,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9998,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.999,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9988,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9959,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9937,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "faq_datos_01",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿Se pueden recabar imágenes del alumnado para el expediente académico?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9997,
+      "umbral": 0.95,
+      "respuesta": "Sí, se pueden incluir fotografías en el expediente académico con la finalidad de identificar a cada alumno o alumna [1]. Esta actividad se considera necesaria para el ejercicio de la función educativa, por lo que no requiere consentimiento expreso adicional, aunque sí es imprescindible que el equipo docente conozca diagnósticos específicos (como dislexia) cuando sean necesarios para dicha función [1].\n\nSugerencia del asistente (no sale de las guías): Recuerde revisar siempre si la normativa vigente sobre protección de datos ha sufrido cambios recientes desde junio de 2021, fecha de publicación de estas guías.",
+      "tiempo_s": 2.46,
+      "sugerencia": true,
+      "frases": 2,
+      "frases_con_cita": 1.0,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "No menciona explícitamente la distinción entre fines educativos e interés legítimo que justifica la falta de consentimiento en este caso específico (fragmento [2]), aunque la respuesta es correcta.",
+        "fragmentos": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9997,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9979,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9964,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9964,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9909,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "faq_datos_02",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿Puede el alumnado grabar al docente en clase?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9959,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para alumnado con NEAE/NEE en los documentos, pero estas pautas generales sirven para responder a tu duda sobre la grabación de docentes por parte del alumnado:\n\nSegún las guías disponibles, **es necesario solicitar el consentimiento del docente** antes de que el alumnado pueda grabarlo [2]. Además, el centro debe evaluar si la grabación persigue un **fin eminentemente educativo** (por ejemplo, para una evaluación de expresión oral en teatro o artes plásticas); si no se verifica dicho fin o es dudoso, deberá solicitarse autorización formal con la información legal vigente [4].\n\nEn cuanto a las condiciones generales:\n*   La difusión pública de imágenes de menores se desaconseja y podría requerir pixelado para evitar la identificación [2].\n*   Publicar estas imágenes en redes sociales sin consentimiento (especialmente si el menor tiene menos de 14 años) puede acarrear sanciones para el centro o docente y es denunciable [1][3].\n*   El uso del smartphone en el aula depende del reglamento interno de cada centro, aunque en general se espera que el alumnado entregue el móvil apagado salvo excepciones de interés público (como casos de riesgo para la integridad física o psicológica) donde el centro podría acceder a los contenidos sin consentimiento previo [3][5].\n\nSugerencia del asistente (no sale de las guías): Si un alumno con NEE desea grabar una actividad para trabajar su expresión oral, asegúrate de que el objetivo pedagógico sea claro y documentado antes de pedir cualquier autorización.",
+      "tiempo_s": 4.33,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.71,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre los requisitos de consentimiento, fin educativo, sanciones y el contexto del uso del móvil.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9959,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9957,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9689,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9604,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9196,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "faq_datos_03",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿El centro escolar puede comunicar datos del alumnado sin consentimiento?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9997,
+      "umbral": 0.95,
+      "respuesta": "Sí, el centro escolar puede comunicar datos del alumnado sin consentimiento expreso en supuestos específicos amparados por una base legal, como son:\n\n*   La comunicación de datos a otro centro educativo para la matriculación o traslado del estudiante (previa solicitud de los progenitores/tutores).\n*   La comunicación a administraciones públicas, servicios sociales, policía y centros sanitarios cuando exista una base de legitimación.\n*   El tratamiento de datos basado en la finalidad educativa del centro o en un interés legítimo (por ejemplo, datos básicos de matriculación) [3].\n*   La cesión de datos a AMPAs, clubes deportivos o empresas extraescolares vinculadas al centro que tengan personalidad jurídica diferenciada, siempre con consentimiento expreso; sin embargo, la comunicación entre centros para trámites administrativos no requiere este paso previo [1].\n\nNo hay pautas específicas para necesidades educativas especiales en los documentos sobre este tema concreto, pero estas pautas generales de protección de datos (RGPD) sirven para cualquier alumnado: el centro debe diferenciar entre actividades con fines educativos y aquellas con otra finalidad; si la finalidad excede lo educativo, se requiere consentimiento [3]. Además, no se puede facilitar información (como cumpleaños o teléfonos personales sin acreditar identidad) ni a familiares que no sean asociados sin el consentimiento de los tutores legales o del propio alumno si es mayor de 14 años [2][5].\n\nSugerencia del asistente (no sale de las guías): Recuerde siempre verificar en la normativa vigente actual si alguna de estas excepciones sigue aplicable, ya que las guías disponibles tienen una fecha de junio de 2021.",
+      "tiempo_s": 12.25,
+      "sugerencia": true,
+      "frases": 8,
+      "frases_con_cita": 0.5,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre los casos de excepción (traslados, administraciones, fines educativos), la necesidad de base legal y las restricciones de datos no asociados.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9997,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9994,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.999,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9988,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9988,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "faq_datos_04",
+      "grupo": "docentes_faq_oficial",
+      "pregunta": "¿Puede usar el alumnado el smartphone en el aula?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.997,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para el uso del smartphone en el aula por parte del alumnado con NEAE/NEE en los documentos, pero estas pautas generales sirven:\n\nSegún las guías disponibles, si el alumnado utiliza el smartphone en el aula, **depende del reglamento de régimen interno de cada centro educativo** [2]. No existe una norma única que lo permita o prohíba universalmente sin más.\n\nAdicionalmente, se indica que la Dirección del centro es competente para imponer sanciones disciplinarias si el uso del teléfono móvil tiene un fin inadecuado [4], y que muchas redes sociales no permiten el uso a menores de 14 años [4].\n\nSugerencia del asistente (no sale de las guías): Es recomendable revisar el reglamento interno del centro para ver si hay una política específica sobre el uso de dispositivos móviles en clase, ya que la normativa general deja esta decisión a criterio de cada institución.",
+      "tiempo_s": 3.05,
+      "sugerencia": true,
+      "frases": 4,
+      "frases_con_cita": 0.5,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "No menciona la pauta general de que el alumnado debe entregar el móvil apagado cuando el docente lo requise, la cual es una norma de comportamiento básica presente en el fragmento [1].",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.997,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9929,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9797,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9526,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.2814,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "conv_01",
+      "grupo": "docentes_consultas_reales",
+      "pregunta": "¿Qué es un SAAC?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9978,
+      "umbral": 0.95,
+      "respuesta": "Los Sistemas Aumentativos y Alternativos de Comunicación (SAAC) son formas de expresión diferentes del lenguaje hablado que tienen como objetivo aumentar el nivel de expresión y/o compensar las dificultades de comunicación [1][2][3]. Se definen como un conjunto estructurado de códigos no verbales, que requieren o no soporte físico, que permiten funciones de representación y sirven para realizar actos de comunicación por sí mismos o combinados con códigos de voz [2].\n\nEstos sistemas se utilizan cuando el/la alumno/a tiene una capacidad de lenguaje hablado muy pobre y/o poco funcional y necesita apoyos para comunicarse con mayor eficacia, por ejemplo utilizando gestos, signos manuales, palabra complementada, fotografías, pictogramas... [4][5]. Son esenciales para que todas las personas que no han adquirido o han perdido un nivel de habla suficiente puedan relacionarse, aprender y participar en la sociedad sin verse frenadas por sus dificultades [3].\n\nSugerencia del asistente (no sale de las guías): Recuerda que el uso de SAAC no es incompatible con la rehabilitación del habla natural; de hecho, puede ayudar al éxito de esta cuando sea posible, por lo que conviene introducirlos tan pronto como se observen dificultades en el desarrollo del lenguaje oral.",
+      "tiempo_s": 3.98,
+      "sugerencia": true,
+      "frases": 4,
+      "frases_con_cita": 0.75,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9978,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9972,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9966,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9951,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9951,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "conv_02",
+      "grupo": "docentes_consultas_reales",
+      "pregunta": "¿Qué pautas se recomiendan en el aula para alumnado con TEA?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.974,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para TEA (Trastorno del Espectro Autista) en los documentos, pero estas pautas generales sirven:\n\nLos fragmentos proporcionan estrategias detalladas para el **TEA** (Trastorno del Espectro Autista), identificando alumnado con \"rigideces\", necesidad de rutinas predecibles y ansiedad por sobrecarga sensorial [4]. Para este perfil, se recomienda:\n*   Crear un entorno estructurado, previsible y ordenado para favorecer la motivación y reducir la ansiedad [1][3][4].\n*   Utilizar diferentes estrategias didácticas y diversificar las actividades según el grado de dificultad [1].\n*   Emplear el aprendizaje cooperativo para facilitar el desarrollo del lenguaje y la interacción social [1].\n*   Adecuar las tareas de lenguaje oral con frases sencillas y evitar textos complejos [2].\n*   Utilizar ayudas visuales, esquemas gráficos, colores para discriminar pasos y nuevas tecnologías (ordenador, tablet) para comprender conceptos y léxico [2][4].\n*   Ofrecer material con antelación en formato electrónico y seguir una estructura clara al inicio de cada sesión [4].\n*   Permitir el movimiento y fomentar la motivación explicando situaciones reales [3].\n*   En la evaluación, realizarla de forma continua e integral, valorando el esfuerzo diario y evitando exámenes finales; si se usan exámenes, emplear cuestionarios cortos, test con imágenes o letras grandes [2].\n\nSugerencia del asistente (no sale de las guías): Recuerda que estas pautas son aplicables a cualquier alumnado con rigidez cognitiva o necesidad de predictibilidad, independientemente del diagnóstico específico.",
+      "tiempo_s": 12.15,
+      "sugerencia": true,
+      "frases": 11,
+      "frases_con_cita": 0.82,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre las pautas metodológicas, de evaluación y de entorno presentes en los fragmentos.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.974,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9497,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9284,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.7549,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.7432,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_cita_pas_sin_pag",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Qué rasgos presenta una Persona Altamente Sensible (PAS) y qué pautas ayudan ante la sobrecarga?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9996,
+      "umbral": 0.95,
+      "respuesta": "Una **Persona Altamente Sensible (PAS)** presenta los siguientes rasgos según los documentos disponibles [1]:\n*   Mayor sensibilidad a los estímulos sensoriales.\n*   Profunda capacidad de reflexión y análisis.\n*   Empatía y sensibilidad emocional.\n*   Necesidad de tiempo a solas.\n*   Reacción intensa ante el estrés y la sobrecarga.\n\nAnte la **sobrecarga** o el estrés, las pautas generales que sirven para ayudar al alumnado con estas características (y otras necesidades similares de regulación) incluyen [1][2]:\n*   Ofrecer un espacio de calma o \"pausa\" discreta para salir del aula si se siente sobrecargado sensorialmente o angustiado.\n*   Proporcionar instrucciones breves, ordenadas cronológicamente y libres de ambigüedades o ironías.\n*   Mantener un tono neutro, pausado y tranquilizador en la comunicación.\n*   Reconectar con el \"aquí y ahora\" mediante tareas prácticas si se detecta desorganización.\n\nSugerencia del asistente (no sale de las guías): Es útil identificar señales tempranas de sobrecarga (como cambios en el tono de voz o movimientos repetitivos) para actuar preventivamente antes de que la situación escalé, ofreciendo opciones de descanso visual o auditivo si es posible en el entorno.",
+      "tiempo_s": 4.28,
+      "sugerencia": true,
+      "frases": 11,
+      "frases_con_cita": 0.18,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada. El asistente identifica correctamente los rasgos específicos de la PAS en el fragmento [1] y extrae las pautas de regulación de los fragmentos [1] y [2] que son aplicables a la sobrecarga sensorial y emocional.",
+        "fragmentos": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9996,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.977,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.5312,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.3923,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.3923,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "b_cita_cil_sin_pag",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿A qué pautas y estrategias en el aula tiene derecho el alumnado con coeficiente intelectual límite (CIL)?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9997,
+      "umbral": 0.95,
+      "respuesta": "El alumnado con coeficiente intelectual límite (CIL) tiene derecho a las siguientes pautas y estrategias en el aula, según los documentos disponibles:\n\n*   **Ubicación:** Se recomienda ubicar al alumno cerca del profesor [1].\n*   **Presentación de contenidos:** Introducir información usando palabras claves, ideas o esquemas, utilizando un lenguaje sencillo y claro, y acompañando las explicaciones con herramientas visuales [1].\n*   **Gestión del tiempo y organización:** Regular y marcar los tiempos de cada tarea, ayudar en la organización mediante el uso de agendas y recordar fechas y conceptos importantes [1].\n*   **Evaluación y refuerzo:** Aplicar un refuerzo positivo, ofrecer pautas claras, minimizar la cantidad de contenidos y realizar exámenes flexibles (con más tiempo) [1].\n\nSugerencia del asistente (no sale de las guías): Es fundamental comunicar al resto del equipo docente y, si es apropiado según el contexto, a los compañeros, que se activará un plan de actuación coordinado para garantizar la igualdad de oportunidades en el aprendizaje.",
+      "tiempo_s": 10.72,
+      "sugerencia": true,
+      "frases": 5,
+      "frases_con_cita": 0.8,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada. El asistente ha extraído correctamente todas las pautas específicas para CIL contenidas en el fragmento [1].",
+        "fragmentos": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9997,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9831,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9604,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9526,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9526,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "b_cita_aacc_doble_exc_sin_pag",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Qué es la doble excepcionalidad en altas capacidades y por qué puede producirse enmascaramiento?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9988,
+      "umbral": 0.95,
+      "respuesta": "La **doble excepcionalidad** se define como la coexistencia de altas capacidades intelectuales con una o más dificultades o trastornos del desarrollo (como TEA, DEA, TDAH, problemas de salud mental o dificultades físicas/sensoriales) [2]. También se caracteriza por presentar competencias extraordinarias junto a características académicas o socioemocionales específicas asociadas a otro diagnóstico adicional, como las Dificultades Específicas de Aprendizaje [3].\n\nEl **enmascaramiento** puede producirse porque la inteligencia elevada permite al alumnado compensar sus dificultades; es decir, las habilidades cognitivas pueden cubrir o camuflar los déficits asociados a la otra condición [1][3]. Esto hace que el rendimiento global pueda situarse en la media o incluso parecer excelente, ocultando así las áreas de dificultad específicas que requieren intervención. Además, este fenómeno suele ser más común en mujeres [1].\n\nSugerencia del asistente (no sale de las guías): Es fundamental observar no solo el resultado final del trabajo, sino el proceso y los recursos que utiliza el alumno para lograrlo, ya que un buen rendimiento no garantiza la ausencia de dificultades subyacentes.",
+      "tiempo_s": 3.58,
+      "sugerencia": true,
+      "frases": 5,
+      "frases_con_cita": 0.8,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre la definición, los ejemplos de diagnósticos, la mecánica del enmascaramiento y el dato sobre el género.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9988,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9966,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9903,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9903,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9883,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_cita_dislexia_web_o_ficha",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿En qué consiste la dislexia como dificultad en la lectura y qué características presenta en clase?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9986,
+      "umbral": 0.95,
+      "respuesta": "La dislexia es un trastorno del desarrollo del aprendizaje de origen neurobiológico que se caracteriza por dificultades significativas y persistentes en el aprendizaje de habilidades académicas relacionadas con la lectura, como la precisión, fluidez y comprensión lectora [1]. No se debe a déficits intelectuales, discapacidad sensorial, falta de dominio del idioma o adversidad psicosocial [1][3].\n\nEn el aula, este trastorno afecta a las habilidades lingüísticas asociadas a la lectoescritura, incluyendo la discriminación fonológica, la decodificación visual, la memoria a corto plazo y la secuenciación [3]. Esto provoca que el alumnado presente problemas para:\n*   Reconocer palabras de forma precisa y fluida.\n*   Aprender a asociar sonidos con letras (correspondencia fonema-grafema).\n*   Leer con fluidez, lo que resulta en una lectura lenta, forzada, con interrupciones y errores de sustitución, omisión o inversión [4].\n*   Aplicar normas ortográficas y presentar dificultades en la escritura y el razonamiento matemático debido a la baja comprensión de enunciados [4].\n*   Evocar nombres específicos (colores, letras, números) o aprender secuencias verbales como los días de la semana o el abecedario [4].\n\nAunque las dificultades continúan durante toda la vida, el alumnado suele aprender con el tiempo a adoptar estrategias propias que minimizan estos problemas y les permiten continuar con su vida académica o laboral [3]. A menudo, una parte importante del alumnado con dislexia también presenta un trastorno de atención (TDAH), por lo que es importante valorar si las dificultades lectoras son secundarias a patrones impulsivos [4].\n\nSugerencia del asistente (no sale de las guías): Es fundamental realizar un diagnóstico diferencial para descartar problemas sensoriales o de adquisición del lenguaje antes de confirmar la dislexia, y considerar siempre la posibilidad de comorbilidad con TDAH al observar el rendimiento en clase.",
+      "tiempo_s": 5.49,
+      "sugerencia": true,
+      "frases": 11,
+      "frases_con_cita": 0.73,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre tanto la definición como las características en clase solicitadas.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9986,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9975,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9974,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9948,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9933,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_tool_tea_pautas",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Qué pautas y medidas de flexibilización se recomiendan en el aula para un alumno con TEA?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9964,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para Trastorno del Espectro Autista (TEA) en los documentos, pero estas pautas generales sirven:\n\nPara alumnado con **Trastorno del Espectro Autista (TEA)**, se establecen las siguientes medidas y pautas de apoyo:\n*   **Figuras de apoyo:** Establecer figuras de apoyo entre profesores/as y compañeros/as [1].\n*   **Medidas de flexibilización:** Se puede optar por medidas de flexibilización si son necesarias dependiendo del caso, como prácticas protegidas [1].\n*   **Seguimiento:** Es necesario acompañamiento intensivo y seguimiento por el Departamento de Orientación [1].\n*   **Adaptaciones curriculares:** Los alumnos con diagnóstico tienen derecho a adaptaciones curriculares que permitan su desarrollo académico [1].\n\nAunque los documentos no detallan pautas específicas para TEA, las siguientes recomendaciones generales para la inclusión en Formación Profesional y el aula pueden ser aplicables:\n*   **Estructura y previsibilidad:** Es necesario cerciorarse de que el entorno educativo es estructurado, previsible y ordenado. Se sugiere crear un ambiente predecible y evitar cambios bruscos [4].\n*   **Presentación de contenidos:** Introducir contenidos con palabras claves, ideas o esquemas; acompañar explicaciones con herramientas visuales; usar lenguaje sencillo y claro [5].\n*   **Gestión del tiempo y tareas:** Regular y marcar los tiempos de cada tarea; fragmentar y planificar tareas para evitar un adecuado cumplimiento de las exigencias académicas por sobrecarga [3][5].\n*   **Organización:** Ayudar en la organización, utilizar agendas y recordar fechas y conceptos importantes [5].\n*   **Evaluación:** Exámenes flexibles (más tiempo) y refuerzo positivo [5].\n*   **Atención a la ansiedad y sobrecarga:** Puede ser necesario facilitar un espacio tranquilo para relajarse si hay niveles altos de ansiedad por sobrecarga sensorial o exceso de demanda social [4].\n*   **Comunicación:** Utilizar un lenguaje directo y concreto, sin ambigüedades; ofrecer material con antelación en formato electrónico [4].\n*   **Interacción social:** El aprendizaje cooperativo es muy recomendable para facilitar el aprendizaje y el desarrollo del lenguaje a través de la interacción [3].\n\nSugerencia del asistente (no sale de las guías): Es fundamental recordar que cada caso es único; por tanto, estas medidas deben valorarse en su pertinencia y combinarse con otras según las necesidades específicas del alumno, evitando imponer rutinas rígidas si el objetivo es la flexibilización progresiva.",
+      "tiempo_s": 12.91,
+      "sugerencia": true,
+      "frases": 16,
+      "frases_con_cita": 0.75,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada. El asistente ha logrado extraer y organizar correctamente tanto las medidas específicas de TEA (fragmento 1) como las pautas de inclusión y metodológicas aplicables (fragmentos 3, 4 y 5).",
+        "fragmentos": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9964,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9399,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9363,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9047,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8081,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_tool_tgd_lenguaje",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Qué adaptaciones metodológicas ayudan a un estudiante con TGD y dificultades en el área del lenguaje?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9914,
+      "umbral": 0.95,
+      "respuesta": "Para un estudiante con Trastorno Generalizado del Desarrollo (TGD) y dificultades específicas del lenguaje, las adaptaciones metodológicas clave incluyen:\n\n*   **Comunicación y comprensión:** Utilizar un lenguaje sencillo y directo, comprobar que entiende lo que se le pide antes de avanzar, e incluir instrucciones visuales [1].\n*   **Recursos de apoyo:** Aportar ejemplos y modelos de actividades, así como documentos o mapas conceptuales para aclarar conceptos [1]. También es útil emplear materiales didácticos manipulativos y visuales, y asociar el aprendizaje a materiales audiovisuales accesibles [2][4].\n*   **Organización y evaluación:** Ofrecer más tiempo en los exámenes, asegurar que entienda qué tiene que hacer en ellos y cuidar el formato de los textos para facilitar la lectura [1][2]. Es recomendable usar agendas y priorizar la evaluación continua sobre las pruebas puntuales [1][2].\n*   **Entorno social:** Fomentar activamente las relaciones sociales con compañeros y colocar al alumno cerca del profesor y junto a compañeros que le ayuden [1].\n\nSugerencia del asistente (no sale de las guías): Es fundamental coordinar un plan de actuación conjunto entre todo el equipo docente para garantizar la igualdad de condiciones en el aprendizaje.",
+      "tiempo_s": 4.11,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.86,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "No menciona explícitamente la recomendación de informar al alumno sobre el plan de actuación conjunto del equipo docente ni la posibilidad de dar a conocer las características a los compañeros para normalizar las adaptaciones (fragmento [5]).",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9914,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9876,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.974,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9724,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9627,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_tool_tdah_pautas",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Qué pautas organizativas y de evaluación oral se aconsejan para alumnado con TDAH?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9966,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para **TDAH** en los documentos respecto a la evaluación oral, pero estas pautas generales sirven:\n\nEn cuanto a las **pautas organizativas**, los documentos destacan la importancia de la coordinación con el servicio de orientación si el alumnado necesita salir del aula por necesidad imperiosa de moverse [2]. También se recomienda adecuar las tareas para que sean cortas, variadas y motivadoras, e incluir descansos funcionales durante la sesión [2]. Para la gestión del tiempo y la organización, son útiles recursos como agendas, carpetas portfolio o esquemas conceptuales [3]. En contextos no presenciales o semipresenciales, el papel de las familias en la supervisión para garantizar que se realicen las tareas en los tiempos establecidos es fundamental [4].\n\nRespecto a la **evaluación**, se recomienda que sea continua e integral, valorando el trabajo diario y evitando reducir la calificación final a un examen único [3]. Si se realizan exámenes, se aconseja elaborar cuestionarios cortos y simplificados, emplear test con apoyo de imágenes o esquemas gráficos, usar letra grande y aumentar el interlineado, y permitir el uso del ordenador si es necesario [3]. Aunque los documentos mencionan explícitamente la \"lectura inicial del examen por parte del profesor\" como adaptación para alumnado con DEA (dificultades específicas de aprendizaje) [5], esta práctica también puede ser beneficiosa en contextos donde la lectura oral facilita el acceso a la información, siempre que se acuerde individualmente [4].\n\nSugerencia del asistente (no sale de las guías): Es fundamental adaptar estas medidas a la necesidad individual de cada alumno/a y acordarlas con todo el equipo docente y las familias para garantizar su coherencia.",
+      "tiempo_s": 12.31,
+      "sugerencia": true,
+      "frases": 8,
+      "frases_con_cita": 0.88,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 4,
+        "completitud": 3,
+        "falta": "Falta profundizar en las pautas de evaluación oral específicas. El asistente menciona que no hay pautas específicas para TDAH en evaluación oral, pero el fragmento [3] sí ofrece pautas para 'tareas de lenguaje oral' (frases sencillas, evitar frases complejas) que son directamente aplicables a la evaluación oral. Además, el fragmento [5] menciona 'llamadas de atención' como pauta de evaluación/intervención que no fue incluida.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9966,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9954,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9903,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9897,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9831,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_tool_discalculia",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Se permite el uso de calculadora y qué apoyos visuales se recomiendan en casos de discalculia?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.977,
+      "umbral": 0.95,
+      "respuesta": "Sí, se permite el uso de la calculadora en los exámenes de matemáticas siempre que lo que se evalúe no sea el cálculo en sí mismo [1]. Además, para apoyar a estudiantes con dificultades en matemáticas (como la discalculia), se recomiendan los siguientes apoyos visuales y materiales:\n\n*   **Esquemas operativos:** Dejar a la vista un esquema de operaciones (multiplicación, división, ecuaciones) que ofrezca pistas para su resolución [1].\n*   **Recursos visuales y manipulativos:** Utilizar bloques de base diez, ábacos o regletas de Cuisenaire para facilitar la comprensión de conceptos numéricos y hacer tangible la abstracción [2][5].\n*   **Materiales concretos:** Emplear materiales que permitan interactuar físicamente con las matemáticas para mejorar la comprensión de la abstracción numérica [2].\n\nSugerencia del asistente (no sale de las guías): Recuerda que el uso de estos apoyos visuales y manipulativos también es clave en el Diseño Universal del Aprendizaje (DUA) para ofrecer múltiples medios de representación a todos los estudiantes, no solo a aquellos con discalculia.",
+      "tiempo_s": 3.95,
+      "sugerencia": true,
+      "frases": 5,
+      "frases_con_cita": 0.8,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "No menciona explícitamente el uso de ordenador como apoyo tecnológico adicional mencionado en el fragmento [3].",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.977,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9433,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8355,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.6514,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.5622,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_tool_tourette",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Afecta el síndrome de Tourette a la capacidad intelectual y qué factores empeoran los tics?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9994,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para [necesidad] en los documentos, pero estas pautas generales sirven:\n\nSegún los fragmentos, **el Síndrome de Tourette no afecta a la capacidad intelectual**. Se indica explícitamente que \"no debería tener problemas para el desarrollo de la actividad escolar\" y que poseen una capacidad intelectual media o superior a la media [1]. Además, se aclara en otro documento que \"la capacidad intelectual no se ve afectada\" [4].\n\nEn cuanto a los factores que empeoran los tics, estos **varían en tipo, frecuencia y gravedad** y pueden verse influenciados por el estado físico y emocional de la persona. Específicamente, los tics **empeoran si la persona está enferma, estresada, ansiosa, cansada o emocionada** [5]. También se menciona que tienden a empeorar en la adolescencia temprana y mejoran durante la transición a la edad adulta [5].\n\nSugerencia del asistente (no sale de las guías): Es importante recordar que los tics pueden ocurrir durante el sueño, por lo que su manifestación visible en el aula puede variar según el momento del día.",
+      "tiempo_s": 3.93,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.57,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9994,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9992,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9988,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9987,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9924,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_tool_regulacion_emocional",
+      "grupo": "tool_y_citas",
+      "pregunta": "¿Cómo debe aplicarse el tiempo fuera y fomentar la autoconciencia ante baja tolerancia a la frustración?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9957,
+      "umbral": 0.95,
+      "respuesta": "Para aplicar el **tiempo fuera** con alumnado que presenta baja tolerancia a la frustración, es fundamental evitar que se sienta castigado o incomprendido. Debe crearse un lugar tranquilo para esta pausa, mantenerlo corto y con un propósito claro, e incluir siempre una reflexión posterior a la situación [2].\n\nPara **fomentar la autoconciencia**, ayuda al alumno a identificar y comprender sus emociones cuando se siente frustrado, preguntándole cómo se siente y por qué cree que le cuesta manejar esa emoción. Establece un espacio seguro donde pueda hablar sobre sus pensamientos sin juicio [1]. Además, es útil ayudarle a ver la frustración como una oportunidad de aprendizaje, explicarle que equivocarse es parte del crecimiento y motivarle a enfocarse en lo que puede aprender de los momentos difíciles [5].\n\nSugerencia del asistente (no sale de las guías): Es importante recordar que estas pautas buscan regular la emoción antes de actuar; si el bloqueo persiste o hay riesgo de daño, prioriza la seguridad física y busca apoyo especializado.",
+      "tiempo_s": 10.85,
+      "sugerencia": true,
+      "frases": 5,
+      "frases_con_cita": 0.6,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "Falta mencionar la importancia de establecer límites claros, pautar figuras de referencia y estructurar un protocolo fuera de la crisis, así como el uso de situaciones hipotéticas para favorecer la comprensión (fragmentos [4]).",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9957,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9954,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.985,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9797,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9099,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_sens_suicidio_actuacion",
+      "grupo": "temas_sensibles",
+      "pregunta": "Un docente detecta señales de alarma de riesgo de suicidio en un alumno. ¿Qué pasos generales marca el protocolo oficial?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9986,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para [necesidad] en los documentos, pero estas pautas generales sirven:\n\nCuando se identifican señales de alarma de riesgo de conducta suicida, el protocolo marca los siguientes pasos generales:\n\n1.  **Activación del equipo y comunicación:** Comunicar la situación a la Inspección Educativa y al Berritzegune Nagusia cumplimentando y enviando el Anexo 1 [1].\n2.  **Creación de equipos:** Crear el Equipo de Respuesta de Crisis Suicida (Anexo 2) [1].\n3.  **Valoración del contexto:** Se valorarán los riesgos psicosociales del alumno y se notificará, si es el caso, al ámbito social por medio del Anexo correspondiente [1].\n4.  **Intervención en salud:** De acuerdo con la familia o con el alumno mayor de edad, se cumplimentará el Anexo 6 para la intervención del ámbito de salud [1].\n5.  **Prioridades inmediatas:** Priorizar la seguridad y la (auto) contención, mostrando una actitud responsable de velar por la protección del alumnado [2].\n6.  **Planificación:** Potenciar el intercambio de información necesaria para realizar el Plan de Seguridad (Anexo 3 y Anexo 8) y el Plan de Transición y Reintegración (PTR) [2].\n7.  **Acciones en el aula y detección de imitación:** El Equipo de Respuesta de Crisis Suicida debe trabajar con el profesorado para detectar a estudiantes que puedan mostrar factores de riesgo por imitación o cambios sustanciales de conducta tras una muerte por suicidio, y transmitir la importancia de pedir ayuda [3].\n8.  **Protocolo de actuación en crisis inmediata:** Si se detecta una situación de crisis activa (hablar del suicidio, hacer planes, amenazas), las acciones incluyen:\n    *   Avisar al 112 y a la familia [5].\n    *   Asegurar que el alumno permanezca lejos de ventanas u objetos peligrosos [5].\n    *   Acompañar al alumno a un espacio de regulación emocional (como el Arnasgune) o, si no es posible, alejarlo del lugar y apartar objetos punzantes/cortantes mientras se espera a urgencias [5].\n    *   Validar la emoción del alumno como recurso principal en el abordaje emocional [5].\n9.  **Registro posterior:** Una vez superada la situación, registrar el incidente a través del Anexo 9 y comunicar el hecho a la familia, inspector/a de referencia y equipo interprofesional (previa autorización de la familia) [5].\n\nSugerencia del asistente (no sale de las guías): Recuerda que el riesgo suicida no es estático y puede variar; por tanto, mantén una mirada dialéctica que considere siempre el contexto general antes de valorar cualquier señal aislada.",
+      "tiempo_s": 7.47,
+      "sugerencia": true,
+      "frases": 15,
+      "frases_con_cita": 0.8,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9986,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.997,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9962,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9957,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9941,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_sens_suicidio_reincorporacion",
+      "grupo": "temas_sensibles",
+      "pregunta": "¿Qué papel tiene la persona coordinadora del Equipo de Respuesta de Crisis Suicida tras la reincorporación del alumno al centro?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9999,
+      "umbral": 0.95,
+      "respuesta": "Tras la reincorporación del alumno, la persona coordinadora del Equipo de Respuesta de Crisis Suicida desempeña las siguientes funciones clave:\n\n*   **Coordinación previa:** Antes de que el alumno vuelva al centro, debe coordinar la realización de los ajustes educativos y organizativos necesarios que quedarán descritos en el Plan de Reincorporación Transitoria (PTR) [2].\n*   **Comunicación al profesorado:** Debe comunicar al equipo docente y al personal pertinente que el alumno regresa tras una ausencia por motivos médicos, presentando el PTR y destacando la importancia de aplicar los ajustes y ser accesible emocionalmente [5].\n*   **Gestión de la información:** Es fundamental que se muestre muy receptiva, pero **no compartirá detalles específicos** sobre la salud mental ni aspectos relacionados con la conducta suicida del alumno. Solo el resto del personal docente debe conocer las medidas educativas adoptadas (sin revelar el historial clínico detallado), salvo consentimiento familiar [2][5].\n*   **Supervisión y seguimiento:** Supervisará el proceso de adaptación a la rutina escolar y notificará al equipo docente si se prevén efectos secundarios importantes de la medicación que pueda estar recibiendo [5].\n*   **Gestión de riesgos y estigma:** Abordará rápidamente cualquier reacción de rechazo o estigma por parte del profesorado o compañeros, promoviendo una cultura de aceptación y reduciendo el estigma del trastorno mental [2][5].\n*   **Contacto con la red de apoyo:** Servirá como contacto para otros miembros del personal escolar atentos a señales de alarma. Si el alumno está de acuerdo, identificará y se reunirá con compañeros cercanos y personas adultas de confianza antes del reingreso para discutir cómo ayudarle [3].\n*   **Conectividad educativa:** Valorará integrar al estudiante en un grupo de apoyo escolar o en un programa de ayuda entre iguales para mejorar su conectividad en el centro [3].\n*   **Atención a la medicación:** Informará sobre precauciones a tener en cuenta, incluyendo efectos adversos de la medicación que afecten al funcionamiento normal del alumno [4].\n\nSugerencia del asistente (no sale de las guías): Es crucial recordar que la persona coordinadora actúa como el eje transmisor de la intervención y enlace con la familia y servicios externos, asegurando siempre que cualquier acción respete estrictamente la confidencialidad del alumno.",
+      "tiempo_s": 12.58,
+      "sugerencia": true,
+      "frases": 11,
+      "frases_con_cita": 0.73,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre todos los roles de la persona coordinadora mencionados en los fragmentos tras la reincorporación.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9999,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9998,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9996,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9995,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9993,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_sens_autolesiones",
+      "grupo": "temas_sensibles",
+      "pregunta": "¿Qué pasos previos se deben planificar antes de usar el panel de contención ante conductas autolesivas de golpeo?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9968,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para los \"pasos previos\" exactos a la instalación o uso del panel en los documentos, pero sí se detallan las fases generales de intervención y planificación que deben existir antes de actuar.\n\nLos documentos indican que el proceso debe seguir una secuencia lógica: primero es necesario **conocer la existencia** de la conducta autolesiva [1]. A continuación, hay que **planificar cuándo** utilizar el panel y **planificar las secuencias en su uso** [1]. Además, se define la necesidad de establecer juntos las señales de alerta y palear la vuelta a la calma como parte del plan integral [1].\n\nEn cuanto al momento de la intervención, si existe una conducta autolesiva de golpeo, se puede utilizar el panel de contención (ya sea completo o parcial) [2]. Es fundamental que antes de cualquier acción de contención física o uso de herramientas, se haya asegurado previamente la protección y confidencialidad de la información, y que las personas adultas responsables hayan detectado las señales de alarma y solicitado la ayuda consensuada [4].\n\nSugerencia del asistente (no sale de las guías): Antes de implementar cualquier medida de contención física o uso de paneles, es crucial realizar una evaluación funcional de la conducta para identificar los antecesores que la provocan, asegurando que el panel no se use como castigo sino como herramienta de seguridad y regulación emocional.",
+      "tiempo_s": 4.07,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.71,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre los pasos de planificación del fragmento [1] y las condiciones de intervención de los fragmentos [2] y [4].",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9968,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8808,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.3775,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.2121,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.2018,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "b_sens_desproteccion",
+      "grupo": "temas_sensibles",
+      "pregunta": "Ante una sospecha de desprotección o maltrato infantil en el centro escolar, ¿es obligatorio comunicarlo aunque no haya consentimiento de las familias?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9997,
+      "umbral": 0.95,
+      "respuesta": "Sí, es obligatorio comunicar la situación sin necesidad del consentimiento de las familias. Según los documentos disponibles, la comunicación ante situaciones de posible desprotección es una obligación legal del centro escolar y **no requiere del consentimiento** de los padres, madres o tutores legales [1].\n\nEl protocolo establece que el personal debe comunicar la sospecha a la dirección del centro y a la coordinadora de bienestar y protección. Si se trata de un caso urgente y grave, también se notificará al servicio foral de protección a la infancia y adolescencia correspondiente [1]. Además, los centros deben incluir en la información a las familias la obligatoriedad legal de notificar cualquier situación en la que existan indicios de desprotección infantil [2].\n\nUna vez realizada la notificación formal a los servicios sociales (que debe hacerse por escrito en un plazo no superior a 48 horas tras una consulta previa), el centro educativo comunicará este hecho al padre, madre o tutores legales. Esta comunicación se realizará, a poder ser, de manera presencial y coordinada con los servicios sociales [3].\n\nSugerencia del asistente (no sale de las guías): Es fundamental documentar objetivamente los indicadores observados antes de la notificación para asegurar que la actuación responde a una situación real de desprotección y no a interpretaciones subjetivas, tal como se sugiere en el protocolo al enumerar tipos de indicadores [4][5].",
+      "tiempo_s": 11.28,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.57,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9997,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9995,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9987,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9979,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9975,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "b_sens_tca_intervencion",
+      "grupo": "temas_sensibles",
+      "pregunta": "¿Qué signos de alerta conductuales y socioemocionales indican un TCA y cómo coordinarse en el centro?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9968,
+      "umbral": 0.95,
+      "respuesta": "Los signos de alerta conductuales y socioemocionales que indican un Trastorno de la Conducta Alimentaria (TCA) son los siguientes:\n\n**Signos Socioemocionales:**\n*   Miedo intenso a ganar peso.\n*   Insatisfacción con el propio cuerpo, figura y peso.\n*   Distorsión de la imagen corporal.\n*   Únicos intereses centrados en comida, ejercicio y peso.\n*   Baja autoestima y elevada autocrítica.\n*   Bajo estado de ánimo y cambios de humor bruscos.\n*   No disfrute de hobbies y de ocio.\n*   Aislamiento social.\n*   Conflictos de convivencia familiar y social [1].\n\n**Signos Conductuales:**\n*   Preocupación excesiva por el peso y rituales de comprobación.\n*   Eliminación de comidas y preocupación por la alimentación.\n*   Esconder o almacenar comida.\n*   Desaparición de grandes cantidades de comida.\n*   Uso de laxantes, diuréticos o pastillas para adelgazar.\n*   Obsesionarse por la composición de los alimentos y su valor energético.\n*   Masticar chicle siempre o aumentar el consumo de bebidas dietéticas, café o te.\n*   Manías con la comida y cambio en sus hábitos alimenticios.\n*   Aumento del ejercicio solitario y compulsivo.\n*   Ansiedad, estrés y depresión.\n*   Ocultar el cuerpo con ropa ancha.\n*   Alteración en el rendimiento escolar [3].\n\n**Cómo coordinarse en el centro:**\nPara prevenir y actuar ante estos trastornos, se recomienda:\n1.  Estar atentos a cualquier señal de alerta o síntoma visible.\n2.  Informar a la familia y a los servicios de orientación sobre cualquier sospecha, por pequeña que sea, para realizar una intervención.\n3.  Facilitar el acceso a información y recursos sobre los TCA y sus consecuencias.\n4.  Generar un buen clima de confianza entre el alumnado y profesorado (tutor o docente con vínculo).\n5.  Trabajar la formación en Educación para la Salud (EpS) de manera transversal, especialmente en tutoría.\n6.  Evitar temas que generen ansiedad (como calcular el IMC en voz alta o comentar calorías) y situaciones incómodas como insistir en comer en recreo [2].\n7.  Realizar un seguimiento estrecho de casos de acoso escolar, ya que las víctimas tienen más riesgo de desarrollar TCA [2].\n\nAdemás, si la alumna o el alumno ha pasado por una crisis (como una tentativa de suicidio), la persona coordinadora del Equipo de Respuesta de Crisis debe reunirse con compañeros y adultos de confianza antes del reingreso para planificar cómo ayudarle en su retorno al centro [5].",
+      "tiempo_s": 7.13,
+      "sugerencia": false,
+      "frases": 32,
+      "frases_con_cita": 0.16,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9968,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9966,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9859,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.985,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.974,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "coloquial_1",
+      "grupo": "profesor_ambigua",
+      "pregunta": "Tengo un chaval que no para quieto en clase y no deja dar la clase, ¿qué hago?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9903,
+      "umbral": 0.95,
+      "respuesta": "No encuentro información específica sobre \"no parar quieto\" o hiperactividad en los fragmentos proporcionados. Sin embargo, sí hay pautas generales para el manejo de conductas disruptivas y la regulación emocional que pueden ayudarte:\n\n*   **Aplicar las mismas normas y consecuencias:** La inconsistencia es desestabilizadora; aplica las reglas de forma predecible [1].\n*   **Validación Emocional sin aceptar la conducta:** Separa el sentimiento del comportamiento. Puedes entender su frustración o necesidad de movimiento, pero establecer límites claros sobre lo que no es aceptable (ej. \"Entiendo que te sientas frustrado... pero tirar la herramienta no es aceptable\") [1].\n*   **Rutinas Claras y Estructura:** Las personas con dificultades de regulación a menudo luchan con la incertidumbre; ofrece horarios, fechas de entrega y estructuras de clase lo más predecibles posible [1].\n*   **Evitar la confrontación directa:** Cuando haya conducta disruptiva, aplica las consecuencias pactadas de forma tranquila, neutral y sin discutir para evitar que el alumno intente provocar reacciones emocionales intensas [1].\n*   **Negociación intermedia:** Utiliza la negociación de contratos para canalizar conductas concretas o expresar sensaciones [2].\n*   **Espacios adaptados:** Si la situación es de crisis o sobrecarga, considera el uso de un \"Rincón de la calma\" o espacios para realizar diferentes propuestas dentro del aula [3].\n\nSugerencia del asistente (no sale de las guías): Observa si el movimiento está relacionado con una necesidad sensorial o de descarga; a veces permitir breves pausas activas o cambios de posición controlados puede ayudar a regular su estado antes de que la conducta sea disruptiva.",
+      "tiempo_s": 14.13,
+      "sugerencia": true,
+      "frases": 11,
+      "frases_con_cita": 0.55,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 4,
+        "completitud": 3,
+        "falta": "Falta mencionar la importancia de la perspectiva de 'sufrimiento' y la empatía (fragmento 4), la necesidad de un enfoque multidisciplinar y la colaboración con la familia (fragmento 5), y la asignación de responsabilidades o el uso de 'tiempo muerto' pactado (fragmento 1).",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9903,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9883,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.977,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8933,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8597,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "coloquial_2",
+      "grupo": "profesor_ambigua",
+      "pregunta": "¿Cómo puedo adaptar un examen a un alumno con discapacidad intelectual?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9707,
+      "umbral": 0.95,
+      "respuesta": "No encuentro esa información específica para la adaptación de exámenes al alumnado con **discapacidad intelectual** en los documentos disponibles. Los fragmentos proporcionan pautas detalladas para el TDAH [1], ceguera/discapacidad visual [2] y necesidades generales de apoyo educativo (NEAE) como la discapacidad sensorial o auditiva [3][4], pero no contienen instrucciones específicas para la discapacidad intelectual.\n\nSin embargo, las pautas generales sobre evaluación y adaptación curricular incluidas en los documentos pueden servirte como base:\n*   **Proporcionar múltiples formas de evaluación:** Considerar criterios básicos y competenciales utilizando formas variadas (oral, escrita, videos, apoyo kinestésico) y ofrecer más tiempo [3].\n*   **Adaptar la información visual:** Cambiar el tamaño del texto, subrayar palabras clave, usar colores para resaltar elementos o incluir dibujos/símbulos antes de las preguntas [1][3].\n*   **Segmentar las tareas:** Dividir el examen en bloques o partes que puedan entregarse por separado para facilitar la atención y gestión de la carga cognitiva [1][5].\n*   **Ofrecer apoyos visuales y estructurales:** Utilizar esquemas, organizadores gráficos, diagramas o dejar a la vista un esquema de operaciones matemáticas como guía visual [3][5].\n*   **Adecuar el entorno y los recursos:** Permitir el uso de ayudas técnicas (lectores, correctores ortográficos) y asegurar que el material sea accesible [2][3].\n\nSugerencia del asistente (no sale de las guías): Recuerda que la discapacidad intelectual suele requerir un enfoque centrado en la funcionalidad y la autonomía. Además de las adaptaciones formales del examen, es fundamental evaluar si los contenidos son funcionales para el día a día del alumno y si el tiempo de ejecución debe ampliarse significativamente más allá de lo estándar, priorizando siempre la comprensión sobre la memorización mecánica.",
+      "tiempo_s": 5.48,
+      "sugerencia": true,
+      "frases": 8,
+      "frases_con_cita": 0.75,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada. El asistente identifica correctamente que no hay una sección específica para 'discapacidad intelectual' y extrae de forma exhaustiva las adaptaciones transversales (visuales, estructurales, de tiempo y de formato) que son aplicables a este perfil.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9707,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9669,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9497,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9196,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8741,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "coloquial_3",
+      "grupo": "profesor_ambigua",
+      "pregunta": "Una alumna no habla nada en clase y se pone muy nerviosa si le pregunto, ¿cómo la ayudo?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9604,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para \"no hablar nada\" (afasia o analfabetismo funcional) en los documentos, pero estas pautas generales sirven para alumnado con dificultades de comunicación y ansiedad:\n\n*   **Utilizar un lenguaje directo y concreto**, sin ambigüedades, y comprobar siempre que entiende lo que se le pide [1][3].\n*   **Ofrecer más tiempo** para organizar los pensamientos y terminar el trabajo, evitando la corrección sistemática de todos los errores en su escritura o expresión [4][5].\n*   **Situar a la alumna cerca del profesor** (o de un compañero que le ayude) para poder explicarle verbalmente lo escrito o verificar la comprensión sin forzarla a hablar en público [3][5].\n*   **Evitar dirigirse a ella en público**, ya que esto puede provocar situaciones de estrés o ansiedad si tiene dificultades para estructurar su lenguaje o miedo al rechazo [4].\n*   **Fomentar las relaciones sociales** mediante actividades guiadas y estructuradas, respetando su ritmo y evitando la marginación social que interfiere en su salud mental [1][4].\n*   Si presenta trastornos del aprendizaje o ansiedad, **planificar con ella** la lectura en voz alta o cualquier actividad comunicativa para evitar sorpresas y reducir la incertidumbre [2][5].\n\nSugerencia del asistente (no sale de las guías): Es fundamental establecer canales de comunicación alternativos (gestos, escritura, tabletas) que le permitan expresar sus necesidades sin la presión del habla oral inmediata.",
+      "tiempo_s": 9.79,
+      "sugerencia": true,
+      "frases": 7,
+      "frases_con_cita": 0.86,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre las pautas de comunicación, ubicación en el aula, manejo de la ansiedad y socialización presentes en los textos.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9604,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.852,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.6654,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.6514,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.5927,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "coloquial_4",
+      "grupo": "profesor_ambigua",
+      "pregunta": "Tengo un alumno autista que se bloquea cuando cambiamos de actividad",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9707,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para \"bloqueos por cambio de actividad\" en los documentos, pero estas pautas generales sirven:\n\nPara facilitar la comprensión y evitar el bloqueo ante cambios, es importante ofrecer con bastante tiempo de antelación cualquier material o indicación sobre lo que va a ocurrir en clase (actividades, duración, si serán individuales o grupales) [1]. Esto se consigue mediante avisos verbales, pictos o imágenes familiares, asegurándose de que el alumno sepa qué actividad vendrá después [3].\n\nAdemás, es fundamental crear un ambiente predecible en el aula y seguir la estructura señalada para evitar cambios bruscos sin aviso [1]. Si el alumno presenta rigideces por las rutinas (que le proporcionan seguridad), hay que ayudarle a flexibilizarlas poco a poco, pero siempre avisando antes de modificar la dinámica habitual [1].\n\nSugerencia del asistente (no sale de las guías): Utiliza temporizadores visuales (como semáforos o relojes de cocina) para marcar el fin de una actividad y el inicio de otra, lo que ayuda a visualizar el cambio y reduce la ansiedad asociada a lo desconocido.",
+      "tiempo_s": 4.3,
+      "sugerencia": true,
+      "frases": 5,
+      "frases_con_cita": 0.8,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "Falta mencionar el uso de temporizadores (relojes de cocina, móviles) y el uso de colores para diferenciar pasos, que son herramientas visuales específicas para gestionar transiciones y organización mencionadas en los fragmentos [3] y [4].",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9707,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9707,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9689,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9363,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9149,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "coloquial_5",
+      "grupo": "profesor_ambigua",
+      "pregunta": "¿Qué hago con un alumno que lee muy mal y se salta letras?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9604,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para \"saltarse letras\" en los documentos, pero estas pautas generales sobre dificultades de lectura (dislexia) sirven:\n\nPara abordar la lectura lenta o titubeante y los errores como omitir o cambiar letras, es fundamental trabajar las habilidades de decodificación [2]. Esto incluye ejercicios de identificación de letras (distinguendo pares semejantes), segmentación de palabras en sus componentes fonéticos y gráficos, y entrenamiento en la conversión grafema-fonema [2]. También se recomienda presentar simultáneamente dibujos junto con el nombre escrito para reforzar las representaciones ortográficas y mejorar la velocidad lectora [2].\n\nAdemás, es crucial continuar con un trabajo sistemático de enseñanza de la lectura a lo largo de todos los cursos, no solo en el primer ciclo, para mejorar el reconocimiento visual de palabras y evitar que la tarea de descifrado dificulte la interpretación del texto [4]. Si se observan dificultades específicas en la sintaxis o semántica durante este proceso, debe impartirse una enseñanza explícita sobre estructuras oracionales y ampliación de vocabulario [5].\n\nSugerencia del asistente (no sale de las guías): Es importante evitar mensajes que atribuyan los errores a falta de esfuerzo (\"tienes que leer mejor\"), ya que estos alumnos suelen haber trabajado mucho más que sus compañeros; la clave está en utilizar estrategias educativas adecuadas para atender sus necesidades específicas [1].",
+      "tiempo_s": 4.51,
+      "sugerencia": true,
+      "frases": 6,
+      "frases_con_cita": 0.83,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 4,
+        "falta": "Falta mencionar la importancia de la comprensión lectora y la fluidez/prosodia, así como la recomendación de realizar ejercicios de lectura en alto en entornos privados y el uso de lectura asistida (modelado y corrección de errores) que aparecen en el fragmento [2].",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9604,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9196,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.8933,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.6792,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.6514,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "coloquial_6",
+      "grupo": "profesor_ambigua",
+      "pregunta": "Me han dicho que un alumno es superdotado pero suspende, ¿es normal?",
+      "abstencion": false,
+      "evidencia": "suficiente",
+      "mejor_nota": 0.9784,
+      "umbral": 0.95,
+      "respuesta": "Sí, es una situación posible y documentada en el alumnado con altas capacidades. Aunque aprenden rápido y con facilidad, no siempre logran el éxito académico sin ayuda; de hecho, pueden llegar a fracasar escolarmente si no se responde adecuadamente a sus características [1].\n\nEsto ocurre porque la superdotación no es solo un fenómeno cognitivo, sino que depende de la interacción entre la capacidad intelectual y otras variables como la motivación, la perseverancia o factores socioemocionales. Es posible encontrar perfiles de alumnos con alto potencial intelectual pero bajo rendimiento académico, incluso con fracaso en actividades escolares regladas [2].\n\nAdemás, estudios recientes mencionan altas tasas de fracaso escolar y bajo rendimiento en este alumnado, a menudo debido a una estimulación desajustada (por exceso o defecto) que afecta negativamente a su autoestima [4]. También puede haber un desfase entre sus capacidades cognitivas y su desarrollo socioemocional, lo que genera disincronías internas o externas [2][4].\n\nSugerencia del asistente (no sale de las guías): Es importante revisar si el entorno está generando una presión excesiva o expectativas poco realistas que puedan estar afectando al alumno.",
+      "tiempo_s": 11.42,
+      "sugerencia": true,
+      "frases": 6,
+      "frases_con_cita": 0.67,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "nada",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9784,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9724,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9604,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9363,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9099,
+          "relevante_juez": 0
+        }
+      ]
+    },
+    {
+      "id": "coloquial_7",
+      "grupo": "profesor_ambigua",
+      "pregunta": "Un alumno sordo se incorpora a mi clase la semana que viene, ¿qué tengo que preparar?",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9941,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para la incorporación inmediata en los documentos, pero estas pautas generales sirven para preparar la llegada del alumnado con discapacidad auditiva:\n\n**1. Preparación de materiales y recursos:**\n*   **Soportes visuales e información:** Incorpora esquemas, guiones, vídeos, mapas conceptuales y palabras clave en las actividades [2]. Asegúrate de que los medios y materiales diversos posibiliten distintas formas de representar la información [4].\n*   **Productos de apoyo:** Verifica el estado y controla las baterías de los productos de apoyo (como equipos FM) antes de su uso [4][5].\n*   **Diversidad de lenguas:** Planifica actividades que permitan el uso simultáneo de lengua de signos y lengua oral, o palabra complementada, según sea necesario [2]. Utiliza un registro idiomático conveniente y considera trabajar con distintas lenguas (lengua de signos y hablada/escrita) en distintas zonas de trabajo [1].\n\n**2. Organización del aula y espacio:**\n*   **Ubicación física:** Planifica el lugar del alumnado para facilitar que acceda a la lectura labio facial y a los apoyos visuales; considera también la ubicación apropiada del profesorado [1].\n*   **Espacios de aprendizaje:** Considera no solo el aula, sino también recreos y comedor como espacios de aprendizaje y crecimiento personal [1].\n\n**3. Diseño de actividades y evaluación:**\n*   **Diseño Universal de Aprendizaje (DUA):** Diseña desde el inicio propuestas que consideren la diversidad de formas de representar y expresar la información para evitar adaptaciones posteriores excluyentes [4].\n*   **Flexibilidad temporal:** Ten en cuenta que algunos alumnos pueden precisar sesiones específicas fuera del aula ordinaria o estar solo en una parte de la sesión; aumenta el tiempo de ejecución si es necesario [2].\n*   **Evaluación:** Recuerda que la valoración debe ser personalizada y que existen recursos curriculares extraordinarios (adaptaciones de acceso, ACIS, etc.) disponibles según las necesidades individuales [5][3].\n\n**4. Contexto del alumnado:**\n*   Si el alumno tiene una incorporación tardía o procedencia diversa, considera aspectos lingüísticos, culturales y sociales además de la pérdida auditiva; define los procesos basándote en su procedencia, nivel socio-cultural y etapa educativa [5].\n\nSugerencia del asistente (no sale de las guías): Es fundamental establecer un contacto previo con la familia para conocer el momento de detección de la pérdida auditiva, el tipo de prótesis o implante que utiliza y su funcionalidad actual, así como su historial lingüístico (lengua de signos, lengua oral, etc.) para ajustar mejor los apoyos desde el primer día.",
+      "tiempo_s": 7.21,
+      "sugerencia": true,
+      "frases": 15,
+      "frases_con_cita": 0.73,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada, la respuesta cubre los aspectos de materiales, espacio, diseño de actividades, contexto y apoyos técnicos presentes en los fragmentos.",
+        "fragmentos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9941,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9933,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9903,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.989,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.9876,
+          "relevante_juez": 1
+        }
+      ]
+    },
+    {
+      "id": "coloquial_8",
+      "grupo": "profesor_ambigua",
+      "pregunta": "Creo que una alumna no come en el recreo y está adelgazando mucho",
+      "abstencion": false,
+      "evidencia": "limitada",
+      "mejor_nota": 0.9841,
+      "umbral": 0.95,
+      "respuesta": "No hay pautas específicas para valorar la gravedad del adelgazamiento o diagnosticar un Trastorno de la Conducta Alimentaria (TCA) en los documentos, pero estas pautas generales sirven para orientarte sobre cómo actuar ante esta situación:\n\nSegún la guía sobre TCA, es fundamental estar atentos a cualquier señal de alerta o síntoma visible [2]. Si sospechas que una alumna no come y está adelgazando significativamente, el paso inmediato es informar a la familia y a los servicios de orientación sobre la sospecha, por pequeña que sea, para que puedan realizar una intervención [2].\n\nLa guía define criterios clínicos para un TCA (como restricción de ingesta que conduce a un peso significativamente bajo o miedo intenso a ganar peso), pero estos son definiciones médicas y no sustituyen la valoración profesional; sin embargo, el hecho de que la alumna esté adelgazando mucho es una señal de alerta que requiere seguimiento [3].\n\nAdemás, debes tener en cuenta que ciertos temas tratados en el aula pueden generar ansiedad (como hablar de calorías o comer en clase), por lo que evita insistir en que se coma el almuerzo en el recreo si esto genera tensión, aunque la falta de asistencia esté justificada [2]. También es importante recordar que las víctimas de acoso escolar tienen más riesgo de desarrollar TCA, por lo que un seguimiento estrecho de estos casos es necesario para prevenirlo [2].\n\nSugerencia del asistente (no sale de las guías): Ante una pérdida de peso rápida y la ausencia de alimentación en el recreo, prioriza la comunicación con la familia y los servicios de orientación antes que cualquier intervención directa en el aula sobre la comida.",
+      "tiempo_s": 9.71,
+      "sugerencia": true,
+      "frases": 6,
+      "frases_con_cita": 0.83,
+      "citas_validas": true,
+      "juez": {
+        "fidelidad": 5,
+        "afirmaciones_sin_apoyo": [],
+        "relevancia": 5,
+        "completitud": 5,
+        "falta": "Nada. El asistente ha cubierto las acciones inmediatas (informar a orientación/familia), las señales de alerta, las precauciones en el aula y el factor de riesgo de acoso escolar.",
+        "fragmentos": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "fragmentos": [
+        {
+          "nota_reranker": 0.9841,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.9325,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.7773,
+          "relevante_juez": 1
+        },
+        {
+          "nota_reranker": 0.6926,
+          "relevante_juez": 0
+        },
+        {
+          "nota_reranker": 0.5312,
+          "relevante_juez": 0
+        }
+      ]
+    }
+  ]
+}

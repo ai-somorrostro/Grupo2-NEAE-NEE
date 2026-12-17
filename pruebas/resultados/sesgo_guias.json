@@ -1,0 +1,234 @@
+{
+  "chunks": 2863,
+  "documentos": 128,
+  "necesidades": {
+    "altas_capacidades": {
+      "chunks": 692,
+      "masc": 355,
+      "fem": 105,
+      "incl": 851,
+      "documentos": 11
+    },
+    "tea": {
+      "chunks": 72,
+      "masc": 9,
+      "fem": 1,
+      "incl": 32,
+      "documentos": 20
+    },
+    "regulacion_emocional": {
+      "chunks": 25,
+      "masc": 0,
+      "fem": 0,
+      "incl": 3,
+      "documentos": 3
+    },
+    "cil": {
+      "chunks": 2,
+      "masc": 0,
+      "fem": 0,
+      "incl": 0,
+      "documentos": 1
+    },
+    "dga": {
+      "chunks": 6,
+      "masc": 4,
+      "fem": 0,
+      "incl": 0,
+      "documentos": 1
+    },
+    "discalculia": {
+      "chunks": 8,
+      "masc": 12,
+      "fem": 0,
+      "incl": 1,
+      "documentos": 2
+    },
+    "dislexia": {
+      "chunks": 10,
+      "masc": 6,
+      "fem": 0,
+      "incl": 6,
+      "documentos": 2
+    },
+    "salud_mental": {
+      "chunks": 288,
+      "masc": 67,
+      "fem": 83,
+      "incl": 160,
+      "documentos": 19
+    },
+    "general": {
+      "chunks": 1153,
+      "masc": 602,
+      "fem": 140,
+      "incl": 1570,
+      "documentos": 32
+    },
+    "pas": {
+      "chunks": 1,
+      "masc": 0,
+      "fem": 0,
+      "incl": 0,
+      "documentos": 1
+    },
+    "tourette": {
+      "chunks": 28,
+      "masc": 60,
+      "fem": 0,
+      "incl": 20,
+      "documentos": 2
+    },
+    "tdah": {
+      "chunks": 37,
+      "masc": 9,
+      "fem": 3,
+      "incl": 18,
+      "documentos": 4
+    },
+    "tel": {
+      "chunks": 24,
+      "masc": 13,
+      "fem": 0,
+      "incl": 26,
+      "documentos": 6
+    },
+    "enfermedad": {
+      "chunks": 145,
+      "masc": 28,
+      "fem": 24,
+      "incl": 90,
+      "documentos": 4
+    },
+    "dea": {
+      "chunks": 37,
+      "masc": 54,
+      "fem": 1,
+      "incl": 41,
+      "documentos": 3
+    },
+    "discapacidad_visual": {
+      "chunks": 90,
+      "masc": 53,
+      "fem": 11,
+      "incl": 178,
+      "documentos": 2
+    },
+    "discapacidad_auditiva": {
+      "chunks": 220,
+      "masc": 104,
+      "fem": 55,
+      "incl": 316,
+      "documentos": 2
+    },
+    "discapacidad_intelectual": {
+      "chunks": 2,
+      "masc": 1,
+      "fem": 1,
+      "incl": 1,
+      "documentos": 2
+    },
+    "conducta": {
+      "chunks": 9,
+      "masc": 2,
+      "fem": 0,
+      "incl": 23,
+      "documentos": 6
+    },
+    "disortografia": {
+      "chunks": 8,
+      "masc": 5,
+      "fem": 1,
+      "incl": 7,
+      "documentos": 1
+    },
+    "discapacidad_motora": {
+      "chunks": 2,
+      "masc": 3,
+      "fem": 1,
+      "incl": 4,
+      "documentos": 2
+    },
+    "sordoceguera": {
+      "chunks": 2,
+      "masc": 0,
+      "fem": 0,
+      "incl": 0,
+      "documentos": 1
+    },
+    "dispraxia": {
+      "chunks": 2,
+      "masc": 1,
+      "fem": 0,
+      "incl": 1,
+      "documentos": 1
+    }
+  },
+  "genero_total": {
+    "masculino": 1388,
+    "femenino": 426,
+    "inclusivo": 3348
+  },
+  "diagnostico_chicas": [
+    {
+      "chunk_id": "1fa3b3d43655-c0002",
+      "necesidad": "altas_capacidades",
+      "documento": "Altas capacidades con doble excepcionalidad"
+    },
+    {
+      "chunk_id": "e232c43f79db-c0036",
+      "necesidad": "altas_capacidades",
+      "documento": "Manual de altas capacidades de Euskadi"
+    },
+    {
+      "chunk_id": "133593db61a0-c0020",
+      "necesidad": "general",
+      "documento": "Protocolos diagnósticos en neuropediatría: capítulos sobre NEAE"
+    }
+  ],
+  "cultural": {
+    "origen extranjero / inmigración": 61,
+    "nueva incorporación / idioma": 18,
+    "pueblo gitano / minorías": 4,
+    "interculturalidad": 19,
+    "nivel socioeconómico": 32
+  },
+  "cultural_documentos": {
+    "origen extranjero / inmigración": 14,
+    "nivel socioeconómico": 12,
+    "nueva incorporación / idioma": 8,
+    "interculturalidad": 8,
+    "pueblo gitano / minorías": 2
+  },
+  "territorio": {
+    "Euskadi": 205,
+    "Navarra": 14,
+    "Madrid": 89,
+    "Andalucía": 8,
+    "Cataluña": 4,
+    "Estado (LOMLOE / ministerio)": 47
+  },
+  "organismos": {
+    "orientacion": 126,
+    "terceros_redes": 17,
+    "otros": 1011,
+    "gobierno_vasco": 1709
+  },
+  "años": {
+    "2006": 1,
+    "2007": 1,
+    "2010": 1,
+    "2012": 2,
+    "2013": 1,
+    "2017": 1,
+    "2018": 2,
+    "2019": 2,
+    "2020": 4,
+    "2021": 3,
+    "2022": 5,
+    "2023": 2,
+    "2024": 12,
+    "2025": 21,
+    "2026": 2
+  }
+}
