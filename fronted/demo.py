@@ -66,7 +66,9 @@ TEMAS = [
             "- Dificultad para relacionar sonidos y letras.\n"
             "- Rechazo a leer en voz alta.\n\n"
             "Si observas varios de ellos de forma mantenida, comunícalo al servicio de "
-            "orientación para que valore el caso [2]."),
+            "orientación para que valore el caso [2].\n\n"
+            "Sugerencia del asistente (no sale de las guías): anota durante unas semanas "
+            "cuándo aparecen las dificultades; te servirá en la reunión con orientación."),
     },
     {
         "tipo": "salud_mental",
@@ -166,8 +168,8 @@ def _tema(texto):
     return None
 
 
-def buscar(pregunta, k=5, tipo_necesidad=None):
-    """Sustituye a la API de búsqueda."""
+def buscar(pregunta, k=5, tipo_necesidad=None, *_otros, **_filtros):
+    """Sustituye a la API de búsqueda (los filtros del agente se ignoran)."""
     time.sleep(ESPERA / 2)
     tema = _tema(pregunta)
     if tema is not None and tipo_necesidad and tema["tipo"] != tipo_necesidad:
@@ -224,5 +226,7 @@ ollama.chat = chat
 envio_casos.enviar_a_kafka = lambda caso: None
 envio_casos.registrar_traspaso = lambda traspaso: None
 config.API_CLAVE = config.API_CLAVE or "modo-prueba"     # no se envía a ningún sitio
+config.AGENTE = False          # el agente necesita herramientas de Ollama: aquí, búsqueda fija
+config.REGISTRO_ELASTIC = False
 
 runpy.run_path(str(CARPETA / "app.py"), run_name="__main__")

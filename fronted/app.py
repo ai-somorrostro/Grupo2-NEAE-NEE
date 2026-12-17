@@ -18,8 +18,9 @@ import json
 import os
 import re
 import sys
+import time
 import uuid
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import streamlit as st
@@ -31,6 +32,7 @@ sys.path.insert(0, str(CARPETA))                 # y dialogo_casos.py
 from pydantic import ValidationError  # noqa: E402
 
 from chatbot import cliente_api, config  # noqa: E402
+from chatbot.anonimizar import anonimizar  # noqa: E402
 from chatbot.asistente import precargar, responder  # noqa: E402
 from chatbot.caso import Caso, casos, montar_json, motivo_rechazo  # noqa: E402
 from chatbot.envio_casos import enviar_a_kafka  # noqa: E402
@@ -42,13 +44,50 @@ EJEMPLOS = [            # (tema que se ve encima, pregunta)
     ("TEA", "¿Qué pautas se recomiendan en el aula para alumnado con TEA?"),
     ("Discapacidad intelectual", "¿Cómo adapto un examen para un alumno con discapacidad intelectual?"),
 ]
-MAX_FRAGMENTO = 900       # caracteres que se enseñan de cada fragmento
 MODO_PRUEBA = os.getenv("NEAE_MODO_PRUEBA") == "1"     # lo activa fronted/demo.py
 DICCIONARIO = CARPETA.parent / "config" / "diccionario_necesidades.csv"
 TODAS = "Todas las necesidades"
 # Conversaciones guardadas: un JSON por conversación (la carpeta está en .gitignore)
 CONVERSACIONES = CARPETA.parent / "data" / ("conversaciones_prueba" if MODO_PRUEBA else "conversaciones")
 MAX_CONVERSACIONES = 30   # cuántas se enseñan en la barra lateral
+CONSERVAR_DIAS = 30       # las conversaciones guardadas se borran solas pasado este tiempo
+MAX_PREGUNTAS_MINUTO = 6  # límite por docente (la API tiene además el suyo: api/limite.py)
+
+AVISO_PRIVACIDAD = """
+**Quién es el responsable.** Este asistente es un prototipo académico del Grupo 2 (DataMind)
+del reto 1 de IA y Big Data. Si se usara en un centro, el responsable del tratamiento sería el
+centro educativo o el Departamento de Educación que lo pusiera en marcha, y a él habría que
+dirigirse para ejercer los derechos.
+
+**Qué datos se recogen.** El texto de tus preguntas y de las respuestas, la necesidad que
+filtras, las guías consultadas, los tiempos y un identificador anónimo de la sesión (no tu
+nombre ni tu correo). No se recogen datos del navegador ni se usan cookies de seguimiento.
+
+**Para qué.** Para responderte y, de forma agregada, para mejorar el servicio: ver qué
+necesidades se consultan más, qué preguntas no tienen respuesta en las guías y cuánto tarda.
+
+**Qué se hace con los datos personales.** Antes de guardar una consulta se quitan los nombres,
+DNI, correos, teléfonos, fechas y cursos con grupo (se cambian por [PERSONA], [DNI]...). El
+filtro no es perfecto: **no escribas nombres ni datos que permitan reconocer a un alumno o
+alumna**, sobre todo de salud, porque son datos de menores y de categoría especial (art. 9 RGPD).
+
+**Dónde y cuánto tiempo.** Todo se procesa en los servidores del centro (red de clase): ni la
+pregunta ni las guías salen a servicios de IA externos. Las consultas anonimizadas se guardan
+en Elasticsearch **90 días** y se borran solas (política ILM `politica-consultas-chatbot-g2`).
+Las conversaciones de la barra lateral se guardan en el servidor **30 días** o hasta que pulses
+«Borrar».
+
+**Cómo evitar que se guarde.** Activa **«No guardar mis consultas»** en la barra lateral: tus
+preguntas no se registran en Elasticsearch ni se guardan en la lista de conversaciones.
+
+**Tus derechos.** Acceso, rectificación, supresión, oposición y limitación (arts. 15-21 RGPD).
+Como las consultas se guardan sin tu nombre, para localizarlas hace falta el identificador de
+sesión, que puedes ver aquí abajo.
+
+**Es una IA.** Las respuestas las redacta un modelo de lenguaje a partir de las guías citadas
+(AI Act, art. 50). Puede equivocarse: compruébalas en la guía original y no las uses para
+diagnosticar ni para decidir sobre un alumno sin el equipo de orientación.
+"""
 
 st.set_page_config(page_title="Asistente NEAE", page_icon=":material/menu_book:",
                    layout="wide", initial_sidebar_state="auto")
@@ -159,14 +198,66 @@ def html_nota(fragmento, numero, id_turno):
     doc = fragmento.get("documento") or ""
     if doc.startswith(("http://", "https://")):
         titulo = f'<a href="{html.escape(doc)}" target="_blank" rel="noopener">{titulo}</a>'
-    texto = (fragmento.get("texto") or "").strip()
-    if len(texto) > MAX_FRAGMENTO:
-        texto = texto[:MAX_FRAGMENTO].rsplit(" ", 1)[0] + "…"
+    texto = (fragmento.get("texto") or "").strip()      # el fragmento entero, sin recortar
     detalle = (f"<details><summary>Leer el fragmento</summary>"
                f"<p class='nota-texto'>{html.escape(texto)}</p></details>") if texto else ""
     return (f"<div class='nota n{numero}' id='{id_turno}-f{numero}'>"
             f"<span class='nota-numero'>{numero}</span>"
-            f"<p class='nota-titulo'>{titulo}</p>{detalle}</div>")
+            f"<p class='nota-titulo'>{titulo}</p>{html_fecha(fragmento)}{detalle}</div>")
+
+
+def html_fecha(fragmento):
+    """Fecha de la guía (chatbot/fuentes.py) y aviso si tiene más de 6 años."""
+    fecha = fragmento.get("fecha")
+    nota = fragmento.get("puntuacion_reranker")
+    relevancia = f" · relevancia {nota:.2f}" if isinstance(nota, (int, float)) else ""
+    if not fecha:
+        return f"<p class='nota-fecha' style='{ESTILO_FECHA}'>Fecha desconocida{relevancia}</p>"
+    aviso = (" · <b>puede estar desactualizada</b>" if fecha.get("antigua") else "")
+    return (f"<p class='nota-fecha' style='{ESTILO_FECHA}' title='{html.escape(fecha['tipo'])}'>"
+            f"Fecha: {html.escape(fecha['texto'])}{aviso}{relevancia}</p>")
+
+
+ESTILO_FECHA = "font-size:0.78rem;opacity:0.75;margin:0.1rem 0 0.2rem 0"
+COLORES_EVIDENCIA = {"suficiente": "#2e7d32", "limitada": "#b26a00",
+                     "insuficiente": "#b3261e", "bloqueada": "#b3261e"}
+TITULOS_EVIDENCIA = {"suficiente": "Información suficiente en las guías",
+                     "limitada": "Información limitada: revisa las guías",
+                     "insuficiente": "Las guías no responden a esta pregunta",
+                     "bloqueada": "Petición bloqueada por seguridad"}
+
+
+def html_evidencia(resultado):
+    """Encima de la respuesta: ¿basta la información de las guías? (chatbot/asistente.py)."""
+    evidencia = resultado.get("evidencia")
+    if not evidencia:
+        return ""
+    color = COLORES_EVIDENCIA.get(evidencia["nivel"], "#666")
+    return (f"<p class='evidencia' style='font-size:0.82rem;margin:0 0 0.4rem 0'>"
+            f"<span style='display:inline-block;width:0.6rem;height:0.6rem;border-radius:50%;"
+            f"background:{color};margin-right:0.4rem'></span>"
+            f"<b>{html.escape(TITULOS_EVIDENCIA.get(evidencia['nivel'], ''))}.</b> "
+            f"<span style='opacity:0.8'>{html.escape(evidencia['explicacion'])}</span></p>")
+
+
+def html_sugerencia(texto):
+    """La parte que NO sale de las guías, separada y marcada (chatbot/contexto.py)."""
+    return (f"<div class='sugerencia' style='border-left:3px solid #b26a00;padding:0.3rem 0.7rem;"
+            f"margin:0.6rem 0;font-size:0.92rem'><b>Sugerencia del asistente</b> "
+            f"<span style='opacity:0.75'>· no sale de las guías, es una recomendación general "
+            f"del modelo</span><br>{html.escape(texto)}</div>")
+
+
+def html_contexto(resultado):
+    """Explicabilidad: el texto exacto que ha recibido el LLM (fragmentos con su fecha)."""
+    contexto = resultado.get("contexto")
+    if not contexto:
+        return ""
+    return (f"<details style='font-size:0.85rem;opacity:0.85;margin-top:0.3rem'>"
+            f"<summary style='cursor:pointer'>Ver el contexto completo que ha leído el modelo "
+            f"({len(contexto):,} caracteres)</summary>".replace(",", ".") +
+            f"<pre style='white-space:pre-wrap;font-size:0.8rem;max-height:28rem;overflow:auto'>"
+            f"{html.escape(contexto)}</pre></details>")
 
 
 def html_margen(resultado, id_turno):
@@ -202,6 +293,7 @@ NOMBRES_HERRAMIENTA = {"buscar_semantica": "Búsqueda por significado",
                        "buscar_palabras_clave": "Búsqueda por palabras clave",
                        "contar_documentos": "Conteo de documentos",
                        "comparar_periodos": "Comparativa entre periodos",
+                       "guardia": "Filtro de seguridad",
                        "agente": "Agente"}
 
 
@@ -232,7 +324,8 @@ def html_pie(resultado):
     tiempo = resultado.get("tiempo_s")
     tardado = f" Ha tardado {tiempo:.1f} s.".replace(".", ",", 1) if tiempo is not None else ""
     return (f"<p class='pie-respuesta'>Respuesta generada con IA a partir de las guías "
-            f"citadas. Puede contener errores: compruébala en la guía original.{tardado}</p>")
+            f"citadas: cada dato lleva el número de su guía; lo que no lleva número es redacción "
+            f"del asistente. Puede contener errores: compruébala en la guía original.{tardado}</p>")
 
 
 # ------------------------------------------------------------------ piezas de la página
@@ -259,8 +352,9 @@ def _ruta_conversacion(id_conv):
 
 
 def guardar_conversacion():
-    """Guarda la conversación actual en data/conversaciones/<id>.json."""
-    if not st.session_state.mensajes:
+    """Guarda la conversación actual en data/conversaciones/<id>.json (preguntas sin datos
+    personales). Con «No guardar mis consultas» activado no se guarda nada."""
+    if not st.session_state.mensajes or st.session_state.get("privado"):
         return
     if not st.session_state.conversacion:
         st.session_state.conversacion = f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}"
@@ -271,7 +365,8 @@ def guardar_conversacion():
         "titulo": st.session_state.mensajes[0]["pregunta"][:120],
         "creada": anterior.get("creada", datetime.now().isoformat(timespec="seconds")),
         "actualizada": datetime.now().isoformat(timespec="seconds"),
-        "mensajes": st.session_state.mensajes,
+        "mensajes": [{**m, "pregunta": anonimizar(m["pregunta"])}
+                     for m in st.session_state.mensajes],
     }
     CONVERSACIONES.mkdir(parents=True, exist_ok=True)
     tmp = ruta.with_suffix(".tmp")
@@ -282,9 +377,13 @@ def guardar_conversacion():
 def listar_conversaciones():
     """[(id, titulo, fecha)] de las conversaciones guardadas, de la más reciente a la más antigua."""
     lista = []
+    caducidad = (datetime.now() - timedelta(days=CONSERVAR_DIAS)).isoformat()
     for ruta in CONVERSACIONES.glob("*.json") if CONVERSACIONES.exists() else []:
         try:
             datos = json.loads(ruta.read_text(encoding="utf-8"))
+            if datos.get("actualizada", "9") < caducidad:    # conservación: 30 días
+                ruta.unlink(missing_ok=True)
+                continue
             lista.append((datos["id"], datos["titulo"], datos.get("actualizada", "")))
         except (ValueError, KeyError):
             continue                       # un archivo roto no debe tirar la página
@@ -311,6 +410,13 @@ def fecha_corta(iso):
     if momento.date() == date.today():
         return f"hoy, {momento:%H:%M}"
     return f"{momento:%d/%m/%Y}"
+
+
+# ------------------------------------------------------------------ privacidad
+@st.dialog("Aviso de privacidad", width="large")
+def dialogo_privacidad():
+    st.markdown(AVISO_PRIVACIDAD)
+    st.caption(f"Identificador anónimo de esta sesión: `{st.session_state.sesion_id}`")
 
 
 # ------------------------------------------------------------------ casos del profesorado
@@ -440,6 +546,13 @@ def barra_lateral():
                     nueva_conversacion()
                     st.rerun()
 
+        st.html("<p class='lateral-titulo'>Privacidad</p>")
+        st.toggle("No guardar mis consultas", key="privado",
+                  help="Tus preguntas no se registran en Elasticsearch ni se guardan en la lista "
+                       "de conversaciones. Se pierden al cerrar la página.")
+        if st.button("Aviso de privacidad", icon=":material/shield:", width="stretch"):
+            dialogo_privacidad()
+
         st.html("<p class='lateral-titulo'>Estado</p>")
         salud = estado_api() if not (AVISO or MODO_PRUEBA) else None
         if MODO_PRUEBA:
@@ -532,15 +645,21 @@ def pintar_mensaje(numero, mensaje):
         resultado = mensaje["resultado"]
         total = len(resultado.get("fragmentos") or [])
         with izquierda.container(key=f"respuesta_{numero}"):
+            evidencia = html_evidencia(resultado)
+            if evidencia:
+                st.html(evidencia)
             if resultado.get("abstencion"):
                 st.html(html_abstencion(resultado, mensaje.get("filtro")))
             else:
-                st.markdown(con_citas(resultado["respuesta"], id_turno, total),
+                partes = resultado.get("partes") or {"guias": resultado["respuesta"]}
+                st.markdown(con_citas(partes["guias"], id_turno, total),
                             unsafe_allow_html=True)
+                if partes.get("sugerencia"):
+                    st.html(html_sugerencia(partes["sugerencia"]))
                 st.html(html_pie(resultado))
-            traza = html_traza(resultado)
-            if traza:
-                st.html(traza)
+            for extra in (html_traza(resultado), html_contexto(resultado)):
+                if extra:
+                    st.html(extra)
         margen = html_margen(resultado, id_turno)
         if margen:
             derecha.html(margen)
@@ -563,10 +682,28 @@ for numero, mensaje in enumerate(st.session_state.mensajes, start=1):
 st.html("<p style='font-size:0.78rem;opacity:0.7;text-align:center;margin:0'>"
         "Hablas con un asistente de IA que responde solo con las guías del proyecto. "
         "<b>No escribas nombres, apellidos ni otros datos personales del alumnado</b>: "
-        "las consultas se guardan sin datos personales para mejorar el servicio.</p>")
+        + ("con «No guardar mis consultas» activado, tus preguntas no se guardan. "
+           if st.session_state.get("privado") else
+           "las consultas se guardan 90 días sin datos personales para mejorar el servicio. ")
+        + "Más información en «Aviso de privacidad», en la barra lateral.</p>")
 pregunta = st.chat_input("Escribe tu pregunta (sin datos personales)", max_chars=1000)
 if not pregunta:
     pregunta = st.session_state.pop("pregunta_pendiente", None)
+
+def demasiadas_preguntas():
+    """Límite por docente: como mucho MAX_PREGUNTAS_MINUTO preguntas en 60 s."""
+    ahora = time.time()
+    recientes = [t for t in st.session_state.get("marcas", []) if ahora - t < 60]
+    st.session_state.marcas = recientes
+    if len(recientes) >= MAX_PREGUNTAS_MINUTO:
+        return int(60 - (ahora - recientes[0])) + 1
+    recientes.append(ahora)
+    return 0
+
+
+if pregunta and pregunta.strip() and (espera := demasiadas_preguntas()):
+    st.toast(f"Has hecho muchas preguntas seguidas. Espera {espera} s y vuelve a intentarlo.")
+    pregunta = None
 
 if pregunta and pregunta.strip():
     pregunta = pregunta.strip()
@@ -587,7 +724,8 @@ if pregunta and pregunta.strip():
                      if "resultado" in m and not m["resultado"].get("abstencion")]
         mensaje["resultado"] = responder(pregunta, tipo_necesidad=tipo_necesidad,
                                          historial=historial,
-                                         sesion_id=st.session_state.sesion_id)
+                                         sesion_id=st.session_state.sesion_id,
+                                         guardar=not st.session_state.get("privado"))
         # el buscador local de respaldo no filtra: solo se marca si el filtro se aplicó
         if mensaje["resultado"].get("tipo_necesidad"):
             mensaje["filtro"] = nombre_necesidad
