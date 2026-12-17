@@ -62,3 +62,10 @@ REINTENTO_MIN = float(os.getenv("REINTENTO_MIN", "0.80"))   # solo si la nota es
 REGISTRO_ELASTIC = _bool("REGISTRO_ELASTIC", False)
 LOGSTASH_URL = os.getenv("LOGSTASH_URL", "http://192.168.136.213:8081")
 REGISTRO_TIMEOUT = float(os.getenv("REGISTRO_TIMEOUT", "3"))
+
+# --- Casos de aula del profesorado (botón «Compartir un caso de aula»)
+USAR_AGENTE_CASOS = _bool("USAR_AGENTE_CASOS", True)   # True = chat (agente_casos.py); False = formulario
+MAX_PREGUNTAS_CASO = 8          # preguntas del agente antes de pasar a rellenar a mano
+KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
+TOPIC_CASOS = "casos_uso"       # el mismo topic que los casos simulados (casos_uso/)
+LOGSTASH_CASOS_URL = os.getenv("LOGSTASH_CASOS_URL", "http://192.168.136.213:8080")

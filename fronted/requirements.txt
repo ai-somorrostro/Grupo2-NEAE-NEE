@@ -4,4 +4,5 @@ streamlit==1.68.0
 requests==2.34.2
 ollama==0.6.4              # el chatbot redacta la respuesta con qwen en Ollama
 python-dotenv==1.2.4
+pydantic==2.14.4            # esquema de los casos de aula (chatbot/caso.py)
 confluent-kafka==2.16.2    # botón «Compartir un caso de aula» (topic casos_uso)
