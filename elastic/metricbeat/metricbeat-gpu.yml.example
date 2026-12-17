@@ -4,7 +4,7 @@
 # y rellenar las API keys. Documentación completa: docs/monitorizacion_gpu.md
 #
 # Este beat es EL QUE MANDA: en g2-gpu no hay ruta a las VMs ELK en los puertos
-# 9400/9401 (solo funciona la dirección GPU -> Elasticsearch/Kibana), por eso la
+# 9401 (solo funciona la dirección GPU -> Elasticsearch/Kibana), por eso la
 # recogida de GPU es local y el envío va directo al clúster.
 
 metricbeat.modules:
@@ -31,22 +31,24 @@ metricbeat.modules:
     - drop_event.when.regexp:
         system.filesystem.mount_point: '^/(sys|cgroup|proc|dev|etc|host|lib|snap)($|/)'
 
-# ------------------------------------------------------------------ dcgm-exporter
-# Métricas de la GPU (docker-compose, http://127.0.0.1:9400/metrics):
-#   prometheus.metrics.DCGM_FI_DEV_GPU_UTIL    uso %      (DCGM_FI_DEV_SM_CLOCK aparte)
-#   prometheus.metrics.DCGM_FI_DEV_FB_USED     VRAM usada (MiB; total = 40960)
-#   prometheus.metrics.DCGM_FI_DEV_FB_FREE     VRAM libre (MiB)
-#   prometheus.metrics.DCGM_FI_DEV_GPU_TEMP    temperatura (°C)
-#   prometheus.metrics.DCGM_FI_DEV_POWER_USAGE consumo (W)
-- module: prometheus
-  metricsets: ["collector"]
+# ------------------------------------------------------------------ métricas de la GPU
+# Objeto JSON de scripts/gpu_estado.py, ruta /gpu (nvidia-smi --query-gpu):
+#   http.gpu_metricas.uso_pct         uso %
+#   http.gpu_metricas.vram_usada_mb   VRAM usada (MiB; total = vram_total_mb = 40960)
+#   http.gpu_metricas.vram_pct        VRAM usada sobre el total (%)
+#   http.gpu_metricas.temperatura_c   temperatura (°C)
+#   http.gpu_metricas.consumo_w       consumo (W; tope en limite_w)
+# (dcgm-exporter no sirve aquí: DCGM no arranca dentro del LXC de g2-gpu.)
+- module: http
+  metricsets: ["json"]
   period: 10s
-  hosts: ["http://127.0.0.1:9400"]
-  metrics_path: /metrics
+  hosts: ["http://127.0.0.1:9401"]
+  path: "/gpu"
+  namespace: "gpu_metricas"
 
 # ------------------------------------------------------------------ procesos de la GPU
 # JSON array de scripts/gpu_estado.py (puerto 9401): un evento por proceso.
-#   http.gpu_estado.pid / proceso / ruta / memoria_mb
+#   http.gpu_estado.pid / usuario / proceso / ruta / memoria_mb / tiempo_activo_s
 - module: http
   metricsets: ["json"]
   period: 10s

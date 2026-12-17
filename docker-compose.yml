@@ -15,8 +15,6 @@
 #   consumidor-postgres   neae.eventos -> PostgreSQL
 #   producer-casos        qwen inventa casos de aula sin parar -> topic casos_uso
 #   consumer-casos        casos_uso -> data/casos/casos_simulados.json + Logstash (Kibana)
-#   dcgm-exporter         métricas de la GPU (uso, VRAM, temp, W)       http://localhost:9400/metrics
-#                         (las recoge Metricbeat, que corre en el host, no en Docker)
 #
 # Qué NO se lanza aquí (está en las VMs del clúster ELK y se conecta con el .env):
 #   Elasticsearch (3 nodos), Logstash y Kibana. Tampoco Ollama, que ya corre en el servidor
@@ -246,21 +244,6 @@ services:
     volumes:
       - ./data/clean:/app/data/clean:ro
       - ./data/casos:/app/data/casos
-    restart: unless-stopped
-
-  # ------------------------------------------------------- monitorización GPU
-  # Métricas de la A800 en formato Prometheus para Metricbeat (docs/monitorizacion_gpu.md).
-  # Solo escucha en localhost: el scrape lo hace Metricbeat instalado en el host.
-  # Si DCGM no arranca en el LXC, mira el fallback de scripts/gpu_estado.py en la documentación.
-  dcgm-exporter:
-    image: nvcr.io/nvidia/k8s/dcgm-exporter:4.6.0-4.8.3-distroless
-    container_name: neae_dcgm_exporter
-    devices:
-      - nvidia.com/gpu=all          # CDI: igual que el servicio api (el LXC no admite --gpus)
-    cap_add:
-      - SYS_ADMIN                   # DCGM lo necesita para hablar con el driver
-    ports:
-      - "127.0.0.1:9400:9400"       # solo localhost: no se expone a la red
     restart: unless-stopped
 
 volumes:
