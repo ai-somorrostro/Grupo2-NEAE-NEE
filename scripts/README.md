@@ -96,8 +96,10 @@ paso 06 no necesita permisos para crear ni borrar índices.
 - **Registro:** cada ejecución queda en `data/reports/ejecuciones_pipeline.csv` (fecha,
   nombre, parámetros, estado y mensaje de error) y en la interfaz de Prefect. Cada paso deja su
   informe en `data/reports/` con lo que hizo por documento. El scraper escribe su propio log
-  en `data/logs/scraping.log` (o en la ruta de `SCRAPING_LOG`), que Logstash lee para
-  `scraping-neae-*`; también puede enviarlo por HTTP si se define `LOGSTASH_URL`.
+  en `data/logs/scraping.log` (o en la ruta de `SCRAPING_LOG`) y manda cada línea por HTTP al
+  pipeline `scraping_logs` de Logstash (`LOGSTASH_SCRAPING_URL`, por defecto
+  `http://192.168.136.213:8082`), que la guarda en `scraping-neae-*`. Se manda por HTTP porque
+  el scraping corre en el servidor GPU y Logstash en otra máquina.
 
 ## Herramientas que no forman parte del flujo
 
