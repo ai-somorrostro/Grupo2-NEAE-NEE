@@ -17,11 +17,16 @@ En la máquina las carpetas están en `~/stack-elk/logstash-9.5.7/config/<pipeli
 |---|---|---|---|
 | `casos_neae` | HTTP :8080 (JSON) | `casos_uso/consumer_casos.py` (Kafka → Logstash) | `neae-casos-g2` |
 | `consultas_chatbot` | HTTP :8081 (JSON) | `chatbot/registro_elastic.py` (cada pregunta al chatbot) | data stream `neae-consultas-activo` |
-| `scraping_logs` | fichero `/home/g2/datos/scraping.log` y HTTP :8082 (texto) | log del scraping | alias `scraping-neae` (un índice por día, ILM) |
+| `scraping_logs` | HTTP :8082 (texto) y fichero `/home/g2/datos/scraping.log` | `scripts/00_scraping_inklusiogunea.py` (una línea por página) | alias `scraping-neae` (un índice por día, ILM) |
 
 Las salidas van a los **tres nodos** del clúster (`hosts` con las tres IP), así que si cae
-uno Logstash sigue escribiendo en los otros dos. Se autentican con API key (la
-real está solo en la máquina).
+uno Logstash sigue escribiendo en los otros dos. Se autentican con la API key
+`logstash-ingesta-g2-3`, que **solo puede añadir documentos** en los índices del proyecto (la
+real está solo en la máquina; permisos y cómo crearla en
+[`../seguridad/README.md`](../seguridad/README.md)). Comprueban el certificado del clúster
+con su CA (`ssl_certificate_authorities` + `ssl_verification_mode => "full"`), y llevan
+`manage_template => false` e `ilm_enabled => false`: plantillas, alias y políticas ya están en
+Elasticsearch y Logstash no tiene permiso para tocarlos.
 
 Todos los eventos llevan una **etiqueta** (`tags`) que pone el input (`casos_neae`,
 `consultas_chatbot`, `scraping_logs`). Los filtros y las salidas empiezan con
@@ -35,10 +40,14 @@ Es el pipeline de **texto sin estructura**, así que es donde más trabajo hace 
 
 ### Entrada ([`01-input_scraping.conf`](scraping_logs/01-input_scraping.conf))
 
+- `http` en el puerto 8082: es por donde llega el log del scraping. El scraper
+  (`scripts/00_scraping_inklusiogunea.py`) corre en el servidor GPU, escribe cada línea en su
+  `data/logs/scraping.log` y la manda también aquí con un POST de texto
+  (`LOGSTASH_SCRAPING_URL`).
 - `file`: lee `/home/g2/datos/scraping.log` desde el principio (`start_position =>
   "beginning"`) y guarda por dónde va en `sincedb_scraping`, para no repetir líneas al
-  reiniciar.
-- `http` en el puerto 8082: también se pueden mandar líneas sueltas con un POST de texto.
+  reiniciar. Sirve para cargar un log copiado a esta máquina (por ejemplo, el de una ejecución
+  en la que Logstash estaba parado): `scp g2@192.168.136.227:<repo>/data/logs/scraping.log ~/datos/`.
 
 Formato de cada línea:
 
@@ -71,7 +80,7 @@ Formato de cada línea:
    etiqueta `_fecha_scraping_fallo`.
 4. **`mutate uppercase`** de `nivel` (INFO, WARNING, ERROR...).
 5. **Segundo `grok`**, sobre el campo `url`: saca `dominio` (`inklusiogunea.eus`, sin
-   `www.`) y `seccion` (primer tramo de la ruta, p. ej. `tdah`). Así en Kibana se puede ver
+   `www.`) y `seccion` (primer tramo de la ruta sin el idioma `/es/`, p. ej. `tdah`). Así en Kibana se puede ver
    qué secciones de la web fallan más.
 6. **Condicionales** sobre `codigo_http`: añade `resultado` = `ok` (2xx), `redireccion`
    (3xx), `error_cliente` (4xx) o `error_servidor` (5xx).
@@ -95,8 +104,11 @@ Ejemplo de evento final:
 
 ### Salida ([`20-output_scraping.conf.example`](scraping_logs/20-output_scraping.conf.example))
 
-Escribe en el alias `scraping-neae` con ILM (`politica-scraping-neae-g2`): rollover diario,
-así que hay un índice por día (`scraping-neae-<fecha>-000001`). Plantilla:
+Escribe en el alias `scraping-neae` (`action => "create"`). El alias se creó con date math
+(`<scraping-neae-{now/d}-000001>`) y la política `politica-scraping-neae-g2` hace rollover
+diario, así que hay un índice por día con su fecha en el nombre
+(`scraping-neae-2026.12.18-000001`, `scraping-neae-2026.12.19-000002`...). Detalles en
+[`../ilm/README.md`](../ilm/README.md). Plantilla:
 [`../index_templates/plantilla-scraping-neae-g2.json`](../index_templates/plantilla-scraping-neae-g2.json).
 
 ---

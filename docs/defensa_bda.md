@@ -143,13 +143,15 @@ Si no está en `green` con 3 nodos, **no empezar**: arreglarlo antes.
 |---|---|---|---|
 | `casos_neae` | `http` :8080 (JSON, desde el consumidor de Kafka) | `drop` (sin `chunk_id`), `mutate` (copy, remove_field), `date` | `neae-casos-g2`, con `document_id => chunk_id` (no duplica) |
 | `consultas_chatbot` | `http` :8081 (JSON, cada pregunta del chatbot) | `mutate` (convert), **`grok`** (etapa, edad, dato anonimizado, modelo), `translate` (etapas en euskera → castellano) | data stream `neae-consultas-activo` (`action => create`) |
-| `scraping_logs` | **`file`** `/home/g2/datos/scraping.log` con **`sincedb`** + `http` :8082 | **`grok`** (2 patrones: con URL y sin URL), `date`, `mutate`, grok sobre la URL (dominio y sección), condicionales por código HTTP | alias `scraping-neae` con **`ilm_pattern => "{now/d}-000001"`**: un índice por día con la fecha en el nombre |
+| `scraping_logs` | **`file`** `/home/g2/datos/scraping.log` con **`sincedb`** + `http` :8082 | **`grok`** (2 patrones: con URL y sin URL), `date`, `mutate`, grok sobre la URL (dominio y sección), condicionales por código HTTP | alias `scraping-neae` (índice inicial con date math `<scraping-neae-{now/d}-000001>` + rollover diario): un índice por día con la fecha en el nombre |
 
 - **Carga inicial y lectura continua:** el input `file` lee el log desde el principio
   (`start_position => "beginning"`) la primera vez y después sigue el fichero; el `sincedb`
   guarda hasta dónde ha leído para no repetir líneas al reiniciar.
-- **Salida dinámica por día:** `ilm_pattern => "{now/d}-000001"` + rollover diario de la
-  política → `scraping-neae-2026.12.15-000001`, `...-000002`...
+- **Salida dinámica por día:** el índice inicial se creó con date math
+  (`<scraping-neae-{now/d}-000001>`) y la política hace rollover diario, así que cada índice lleva
+  su fecha → `scraping-neae-2026.12.18-000001`, `scraping-neae-2026.12.19-000002`...
+  Logstash solo escribe en el alias (`manage_template => false`, `ilm_enabled => false`).
 - **Etiquetas:** cada input pone un `tag` y los filtros y salidas empiezan con
   `if "<tag>" in [tags]`, así un evento nunca acaba en el índice de otro pipeline.
 - **Salidas a los 3 nodos** y autenticación con **API key**.
@@ -328,7 +330,7 @@ GET _cluster/state?filter_path=metadata.cluster_coordination.last_committed_conf
 | `neae-chunks` | 2.863 fragmentos de las guías con su vector de 1.024 dimensiones | Mapping propio (`elastic/indice_neae_chunks.json`) |
 | `neae-consultas-activo` | Historial del chatbot (data stream) | Template `plantilla-consultas-chatbot-g2` + ILM |
 | `scraping-neae-*` (alias `scraping-neae`) | Logs del scraping, un índice por día | Template `plantilla-scraping-neae-g2` + ILM |
-| `neae-casos-g2` | Casos de uso que llegan por Kafka | Logstash (mapping dinámico) |
+| `neae-casos-g2` | Casos de uso que llegan por Kafka y traspasos del agente de casos | Template `plantilla-casos-neae-g2` |
 | `metricbeat-*` | Métricas de las VMs | Metricbeat |
 | `alertas-reto1` | Disparos de las alertas | Conector Index de Kibana |
 
@@ -378,11 +380,12 @@ Así "metodológicas" encuentra "metodologica", y "alumnos" encuentra "alumno".
 ```
 GET _index_template/plantilla-scraping-neae-g2
 GET _index_template/plantilla-consultas-chatbot-g2
+GET _index_template/plantilla-casos-neae-g2
 ```
 
 - `plantilla-scraping-neae-g2`: para `scraping-neae-*` (el índice diario del log de
   scraping, lo que pide el enunciado). Pone 1 shard, 1 réplica, la política ILM, el alias de
-  rollover y el mapping (`codigo_http` entero, `nivel`/`dominio`/`resultado` keyword...).
+  rollover y el mapping (`codigo_http` entero, `url` keyword, `nivel`/`dominio`/`seccion`/`resultado` text + `.keyword` para no chocar con los índices diarios antiguos).
 - `plantilla-consultas-chatbot-g2`: crea el data stream de consultas con su ILM y mapping.
 
 ### Shards y réplicas ajustados al clúster
@@ -947,7 +950,7 @@ Mejor decirlos nosotros, con su solución, que que los encuentre el profesor:
 | Punto | Explicación y solución |
 |---|---|
 | La API key de Logstash no tiene `role_descriptors` | Hereda los permisos del usuario `elastic` (todo). Lo correcto: una clave con `create_doc`/`create_index`/`auto_configure` solo en `neae-*` y `scraping-*`, como el ejemplo del apartado 8 |
-| `ssl_verification_mode => "none"` en Logstash y Metricbeat | La conexión va cifrada, pero no se comprueba el certificado. Lo correcto: `ssl_certificate_authorities` con el `http_ca.crt`, como hace la API (`ES_CA_CERT`) |
+| Certificados | Logstash y Metricbeat ya comprueban el certificado (`ssl_certificate_authorities` con `http_ca.crt` y `ssl_verification_mode => "full"`), como la API (`ES_CA_CERT`) |
 | `cluster.initial_master_nodes` sigue en node-1 | No afecta (se ignora tras crear el clúster); se quita borrando la línea y reiniciando ese nodo |
 | Índices diarios de scraping antiguos sin ILM | `scraping-neae-2026.12.04` a `.11` son de antes de la política; se dejan como histórico para no tocar datos. Los nuevos sí los gestiona ILM |
 | `neae-casos-g2` sin template propio | Usa mapping dinámico; funciona, pero los textos quedan como `text` + `keyword` |

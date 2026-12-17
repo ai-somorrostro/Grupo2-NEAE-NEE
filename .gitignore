@@ -35,3 +35,6 @@ data/conversaciones_prueba/
 
 # Registro de los casos enviados por el agente (también está en neae-casos-g2)
 data/casos/traspasos.jsonl
+
+# Log del scraping (se manda a Logstash; no se versiona)
+data/logs/
