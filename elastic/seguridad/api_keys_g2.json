@@ -1,5 +1,5 @@
 {
-  "nota": "Inventario de API keys del proyecto. No contiene secretos: solo nombres, finalidad, indices y permisos. Se excluyen las claves gestionadas de alerting y las invalidadas.",
+  "nota": "Inventario de API keys del proyecto. No contiene secretos: solo nombres, finalidad, indices y permisos. Se excluyen las claves gestionadas de alerting. Las claves de Logstash anteriores se dejan con estado 'invalidada' para que quede constancia. Como crear, comprobar e invalidar: elastic/seguridad/README.md.",
   "api_keys": [
     {
       "id": "tdFeX6IB3CUKkWdcEOxc",
@@ -26,11 +26,61 @@
       "secreto": "NO_INCLUIDO"
     },
     {
+      "id": "PENDIENTE_ID",
+      "nombre": "logstash-ingesta-g2-3",
+      "tipo": "rest",
+      "propietario": "elastic",
+      "estado": "activa",
+      "para": "Salida de los tres pipelines de Logstash: solo puede añadir documentos en los indices del proyecto",
+      "role": "logstash_ingesta_g2",
+      "indices": [
+        "neae-casos-g2",
+        "neae-consultas-activo",
+        "scraping-neae",
+        "scraping-neae-*"
+      ],
+      "permisos": {
+        "cluster": [
+          "monitor"
+        ],
+        "indices": [
+          {
+            "nombres": [
+              "neae-casos-g2"
+            ],
+            "privilegios": [
+              "create_index",
+              "index"
+            ]
+          },
+          {
+            "nombres": [
+              "neae-consultas-activo"
+            ],
+            "privilegios": [
+              "create_doc"
+            ]
+          },
+          {
+            "nombres": [
+              "scraping-neae",
+              "scraping-neae-*"
+            ],
+            "privilegios": [
+              "create_doc"
+            ]
+          }
+        ],
+        "no_puede": "leer, borrar documentos o indices, cambiar mappings, settings, plantillas o politicas ILM, ni tocar otros indices"
+      },
+      "secreto": "NO_INCLUIDO"
+    },
+    {
       "id": "rEshhKIBu4OLaRVbDNHQ",
       "nombre": "logstash-ingesta-g2-2",
       "tipo": "rest",
       "propietario": "elastic",
-      "estado": "activa",
+      "estado": "invalidada",
       "para": "Ingesta de Logstash en neae-casos-g2, neae-consultas-* y scraping-neae*; solo los indices del proyecto",
       "role": "logstash_ingesta_g2",
       "indices": [
@@ -55,7 +105,9 @@
           "manage"
         ]
       },
-      "secreto": "NO_INCLUIDO"
+      "secreto": "NO_INCLUIDO",
+      "motivo": "Tenia 'manage' en los indices (podia borrarlos) y manage_ilm/manage_index_templates en todo el cluster. Sustituida por logstash-ingesta-g2-3.",
+      "fecha_invalidacion": "PENDIENTE (poner la fecha al ejecutar el paso 5 de elastic/seguridad/README.md)"
     },
     {
       "id": "KBrgUKIBhaqLo_fqze-n",
@@ -100,6 +152,16 @@
         ]
       },
       "secreto": "NO_INCLUIDO"
+    },
+    {
+      "id": "9xenQKIBhaqLo_fqs82V",
+      "nombre": "APIKEY para los indices neae y scraping",
+      "tipo": "rest",
+      "propietario": "elastic",
+      "estado": "invalidada",
+      "motivo": "Sin role_descriptors: heredaba todos los permisos del superusuario elastic. Sustituida por logstash-ingesta-g2-3.",
+      "secreto": "NO_INCLUIDO",
+      "fecha_invalidacion": "PENDIENTE (poner la fecha al ejecutar el paso 5 de elastic/seguridad/README.md)"
     }
   ]
 }

@@ -2,9 +2,13 @@ output {
   if "consultas_chatbot" in [tags] {
     elasticsearch {
       hosts => ["https://192.168.136.232:9200", "https://192.168.136.254:9200", "https://192.168.136.247:9200"]
+      # API key logstash-ingesta-g2-3 (permisos mínimos, ver elastic/seguridad/README.md)
       api_key => "TU_ID_API_KEY:TU_SECRETO_API_KEY"
       ssl_certificate_authorities => ["/home/g2/stack-elk/certs/http_ca.crt"]
       ssl_verification_mode => "full"
+      # Plantilla e ILM los gestiona Elasticsearch (plantilla-consultas-chatbot-g2)
+      manage_template => false
+      ilm_enabled => false
       index => "neae-consultas-activo"
       action => "create"
     }

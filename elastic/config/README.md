@@ -45,7 +45,7 @@ el despliegue y para volver a montarlo igual. Los secretos no están aquí.
    reales (no versionar) y arrancar Kibana. Debe apuntar a los tres hosts de Elasticsearch.
 3. **Logstash**: usar `elastic/logstash/pipelines.yml` y los pipelines de `elastic/logstash/`;
    crear los `20-output_*.conf` reales a partir de los `.example` con la API key
-   `logstash-ingesta-g2-2` (sin secretos en Git) y CA + `ssl_verification_mode => "full"`.
+   `logstash-ingesta-g2-3` (sin secretos en Git; ver `../seguridad/README.md`) y CA + `ssl_verification_mode => "full"`.
 4. **Metricbeat**: copiar `metricbeat.yml.example` y `modules.d/system.yml`, poner la API key
    real y arrancar Metricbeat; comprobar el módulo `system` y los índices `metricbeat-*`.
 
