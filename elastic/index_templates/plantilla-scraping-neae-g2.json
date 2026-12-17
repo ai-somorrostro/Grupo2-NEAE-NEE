@@ -20,9 +20,18 @@
         "url": { "type": "keyword" },
         "codigo_http": { "type": "integer" },
         "detalle": { "type": "text" },
-        "dominio": { "type": "keyword" },
-        "seccion": { "type": "keyword" },
-        "resultado": { "type": "keyword" },
+        "dominio": {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } }
+        },
+        "seccion": {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } }
+        },
+        "resultado": {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } }
+        },
         "message": { "type": "text" },
         "tags": { "type": "keyword" }
       }
