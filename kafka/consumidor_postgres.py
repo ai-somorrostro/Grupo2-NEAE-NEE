@@ -7,11 +7,13 @@ documento y lo guarda en PostgreSQL (tablas de postgres/init/01_esquema.sql).
 Por cada evento:
   1. lee y valida el mensaje                 {"evento": "nuevo", "doc_id": "...", ...}
   2. nuevo / modificado: busca el documento en data/clean/chunks_limpios.json y lo PROCESA
-     con Polars (texto completo en orden, nº de chunks, palabras, páginas, etiquetas)
+     con Polars (texto completo en orden, nº de chunks, palabras, páginas, etiquetas, y sus
+     etapas y licencia de config/catalogo_documentos.csv): ver kafka/documentos.py
      borrado: no hay nada que procesar
   3. lo guarda en PostgreSQL en UNA transacción (o se guarda todo o nada):
-     documento (upsert por doc_id) + fuente + dificultad + documento_dificultad + ejecucion
-     borrado = borrado lógico: estado = 'borrado' (la fila se conserva)
+     documento (upsert por doc_id) + fuente + licencia + dificultades + etapas + ejecucion
+     si cambia el contenido, cierra la versión vigente y abre otra en documento_version
+     borrado = borrado lógico: estado = 'borrado' (la fila se conserva) y su versión se cierra
   4. SOLO DESPUÉS confirma el mensaje a Kafka (commit del offset)
 
 Gestión de errores:
@@ -33,20 +35,22 @@ Configuración: archivo .env de la raíz del repo (ver .env.example).
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
-import hashlib
 import json
 import os
+import sys
 import time
 
-import polars as pl
 import psycopg
 from confluent_kafka import Consumer, KafkaError, Producer
 from dotenv import load_dotenv
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from documentos import CATALOGO, LIMPIOS, cargar_documentos  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 load_dotenv(RAIZ / ".env")
 
-LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
 BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "localhost:9092")
 TOPIC = "neae.eventos"
 TOPIC_ERRORES = "neae.errores"
@@ -70,52 +74,27 @@ class MensajeInvalido(Exception):
 class Dataset:
     """
     Documentos del dataset limpio, ya agregados con Polars: un registro por doc_id con su texto
-    completo y sus estadísticas. Se vuelve a cargar solo si el archivo cambia.
+    completo y sus estadísticas. Se vuelve a cargar solo si cambia el dataset o el catálogo.
     """
-    def __init__(self, ruta=LIMPIOS):
-        self.ruta, self.mtime, self.docs = ruta, None, {}
+    def __init__(self, ruta=LIMPIOS, catalogo=CATALOGO):
+        self.ruta, self.catalogo, self.mtime, self.docs = ruta, catalogo, None, {}
 
     def documento(self, doc_id):
-        if not self.ruta.exists():
-            raise FileNotFoundError(f"No existe {self.ruta}: ¿está montada la carpeta data/clean?")
-        if self.ruta.stat().st_mtime != self.mtime:
-            self.docs = self._cargar()
-            self.mtime = self.ruta.stat().st_mtime
+        for ruta in (self.ruta, self.catalogo):
+            if not ruta.exists():
+                raise FileNotFoundError(f"No existe {ruta}: ¿está montada la carpeta "
+                                        f"{ruta.parent.name}?")
+        mtime = (self.ruta.stat().st_mtime, self.catalogo.stat().st_mtime)
+        if mtime != self.mtime:
+            self.docs, self.mtime = self._cargar(), mtime
         if doc_id not in self.docs:
             raise MensajeInvalido(f"el documento {doc_id} no está en {self.ruta.name}")
         return self.docs[doc_id]
 
     def _cargar(self):
-        with open(self.ruta, encoding="utf-8") as f:
-            chunks = pl.DataFrame(json.load(f), infer_schema_length=None)
-        for col in ("titulo_documento", "url"):          # datasets de antes de config/titulos.csv
-            if col not in chunks.columns:
-                chunks = chunks.with_columns(pl.lit(None, dtype=pl.String).alias(col))
-        chunks = chunks.with_row_index("_orden").with_columns(
-            pl.col("texto").str.count_matches(r"\w+").alias("_palabras"),
-            pl.col("paginas").list.max().alias("_pagina_max"),
-            (pl.col("chunk_id") + "\n" + pl.col("titulo_documento").cast(pl.String).fill_null("")
-             + "\n" + pl.col("url").cast(pl.String).fill_null("") + "\n" + pl.col("texto"))
-            .alias("_para_checksum"),
-        )
-        meta = [c for c in ("documento", "titulo_documento", "url", "tipo_necesidad", "nombre_necesidad",
-                            "tipo_documento", "organismo", "publico", "sensible")
-                if c in chunks.columns]
-        docs = (chunks.sort("_orden")
-                .group_by("doc_id", maintain_order=True)
-                .agg(pl.col("texto").str.join("\n\n").alias("texto"),
-                     pl.len().alias("n_chunks"),
-                     pl.col("_palabras").sum().alias("n_palabras"),
-                     pl.col("_pagina_max").max().alias("pagina_max"),
-                     pl.col("_para_checksum").str.join("\n\n").alias("_para_checksum"),
-                     *[pl.col(c).first() for c in meta]))
-        resultado = {}
-        for d in docs.to_dicts():
-            # el mismo checksum que calcula el productor: detecta si el evento es de otra versión
-            d["checksum"] = hashlib.sha256(d.pop("_para_checksum").encode("utf-8")).hexdigest()
-            resultado[d["doc_id"]] = d
-        print(f"Dataset cargado: {len(resultado)} documentos de {self.ruta.name}")
-        return resultado
+        docs = cargar_documentos(self.ruta, self.catalogo)
+        print(f"Dataset cargado: {len(docs)} documentos de {self.ruta.name}")
+        return docs
 
 
 def validar(valor):
@@ -154,6 +133,37 @@ def contar(cur, ejecucion_id, columna, detalle=None):
                 "WHERE id = %s", (detalle, columna, ejecucion_id))
 
 
+def actualizar_version(cur, documento_id, doc, ejecucion_id):
+    """
+    Cierra la versión vigente y abre la siguiente si ha cambiado el contenido. Una corrección de
+    etiquetas, etapas o licencia no crea versión: el documento es el mismo.
+    El "borrado" del archivo antiguo y el "nuevo" del actual tienen distinto doc_id y pueden
+    llegar en cualquier orden (son de distinta partición): el resultado es el mismo.
+    """
+    ruta = doc["documento"] or doc["doc_id"]
+    # dos consumidores no pueden tocar a la vez las versiones de la misma ruta
+    cur.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (ruta,))
+    cur.execute("""
+        SELECT documento_id, ruta_origen, titulo, url, texto FROM documento_version
+        WHERE vigente_hasta IS NULL AND (ruta_origen = %s OR documento_id = %s)""",
+                (ruta, documento_id))
+    titulo = doc["titulo_documento"] or ruta
+    if cur.fetchall() == [(documento_id, ruta, titulo, doc["url"], doc["texto"])]:
+        return
+    cur.execute("""
+        UPDATE documento_version SET vigente_hasta = clock_timestamp()
+        WHERE vigente_hasta IS NULL AND (ruta_origen = %s OR documento_id = %s)""",
+                (ruta, documento_id))
+    cur.execute("""
+        INSERT INTO documento_version (ruta_origen, version, documento_id, ejecucion_id, titulo,
+                                       url, texto, vigente_desde)
+        SELECT %(ruta)s, COALESCE(max(version), 0) + 1, %(id)s, %(ejecucion)s, %(titulo)s,
+               %(url)s, %(texto)s, clock_timestamp()
+        FROM documento_version WHERE ruta_origen = %(ruta)s""", {
+            "ruta": ruta, "id": documento_id, "ejecucion": ejecucion_id, "titulo": titulo,
+            "url": doc["url"], "texto": doc["texto"]})
+
+
 def guardar(conn, dataset, evento):
     """
     Procesa y guarda un evento en una sola transacción.
@@ -174,8 +184,11 @@ def guardar(conn, dataset, evento):
                 UPDATE documento SET estado = 'borrado', actualizado_en = now(), ejecucion_id = %s
                 WHERE doc_id = %s AND estado <> 'borrado' RETURNING id""",
                         (ejecucion_id, evento["doc_id"]))
-            if cur.fetchone() is None:
+            fila = cur.fetchone()
+            if fila is None:
                 return "sin_cambios"
+            cur.execute("UPDATE documento_version SET vigente_hasta = clock_timestamp() "
+                        "WHERE documento_id = %s AND vigente_hasta IS NULL", fila)
             contar(cur, ejecucion_id, "docs_borrados")
             return "borrado"
 
@@ -184,17 +197,24 @@ def guardar(conn, dataset, evento):
             ON CONFLICT (nombre) DO UPDATE SET nombre = EXCLUDED.nombre RETURNING id""",
                     (doc.get("organismo") or "sin_determinar",))
         fuente_id = cur.fetchone()[0]
+        cur.execute("""
+            INSERT INTO licencia (nombre, url) VALUES (%s, %s)
+            ON CONFLICT (nombre) DO UPDATE SET url = COALESCE(EXCLUDED.url, licencia.url)
+            RETURNING id""", (doc["licencia"], doc["licencia_url"]))
+        licencia_id = cur.fetchone()[0]
 
         # upsert del documento. El WHERE evita reescribirlo si llega dos veces igual
         cur.execute("""
-            INSERT INTO documento (doc_id, fuente_id, ejecucion_id, ruta_origen, titulo, url,
+            INSERT INTO documento (doc_id, fuente_id, licencia_id, ejecucion_id, ruta_origen, titulo, url,
                                    tipo_documento, publico, sensible, texto, n_chunks, n_palabras,
                                    pagina_max, checksum, estado, procesado_en)
-            VALUES (%(doc_id)s, %(fuente_id)s, %(ejecucion_id)s, %(ruta)s, %(titulo)s, %(url)s,
+            VALUES (%(doc_id)s, %(fuente_id)s, %(licencia_id)s, %(ejecucion_id)s, %(ruta)s,
+                    %(titulo)s, %(url)s,
                     %(tipo_documento)s, %(publico)s, %(sensible)s, %(texto)s, %(n_chunks)s,
                     %(n_palabras)s, %(pagina_max)s, %(checksum)s, 'procesado', now())
             ON CONFLICT (doc_id) DO UPDATE SET
-                fuente_id = EXCLUDED.fuente_id, ejecucion_id = EXCLUDED.ejecucion_id,
+                fuente_id = EXCLUDED.fuente_id, licencia_id = EXCLUDED.licencia_id,
+                ejecucion_id = EXCLUDED.ejecucion_id,
                 ruta_origen = EXCLUDED.ruta_origen, titulo = EXCLUDED.titulo, url = EXCLUDED.url,
                 tipo_documento = EXCLUDED.tipo_documento, publico = EXCLUDED.publico,
                 sensible = EXCLUDED.sensible, texto = EXCLUDED.texto,
@@ -204,7 +224,8 @@ def guardar(conn, dataset, evento):
             WHERE documento.checksum IS DISTINCT FROM EXCLUDED.checksum
                OR documento.estado <> 'procesado'
             RETURNING id, (xmax = 0) AS insertado""", {
-                "doc_id": doc["doc_id"], "fuente_id": fuente_id, "ejecucion_id": ejecucion_id,
+                "doc_id": doc["doc_id"], "fuente_id": fuente_id, "licencia_id": licencia_id,
+                "ejecucion_id": ejecucion_id,
                 "ruta": doc.get("documento") or doc["doc_id"],
                 "titulo": doc.get("titulo_documento") or doc.get("documento") or doc["doc_id"],
                 "url": doc.get("url"),
@@ -228,6 +249,13 @@ def guardar(conn, dataset, evento):
             cur.execute("INSERT INTO documento_dificultad (documento_id, dificultad_id) VALUES (%s, %s)",
                         (documento_id, cur.fetchone()[0]))
 
+        # etapas (N:M): el catálogo ya ha comprobado que los nombres son de los que existen
+        cur.execute("DELETE FROM documento_etapa WHERE documento_id = %s", (documento_id,))
+        cur.execute("INSERT INTO documento_etapa (documento_id, etapa_id) "
+                    "SELECT %s, id FROM etapa_educativa WHERE nombre = ANY(%s)",
+                    (documento_id, doc["etapas"]))
+
+        actualizar_version(cur, documento_id, doc, ejecucion_id)
         contar(cur, ejecucion_id, "docs_nuevos" if insertado else "docs_actualizados")
         return "insertado" if insertado else "actualizado"
 

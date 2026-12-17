@@ -15,7 +15,8 @@ El diseño completo y sus decisiones están en
 | Archivo | Qué es |
 |---|---|
 | [`init/01_esquema.sql`](init/01_esquema.sql) | Crea las tablas: `fuente`, `licencia`, `dificultad`, `etapa_educativa`, `ejecucion`, `documento` y `documento_dificultad` |
-| [`consultas.sql`](consultas.sql) | Consultas de seguimiento: material por dificultad y por fuente, documentos sensibles, últimas ejecuciones, borrados, nuevos por semana, documentos más largos y búsqueda de texto completo |
+| [`init/02_versiones_y_catalogos.sql`](init/02_versiones_y_catalogos.sql) | Añade `documento_version` y `documento_etapa`, y deja sin determinar las licencias que falten. Sirve también para migrar una base que ya existe |
+| [`consultas.sql`](consultas.sql) | Consultas de seguimiento: material por dificultad y por fuente, documentos sensibles, últimas ejecuciones, borrados, nuevos por semana, documentos más largos, búsqueda de texto completo, historia de versiones, etapas y licencias |
 
 ## Cómo se crea la base de datos
 
@@ -24,13 +25,19 @@ El servicio `postgres` del [`docker-compose.yml`](../docker-compose.yml) monta l
 **solo la primera vez**, cuando el volumen `pgdata` está vacío. Después los datos se conservan
 aunque se pare el contenedor con `docker compose down`.
 
-Para volver a aplicar un `.sql` modificado hay que borrar el volumen, lo que **borra también
-los datos**:
+### Actualizar una base que ya tiene datos
+
+`init/` no se vuelve a ejecutar, así que los cambios de esquema se lanzan a mano. El `02` conserva
+los datos, va en una transacción y se puede repetir. Primero, una copia de seguridad:
 
 ```bash
-docker compose down -v
-docker compose up -d postgres
+docker exec neae_postgres sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > ~/neae_antes.sql
+docker exec -i neae_postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+  < postgres/init/02_versiones_y_catalogos.sql
 ```
+
+Para empezar de cero, `docker compose down -v` borra el volumen y, con él, **todos los datos de
+PostgreSQL y de Kafka**.
 
 ## Cómo consultarla
 

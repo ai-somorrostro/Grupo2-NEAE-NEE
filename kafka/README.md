@@ -14,6 +14,8 @@ El consumidor lee el documento de `data/clean/chunks_limpios.json`.
 |---|---|
 | `productor_eventos.py` | Calcula los cambios y publica un evento por documento. Lo llama el flow de Prefect y también se puede lanzar solo |
 | `consumidor_postgres.py` | **El consumidor real**: lee cada evento, procesa el documento con Polars y lo guarda en PostgreSQL |
+| `documentos.py` | Monta cada documento (texto, etiquetas, etapas y licencia) y calcula su `checksum`. Lo usan el productor y el consumidor |
+| `verificar_postgres.py` | Compara el dataset con PostgreSQL y, si se le pide, publica lo que falta |
 | `reprocesar_errores.py` | Vuelve a intentar los eventos que acabaron en `neae.errores`, cuando ya se ha corregido la causa |
 | `consumidor_prueba.py` | Lee el topic y muestra los eventos por pantalla. Solo para comprobar que llegan: **no guarda nada** |
 
@@ -53,10 +55,12 @@ Usa la configuración del `.env` (PostgreSQL y Kafka). Por cada evento:
 
 1. Valida el mensaje.
 2. `nuevo` / `modificado`: busca el documento en `data/clean/chunks_limpios.json` y lo procesa
-   con Polars: texto completo en orden, nº de chunks, palabras, páginas y etiquetas.
+   con Polars: texto completo en orden, nº de chunks, palabras, páginas y etiquetas. Las etapas
+   y la licencia salen de `config/catalogo_documentos.csv`.
 3. Lo guarda en PostgreSQL en **una sola transacción** (o todo o nada): `documento` (upsert por
-   `doc_id`, estado `procesado`), `fuente`, `dificultad`, `documento_dificultad` y los
-   contadores de su `ejecucion`. Un `borrado` es **lógico**: `estado = 'borrado'`.
+   `doc_id`, estado `procesado`), `fuente`, `licencia`, dificultades, etapas y los contadores de
+   su `ejecucion`. Si cambia el contenido, cierra la versión vigente y abre otra en
+   `documento_version`. Un `borrado` es **lógico**: `estado = 'borrado'`.
 4. **Solo después** confirma el mensaje a Kafka (commit del offset, grupo `neae-postgres`).
 
 | Situación | Qué pasa |
@@ -84,6 +88,17 @@ Publica un evento por documento con la versión que hay **ahora** en el dataset,
 falló. Cada error se atiende una vez (grupo `neae-reproceso`); si el documento vuelve a fallar,
 vuelve a `neae.errores`. Queda registrado en la tabla `ejecucion` como `reproceso-<fecha>`.
 
+### Comprobar que no falta nada
+
+El productor da un evento por publicado cuando Kafka lo confirma. Los mensajes se guardan en los
+volúmenes `kafka_data`, `zookeeper_data` y `zookeeper_log`, y sobreviven a `docker compose down`.
+Si aun así se pierden (`down -v`, un disco estropeado), esto lo detecta y lo arregla:
+
+```bash
+docker compose exec consumidor-postgres python kafka/verificar_postgres.py             # compara
+docker compose exec consumidor-postgres python kafka/verificar_postgres.py --reparar   # publica lo que falta
+```
+
 ## Cómo decide cada evento
 
 Compara cada documento del dataset limpio con lo último que se publicó correctamente
@@ -92,12 +107,13 @@ Compara cada documento del dataset limpio con lo último que se publicó correct
 | Evento | Cuándo |
 |---|---|
 | `nuevo` | El documento está en el dataset y no se había publicado |
-| `modificado` | Ya se había publicado, pero su texto limpio ha cambiado (otro checksum) |
+| `modificado` | Ya se había publicado, pero ha cambiado su texto, título, ruta, etiquetas, etapas o licencia (otro checksum) |
 | `borrado` | Se había publicado y ya no está en el dataset |
 
 Si no hay cambios, no se publica nada. Un archivo de `data/raw` que se sustituye por otra
 versión cambia de `doc_id` (es el hash del archivo), así que aparece como un `borrado` del
-antiguo y un `nuevo` del actual.
+antiguo y un `nuevo` del actual. Los une la ruta: en `documento_version` son dos versiones del
+mismo documento, aunque los dos eventos lleguen en distinto orden.
 
 ## Formato del mensaje
 
@@ -117,7 +133,7 @@ antiguo y un `nuevo` del actual.
 | `version` | Versión del formato (ahora `1`) |
 | `evento` | `nuevo`, `modificado` o `borrado` |
 | `doc_id` | Identificador del documento (12 primeros caracteres del SHA-256 del archivo original) |
-| `checksum` | SHA-256 del texto limpio del documento; `null` en los `borrado` |
+| `checksum` | SHA-256 de todo lo que se guarda del documento; `null` en los `borrado` |
 | `ejecucion` | Nombre de la ejecución del flow de Prefect que lo publicó (`manual` si se lanza solo) |
 | `fecha` | Fecha de publicación (ISO 8601) |
 

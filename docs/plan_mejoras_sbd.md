@@ -2,7 +2,7 @@
 
 Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026).
 
-**Estado:** fase 1 programada en `feature/mejoras-sbd` (fallos 1, 2, 3, 6 y 7), pendiente de probar con Kafka en el servidor. Falta la guía de dislexia (fallo 5). El resto es propuesta.
+**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 2 programada y ensayada con los 128 documentos (fallos 8 y 9), pendiente de migrar el servidor. Falta la guía de dislexia (fallo 5). El resto es propuesta.
 
 ## Resumen
 
@@ -27,6 +27,8 @@ Conviene arreglarlos aunque el profesor no los haya mencionado. Salen de leer el
 5. **Falta en el dataset la guía de dislexia traducida del euskera.** `DISLEXIA.pdf` (`b1349654583a`, 2.320 palabras) está convertida, traducida y corregida a mano en `data/interim`, pero el PDF original no está en `data/raw`. Por eso no aparece en el inventario y no llega al chatbot. De dislexia solo hay 10 chunks, de 2 documentos.
 6. **Un error podía perderse.** Si Kafka no guardaba el aviso en `neae.errores`, el mensaje original se confirmaba igualmente.
 7. **Sin `data/clean`, todos los eventos iban a errores**, aunque el problema fuera de la instalación y no de cada mensaje.
+8. **Kafka perdía sus mensajes al hacer `docker compose down`**, porque no tenía volumen. Pasó en el servidor después del 13/12: el topic empezaba de cero.
+9. **Corregir una etiqueta no llegaba a PostgreSQL.** El `checksum` solo cubría título, URL y texto: cambiar la necesidad o marcar un documento como sensible no generaba ningún evento.
 
 Los fallos 1, 3, 6 y 7 se han reproducido con pruebas contra PostgreSQL 16 antes de corregirlos (`pruebas/test_kafka_postgres.py`).
 
@@ -45,26 +47,24 @@ Los fallos 1, 3, 6 y 7 se han reproducido con pruebas contra PostgreSQL 16 antes
 
 **Propuesta**
 
-No cambiar el `doc_id`: lo usan los `chunk_id`, el índice, la configuración y los benchmarks. Añadir lo que falta alrededor:
-
-- **`origen_id`**: identidad estable del documento. La URL en las páginas web y la ruta dentro de `data/raw` en los archivos.
-- **Tabla `documento_version`**: una fila por versión.
+No cambiar el `doc_id`: lo usan los `chunk_id`, el índice, la configuración y los benchmarks. La identidad estable es la **ruta de origen**, que ya se guardaba y no se repite en ningún documento. Se añade la tabla `documento_version`, con una fila por versión (esquema completo en `postgres/init/02_versiones_y_catalogos.sql`):
 
 ```sql
 CREATE TABLE documento_version (
     id             bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    origen_id      text        NOT NULL,
+    ruta_origen    text        NOT NULL,
     version        integer     NOT NULL,
-    doc_id         char(12)    NOT NULL,
-    checksum       char(64)    NOT NULL,
+    documento_id   bigint      NOT NULL REFERENCES documento (id),
+    titulo         text        NOT NULL,
+    url            text,
     texto          text        NOT NULL,
     ejecucion_id   bigint      REFERENCES ejecucion (id),
     vigente_desde  timestamptz NOT NULL DEFAULT now(),
     vigente_hasta  timestamptz,                 -- NULL = versión vigente
-    UNIQUE (origen_id, version)
+    UNIQUE (ruta_origen, version)
 );
 -- la base garantiza que solo hay una versión vigente por documento
-CREATE UNIQUE INDEX uq_version_vigente ON documento_version (origen_id)
+CREATE UNIQUE INDEX uq_version_vigente ON documento_version (ruta_origen)
     WHERE vigente_hasta IS NULL;
 ```
 
@@ -72,11 +72,11 @@ CREATE UNIQUE INDEX uq_version_vigente ON documento_version (origen_id)
 
 Hay una excepción que hay que contar: si falla el paso 06, el índice conserva la versión anterior hasta la siguiente ejecución. El flow queda en `Failed` y la siguiente ejecución lo corrige.
 
-**Limitación:** si alguien renombra un archivo, cambia su `origen_id`. Se resolvería con una tabla de equivalencias en `config/`.
+**Limitación:** si alguien renombra un archivo, su historia empieza de nuevo en la ruta nueva.
 
 **Cómo se demuestra:** cambiar un documento de prueba, ejecutar el pipeline y enseñar las dos versiones en PostgreSQL y solo la nueva en Elasticsearch.
 
-> `postgres/init/01_esquema.sql` solo se ejecuta con el volumen vacío. Para la base del servidor hace falta un script de migración aparte. No usar `down -v`: borra los datos.
+> `postgres/init/` solo se ejecuta con el volumen vacío. En el servidor hay que lanzar a mano el `02`, que conserva los datos. No usar `down -v`: borra los datos.
 
 ### 1.2 Recuperación ante fallos
 
@@ -207,12 +207,12 @@ Las capturas y los logs irían en `docs/evidencias_prefect/`, con un `evidencias
 **Etapas.** El esquema permite una sola etapa por documento, pero muchos tratan varias: al buscar sus nombres en el texto, 35 de 128 mencionan dos o más y 74 no mencionan ninguna. Propuesta:
 
 - Cambiar `documento.etapa_id` por una tabla `documento_etapa` (N:M), como la de dificultades.
-- Añadir la columna `etapas` a `config/etiquetas.csv` y rellenarla a mano. No la deduciría del texto: mencionar Primaria no significa que el documento sea para Primaria.
+- Rellenarlas a mano en `config/catalogo_documentos.csv`, que ya tiene una fila por documento con las etapas que nombra el texto. No la deduciría del texto: mencionar Primaria no significa que el documento sea para Primaria.
 - Dejar «sin determinar» donde no se sepa.
 
-**Licencias.** No se pueden inventar. Solo 18 documentos tienen texto que parece de una licencia Creative Commons, y hay que confirmarlo uno a uno. Propuesta:
+**Licencias.** No se pueden inventar. Ningún documento menciona Creative Commons; 10 llevan un aviso de copyright (©) y uno de ellos, la guía de UNICEF sobre acoso, dice «Todos los derechos reservados». Propuesta:
 
-- Un `config/licencias.csv` con la licencia por fuente o documento, su URL y quién la comprobó.
+- La licencia, su URL y quién la comprobó, en el mismo `config/catalogo_documentos.csv`.
 - «Sin determinar» para el resto, y una consulta que diga cuántos quedan.
 
 El consumidor rellenaría ambos catálogos en la misma transacción que el documento.

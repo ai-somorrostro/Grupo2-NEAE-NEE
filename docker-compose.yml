@@ -2,8 +2,8 @@
 #   docker compose up -d --build   levantar (la primera vez construye las imágenes)
 #   docker compose ps              ver el estado
 #   docker compose logs -f api     ver lo que pasa en un servicio
-#   docker compose down            parar (los datos de PostgreSQL se conservan)
-#   docker compose down -v         parar y BORRAR los datos de PostgreSQL
+#   docker compose down            parar (los datos de PostgreSQL y Kafka se conservan)
+#   docker compose down -v         parar y BORRAR los datos de PostgreSQL y Kafka
 #
 # Antes de la primera vez: copiar .env.example a .env y rellenarlo, y poner el
 # certificado de Elasticsearch en certs/http_ca.crt (ninguno de los dos se sube a git).
@@ -32,6 +32,9 @@ services:
     container_name: neae_zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
+    volumes:                                   # van a la par con kafka_data: borrar los tres o ninguno
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_log:/var/lib/zookeeper/log
 
   kafka:
     image: confluentinc/cp-kafka:7.6.0
@@ -54,6 +57,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"      # los topics los crea kafka-init
+    volumes:
+      - kafka_data:/var/lib/kafka/data        # los mensajes sobreviven a docker compose down
     healthcheck:
       test: ["CMD", "kafka-topics", "--bootstrap-server", "kafka:29092", "--list"]
       interval: 10s
@@ -197,6 +202,7 @@ services:
       POSTGRES_PORT: "5432"
     volumes:
       - ./data/clean:/app/data/clean:ro    # chunks_limpios.json
+      - ./config:/app/config:ro            # catalogo_documentos.csv (etapas y licencias)
     restart: unless-stopped
 
   # ------------------------------------------------------------------ casos de uso en tiempo real
@@ -248,3 +254,6 @@ services:
 
 volumes:
   pgdata:
+  kafka_data:
+  zookeeper_data:
+  zookeeper_log:

@@ -58,6 +58,10 @@ lo necesario.
 Las credenciales (Elasticsearch, PostgreSQL, Kafka) van en el `.env` de la raíz, nunca en el
 código. Plantilla: [`.env.example`](../.env.example).
 
+Las etapas y la licencia de cada documento se revisan a mano en `config/catalogo_documentos.csv`.
+`python scripts/preparar_catalogo.py` añade los documentos nuevos con pistas (etapas que se nombran,
+frase sobre la licencia) y conserva lo revisado.
+
 ## Cómo se ejecuta
 
 En el servidor con GPU, desde la raíz del repo y con el `.venv` activado. Los pasos 02, 02c y

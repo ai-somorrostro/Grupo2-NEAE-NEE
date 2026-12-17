@@ -87,15 +87,17 @@ A, B = "a" * 12, "b" * 12
 @pytest.fixture
 def entorno(tmp_path, monkeypatch):
     """Dataset en un archivo temporal, compartido por el productor y el consumidor."""
-    ruta = tmp_path / "chunks_limpios.json"
+    ruta, catalogo = tmp_path / "chunks_limpios.json", tmp_path / "catalogo.csv"
     monkeypatch.setattr(produccion, "LIMPIOS", ruta)
-    monkeypatch.setattr(produccion.checksums_dataset, "__defaults__", (ruta,))
+    monkeypatch.setattr(produccion.checksums_dataset, "__defaults__", (ruta, catalogo))
     monkeypatch.setattr(produccion, "ESTADO_KAFKA", tmp_path / "estado_kafka.json")
-    monkeypatch.setattr(consumo.Dataset.__init__, "__defaults__", (ruta,))
+    monkeypatch.setattr(consumo.Dataset.__init__, "__defaults__", (ruta, catalogo))
 
-    def escribir(*chunks):
+    def escribir(*chunks, revisado=()):
         ruta.write_text(json.dumps(chunks, ensure_ascii=False), encoding="utf-8")
-        return produccion.checksums_dataset(ruta)
+        catalogo.write_text("\n".join(["documento,etapas,licencia,licencia_url,revisado_por", *revisado]),
+                            encoding="utf-8")
+        return produccion.checksums_dataset()
     return escribir
 
 
@@ -185,10 +187,10 @@ def test_un_evento_sin_checksum_se_acepta(entorno, bd):
 
 
 def test_productor_y_consumidor_calculan_el_mismo_checksum():
-    """Con el dataset real. Si dejaran de coincidir, se rechazarían todos los eventos."""
-    sumas = produccion.checksums_dataset(RAIZ / "data" / "clean" / "chunks_limpios.json")
-    docs = consumo.Dataset(RAIZ / "data" / "clean" / "chunks_limpios.json")._cargar()
-    assert sumas == {d: v["checksum"] for d, v in docs.items()}
+    """Con el dataset y el catálogo reales. Si no coincidieran, se rechazarían todos los eventos."""
+    sumas = produccion.checksums_dataset()
+    assert len(sumas) > 100
+    assert sumas == {d: v["checksum"] for d, v in consumo.Dataset()._cargar().items()}
 
 
 # =================================================================== lo que ya funcionaba
@@ -215,7 +217,7 @@ class ConsumidorErrores:
     def commit(self, asynchronous): self.confirmado = True
 
 
-reproceso = cargar("reprocesar_errores")
+reproceso, verificacion = cargar("reprocesar_errores"), cargar("verificar_postgres")
 
 
 def fallo(original, motivo="motivo"):
@@ -226,7 +228,10 @@ def fallo(original, motivo="motivo"):
 @pytest.fixture
 def mismo_dataset(entorno, monkeypatch):
     """reprocesar_errores importa su propia copia del productor: que lea el dataset de prueba."""
-    monkeypatch.setattr(reproceso.produccion, "LIMPIOS", produccion.LIMPIOS)
+    for modulo in (reproceso.produccion, verificacion.produccion):
+        monkeypatch.setattr(modulo, "LIMPIOS", produccion.LIMPIOS)
+        monkeypatch.setattr(modulo.checksums_dataset, "__defaults__",
+                            produccion.checksums_dataset.__defaults__)
     return entorno
 
 
@@ -287,3 +292,144 @@ def test_publicar_solo_guarda_el_estado_si_kafka_confirma(entorno):
     productor = Productor()
     assert produccion.publicar(ejecucion="p", productor=productor)["nuevo"] == 1
     assert len(productor.enviados) == 1 and not produccion.hay_pendiente()
+
+
+# =================================================================== versiones
+GUIA = "guias/tdah.pdf"
+
+
+def versiones(bd):
+    return bd.execute("SELECT version, texto, vigente_hasta IS NULL FROM documento_version "
+                      "WHERE ruta_origen = %s ORDER BY version", (GUIA,)).fetchall()
+
+
+@con_postgres
+@pytest.mark.parametrize("orden", [(0, 1), (1, 0)])
+def test_si_cambia_el_archivo_hay_una_sola_version_vigente(entorno, bd, orden):
+    """Archivo sustituido: borrado del doc_id antiguo y nuevo del actual, en cualquier orden."""
+    sumas = entorno(chunk(A, "texto de 2024", documento=GUIA))
+    consumir(evento(A, sumas[A]))
+    sumas = entorno(chunk(B, "texto de 2026", documento=GUIA))
+    eventos = [evento(A, tipo="borrado"), evento(B, sumas[B])]
+    consumir(*[eventos[i] for i in orden])
+    assert versiones(bd) == [(1, "texto de 2024", False), (2, "texto de 2026", True)]
+    assert bd.execute("SELECT doc_id, estado FROM documento ORDER BY doc_id").fetchall() == [
+        (A, "borrado"), (B, "procesado")]
+
+
+@con_postgres
+def test_si_solo_cambia_el_texto_limpio_se_conserva_el_anterior(entorno, bd):
+    for texto in ("primera limpieza", "segunda limpieza"):
+        consumir(evento(A, entorno(chunk(A, texto, documento=GUIA))[A], "modificado"))
+    assert versiones(bd) == [(1, "primera limpieza", False), (2, "segunda limpieza", True)]
+
+
+@con_postgres
+def test_un_documento_borrado_no_tiene_version_vigente_y_puede_volver(entorno, bd):
+    sumas = entorno(chunk(A, "texto", documento=GUIA))
+    consumir(evento(A, sumas[A]), evento(A, tipo="borrado"))
+    assert versiones(bd) == [(1, "texto", False)]
+    consumir(evento(A, sumas[A]))
+    assert versiones(bd) == [(1, "texto", False), (2, "texto", True)]
+
+
+# =================================================================== etapas, licencias y etiquetas
+@con_postgres
+def test_las_etiquetas_llegan_a_postgres_sin_crear_version(entorno, bd):
+    antes = entorno(chunk(A, "texto", documento=GUIA))
+    consumir(evento(A, antes[A]))
+    assert bd.execute("SELECT l.nombre FROM documento d JOIN licencia l ON l.id = d.licencia_id"
+                      ).fetchall() == [("Sin determinar",)]
+    despues = entorno(chunk(A, "texto", documento=GUIA, sensible=True, tipo_necesidad="tea"),
+                      revisado=[f"{GUIA},Secundaria; Primaria,CC BY 4.0,https://cc.org,Ana"])
+    assert antes != despues
+    assert consumir(evento(A, despues[A], "modificado"))[0] == {"actualizado": 1}
+    assert bd.execute("SELECT d.sensible, l.nombre, l.url FROM documento d "
+                      "JOIN licencia l ON l.id = d.licencia_id").fetchone() == (True, "CC BY 4.0", "https://cc.org")
+    assert bd.execute("SELECT e.nombre FROM documento_etapa JOIN etapa_educativa e ON e.id = etapa_id "
+                      "ORDER BY 1").fetchall() == [("Primaria",), ("Secundaria",)]
+    assert bd.execute("SELECT codigo FROM documento_dificultad JOIN dificultad ON id = dificultad_id"
+                      ).fetchall() == [("tea",)]
+    assert len(versiones(bd)) == 1
+
+
+@pytest.mark.parametrize("fila, aviso", [
+    ("x.pdf,Universidad,,,Ana", "desconocidas"), ("x.pdf,Primaria,,,", "revisado_por"),
+    ("x.pdf,,CC BY,,", "revisado_por")])
+def test_un_catalogo_mal_rellenado_se_rechaza(entorno, fila, aviso):
+    with pytest.raises(ValueError, match=aviso):
+        entorno(chunk(A, "texto"), revisado=[fila])
+
+
+def test_las_etapas_de_la_base_son_las_del_catalogo():
+    sql = (RAIZ / "postgres" / "init" / "01_esquema.sql").read_text(encoding="utf-8")
+    assert all(f"('{e}')" in sql for e in sys.modules["documentos"].ETAPAS)
+
+
+def test_preparar_el_catalogo_no_pisa_lo_revisado():
+    spec = importlib.util.spec_from_file_location("preparar", RAIZ / "scripts" / "preparar_catalogo.py")
+    preparar = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(preparar)
+    chunks = [chunk(A, "Para Primaria y la ESO. © 2024 UNICEF", documento=GUIA)]
+    nuevas = preparar.preparar(chunks, chunks, {})
+    assert nuevas[0]["etapas"] == "" and nuevas[0]["etapas_mencionadas"] == "Primaria; Secundaria"
+    assert "UNICEF" in nuevas[0]["licencia_mencionada"]
+    revisada = nuevas[0] | {"etapas": "Infantil", "revisado_por": "Ana"}
+    assert preparar.preparar(chunks, chunks, {GUIA: revisada}) == [revisada]
+
+
+# =================================================================== migración y verificación
+@con_postgres
+def test_la_migracion_conserva_los_datos_y_se_puede_repetir(monkeypatch):
+    """Parte del esquema que hay en el servidor, con documentos dentro."""
+    esquema, init = "prueba_" + uuid.uuid4().hex[:8], RAIZ / "postgres" / "init"
+    with psycopg.connect(URI, autocommit=True) as admin:
+        admin.execute(f"CREATE SCHEMA {esquema}")
+        try:
+            with psycopg.connect(URI, autocommit=True, options=f"-c search_path={esquema}") as conn:
+                conn.execute((init / "01_esquema.sql").read_text(encoding="utf-8"))
+                conn.execute("INSERT INTO fuente (nombre) VALUES ('gobierno_vasco')")
+                for doc_id, ruta, estado in ((A, GUIA, "borrado"), (B, GUIA, "procesado"),
+                                             ("c" * 12, "otra.pdf", "procesado")):
+                    conn.execute("INSERT INTO documento (doc_id, fuente_id, ruta_origen, titulo, texto, n_chunks,"
+                                 " n_palabras, checksum, estado) VALUES (%s, 1, %s, 't', %s, 1, 1, %s, %s)",
+                                 (doc_id, ruta, f"texto {doc_id[0]}", "0" * 64, estado))
+                migracion = (init / "02_versiones_y_catalogos.sql").read_text(encoding="utf-8")
+                for _ in range(2):
+                    conn.execute(migracion)
+                    assert versiones(conn) == [(1, "texto a", False), (2, "texto b", True)]
+                    assert conn.execute("SELECT count(*) FROM documento_version").fetchone() == (3,)
+                    assert conn.execute("SELECT count(*) FROM documento d JOIN licencia l ON l.id = licencia_id "
+                                        "WHERE l.nombre = 'Sin determinar'").fetchone() == (3,)
+        finally:
+            admin.execute(f"DROP SCHEMA {esquema} CASCADE")
+
+
+@con_postgres
+def test_verificar_recupera_lo_que_kafka_perdio(mismo_dataset, bd):
+    """El productor lo dio todo por publicado, pero a PostgreSQL no llegó lo último."""
+    viejo = mismo_dataset(chunk(A, "antiguo"), chunk("c" * 12, "se retirará"))
+    consumir(evento(A, viejo[A]), evento("c" * 12, viejo["c" * 12]))
+    mismo_dataset(chunk(A, "actual"), chunk(B, "nunca llegó"))
+    productor = Productor()
+    motivos = {d: m for d, _, _, m in verificacion.verificar(bd, reparar=True, productor=productor)}
+    assert motivos == {A: "anticuado", B: "falta", "c" * 12: "sobra"}
+    consumir(*[v for _, _, v in productor.enviados])
+    assert verificacion.verificar(bd) == []
+
+
+def test_verificar_no_borra_todo_si_el_dataset_esta_vacio():
+    with pytest.raises(ValueError):
+        verificacion.comparar({}, {A: ("x", "procesado")})
+
+
+@con_postgres
+def test_el_dataset_real_entero(bd, monkeypatch):
+    """Los documentos de verdad entran todos, y al repetirlos no cambia nada."""
+    sumas = produccion.checksums_dataset()
+    eventos = [evento(d, s) for d, s in sumas.items()]
+    assert consumir(*eventos)[0] == {"insertado": len(sumas)}
+    assert consumir(*eventos)[0] == {"sin_cambios": len(sumas)}
+    assert verificacion.verificar(bd) == []
+    assert bd.execute("SELECT count(*) FROM documento_version WHERE vigente_hasta IS NULL"
+                      ).fetchone() == (len(sumas),)

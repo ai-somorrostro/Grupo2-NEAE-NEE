@@ -94,7 +94,7 @@ def decidir(errores, actuales):
 
 def reprocesar(consumidor, productor=None, ver=False, espera=ESPERA):
     errores = leer_errores(consumidor, espera)
-    eventos, sin_accion = decidir(errores, produccion.checksums_dataset(produccion.LIMPIOS))
+    eventos, sin_accion = decidir(errores, produccion.checksums_dataset())
     print(f"{len(errores)} errores pendientes · {len(eventos)} documentos a reprocesar · "
           f"{len(sin_accion)} sin nada que hacer")
     for doc_id, evento, _, motivo in eventos:
