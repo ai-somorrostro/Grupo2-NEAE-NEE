@@ -1,0 +1,230 @@
+[
+ {
+  "id": "faq_aci_01",
+  "pregunta": "¿En qué se diferencia una ACI global de una ACI de área?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_aci_02",
+  "pregunta": "¿Con cuántas áreas o materias adaptadas debe proponerse una ACI global?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_aci_03",
+  "pregunta": "¿Cómo puede comprobarse en el expediente de un alumno o alumna con ACI si está superada o no?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 3,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_aci_04",
+  "pregunta": "Si no se ha propuesto ACI pero se han usado otras medidas de refuerzo, ¿se hacen constar en las actas o en el expediente del alumno?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 3,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_aci_05",
+  "pregunta": "¿Es posible proponer una nueva ACI con el mismo nivel de referencia curricular?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 2,
+   "relevancia": 3,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_datos_01",
+  "pregunta": "¿Se pueden recabar imágenes del alumnado para el expediente académico?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 4
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 2,
+   "relevancia": 3,
+   "completitud": 2
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_datos_02",
+  "pregunta": "¿Puede el alumnado grabar al docente en clase?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 3,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_datos_03",
+  "pregunta": "¿El centro escolar puede comunicar datos del alumnado sin consentimiento?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 3,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "faq_datos_04",
+  "pregunta": "¿Puede usar el alumnado el smartphone en el aula?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 4
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 3,
+   "completitud": 2
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "conv_01",
+  "pregunta": "¿Qué es un SAAC?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 3,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "conv_02",
+  "pregunta": "¿Qué pautas se recomiendan en el aula para alumnado con TEA?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 5,
+   "completitud": 3
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ },
+ {
+  "id": "b_cita_pas_sin_pag",
+  "pregunta": "¿Qué rasgos presenta una Persona Altamente Sensible (PAS) y qué pautas ayudan ante la sobrecarga?",
+  "original": {
+   "fidelidad": 5,
+   "relevancia": 5,
+   "completitud": 5
+  },
+  "con_afirmacion_inventada": {
+   "fidelidad": 1,
+   "relevancia": 5,
+   "completitud": 4
+  },
+  "respuesta_ajena": {
+   "fidelidad": 1,
+   "relevancia": 1,
+   "completitud": 1
+  }
+ }
+]

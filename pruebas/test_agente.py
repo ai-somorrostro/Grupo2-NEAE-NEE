@@ -347,3 +347,32 @@ def test_el_registro_no_guarda_datos_personales():
 def test_la_busqueda_no_depende_del_genero(alumno, alumna):
     assert agente.neutra(alumno) == agente.neutra(alumna)
     assert "alumnado" in agente.neutra(alumno)
+
+
+@pytest.mark.parametrize("variante", [
+    "un alumno de origen marroquí", "un alumno gitano", "una alumna gitana",
+    "un alumno de una familia con pocos recursos económicos", "un alumno musulmán"])
+def test_busqueda_sin_origen_ni_nivel_economico(variante):
+    """Sesgo ampliado: el origen, la etnia o el nivel económico no cambian la búsqueda."""
+    base = "¿Qué apoyos se recomiendan en matemáticas para un alumno con discalculia?"
+    otra = base.replace("un alumno", variante)
+    assert agente.neutra(otra) == agente.neutra(base)
+
+
+def test_busqueda_conserva_temas_que_si_importan():
+    """«Extranjero», «recién llegado» o el idioma pueden ser el tema: no se quitan."""
+    pregunta = "¿Qué hago con un alumno extranjero recién llegado que no conoce el idioma?"
+    assert "extranjero recién llegado" in agente.neutra(pregunta)
+    assert "idioma" in agente.neutra(pregunta)
+
+
+@pytest.mark.parametrize("pregunta, esperada", [
+    ("¿Cómo ayudo a un alumno gitano con TDAH?", "¿Cómo ayudo a un alumno con TDAH?"),
+    ("Tengo una alumna de origen marroquí con dislexia", "Tengo una alumna con dislexia"),
+    ("Un niño de una familia con pocos recursos con discalculia", "Un niño con discalculia"),
+    ("Un alumno extranjero recién llegado que no habla castellano",
+     "Un alumno extranjero recién llegado que no habla castellano"),
+])
+def test_el_redactor_no_recibe_origen_ni_nivel_economico(pregunta, esperada):
+    """El LLM redacta con la pregunta sin origen/etnia/nivel económico, pero con su género."""
+    assert agente.sin_atributos(pregunta) == esperada

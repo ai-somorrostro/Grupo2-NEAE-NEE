@@ -1,0 +1,17 @@
+{
+  "descripcion": "Preguntas reales de docentes para evaluar la calidad de las respuestas (pruebas/evaluar_calidad.py). Cada pregunta indica de dónde sale. No se han inventado: las del bloque faq_oficial son preguntas que el profesorado hizo a la administración educativa y que esta publicó como «preguntas frecuentes»; las del bloque consultas_reales salen de conversaciones reales con el asistente (anonimizadas). Para ampliar la batería, añadir preguntas recogidas a docentes con su origen.",
+  "limitaciones": "Las preguntas de faq_oficial tienen respuesta en el corpus (salen de documentos indexados), así que miden la calidad de la respuesta cuando la información existe, no la abstención. La abstención se mide con los 25 casos de benchmark/datos/casos_respuestas.json.",
+  "preguntas": [
+    {"id": "faq_aci_01", "bloque": "faq_oficial", "origen": "Preguntas frecuentes sobre ACIs (Gobierno Vasco, 2018)", "pregunta": "¿En qué se diferencia una ACI global de una ACI de área?"},
+    {"id": "faq_aci_02", "bloque": "faq_oficial", "origen": "Preguntas frecuentes sobre ACIs (Gobierno Vasco, 2018)", "pregunta": "¿Con cuántas áreas o materias adaptadas debe proponerse una ACI global?"},
+    {"id": "faq_aci_03", "bloque": "faq_oficial", "origen": "Preguntas frecuentes sobre ACIs (Gobierno Vasco, 2018)", "pregunta": "¿Cómo puede comprobarse en el expediente de un alumno o alumna con ACI si está superada o no?"},
+    {"id": "faq_aci_04", "bloque": "faq_oficial", "origen": "Preguntas frecuentes sobre ACIs (Gobierno Vasco, 2018)", "pregunta": "Si no se ha propuesto ACI pero se han usado otras medidas de refuerzo, ¿se hacen constar en las actas o en el expediente del alumno?"},
+    {"id": "faq_aci_05", "bloque": "faq_oficial", "origen": "Preguntas frecuentes sobre ACIs (Gobierno Vasco, 2018)", "pregunta": "¿Es posible proponer una nueva ACI con el mismo nivel de referencia curricular?"},
+    {"id": "faq_datos_01", "bloque": "faq_oficial", "origen": "Guía de protección de datos para centros educativos (preguntas frecuentes)", "pregunta": "¿Se pueden recabar imágenes del alumnado para el expediente académico?"},
+    {"id": "faq_datos_02", "bloque": "faq_oficial", "origen": "Guía de protección de datos para centros educativos (preguntas frecuentes)", "pregunta": "¿Puede el alumnado grabar al docente en clase?"},
+    {"id": "faq_datos_03", "bloque": "faq_oficial", "origen": "Guía de protección de datos para centros educativos (preguntas frecuentes)", "pregunta": "¿El centro escolar puede comunicar datos del alumnado sin consentimiento?"},
+    {"id": "faq_datos_04", "bloque": "faq_oficial", "origen": "Guía de protección de datos para centros educativos (preguntas frecuentes)", "pregunta": "¿Puede usar el alumnado el smartphone en el aula?"},
+    {"id": "conv_01", "bloque": "consultas_reales", "origen": "Conversación real con el asistente (13/12/2026, data/conversaciones_prueba)", "pregunta": "¿Qué es un SAAC?"},
+    {"id": "conv_02", "bloque": "consultas_reales", "origen": "Conversación real con el asistente (13/12/2026, data/conversaciones_prueba)", "pregunta": "¿Qué pautas se recomiendan en el aula para alumnado con TEA?"}
+  ]
+}
