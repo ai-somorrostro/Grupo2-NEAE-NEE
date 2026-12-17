@@ -27,9 +27,10 @@ metricbeat.modules:
   metricsets:
     - filesystem
     - fsstat
+  filesystem.ignore_types: [nsfs, tmpfs, overlay, proc, sysfs, cgroup2]   # sin errores de /run/docker/netns
   processors:
     - drop_event.when.regexp:
-        system.filesystem.mount_point: '^/(sys|cgroup|proc|dev|etc|host|lib|snap)($|/)'
+        system.filesystem.mount_point: '^/(sys|cgroup|proc|dev|etc|host|lib|snap|run)($|/)'
 
 # ------------------------------------------------------------------ métricas de la GPU
 # Objeto JSON de scripts/gpu_estado.py, ruta /gpu (nvidia-smi --query-gpu):

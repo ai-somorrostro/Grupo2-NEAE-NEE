@@ -332,8 +332,8 @@ python elastic/kibana/crear_alertas.py
 | `Alerta disco > 85%` | Disco más lleno de cada nodo (`system.filesystem.used.pct`). |
 | `Metricbeat sin datos (5 min)` | Que no llegue nada a `metricbeat-*`: se ha caído una VM o el beat. |
 | `Muchas consultas sin respuesta` | Más de 5 abstenciones del chatbot en la última hora. |
-| `Alerta VRAM > 90%` | VRAM de la A800 por encima de 36864 MiB (`prometheus.metrics.DCGM_FI_DEV_FB_USED`). |
-| `Alerta GPU > 85°C` | Temperatura de la A800 (`prometheus.metrics.DCGM_FI_DEV_GPU_TEMP`). |
+| `Alerta VRAM > 90%` | VRAM de la A800 por encima de 36864 MiB (`http.gpu_metricas.vram_usada_mb`). |
+| `Alerta GPU > 85°C` | Temperatura de la A800 (`http.gpu_metricas.temperatura_c`). |
 
 La monitorización de la GPU (recolección en `g2-gpu`, por qué va hacia ELK y runbook por
 máquina) está explicada en [`monitorizacion_gpu.md`](monitorizacion_gpu.md).
@@ -473,7 +473,7 @@ GET _data_stream/neae-consultas-activo
 | PostgreSQL no arranca | Falta `POSTGRES_PASSWORD` | Rellenar `.env`. |
 | Logstash no escribe | Pipeline o alias mal configurado | Revisar `elastic/logstash/` y `elastic/ilm/README.md`. |
 | Faltan dashboards | No se importó el NDJSON | Importar `Dashboards_ELK/neae-casos-consultas.ndjson` (y `monitorizacion-gpu.ndjson` para la GPU). |
-| No llegan métricas de GPU | dcgm-exporter, gpu-estado o metricbeat-gpu parados en `g2-gpu` | Ver troubleshooting de [`monitorizacion_gpu.md`](monitorizacion_gpu.md). |
+| No llegan métricas de GPU | gpu-estado o metricbeat-gpu parados en `g2-gpu` | Ver troubleshooting de [`monitorizacion_gpu.md`](monitorizacion_gpu.md). |
 
 ## 18. Dónde está cada evidencia
 
