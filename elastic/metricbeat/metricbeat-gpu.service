@@ -1,0 +1,20 @@
+# Metricbeat del servidor GPU (g2-gpu), instalado desde el tarball de la raíz del repo.
+# Instalación (ver docs/monitorizacion_gpu.md):
+#     tar -xzf metricbeat-9.5.5-linux-x86_64.tar.gz -C ~/
+#     cp elastic/metricbeat/metricbeat-gpu.yml ~/metricbeat-9.5.5-linux-x86_64/metricbeat.yml
+#     sudo cp elastic/metricbeat/metricbeat-gpu.service /etc/systemd/system/
+#     sudo systemctl daemon-reload && sudo systemctl enable --now metricbeat-gpu
+# Comprobación: journalctl -u metricbeat-gpu -f   o   curl -s localhost:9400/metrics
+[Unit]
+Description=Metricbeat del servidor GPU (métricas A800 -> Elasticsearch)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=g2
+ExecStart=/home/g2/metricbeat-9.5.5-linux-x86_64/metricbeat -e -c /home/g2/metricbeat-9.5.5-linux-x86_64/metricbeat.yml --path.data /home/g2/metricbeat-9.5.5-linux-x86_64/data
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

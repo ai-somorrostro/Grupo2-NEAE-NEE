@@ -104,6 +104,7 @@ paso 06 no necesita permisos para crear ni borrar índices.
 | `comparar_ocr_vlm.py` | Convierte los mismos escaneados por OCR y por visión, lado a lado, para elegir la ruta |
 | `revisar_titulos.py` | Marca los títulos sospechosos (capturas, códigos, copias) y propone uno para `config/titulos.csv` |
 | `05_generar_casos.py` | Genera casos de aula simulados a partir de fragmentos reales (los usa el flujo de Kafka de `casos_uso/`) |
+| `gpu_estado.py` | Servidor JSON con los procesos que usan la GPU (PID, usuario, VRAM y tiempo activo); lo recoge Metricbeat en `g2-gpu` (ver [`docs/monitorizacion_gpu.md`](../docs/monitorizacion_gpu.md)) |
 
 El notebook [`notebooks/04_limpieza.ipynb`](../notebooks/04_limpieza.ipynb) enseña paso a paso
 las 5 fases de la limpieza con las mismas funciones del `04_limpiar.py`.
