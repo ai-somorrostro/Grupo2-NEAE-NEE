@@ -26,7 +26,7 @@ abajo son para lanzarlo a mano en un PC.
 | `producer_continuo.py` | Igual, pero sin parar: un caso detrás de otro (tiempo real) |
 | `consumer_casos.py` | Lee de Kafka, comprueba cada caso, lo guarda en el JSON y lo manda a Logstash |
 | `flujo_prefect.py` | Flow de Prefect que lanza el producer, con reintentos |
-| `reenviar_casos_logstash.py` | Manda a Logstash los casos ya guardados en el JSON (si se recrea el índice) |
+| `reenviar_casos_logstash.py` | Manda a Logstash los casos ya guardados en el JSON (si se recrea el índice). Con `--traspasos`, los traspasos del agente |
 | `../scripts/05_generar_casos.py` | Lo que habla con qwen y comprueba los casos |
 
 Todos los comandos se lanzan **desde esta carpeta** (`casos_uso`) y con el venv del repo activado:
@@ -102,6 +102,12 @@ el campo `simulado`:
 | `simulado : true` | Los casos simulados que genera qwen |
 | `simulado : false` | Los casos reales que mandan los docentes desde la página del chatbot |
 | `simulado : *` | Todos los casos válidos (deja fuera los documentos de prueba que no tienen ese campo) |
+
+Los casos que recoge el agente del frontend llevan además `origen: agente`, `caso_id` y `destino`.
+El panel **Casos de docentes por destino** del dashboard los reparte por `destino`. Cada envío deja
+también un documento `traspaso-<caso_id>` (`tipo_documento : traspaso_caso`) con el resultado y los
+pasos del agente; no tiene `simulado` ni `etapa`, así que no suma en los paneles de casos. Ver
+[`docs/agente_casos.md`](../docs/agente_casos.md).
 
 Logstash usa el `chunk_id` del caso como identificador del documento, así que si un caso se
 reenvía corregido sustituye al anterior en vez de duplicarse.

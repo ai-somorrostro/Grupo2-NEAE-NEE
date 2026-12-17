@@ -6,6 +6,7 @@ Usa el código real del chatbot (chatbot/asistente.py, las citas, la abstención
 solo se sustituyen las dos llamadas a la red:
     - la API de búsqueda (chatbot.cliente_api)  -> fragmentos de ejemplo
     - Ollama (ollama.chat)                      -> respuestas de ejemplo
+    - el envío de los casos de aula             -> no se envía ni se guarda nada
 
 Arrancar (con el .venv activado):
     cd fronted
@@ -15,6 +16,7 @@ Las guías y respuestas de aquí son DE EJEMPLO: no salen de los documentos del 
 Temas con respuesta: dislexia, TCA, TEA, adaptar un examen y TDAH.
 Cualquier otra pregunta muestra el caso "no encuentro esa información".
 """
+import json
 import os
 import re
 import runpy
@@ -27,7 +29,8 @@ sys.path.insert(0, str(CARPETA.parent))
 os.environ["NEAE_MODO_PRUEBA"] = "1"           # la página muestra la etiqueta "Modo de prueba"
 
 import ollama  # noqa: E402
-from chatbot import cliente_api, config  # noqa: E402
+from chatbot import caso as caso_esquema  # noqa: E402
+from chatbot import agente_casos, cliente_api, config, envio_casos  # noqa: E402
 
 ESPERA = 1.2      # segundos de espera simulada, para ver el estado "Buscando…"
 
@@ -176,10 +179,26 @@ def buscar(pregunta, k=5, tipo_necesidad=None):
             "fragmentos": tema["fragmentos"], "ms": {}}
 
 
+def extraer_caso(mensaje):
+    """Sustituye al LLM del agente de casos: reconoce la necesidad y la etapa si se nombran, y
+    toma lo que se contesta a cada pregunta tal cual."""
+    contexto, texto = mensaje.rsplit("MENSAJE DEL DOCENTE:\n", 1)
+    caso = {campo: caso_esquema.normalizar(campo, texto) for campo in ("tipo_necesidad", "etapa")}
+    for campo, trozo in agente_casos.TROZOS.items():
+        if campo not in caso and (trozo in contexto or agente_casos.PREGUNTAS[campo] in contexto):
+            partes = [p.strip() for p in re.split(r"[\n,;]| y ", texto) if p.strip()]
+            caso_esquema.poner(caso, campo, partes if campo in caso_esquema.LISTAS else texto)
+    return {"message": {"content": json.dumps({"caso": caso, "nombres_propios": []})}}
+
+
 def chat(model, messages, **opciones):
     """Sustituye a Ollama: devuelve la respuesta de ejemplo del tema de la pregunta."""
     time.sleep(ESPERA / 2)
     mensaje = messages[-1]["content"]
+    if "MENSAJE DEL DOCENTE:" in mensaje:     # agente de casos: extraer los datos
+        return extraer_caso(mensaje)
+    if "DATOS QUE FALTAN:" in mensaje:          # agente de casos: se usa la pregunta fija
+        return {"message": {"content": ""}}
     if "PREGUNTA NUEVA:" in mensaje:          # memoria: completar la pregunta de seguimiento
         antes, nueva = mensaje.split("PREGUNTA NUEVA:", 1)
         nueva = nueva.split('"')[1] if nueva.count('"') >= 2 else nueva.strip()
@@ -202,6 +221,8 @@ def necesidades(timeout=5):
 cliente_api.necesidades = necesidades
 cliente_api.salud = lambda timeout=5: {"indice": "ejemplo", "chunks": 0, "umbral": config.UMBRAL_RESPONDER}
 ollama.chat = chat
+envio_casos.enviar_a_kafka = lambda caso: None
+envio_casos.registrar_traspaso = lambda traspaso: None
 config.API_CLAVE = config.API_CLAVE or "modo-prueba"     # no se envía a ningún sitio
 
 runpy.run_path(str(CARPETA / "app.py"), run_name="__main__")

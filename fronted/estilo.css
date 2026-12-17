@@ -203,6 +203,24 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 }
 [data-testid="stDialog"] textarea, [data-testid="stDialog"] input { font-size: .95rem; }
 
+/* el chat que recoge el caso (dialogo_casos.py) */
+[data-testid="stDialog"] [data-testid="stChatInput"] { max-width: none !important; width: 100% !important; }
+.caso-mensaje {
+  width: fit-content; max-width: 85%; margin: 0; padding: .6rem .9rem;
+  border-radius: .6rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.caso-agente { background: var(--tarjeta); border: 1px solid var(--raya); color: var(--tinta); }
+.caso-docente { margin-left: auto; background: var(--papel-hondo); color: var(--tinta); }
+.caso-resumen { display: grid; grid-template-columns: 10rem 1fr; gap: .55rem 1.2rem; margin: 0 !important; padding: 0 !important; line-height: 1.5; }
+.caso-resumen dt { color: var(--tinta-suave); font-weight: 600; }
+.caso-resumen dd { margin: 0; color: var(--tinta); overflow-wrap: anywhere; }
+.caso-resumen ul { margin: 0; padding-left: 1.1rem; }
+.st-key-caso_botones { margin-top: .25rem; padding-top: .8rem; border-top: 1px solid var(--raya); }
+@media (max-width: 640px) {
+  .caso-resumen { grid-template-columns: 1fr; gap: .15rem; }
+  .caso-resumen dd { margin-bottom: .6rem; }
+}
+
 /* ---------------------------------------------------------------- portada (centrada) */
 .portada {
   max-width: 44rem; margin: 0 auto;
