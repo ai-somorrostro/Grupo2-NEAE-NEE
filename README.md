@@ -14,7 +14,7 @@ Scraping / PDFs
 Inventario → conversión → traducción → troceo → limpieza → embeddings
       │                                              │
       ├── Kafka ──▶ PostgreSQL                        └──▶ Elasticsearch
-      │                (trazabilidad)                       (neae-chunks)
+      │                (trazabilidad)                       (neae-chunks-v2)
       │
       └── Logstash ──▶ Elasticsearch / Kibana
                          (casos, consultas y logs de scraping)

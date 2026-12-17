@@ -1,0 +1,10 @@
+- module: system
+  period: 10s
+  metricsets:
+    - cpu
+    - load
+    - memory
+    - diskio
+    - filesystem
+    - fsstat
+  filesystem.ignore_types: [nfs, smbfs, cifs]
