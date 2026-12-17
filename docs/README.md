@@ -16,6 +16,7 @@ revisar junto al código.
 | [`estrategia_inferencia.md`](./estrategia_inferencia.md) | Estrategia de inferencia local en las dos fases: qué modelo corre dónde, precisión, lotes y presupuesto de GPU. |
 | [`evidencias_stack-elk/evidencias.md`](./evidencias_stack-elk/evidencias.md) | Capturas del clúster ELK: nodos, prueba de caída de un nodo y API keys. |
 | [`../elastic/consultas.md`](../elastic/consultas.md) | Todas las consultas a Elasticsearch del proyecto, listas para Dev Tools. |
+| [`defensa_bda.md`](./defensa_bda.md) | Guía de la defensa de BDA: qué enseñar de cada criterio de la rúbrica, con todos los comandos y la prueba de caída de nodos. |
 | [`../elastic/config/README.md`](../elastic/config/README.md) | Configuración de los 3 nodos, Kibana y Logstash, y la prueba de caída de nodo. |
 | [`../elastic/ilm/README.md`](../elastic/ilm/README.md) | Políticas ILM, index templates, alias, data stream e índices históricos. |
 | [`../elastic/logstash/README.md`](../elastic/logstash/README.md) | Los tres pipelines de Logstash: entradas, filtros (grok) y salidas. |

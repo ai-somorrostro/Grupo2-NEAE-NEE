@@ -1,0 +1,13 @@
+# Módulo system de Metricbeat: CPU, memoria, disco, sistemas de ficheros y red de la máquina.
+# Va en ~/metricbeat/modules.d/system.yml en las cinco máquinas del stack.
+- module: system
+  period: 10s
+  metricsets:
+    - cpu
+    - load
+    - memory
+    - diskio
+    - filesystem
+    - network
+    - fsstat
+  filesystem.ignore_types: [nfs, smbfs, cifs]

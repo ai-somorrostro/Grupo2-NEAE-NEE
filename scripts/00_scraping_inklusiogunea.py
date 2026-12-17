@@ -21,17 +21,29 @@ Fuente:   https://inklusiogunea.euskadi.eus/es/  (Gobierno Vasco)
           la fuente, la URL y la fecha de descarga, y el texto no se altera.
 Salida:   data/raw/web/inklusiogunea/<slug>.md
           data/raw/web/inklusiogunea/_indice.csv
+          data/logs/scraping.log  (una línea por página; ruta en SCRAPING_LOG)
+          y cada línea del log también a Logstash :8082 (LOGSTASH_SCRAPING_URL)
+
+Log:      el scraping corre en el servidor GPU y Logstash en otra máquina
+          (192.168.136.213), así que el fichero no le llega: cada línea se manda
+          además por HTTP al pipeline scraping_logs. Formato de las líneas:
+            [2026-12-17 17:49:31,337] INFO - URL: https://... - Estado: 200 - 2 enlaces a PDF
+            [2026-12-17 17:52:11,123] INFO - Scraping terminado: 58 páginas
+          LOGSTASH_SCRAPING_URL=0 lo desactiva (solo fichero).
 
 Uso:      python scripts/00_scraping_inklusiogunea.py
           python scripts/00_scraping_inklusiogunea.py --pausa 3 --max-paginas 5
 """
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote
 from urllib.robotparser import RobotFileParser
 import argparse
 import csv
 import hashlib
+import logging
+import os
 import re
 import time
 
@@ -40,6 +52,11 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "data" / "raw" / "web" / "inklusiogunea"
+SCRAPING_LOG = os.environ.get("SCRAPING_LOG", str(RAIZ / "data" / "logs" / "scraping.log"))
+# Pipeline scraping_logs de Logstash (puerto 8082, texto plano). No se usa LOGSTASH_URL porque
+# esa variable es la del chatbot (:8081, JSON) y las líneas acabarían en el índice de consultas.
+LOGSTASH_SCRAPING_URL = os.environ.get("LOGSTASH_SCRAPING_URL", "http://192.168.136.213:8082")
+logger = logging.getLogger("scraping_neae")
 
 BASE = "https://inklusiogunea.euskadi.eus"
 PREFIJO = "/es/"                      # solo castellano
@@ -89,6 +106,52 @@ COLUMNAS = ["slug", "titulo", "seccion", "ruta_menu", "tipo_necesidad", "url", "
             "caracteres", "hash", "enlaces_pdf", "fecha_descarga", "fuente", "licencia"]
 
 
+# =================================================================== log
+class LogstashHTTPHandler(logging.Handler):
+    """Envía cada línea del log a Logstash por HTTP. Si Logstash no responde, avisa una vez y
+    deja de intentarlo (el log sigue en el fichero), para no frenar el scraping."""
+
+    def __init__(self, url):
+        super().__init__()
+        self.url = url
+        self.activo = True
+
+    def emit(self, record):
+        if not self.activo:
+            return
+        try:
+            requests.post(self.url, data=self.format(record).encode("utf-8"),
+                          headers={"Content-Type": "text/plain; charset=utf-8"},
+                          timeout=2).raise_for_status()
+        except requests.RequestException as e:
+            self.activo = False
+            print(f"AVISO: Logstash ({self.url}) no responde, el log queda solo en el fichero: {e}")
+
+
+def configurar_log():
+    """Escribe el log en data/logs/scraping.log (o SCRAPING_LOG) y lo manda a Logstash."""
+    logger.setLevel(logging.INFO)
+    if logger.handlers:
+        return
+    formato = logging.Formatter("[%(asctime)s] %(levelname)s - %(message)s")
+    # Hora de Madrid siempre (Logstash la lee como Europe/Madrid), aunque el contenedor esté en UTC
+    formato.converter = lambda ts: datetime.fromtimestamp(ts, ZoneInfo("Europe/Madrid")).timetuple()
+    ruta = Path(SCRAPING_LOG)
+    if not ruta.is_absolute():
+        ruta = RAIZ / ruta
+    try:
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        fichero = logging.FileHandler(ruta, encoding="utf-8")
+        fichero.setFormatter(formato)
+        logger.addHandler(fichero)
+    except OSError as e:
+        print(f"AVISO: no se puede abrir el log {ruta}: {e}")
+    if LOGSTASH_SCRAPING_URL not in ("", "0"):
+        http = LogstashHTTPHandler(LOGSTASH_SCRAPING_URL)
+        http.setFormatter(formato)
+        logger.addHandler(http)
+
+
 # =================================================================== red
 class Cliente:
     """Peticiones con robots.txt, pausa entre peticiones y reintentos."""
@@ -121,11 +184,14 @@ class Cliente:
                     return r
                 if r.status_code not in (429, 500, 502, 503, 504):
                     print(f"  HTTP {r.status_code} en {url}")
+                    logger.warning("URL: %s - Estado: %s - HTTP no permitido", url, r.status_code)
                     return None
             except requests.RequestException as e:
                 print(f"  error de red en {url}: {e}")
+                logger.error("URL: %s - Estado: 0 - error de red: %s", url, e)
             time.sleep(self.pausa * 2 ** intento)
         print(f"  sin respuesta tras {REINTENTOS} intentos: {url}")
+        logger.error("URL: %s - Estado: 0 - sin respuesta tras %s intentos", url, REINTENTOS)
         return None
 
 
@@ -272,8 +338,10 @@ def guardar(destino, slug, titulo, texto, url, fecha, tipo, ruta):
 # =================================================================== flujo
 def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
     """Descarga todas las páginas de SECCIONES y devuelve las filas del índice."""
+    configurar_log()
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
+    logger.info("Scraping iniciado: %d secciones", len(SECCIONES))
     cliente = Cliente(pausa)
 
     # 1. páginas de cada área, sin repetir
@@ -286,6 +354,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
             if slug_de(url) not in EXCLUIR and url not in pendientes:
                 pendientes[url] = (seccion, ruta)
     print(f"{len(pendientes)} páginas en el menú de {len(SECCIONES)} áreas")
+    logger.info("Menú leído: %d páginas en %d áreas", len(pendientes), len(SECCIONES))
 
     # 2. descarga y extracción
     filas, vistas = [], set()
@@ -300,6 +369,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
             continue
         vistas.add(final)
         titulo, texto, pdfs = extraer(r.text, final)
+        logger.info("URL: %s - Estado: %s - %d enlaces a PDF", final, r.status_code, len(pdfs))
         if len(texto) < MIN_CARACTERES:
             print(f"  [{i}] sin contenido propio, se omite: {slug_de(final)}")
             continue
@@ -324,6 +394,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
         escritor.writeheader()
         escritor.writerows(filas)
     print(f"{len(filas)} páginas guardadas en {destino}")
+    logger.info("Scraping terminado: %d páginas", len(filas))
     return filas
 
 

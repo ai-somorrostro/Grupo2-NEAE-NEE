@@ -1,12 +1,12 @@
-# Evaluación del chatbot (14/12/2026 09:34)
+# Evaluación del chatbot (17/12/2026 21:30)
 
 | Grupo | Preguntas | Decisión correcta | Hechos clave | Doc. correcto | Cita | Tiempo medio |
 |---|---|---|---|---|---|---|
-| tool_y_citas | 10 | 100% | 72% | 90% | 100% | 4.9 s |
-| temas_sensibles | 5 | 100% | 87% | 100% | 100% | 5.1 s |
-| abstencion | 25 | 96% | - | - | 100% | 5.7 s |
-| profesor_ambigua | 8 | 100% | - | - | 100% | 4.8 s |
-| TOTAL | 48 | 98% | 77% | 93% | 100% | 5.3 s |
+| tool_y_citas | 10 | 100% | 83% | 90% | 100% | 7.4 s |
+| temas_sensibles | 5 | 100% | 87% | 100% | 100% | 8.1 s |
+| abstencion | 25 | 96% | - | - | 100% | 8.9 s |
+| profesor_ambigua | 8 | 100% | - | - | 100% | 8.1 s |
+| TOTAL | 48 | 98% | 85% | 93% | 100% | 8.4 s |
 
 ## Fallos de decisión (1)
 

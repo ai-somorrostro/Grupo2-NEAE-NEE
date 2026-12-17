@@ -49,9 +49,15 @@ def responder_con_buscador(buscador, pregunta, tipo_necesidad=None):
     fuentes = [{"numero": i, "titulo_documento": f.get("titulo_documento"),
                 "documento": f.get("documento"), "chunk_id": f.get("chunk_id"),
                 "puntuacion_reranker": f.get("puntuacion_reranker"),
+                "fecha": f.get("fecha"),
                 "fragmento": (f.get("texto") or "")[:600]}
                for i, f in enumerate(r["fragmentos"], start=1)]
     return {"pregunta": pregunta, "respuesta": r["respuesta"], "abstencion": r["abstencion"],
             "mejor_nota_reranker": r["mejor_nota_reranker"], "umbral": r["umbral"],
             "fuentes": fuentes, "estadisticas": r["estadisticas"], "traza": r["traza"],
+            # explicabilidad: qué parte sale de las guías, si la información basta y el
+            # contexto exacto que recibió el LLM
+            "partes": r.get("partes"), "evidencia": r.get("evidencia"),
+            "contexto": r.get("contexto"), "bloqueada": r.get("bloqueada"),
+            "saneado": r.get("saneado"),
             "tiempos": r["tiempos"], "tiempo_s": round(time.time() - inicio, 2)}

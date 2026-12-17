@@ -232,3 +232,46 @@ def test_preguntar_exige_clave():
 def test_no_arranca_sin_clave():
     with pytest.raises(RuntimeError):
         crear_app(buscador=object(), cfg=CFG.__class__(**{**CFG.__dict__, "api_clave": ""}))
+
+
+# ---------------------------------------------------------------- límite de peticiones
+def test_limite_de_peticiones_por_usuario():
+    """A partir de la petición N+1 en un minuto: 429 con Retry-After; otro usuario sigue."""
+    cfg = CFG.__class__(**{**CFG.__dict__, "limite_buscar": 3, "limite_global_factor": 5})
+    b = Buscador(cfg, ElasticFalso(), lambda p: [0.0] * 1024, RerankerFalso([0.2, 0.95, 0.5]))
+    with TestClient(crear_app(buscador=b, cfg=cfg)) as cliente:
+        _limite_por_usuario(cliente)
+
+
+def _limite_por_usuario(cliente):
+    cab = {"X-API-Key": CLAVE, "X-Usuario": "docente-1"}
+    codigos = [cliente.post("/buscar", json={"pregunta": "dislexia"}, headers=cab).status_code
+               for _ in range(4)]
+    assert codigos == [200, 200, 200, 429]
+    r = cliente.post("/buscar", json={"pregunta": "dislexia"}, headers=cab)
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) >= 1
+    otro = cliente.post("/buscar", json={"pregunta": "dislexia"},
+                        headers={"X-API-Key": CLAVE, "X-Usuario": "docente-2"})
+    assert otro.status_code == 200
+
+
+def test_limite_global_aunque_cambie_de_usuario():
+    """Cambiar X-Usuario en cada petición no da cupo infinito: hay un límite por clave e IP."""
+    cfg = CFG.__class__(**{**CFG.__dict__, "limite_buscar": 2, "limite_global_factor": 2})
+    b = Buscador(cfg, ElasticFalso(), lambda p: [0.0] * 1024, RerankerFalso([0.2, 0.95, 0.5]))
+    with TestClient(crear_app(buscador=b, cfg=cfg)) as cliente:
+        codigos = [cliente.post("/buscar", json={"pregunta": "dislexia"},
+                                headers={"X-API-Key": CLAVE, "X-Usuario": f"u{i}"}).status_code
+                   for i in range(5)]
+    assert codigos == [200, 200, 200, 200, 429]
+
+
+def test_ventana_deslizante():
+    from limite import LimitePeticiones
+    ahora = [0.0]
+    limite = LimitePeticiones(2, ventana=60, reloj=lambda: ahora[0])
+    assert limite.permitir("a")[0] and limite.permitir("a")[0]
+    ok, espera = limite.permitir("a")
+    assert not ok and espera == 60
+    ahora[0] = 61
+    assert limite.permitir("a")[0]

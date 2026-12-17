@@ -1,5 +1,7 @@
 {
-  "index_patterns": ["scraping-neae-*"],
+  "index_patterns": [
+    "scraping-neae-*"
+  ],
   "priority": 200,
   "template": {
     "settings": {
@@ -11,21 +13,69 @@
     "mappings": {
       "dynamic": true,
       "properties": {
-        "@timestamp": { "type": "date" },
+        "@timestamp": {
+          "type": "date"
+        },
         "fecha": {
           "type": "date",
           "format": "strict_date_optional_time||epoch_millis"
         },
-        "nivel": { "type": "keyword" },
-        "url": { "type": "keyword" },
-        "codigo_http": { "type": "integer" },
-        "detalle": { "type": "text" },
-        "dominio": { "type": "keyword" },
-        "seccion": { "type": "keyword" },
-        "resultado": { "type": "keyword" },
-        "message": { "type": "text" },
-        "tags": { "type": "keyword" }
+        "nivel": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "url": {
+          "type": "keyword"
+        },
+        "codigo_http": {
+          "type": "integer"
+        },
+        "detalle": {
+          "type": "text"
+        },
+        "dominio": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "seccion": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "resultado": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "message": {
+          "type": "text"
+        },
+        "tags": {
+          "type": "keyword"
+        }
       }
     }
+  },
+  "_meta": {
+    "descripcion": "Log del scraping (Logstash :8082). nivel, dominio, seccion y resultado van como text + keyword, igual que en los indices diarios antiguos (mapping dinamico), para que el data view scraping-neae-* no tenga conflictos de tipo y los paneles agrupen por <campo>.keyword",
+    "proyecto": "neae-g2"
   }
 }

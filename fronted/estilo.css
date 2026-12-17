@@ -7,7 +7,41 @@
      para personas con baja visión (encaja con el tema).
    - Literata: el texto de las respuestas, pensada para leer largo.
 */
-@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap");
+/* Las fuentes se sirven desde el propio Streamlit (fronted/static/fuentes, licencia OFL),
+   no desde Google Fonts: así el navegador del docente no se conecta a ningún servicio
+   externo (lo comprueba pruebas/test_sin_fugas.py). */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("app/static/fuentes/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("app/static/fuentes/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("app/static/fuentes/literata-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("app/static/fuentes/literata-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --papel: #eef1ec;
@@ -168,6 +202,24 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
   color: var(--pino);
 }
 [data-testid="stDialog"] textarea, [data-testid="stDialog"] input { font-size: .95rem; }
+
+/* el chat que recoge el caso (dialogo_casos.py) */
+[data-testid="stDialog"] [data-testid="stChatInput"] { max-width: none !important; width: 100% !important; }
+.caso-mensaje {
+  width: fit-content; max-width: 85%; margin: 0; padding: .6rem .9rem;
+  border-radius: .6rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.caso-agente { background: var(--tarjeta); border: 1px solid var(--raya); color: var(--tinta); }
+.caso-docente { margin-left: auto; background: var(--papel-hondo); color: var(--tinta); }
+.caso-resumen { display: grid; grid-template-columns: 10rem 1fr; gap: .55rem 1.2rem; margin: 0 !important; padding: 0 !important; line-height: 1.5; }
+.caso-resumen dt { color: var(--tinta-suave); font-weight: 600; }
+.caso-resumen dd { margin: 0; color: var(--tinta); overflow-wrap: anywhere; }
+.caso-resumen ul { margin: 0; padding-left: 1.1rem; }
+.st-key-caso_botones { margin-top: .25rem; padding-top: .8rem; border-top: 1px solid var(--raya); }
+@media (max-width: 640px) {
+  .caso-resumen { grid-template-columns: 1fr; gap: .15rem; }
+  .caso-resumen dd { margin-bottom: .6rem; }
+}
 
 /* ---------------------------------------------------------------- portada (centrada) */
 .portada {
