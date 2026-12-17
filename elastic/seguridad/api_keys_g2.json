@@ -7,7 +7,7 @@
       "tipo": "rest",
       "propietario": "elastic",
       "estado": "activa",
-      "para": "Carga de chunks en el indice neae-chunks desde scripts/06_cargar_elastic.py",
+      "para": "Carga de chunks en el indice neae-chunks-v2 desde scripts/06_cargar_elastic.py",
       "indices": [
         "neae-chunks*"
       ],
@@ -26,20 +26,34 @@
       "secreto": "NO_INCLUIDO"
     },
     {
-      "id": "9xenQKIBhaqLo_fqs82V",
-      "nombre": "APIKEY para los indices neae y scraping",
+      "id": "rEshhKIBu4OLaRVbDNHQ",
+      "nombre": "logstash-ingesta-g2-2",
       "tipo": "rest",
       "propietario": "elastic",
       "estado": "activa",
-      "para": "Ingesta de Logstash en los indices del proyecto y scraping",
+      "para": "Ingesta de Logstash en neae-casos-g2, neae-consultas-* y scraping-neae*; solo los indices del proyecto",
+      "role": "logstash_ingesta_g2",
       "indices": [
-        "neae-*",
-        "scraping-*"
+        "neae-casos-g2",
+        "neae-consultas-*",
+        "scraping-neae*"
       ],
       "permisos": {
-        "cluster": [],
-        "indices": [],
-        "nota": "role_descriptors vacio en GET _security/api_key; permisos heredados del usuario elastic. Confirmar en Kibana si se necesita detalle."
+        "cluster": [
+          "monitor",
+          "manage_ilm",
+          "manage_index_templates"
+        ],
+        "indices": [
+          "create_index",
+          "create",
+          "create_doc",
+          "index",
+          "write",
+          "view_index_metadata",
+          "auto_configure",
+          "manage"
+        ]
       },
       "secreto": "NO_INCLUIDO"
     },
@@ -74,7 +88,7 @@
       "tipo": "rest",
       "propietario": "Aimar",
       "estado": "activa",
-      "para": "API de solo lectura para consultas RAG sobre neae-chunks",
+      "para": "API de solo lectura para consultas RAG sobre neae-chunks-v2",
       "indices": [
         "neae-chunks*"
       ],
