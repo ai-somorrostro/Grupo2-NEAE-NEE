@@ -101,7 +101,7 @@ Solo escribe en la base `kafka/consumidor_postgres.py`; el pipeline no toca Post
 2. Cada evento lleva solo identificadores: `doc_id`, `checksum`, el nombre de la ejecución y la fecha. La clave del mensaje es el `doc_id`, de modo que los eventos de un mismo documento llegan en orden.
 3. El consumidor (grupo `neae-postgres`) lee el evento, toma el documento de `chunks_limpios.json` y lo guarda en una sola transacción: fuente, documento, necesidades y contadores de la ejecución.
 4. Solo después confirma el mensaje a Kafka (commit manual del offset). Si el consumidor se cae a mitad, el evento se vuelve a leer, y la escritura idempotente evita duplicados.
-5. Un evento que no se puede procesar nunca (JSON inválido, documento que no está en el dataset) va al topic `neae.errores` con el motivo, la ejecución pasa a estado `parcial` y el consumidor sigue con el siguiente.
+5. Un evento que no se puede procesar (JSON inválido, documento que no está en el dataset o con otra versión, dato que PostgreSQL rechaza) va al topic `neae.errores` con el motivo, la ejecución pasa a estado `parcial` y el consumidor sigue con el siguiente. Corregida la causa, `kafka/reprocesar_errores.py` lo vuelve a publicar.
 
 Si PostgreSQL no responde, el consumidor reintenta la conexión con espera exponencial antes de rendirse, sin perder mensajes.
 

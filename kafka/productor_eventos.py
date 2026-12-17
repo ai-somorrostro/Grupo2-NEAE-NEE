@@ -120,6 +120,29 @@ def hay_pendiente():
 
 
 # =================================================================== publicar
+def enviar_eventos(productor, eventos, ejecucion):
+    """Envía [(doc_id, evento, checksum)] y espera a que Kafka los confirme todos. Si falta
+    alguno lanza RuntimeError. Lo usa también reprocesar_errores.py."""
+    errores = []
+
+    def informe_entrega(err, msg):
+        if err is not None:
+            errores.append(f"{msg.key().decode()}: {err}")
+
+    ahora = datetime.now().astimezone().isoformat(timespec="seconds")
+    for doc_id, evento, suma in eventos:
+        mensaje = {"version": VERSION_FORMATO, "evento": evento, "doc_id": doc_id,
+                   "checksum": suma, "ejecucion": ejecucion, "fecha": ahora}
+        productor.produce(TOPIC, key=doc_id.encode("utf-8"),
+                          value=json.dumps(mensaje).encode("utf-8"), callback=informe_entrega)
+        productor.poll(0)
+
+    pendientes = productor.flush(30)          # esperar a que Kafka confirme TODOS los mensajes
+    if pendientes or errores:
+        raise RuntimeError(f"Kafka no ha confirmado {pendientes} mensajes y {len(errores)} "
+                           f"han fallado. Primeros errores: {errores[:3]}")
+
+
 def publicar(todo=False, ejecucion=None, bootstrap=BOOTSTRAP, productor=None):
     """
     Publica un evento por cada documento nuevo, modificado o borrado. Devuelve un resumen.
@@ -140,25 +163,7 @@ def publicar(todo=False, ejecucion=None, bootstrap=BOOTSTRAP, productor=None):
         comprobar_kafka(bootstrap)
         productor = crear_productor(bootstrap)
 
-    errores = []
-
-    def informe_entrega(err, msg):
-        if err is not None:
-            errores.append(f"{msg.key().decode()}: {err}")
-
-    ahora = datetime.now().astimezone().isoformat(timespec="seconds")
-    for doc_id, evento, suma in eventos:
-        mensaje = {"version": VERSION_FORMATO, "evento": evento, "doc_id": doc_id,
-                   "checksum": suma, "ejecucion": ejecucion, "fecha": ahora}
-        productor.produce(TOPIC, key=doc_id.encode("utf-8"),
-                          value=json.dumps(mensaje).encode("utf-8"), callback=informe_entrega)
-        productor.poll(0)
-
-    pendientes = productor.flush(30)          # esperar a que Kafka confirme TODOS los mensajes
-    if pendientes or errores:
-        raise RuntimeError(f"Kafka no ha confirmado {pendientes} mensajes y {len(errores)} "
-                           f"han fallado. Primeros errores: {errores[:3]}")
-
+    enviar_eventos(productor, eventos, ejecucion)
     guardar_estado(actuales, bootstrap)
     print(f"Publicados en {TOPIC}: {cuenta['nuevo']} nuevos, {cuenta['modificado']} "
           f"modificados, {cuenta['borrado']} borrados")

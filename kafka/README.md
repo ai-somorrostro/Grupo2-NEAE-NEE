@@ -14,6 +14,7 @@ El consumidor lee el documento de `data/clean/chunks_limpios.json`.
 |---|---|
 | `productor_eventos.py` | Calcula los cambios y publica un evento por documento. Lo llama el flow de Prefect y también se puede lanzar solo |
 | `consumidor_postgres.py` | **El consumidor real**: lee cada evento, procesa el documento con Polars y lo guarda en PostgreSQL |
+| `reprocesar_errores.py` | Vuelve a intentar los eventos que acabaron en `neae.errores`, cuando ya se ha corregido la causa |
 | `consumidor_prueba.py` | Lee el topic y muestra los eventos por pantalla. Solo para comprobar que llegan: **no guarda nada** |
 
 ## Cómo se ejecuta (en local, con Docker Desktop)
@@ -61,9 +62,27 @@ Usa la configuración del `.env` (PostgreSQL y Kafka). Por cada evento:
 | Situación | Qué pasa |
 |---|---|
 | Mensaje mal formado, evento desconocido o documento que no está en `data/clean` | Se manda a `neae.errores` con el motivo, se cuenta en `ejecucion.errores` y se sigue con el siguiente |
+| El dataset tiene otra versión del documento (su `checksum` no es el del evento) | Igual: a `neae.errores`. No se guarda una versión que no es la anunciada |
+| PostgreSQL rechaza el contenido (por ejemplo, un carácter nulo en el texto) | Igual: a `neae.errores`. No bloquea la cola |
+| Kafka no confirma que el error se ha guardado en `neae.errores` | El programa termina **sin** confirmar el mensaje original, para no perderlo |
+| Falta `data/clean/chunks_limpios.json` o no existen las tablas | El programa termina **sin** confirmar: el problema es de la instalación, no del mensaje. Docker lo reinicia hasta que se corrija |
 | PostgreSQL caído | El mensaje **no** se confirma: el consumidor espera, se reconecta cuando vuelve y lo procesa. Los mensajes esperan en Kafka |
 | El mismo mensaje llega dos veces | El upsert lo detecta (`sin_cambios`): no se duplica nada |
 | El consumidor se cae a mitad | Al volver, Kafka le entrega desde el último mensaje confirmado |
+
+### Reprocesar los errores
+
+Cuando se ha corregido la causa (por ejemplo, se ha arreglado un documento y se ha vuelto a
+generar el dataset):
+
+```bash
+docker compose exec consumidor-postgres python kafka/reprocesar_errores.py --ver   # qué haría
+docker compose exec consumidor-postgres python kafka/reprocesar_errores.py         # lo hace
+```
+
+Publica un evento por documento con la versión que hay **ahora** en el dataset, no con la que
+falló. Cada error se atiende una vez (grupo `neae-reproceso`); si el documento vuelve a fallar,
+vuelve a `neae.errores`. Queda registrado en la tabla `ejecucion` como `reproceso-<fecha>`.
 
 ## Cómo decide cada evento
 

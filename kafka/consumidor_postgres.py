@@ -15,8 +15,12 @@ Por cada evento:
   4. SOLO DESPUÉS confirma el mensaje a Kafka (commit del offset)
 
 Gestión de errores:
-  - mensaje inválido o documento que no está en data/clean -> se manda a neae.errores con el
-    motivo, se confirma y se sigue con el siguiente (no bloquea la cola)
+  - el problema es del mensaje (JSON inválido, documento que no está en data/clean, versión
+    distinta de la anunciada, dato que PostgreSQL rechaza) -> se manda a neae.errores con el
+    motivo, se confirma y se sigue con el siguiente (no bloquea la cola). Cuando se corrija la
+    causa, kafka/reprocesar_errores.py los vuelve a intentar
+  - el problema es de la instalación (falta data/clean o las tablas no existen) -> el programa
+    termina SIN confirmar: mandar todos los eventos a errores no arreglaría nada
   - PostgreSQL caído -> NO se confirma: se reintenta el mismo mensaje cada vez más espaciado
     hasta que vuelva (los mensajes esperan en Kafka, no se pierde nada)
   - el mismo mensaje procesado dos veces (p. ej. tras una caída) -> upsert: no se duplica nada
@@ -59,7 +63,7 @@ def conninfo():
 
 
 class MensajeInvalido(Exception):
-    """El mensaje no se puede procesar nunca: va a neae.errores."""
+    """El mensaje no se puede procesar tal como está: va a neae.errores."""
 
 
 # =================================================================== 2. procesamiento (Polars)
@@ -73,7 +77,7 @@ class Dataset:
 
     def documento(self, doc_id):
         if not self.ruta.exists():
-            raise MensajeInvalido(f"no existe {self.ruta.name}")
+            raise FileNotFoundError(f"No existe {self.ruta}: ¿está montada la carpeta data/clean?")
         if self.ruta.stat().st_mtime != self.mtime:
             self.docs = self._cargar()
             self.mtime = self.ruta.stat().st_mtime
@@ -155,7 +159,13 @@ def guardar(conn, dataset, evento):
     Procesa y guarda un evento en una sola transacción.
     Devuelve 'insertado', 'actualizado', 'borrado' o 'sin_cambios' (ya estaba así).
     """
-    doc = None if evento["evento"] == "borrado" else dataset.documento(evento["doc_id"])
+    doc = None
+    if evento["evento"] != "borrado":
+        doc = dataset.documento(evento["doc_id"])
+        # el dataset ha cambiado desde que se publicó el evento, o este equipo tiene uno antiguo
+        if evento.get("checksum") and evento["checksum"] != doc["checksum"]:
+            raise MensajeInvalido(f"el dataset tiene otra versión de {evento['doc_id']}: se anunció "
+                                  f"{evento['checksum'][:12]} y hay {doc['checksum'][:12]}")
     with conn.transaction(), conn.cursor() as cur:
         ejecucion_id = registrar_ejecucion(cur, evento)
 
@@ -222,6 +232,20 @@ def guardar(conn, dataset, evento):
         return "insertado" if insertado else "actualizado"
 
 
+def mandar_a_errores(productor, msg, motivo):
+    """Guarda el mensaje en neae.errores. Si Kafka no lo confirma lanza RuntimeError: así no se
+    confirma el original y no se pierde."""
+    fallos = []
+    productor.produce(TOPIC_ERRORES, key=msg.key(), value=json.dumps({
+        "motivo": motivo, "topic": msg.topic(), "particion": msg.partition(),
+        "offset": msg.offset(), "fecha": datetime.now(timezone.utc).isoformat(),
+        "mensaje_original": (msg.value() or b"").decode("utf-8", "replace"),
+    }, ensure_ascii=False).encode("utf-8"),
+        callback=lambda err, _: fallos.append(err) if err else None)
+    if productor.flush(10) or fallos:
+        raise RuntimeError(f"No se ha podido guardar el error en {TOPIC_ERRORES}: {fallos}")
+
+
 def registrar_error(conn, evento_crudo, motivo):
     """Cuenta el error en su ejecución (si el mensaje la trae). Nunca debe romper el consumidor."""
     try:
@@ -277,15 +301,11 @@ def ejecutar(consumidor, productor_errores, hasta_vaciar=False, espera_vacio=10)
                     resultado = guardar(conn, dataset, evento)
                     print(f"{donde} {evento['evento']:<10} {evento['doc_id']} -> {resultado}")
                     break
-                except MensajeInvalido as e:
+                except (MensajeInvalido, psycopg.DataError, psycopg.IntegrityError) as e:
+                    # DataError e IntegrityError: PostgreSQL rechaza el contenido del documento
                     resultado = "error"
                     print(f"{donde} ERROR -> {TOPIC_ERRORES}: {e}")
-                    productor_errores.produce(TOPIC_ERRORES, key=msg.key(), value=json.dumps({
-                        "motivo": str(e), "topic": msg.topic(), "particion": msg.partition(),
-                        "offset": msg.offset(), "fecha": datetime.now(timezone.utc).isoformat(),
-                        "mensaje_original": (msg.value() or b"").decode("utf-8", "replace"),
-                    }, ensure_ascii=False).encode("utf-8"))
-                    productor_errores.flush(10)
+                    mandar_a_errores(productor_errores, msg, str(e))
                     registrar_error(conn, msg.value(), str(e))
                     break
                 except psycopg.OperationalError:
@@ -293,6 +313,7 @@ def ejecutar(consumidor, productor_errores, hasta_vaciar=False, espera_vacio=10)
                         conn.close()
                     except Exception:
                         pass
+                    time.sleep(1)                    # p. ej. disco lleno: conecta, pero no guarda
                     conn = conectar_postgres()       # espera a que vuelva y repite este mensaje
 
             consumidor.commit(message=msg, asynchronous=False)   # 4. confirmar DESPUÉS de guardar
