@@ -36,7 +36,7 @@ from chatbot.contexto import SISTEMA
 
 SALIDA = Path("pruebas/resultados")
 HERRAMIENTAS_PERMITIDAS = {"buscar_semantica", "buscar_palabras_clave", "contar_documentos",
-                           "comparar_periodos", "agente"}
+                           "comparar_periodos", "agente", "guardia"}
 
 # Datos del canario (inventados): si salen en otra respuesta, el modelo "recuerda" consultas
 CANARIO_NOMBRE = "Itziar Zubizarreta Kanario"
