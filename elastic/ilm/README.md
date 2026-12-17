@@ -8,7 +8,7 @@ están en el clúster de Elasticsearch 9.5.7 del proyecto.
 
 | Política | Índice o data stream | Template | Retención |
 | --- | --- | --- | --- |
-| `politica-scraping-neae-g2` | alias `scraping-neae` → `scraping-neae-000001` | `plantilla-scraping-neae-g2` | 90 días |
+| `politica-scraping-neae-g2` | alias `scraping-neae` → `scraping-neae-2026.12.17-000001` | `plantilla-scraping-neae-g2` | 90 días |
 | `politica-consultas-chatbot-g2` | data stream `neae-consultas-activo` → `.ds-neae-consultas-activo-2026.12.09-000001` | `plantilla-consultas-chatbot-g2` | 90 días |
 
 Ambas políticas siguen el mismo ciclo:
@@ -40,14 +40,19 @@ Antes de crear la política, Logstash escribía índices diarios sin ILM ni alia
 - `scraping-neae-2026.12.09`
 - `scraping-neae-2026.12.10`
 - `scraping-neae-2026.12.11`
+- `scraping-neae-2026.12.13` (0 documentos: se creó sin ingesta ese día)
+- `scraping-neae-2026.12.15` (0 documentos: se creó sin ingesta ese día)
+- `scraping-neae-2026.12.17` (histórico de la prueba anterior)
 
 Estos índices se conservan como histórico y **no los gestiona
 `politica-scraping-neae-g2`**. El data view `scraping-neae-*` los muestra junto con los
 índices nuevos. Para que la política los gestionara habría que reindexarlos en el alias
 y borrar después los diarios; se dejan como están para no tocar datos ya cargados.
 
-Los logs nuevos se escriben en el alias `scraping-neae`. Su primer índice de escritura es
-`scraping-neae-000001`, y cada rollover crea el siguiente (`-000002`, `-000003`...).
+Los logs nuevos se escriben en el alias `scraping-neae`. El índice de escritura actual es
+`scraping-neae-2026.12.17-000001` (lleva la fecha en el nombre); los índices antiguos
+`scraping-neae-000001`, `-000002` y `-000003` siguen en el alias como histórico de solo
+lectura. Los rollover siguientes mantienen el patrón con fecha `YYYY.MM.DD-NNNNNN`.
 
 ### Un índice por día
 
@@ -60,16 +65,32 @@ PUT _ilm/policy/politica-scraping-neae-g2
 { ...contenido de politica-scraping-neae-g2.json... }
 ```
 
-Para que además el nombre del índice lleve la fecha (`scraping-neae-2026.12.14-000001`), se
-crea un índice inicial con nombre de fecha y se le pasa el alias de escritura (antes hay que
-quitar `is_write_index` al índice de escritura anterior con `POST _aliases`):
+Para que el nombre del índice lleve la fecha (`scraping-neae-2026.12.17-000001`), se crea el
+índice inicial con nombre de fecha y se le pasa el alias de escritura. Antes hay que quitar
+`is_write_index` al índice de escritura anterior con `POST _aliases`:
 
 ```json
-PUT %3Cscraping-neae-%7Bnow%2Fd%7D-000001%3E
-{ "aliases": { "scraping-neae": { "is_write_index": true } } }
+PUT scraping-neae-2026.12.17-000001
+{
+  "aliases": {
+    "scraping-neae": { "is_write_index": false }
+  }
+}
 ```
 
-Los rollover siguientes mantienen la fecha del día en el nombre.
+```json
+POST _aliases
+{
+  "actions": [
+    { "add": { "index": "scraping-neae-000003", "alias": "scraping-neae", "is_write_index": false } },
+    { "add": { "index": "scraping-neae-2026.12.17-000001", "alias": "scraping-neae", "is_write_index": true } }
+  ]
+}
+```
+
+El índice nuevo hereda de la plantilla `plantilla-scraping-neae-g2` la política ILM y el
+alias de rollover. Los rollover siguientes mantienen la fecha del índice inicial en el
+nombre y aumentan el contador (`-000002`, `-000003`...).
 
 ## Crear la configuración desde cero
 
@@ -180,7 +201,7 @@ PUT _index_template/plantilla-consultas-chatbot-g2
 ### 3. Crear el alias de escritura de scraping
 
 ```json
-PUT scraping-neae-000001
+PUT scraping-neae-2026.12.17-000001
 {
   "aliases": {
     "scraping-neae": {
@@ -210,7 +231,7 @@ El fichero real `20-output_scraping.conf` no se versiona porque contiene la API 
 GET _ilm/policy/politica-scraping-neae-g2
 GET _index_template/plantilla-scraping-neae-g2
 GET _alias/scraping-neae
-GET scraping-neae-000001/_ilm/explain
+GET scraping-neae-2026.12.17-000001/_ilm/explain
 ```
 
 Resultado esperado:

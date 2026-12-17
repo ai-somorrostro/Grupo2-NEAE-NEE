@@ -32,6 +32,8 @@ from urllib.robotparser import RobotFileParser
 import argparse
 import csv
 import hashlib
+import logging
+import os
 import re
 import time
 
@@ -40,6 +42,9 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "data" / "raw" / "web" / "inklusiogunea"
+SCRAPING_LOG = os.environ.get("SCRAPING_LOG", str(RAIZ / "data" / "logs" / "scraping.log"))
+LOGSTASH_URL = os.environ.get("LOGSTASH_URL")  # opcional: además del fichero, envía a Logstash
+logger = logging.getLogger("scraping_neae")
 
 BASE = "https://inklusiogunea.euskadi.eus"
 PREFIJO = "/es/"                      # solo castellano
@@ -89,6 +94,38 @@ COLUMNAS = ["slug", "titulo", "seccion", "ruta_menu", "tipo_necesidad", "url", "
             "caracteres", "hash", "enlaces_pdf", "fecha_descarga", "fuente", "licencia"]
 
 
+# =================================================================== log
+class LogstashHTTPHandler(logging.Handler):
+    """Envía cada línea del log a Logstash por HTTP si existe LOGSTASH_URL."""
+
+    def emit(self, record):
+        try:
+            requests.post(LOGSTASH_URL, data=self.format(record).encode("utf-8"),
+                          headers={"Content-Type": "text/plain; charset=utf-8"}, timeout=2)
+        except requests.RequestException:
+            pass
+
+
+def configurar_log():
+    """Escribe el log en data/logs/scraping.log (o SCRAPING_LOG) y, si se indica, a Logstash."""
+    logger.setLevel(logging.INFO)
+    if logger.handlers:
+        return
+    formato = logging.Formatter("[%(asctime)s] %(levelname)s - %(message)s")
+    ruta = Path(SCRAPING_LOG)
+    try:
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        fichero = logging.FileHandler(ruta, encoding="utf-8")
+        fichero.setFormatter(formato)
+        logger.addHandler(fichero)
+    except OSError as e:
+        print(f"AVISO: no se puede abrir el log {ruta}: {e}")
+    if LOGSTASH_URL:
+        http = LogstashHTTPHandler()
+        http.setFormatter(formato)
+        logger.addHandler(http)
+
+
 # =================================================================== red
 class Cliente:
     """Peticiones con robots.txt, pausa entre peticiones y reintentos."""
@@ -121,11 +158,14 @@ class Cliente:
                     return r
                 if r.status_code not in (429, 500, 502, 503, 504):
                     print(f"  HTTP {r.status_code} en {url}")
+                    logger.warning("URL: %s - Estado: %s - HTTP no permitido", url, r.status_code)
                     return None
             except requests.RequestException as e:
                 print(f"  error de red en {url}: {e}")
+                logger.error("URL: %s - Estado: 0 - error de red: %s", url, e)
             time.sleep(self.pausa * 2 ** intento)
         print(f"  sin respuesta tras {REINTENTOS} intentos: {url}")
+        logger.error("URL: %s - Estado: 0 - sin respuesta tras %s intentos", url, REINTENTOS)
         return None
 
 
@@ -272,8 +312,10 @@ def guardar(destino, slug, titulo, texto, url, fecha, tipo, ruta):
 # =================================================================== flujo
 def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
     """Descarga todas las páginas de SECCIONES y devuelve las filas del índice."""
+    configurar_log()
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
+    logger.info("Scraping iniciado: %d secciones", len(SECCIONES))
     cliente = Cliente(pausa)
 
     # 1. páginas de cada área, sin repetir
@@ -286,6 +328,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
             if slug_de(url) not in EXCLUIR and url not in pendientes:
                 pendientes[url] = (seccion, ruta)
     print(f"{len(pendientes)} páginas en el menú de {len(SECCIONES)} áreas")
+    logger.info("Menú leído: %d páginas en %d áreas", len(pendientes), len(SECCIONES))
 
     # 2. descarga y extracción
     filas, vistas = [], set()
@@ -300,6 +343,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
             continue
         vistas.add(final)
         titulo, texto, pdfs = extraer(r.text, final)
+        logger.info("URL: %s - Estado: %s - %d PDF descargados", final, r.status_code, len(pdfs))
         if len(texto) < MIN_CARACTERES:
             print(f"  [{i}] sin contenido propio, se omite: {slug_de(final)}")
             continue
@@ -324,6 +368,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
         escritor.writeheader()
         escritor.writerows(filas)
     print(f"{len(filas)} páginas guardadas en {destino}")
+    logger.info("Scraping terminado: %d páginas", len(filas))
     return filas
 
 
