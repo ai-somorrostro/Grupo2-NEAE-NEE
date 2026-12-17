@@ -21,11 +21,21 @@ Fuente:   https://inklusiogunea.euskadi.eus/es/  (Gobierno Vasco)
           la fuente, la URL y la fecha de descarga, y el texto no se altera.
 Salida:   data/raw/web/inklusiogunea/<slug>.md
           data/raw/web/inklusiogunea/_indice.csv
+          data/logs/scraping.log  (una línea por página; ruta en SCRAPING_LOG)
+          y cada línea del log también a Logstash :8082 (LOGSTASH_SCRAPING_URL)
+
+Log:      el scraping corre en el servidor GPU y Logstash en otra máquina
+          (192.168.136.213), así que el fichero no le llega: cada línea se manda
+          además por HTTP al pipeline scraping_logs. Formato de las líneas:
+            [2026-12-17 17:49:31,337] INFO - URL: https://... - Estado: 200 - 2 enlaces a PDF
+            [2026-12-17 17:52:11,123] INFO - Scraping terminado: 58 páginas
+          LOGSTASH_SCRAPING_URL=0 lo desactiva (solo fichero).
 
 Uso:      python scripts/00_scraping_inklusiogunea.py
           python scripts/00_scraping_inklusiogunea.py --pausa 3 --max-paginas 5
 """
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote
 from urllib.robotparser import RobotFileParser
@@ -43,7 +53,9 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "data" / "raw" / "web" / "inklusiogunea"
 SCRAPING_LOG = os.environ.get("SCRAPING_LOG", str(RAIZ / "data" / "logs" / "scraping.log"))
-LOGSTASH_URL = os.environ.get("LOGSTASH_URL")  # opcional: además del fichero, envía a Logstash
+# Pipeline scraping_logs de Logstash (puerto 8082, texto plano). No se usa LOGSTASH_URL porque
+# esa variable es la del chatbot (:8081, JSON) y las líneas acabarían en el índice de consultas.
+LOGSTASH_SCRAPING_URL = os.environ.get("LOGSTASH_SCRAPING_URL", "http://192.168.136.213:8082")
 logger = logging.getLogger("scraping_neae")
 
 BASE = "https://inklusiogunea.euskadi.eus"
@@ -96,23 +108,37 @@ COLUMNAS = ["slug", "titulo", "seccion", "ruta_menu", "tipo_necesidad", "url", "
 
 # =================================================================== log
 class LogstashHTTPHandler(logging.Handler):
-    """Envía cada línea del log a Logstash por HTTP si existe LOGSTASH_URL."""
+    """Envía cada línea del log a Logstash por HTTP. Si Logstash no responde, avisa una vez y
+    deja de intentarlo (el log sigue en el fichero), para no frenar el scraping."""
+
+    def __init__(self, url):
+        super().__init__()
+        self.url = url
+        self.activo = True
 
     def emit(self, record):
+        if not self.activo:
+            return
         try:
-            requests.post(LOGSTASH_URL, data=self.format(record).encode("utf-8"),
-                          headers={"Content-Type": "text/plain; charset=utf-8"}, timeout=2)
-        except requests.RequestException:
-            pass
+            requests.post(self.url, data=self.format(record).encode("utf-8"),
+                          headers={"Content-Type": "text/plain; charset=utf-8"},
+                          timeout=2).raise_for_status()
+        except requests.RequestException as e:
+            self.activo = False
+            print(f"AVISO: Logstash ({self.url}) no responde, el log queda solo en el fichero: {e}")
 
 
 def configurar_log():
-    """Escribe el log en data/logs/scraping.log (o SCRAPING_LOG) y, si se indica, a Logstash."""
+    """Escribe el log en data/logs/scraping.log (o SCRAPING_LOG) y lo manda a Logstash."""
     logger.setLevel(logging.INFO)
     if logger.handlers:
         return
     formato = logging.Formatter("[%(asctime)s] %(levelname)s - %(message)s")
+    # Hora de Madrid siempre (Logstash la lee como Europe/Madrid), aunque el contenedor esté en UTC
+    formato.converter = lambda ts: datetime.fromtimestamp(ts, ZoneInfo("Europe/Madrid")).timetuple()
     ruta = Path(SCRAPING_LOG)
+    if not ruta.is_absolute():
+        ruta = RAIZ / ruta
     try:
         ruta.parent.mkdir(parents=True, exist_ok=True)
         fichero = logging.FileHandler(ruta, encoding="utf-8")
@@ -120,8 +146,8 @@ def configurar_log():
         logger.addHandler(fichero)
     except OSError as e:
         print(f"AVISO: no se puede abrir el log {ruta}: {e}")
-    if LOGSTASH_URL:
-        http = LogstashHTTPHandler()
+    if LOGSTASH_SCRAPING_URL not in ("", "0"):
+        http = LogstashHTTPHandler(LOGSTASH_SCRAPING_URL)
         http.setFormatter(formato)
         logger.addHandler(http)
 
@@ -343,7 +369,7 @@ def scrapear(destino=SALIDA, pausa=PAUSA, max_paginas=None):
             continue
         vistas.add(final)
         titulo, texto, pdfs = extraer(r.text, final)
-        logger.info("URL: %s - Estado: %s - %d PDF descargados", final, r.status_code, len(pdfs))
+        logger.info("URL: %s - Estado: %s - %d enlaces a PDF", final, r.status_code, len(pdfs))
         if len(texto) < MIN_CARACTERES:
             print(f"  [{i}] sin contenido propio, se omite: {slug_de(final)}")
             continue

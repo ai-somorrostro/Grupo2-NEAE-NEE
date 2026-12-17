@@ -194,17 +194,18 @@ Antes de crear la política, Logstash escribía índices diarios sin ILM ni alia
 - `scraping-neae-2026.12.09`
 - `scraping-neae-2026.12.10`
 - `scraping-neae-2026.12.11`
-- `scraping-neae-2026.12.13` (vacío: se creó sin ingesta ese día)
-- `scraping-neae-2026.12.15` (vacío: se creó sin ingesta ese día)
+- `scraping-neae-2026.12.13` y `scraping-neae-2026.12.15` (0 documentos: Elasticsearch rechazó
+  los eventos porque Logstash aún tenía el filtro antiguo; explicación en `elastic/ilm/README.md`)
 - `scraping-neae-2026.12.17` (histórico de la prueba anterior)
 
 Se conservan como histórico. No están gestionados por la política nueva y no se
 borraron. El data view `scraping-neae-*` los sigue mostrando.
 
-El índice de escritura actual es `scraping-neae-2026.12.17-000001`, detrás del alias
-`scraping-neae`; los antiguos `scraping-neae-000001`, `-000002` y `-000003` quedan en el
-alias como histórico de solo lectura. El primer rollover creará
-`scraping-neae-2026.12.17-000002` (misma fecha del índice inicial).
+Los logs nuevos van al alias `scraping-neae`. Su índice inicial se crea con date math
+(`<scraping-neae-{now/d}-000001>`), así que cada rollover diario lleva la fecha del día:
+`scraping-neae-2026.12.18-000001`, `scraping-neae-2026.12.19-000002`... Los antiguos
+`scraping-neae-000001` a `-000003` y `scraping-neae-2026.12.17-000001` quedan en el alias como
+histórico de solo lectura.
 
 La explicación completa está en `elastic/ilm/README.md`.
 
@@ -459,7 +460,7 @@ Comprobar ILM en Kibana:
 ```json
 GET _ilm/policy/politica-scraping-neae-g2
 GET _cat/aliases/scraping-neae?v
-GET scraping-neae-2026.12.17-000001/_ilm/explain
+GET scraping-neae-*/_ilm/explain?only_managed=true
 GET _data_stream/neae-consultas-activo
 ```
 

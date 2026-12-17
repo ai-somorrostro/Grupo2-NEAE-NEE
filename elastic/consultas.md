@@ -307,18 +307,16 @@ POST scraping-neae/_search
 
 ### 3.2 Un índice por día
 
-El alias `scraping-neae` apunta al índice de escritura con fecha
-`scraping-neae-2026.12.17-000001`. La política `politica-scraping-neae-g2` lo rota cada día
-(`max_age: 1d`) y borra los de más de 90 días (cómo aplicarlo, en
-[`ilm/README.md`](ilm/README.md)). Los índices `scraping-neae-2026.12.13` y
-`scraping-neae-2026.12.15` tienen 0 documentos porque se crearon sin ingesta esos días; no
-son write index y no afectan al alias. Para ver los índices:
+El alias `scraping-neae` apunta al índice de escritura del día
+(`scraping-neae-<fecha>-NNNNNN`, creado con date math). La política
+`politica-scraping-neae-g2` lo rota cada día (`max_age: 1d`) y borra los de más de 90 días
+(cómo aplicarlo, y por qué los índices del 13 y del 15 tienen 0 documentos, en
+[`ilm/README.md`](ilm/README.md)). Para ver los índices:
 
 ```
 GET _cat/indices/scraping-neae-*?v&s=index
 GET _cat/aliases/scraping-neae?v
-GET scraping-neae-2026.12.17-000001/_ilm/explain
-GET scraping-neae-*/_search
+GET scraping-neae-*/_ilm/explain?only_managed=true
 ```
 
 ---

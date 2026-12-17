@@ -40,10 +40,10 @@ Capturas de la prueba de redundancia del clúster `g2`. El nodo detenido en la p
 | Política ILM de scraping | Fase hot con `max_age: 1d` y rollover manual aplicado | [`ilm_scraping_policy.json`](consultas/ilm_scraping_policy.json) · [08_ilm_scraping.png](capturas/08_ilm_scraping.png) |
 | Explicación ILM de scraping | `scraping-neae-000002` en fase hot, esperando rollover | [`ilm_scraping_explain.json`](consultas/ilm_scraping_explain.json) |
 
-> Nota de estado: los JSON y capturas de ILM anteriores documentan la prueba inicial. El
-> write index actual es `scraping-neae-2026.12.17-000001`, con `scraping-neae-000003` como
-> histórico de solo lectura; la verificación vigente es
-> `GET scraping-neae-2026.12.17-000001/_ilm/explain`.
+> Nota de estado: los JSON y capturas de ILM anteriores documentan la prueba inicial. Ahora
+> el índice de escritura se crea con date math (`<scraping-neae-{now/d}-000001>`) para que cada
+> rollover lleve la fecha del día; la verificación vigente es
+> `GET scraping-neae-*/_ilm/explain?only_managed=true` (pasos en `elastic/ilm/README.md`).
 
 ## API keys
 

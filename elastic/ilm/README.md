@@ -8,7 +8,7 @@ están en el clúster de Elasticsearch 9.5.7 del proyecto.
 
 | Política | Índice o data stream | Template | Retención |
 | --- | --- | --- | --- |
-| `politica-scraping-neae-g2` | alias `scraping-neae` → `scraping-neae-2026.12.17-000001` | `plantilla-scraping-neae-g2` | 90 días |
+| `politica-scraping-neae-g2` | alias `scraping-neae` → `scraping-neae-<fecha>-NNNNNN` | `plantilla-scraping-neae-g2` | 90 días |
 | `politica-consultas-chatbot-g2` | data stream `neae-consultas-activo` → `.ds-neae-consultas-activo-2026.12.09-000001` | `plantilla-consultas-chatbot-g2` | 90 días |
 
 Ambas políticas siguen el mismo ciclo:
@@ -32,65 +32,112 @@ clúster no tiene nodos dedicados a cada fase, así que los datos no se mueven d
 
 ## Índices históricos de scraping
 
-Antes de crear la política, Logstash escribía índices diarios sin ILM ni alias:
+Antes de crear la política, Logstash escribía un índice por día sin ILM ni alias
+(`index => "scraping-neae-%{+YYYY.MM.dd}"`):
 
-- `scraping-neae-2026.12.04`
-- `scraping-neae-2026.12.07`
-- `scraping-neae-2026.12.08`
-- `scraping-neae-2026.12.09`
-- `scraping-neae-2026.12.10`
-- `scraping-neae-2026.12.11`
-- `scraping-neae-2026.12.13` (0 documentos: se creó sin ingesta ese día)
-- `scraping-neae-2026.12.15` (0 documentos: se creó sin ingesta ese día)
-- `scraping-neae-2026.12.17` (histórico de la prueba anterior)
+- `scraping-neae-2026.12.04`, `.07`, `.08`, `.09`, `.10`, `.11`: con datos.
+- `scraping-neae-2026.12.13` y `scraping-neae-2026.12.15`: **0 documentos** (ver abajo).
+- `scraping-neae-2026.12.17`: prueba del día 17, todavía con la salida antigua.
 
-Estos índices se conservan como histórico y **no los gestiona
-`politica-scraping-neae-g2`**. El data view `scraping-neae-*` los muestra junto con los
-índices nuevos. Para que la política los gestionara habría que reindexarlos en el alias
-y borrar después los diarios; se dejan como están para no tocar datos ya cargados.
+Se conservan como histórico y **no los gestiona `politica-scraping-neae-g2`**. El data view
+`scraping-neae-*` los muestra junto con los índices nuevos.
 
-Los logs nuevos se escriben en el alias `scraping-neae`. El índice de escritura actual es
-`scraping-neae-2026.12.17-000001` (lleva la fecha en el nombre); los índices antiguos
-`scraping-neae-000001`, `-000002` y `-000003` siguen en el alias como histórico de solo
-lectura. Los rollover siguientes mantienen el patrón con fecha `YYYY.MM.DD-NNNNNN`.
+### Por qué los índices del 13 y del 15 tienen 0 documentos
 
-### Un índice por día
+Un índice con 0 documentos quiere decir que Logstash **sí intentó escribir** (el índice se
+crea automáticamente con la primera petición), pero Elasticsearch **rechazó todos los
+documentos**. Eso pasó porque en la máquina de Logstash seguían el filtro y la salida antiguos
+mientras que en el clúster ya estaba la plantilla nueva (`plantilla-scraping-neae-g2`, creada
+el 13 de diciembre para `scraping-neae-*`):
 
-Los logs del scraping van en un índice por día: la política `politica-scraping-neae-g2`
-hace rollover con `max_age: 1d`. Para cambiar una política hace falta una clave con
-permiso `manage_ilm`:
+1. **`fecha`**: el filtro antiguo dejaba la fecha tal cual sale del log
+   (`2026-12-13 03:00:12,345`). La plantilla la define como `date` con formato
+   `strict_date_optional_time`, que no admite el espacio ni la coma → `mapper_parsing_exception`.
+2. **`url`**: el input `http` añade un objeto `url` (`url.domain`, `url.path`...) y la plantilla
+   espera `url` como `keyword` → `document_parsing_exception`.
 
-```json
-PUT _ilm/policy/politica-scraping-neae-g2
-{ ...contenido de politica-scraping-neae-g2.json... }
-```
+El filtro corregido (en el repositorio desde el 14 de diciembre) quita los campos del input
+antes del grok y pasa `fecha` a ISO8601, pero hay que copiarlo a la máquina y reiniciar
+Logstash (no tiene recarga automática). Además, el scraper del repositorio no escribía ningún
+log: solo `print()` por pantalla, así que al fichero `/home/g2/datos/scraping.log` no llegaba
+nada.
 
-Para que el nombre del índice lleve la fecha (`scraping-neae-2026.12.17-000001`), se crea el
-índice inicial con nombre de fecha y se le pasa el alias de escritura. Antes hay que quitar
-`is_write_index` al índice de escritura anterior con `POST _aliases`:
+Cómo comprobarlo en la máquina de Logstash:
 
-```json
-PUT scraping-neae-2026.12.17-000001
-{
-  "aliases": {
-    "scraping-neae": { "is_write_index": false }
-  }
-}
+```bash
+grep -E "Could not index event|mapper_parsing_exception|document_parsing_exception" \
+  ~/stack-elk/logstash-9.5.7/logs/logstash-plain.log | grep scraping | tail -5
 ```
 
 ```json
+GET _cat/indices/scraping-neae-*?v&s=index&h=index,docs.count,creation.date.string
+```
+
+Qué se ha cambiado para que no vuelva a pasar:
+
+- `scripts/00_scraping_inklusiogunea.py` escribe ahora un log por página
+  (`data/logs/scraping.log`) y manda cada línea al pipeline `scraping_logs` por HTTP
+  (`LOGSTASH_SCRAPING_URL`, puerto 8082). El HTTP hace falta porque el scraping corre en el
+  servidor GPU y Logstash en otra máquina: el input `file` solo ve ficheros de su máquina.
+- La salida de Logstash escribe en el alias `scraping-neae` (no en un nombre diario), así que
+  el índice lo crea y lo rota ILM con la plantilla buena.
+- Los índices vacíos se pueden borrar (no tienen nada): `DELETE scraping-neae-2026.12.13,scraping-neae-2026.12.15`.
+
+## Un índice por día, con la fecha en el nombre
+
+La política `politica-scraping-neae-g2` hace rollover con `max_age: 1d`. Para que **cada**
+índice lleve su fecha, el índice inicial tiene que crearse con un nombre con **date math**
+(`<scraping-neae-{now/d}-000001>`). Elasticsearch guarda ese patrón y, en cada rollover, vuelve
+a calcular la fecha: `scraping-neae-2026.12.18-000002`, `scraping-neae-2026.12.19-000003`...
+
+Si el índice inicial se crea con la fecha escrita a mano (`PUT scraping-neae-2026.12.17-000001`),
+**todos** los siguientes salen con esa misma fecha (`scraping-neae-2026.12.17-000002`,
+`-000003`...), que es lo que pasaba con el índice de escritura actual.
+
+Desde ILM 8.4 un índice vacío no rota (`min_docs: 1` por defecto): los días sin scraping no se
+crea un índice nuevo vacío, el siguiente se crea el primer día en que vuelve a haber logs.
+
+### Pasar del índice actual a uno con date math (Kibana → Dev Tools)
+
+```json
+// 1. Índice inicial con date math (en la URL va codificado: <scraping-neae-{now/d}-000001>)
+PUT %3Cscraping-neae-%7Bnow%2Fd%7D-000001%3E
+{ "aliases": { "scraping-neae": { "is_write_index": false } } }
+
+// 2. Mirar el nombre que ha salido (p. ej. scraping-neae-2026.12.18-000001)
+GET _cat/indices/scraping-neae-*?v&s=index
+
+// 3. Pasarle la escritura del alias
 POST _aliases
 {
   "actions": [
-    { "add": { "index": "scraping-neae-000003", "alias": "scraping-neae", "is_write_index": false } },
-    { "add": { "index": "scraping-neae-2026.12.17-000001", "alias": "scraping-neae", "is_write_index": true } }
+    { "add": { "index": "scraping-neae-2026.12.17-000001", "alias": "scraping-neae", "is_write_index": false } },
+    { "add": { "index": "scraping-neae-2026.12.18-000001", "alias": "scraping-neae", "is_write_index": true } }
   ]
 }
+
+// 4. Avisar a ILM de que los antiguos ya no reciben datos (si no, su paso de rollover da error
+//    porque ya no son el índice de escritura)
+PUT scraping-neae-2026.12.17-000001,scraping-neae-000003/_settings
+{ "index.lifecycle.indexing_complete": true }
+
+// 5. Comprobar
+GET _alias/scraping-neae
+GET scraping-neae-*/_ilm/explain?only_errors=true
+GET scraping-neae-2026.12.18-000001/_settings?filter_path=**.provided_name
 ```
 
-El índice nuevo hereda de la plantilla `plantilla-scraping-neae-g2` la política ILM y el
-alias de rollover. Los rollover siguientes mantienen la fecha del índice inicial en el
-nombre y aumentan el contador (`-000002`, `-000003`...).
+El último comando debe devolver `"provided_name": "<scraping-neae-{now/d}-000001>"`: es lo que
+hace que el siguiente rollover calcule otra vez la fecha.
+
+### Captura con datos de varios días
+
+En Discover, data view `scraping-neae-*`, rango **Last 30 days**, con las columnas `nivel`,
+`url`, `seccion` y `resultado`, y el histograma por día visible. La captura actual
+([`mejoras_scraping_logs.png`](../../docs/evidencias_stack-elk/capturas/mejoras_scraping_logs.png))
+tiene documentos del 2, 4, 7, 8, 9, 10 y 17 de diciembre (372 en total). Después de lanzar el
+scraping con el cambio nuevo conviene repetirla y añadir `GET _cat/indices/scraping-neae-*?v`,
+para que se vean los índices con fecha y sus documentos.
 
 ## Crear la configuración desde cero
 
@@ -200,8 +247,10 @@ PUT _index_template/plantilla-consultas-chatbot-g2
 
 ### 3. Crear el alias de escritura de scraping
 
+Con date math, para que cada rollover lleve la fecha del día:
+
 ```json
-PUT scraping-neae-2026.12.17-000001
+PUT %3Cscraping-neae-%7Bnow%2Fd%7D-000001%3E
 {
   "aliases": {
     "scraping-neae": {
@@ -213,14 +262,15 @@ PUT scraping-neae-2026.12.17-000001
 
 ### 4. Configurar Logstash
 
-El ejemplo de salida de scraping escribe en el alias, no en un índice diario:
+El ejemplo de salida de scraping escribe en el alias, no en un índice diario. El alias, la
+plantilla y la política ya existen, así que Logstash no tiene que crearlos (y su API key no
+necesita permisos para ello):
 
 ```ruby
 index => "scraping-neae"
-ilm_enabled => true
-ilm_rollover_alias => "scraping-neae"
-ilm_pattern => "{now/d}-000001"
-ilm_policy => "politica-scraping-neae-g2"
+action => "create"
+manage_template => false
+ilm_enabled => false
 ```
 
 El fichero real `20-output_scraping.conf` no se versiona porque contiene la API key.
@@ -231,7 +281,7 @@ El fichero real `20-output_scraping.conf` no se versiona porque contiene la API 
 GET _ilm/policy/politica-scraping-neae-g2
 GET _index_template/plantilla-scraping-neae-g2
 GET _alias/scraping-neae
-GET scraping-neae-2026.12.17-000001/_ilm/explain
+GET scraping-neae-*/_ilm/explain?only_managed=true
 ```
 
 Resultado esperado:
