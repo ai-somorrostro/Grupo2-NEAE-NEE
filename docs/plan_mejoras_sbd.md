@@ -254,6 +254,8 @@ La tabla de problemas existe, pero está en el apartado 17 de una guía de 473 l
 - **Fijar versiones.** `requirements.txt` usa `>=`, y `kafka-ui` y `adminer` usan `latest`: dentro de unos meses puede instalarse algo distinto. Guardar las versiones exactas que funcionan en el servidor.
 - Lista de comprobación: clonar en limpio, `.env`, `docker compose up`, lanzar el flow y comparar los totales (128 documentos, 2.863 chunks; cambiarán si se cambia la regla del euskera). Que la siga alguien que no haya montado el proyecto.
 
+**Hecho (fase 6):** «Comprobar una instalación nueva» (con los totales de hoy: 2.871 chunks) y «Resolución de problemas» con 14 casos reales, en el [README](../README.md); «Cómo añadir una fuente, un formato o un campo» en [`scripts/README.md`](../scripts/README.md). El registro de fuentes con una interfaz común no se programa: con una sola fuente descargada no compensa, y queda explicado. **Falta:** fijar las versiones con las que funciona el servidor (`pip freeze` y las etiquetas de `kafka-ui` y `adminer`).
+
 ---
 
 ## Orden propuesto
@@ -265,7 +267,7 @@ La tabla de problemas existe, pero está en el apartado 17 de una guía de 473 l
 | 3 | Fallo 4 y varios consumidores (hecho) | Necesita el esquema definitivo |
 | 4 | Euskera e informe de calidad (hecho) | Obliga a rehacer vectores e índice y a evaluar |
 | 5 | Evidencias de Prefect, Kafka y PostgreSQL | Con el código terminado, para no repetir capturas |
-| 6 | README, documento de diseño y extensibilidad | Se escribe con los resultados reales |
+| 6 | README, documento de diseño y extensibilidad (falta fijar versiones) | Se escribe con los resultados reales |
 
 Si falta tiempo, lo último que dejaría es el registro de fuentes (1.3): se puede explicar sin programarlo. Lo primero que aseguraría son las evidencias de Prefect, la prueba de Kafka, las mediciones de PostgreSQL y el README.
 

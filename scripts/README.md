@@ -144,3 +144,57 @@ paso 06 no necesita permisos para crear ni borrar índices.
 
 El notebook [`notebooks/04_limpieza.ipynb`](../notebooks/04_limpieza.ipynb) enseña paso a paso
 las 5 fases de la limpieza con las mismas funciones del `04_limpiar.py`.
+
+## Cómo añadir una fuente, un formato o un campo
+
+El pipeline no sabe de dónde viene cada archivo: trabaja con lo que hay en `data/raw` y con las
+etiquetas de `config/`. Por eso una fuente nueva no obliga a tocar el código de los pasos 01-07.
+
+### Una fuente nueva
+
+Ejemplo: las guías de otra comunidad autónoma.
+
+1. **Traer los archivos a `data/raw/<carpeta>/`**, a mano o con un script `scripts/00x_<fuente>.py`
+   que siga el modelo de `00_scraping_inklusiogunea.py`: respeta `robots.txt`, guarda la URL y la
+   fecha de cada página, y no reescribe lo que no ha cambiado.
+2. **Etiquetar la carpeta** con una fila en `config/etiquetas.csv`
+   (`patron,tipo_necesidad,subtipo,tipo_documento,organismo,publico,sensible`). El `organismo` es
+   la fuente que verá PostgreSQL (tabla `fuente`). Un archivo sin etiqueta no se procesa y el flow
+   lo avisa.
+3. **Título y URL para citar**, en `config/titulos.csv`.
+4. **Etapas y licencia**: `python scripts/preparar_catalogo.py` añade los documentos nuevos a
+   `config/catalogo_documentos.csv`; se revisan a mano.
+5. **Lanzar el flow**. Los archivos nuevos tienen un `doc_id` nuevo (el hash del contenido): se
+   convierten, trocean, limpian, vectorizan y publican solos. En PostgreSQL la fuente se crea con
+   el primer documento.
+6. **Si es una web que hay que volver a descargar**, añadir su scraping a la tarea `scraping` de
+   `pipeline/flujo_prefect.py`, con su propia frecuencia como `SCRAPING_CADA`.
+
+Lo que **no** se hace hoy: un registro de fuentes con una interfaz común (`descargar()`), que
+estaba en el planteamiento. Con una sola fuente descargada no compensa; sería el paso siguiente
+si llegara la segunda web.
+
+### Un formato nuevo
+
+Los formatos admitidos están en un solo sitio, `FORMATOS_DOC` y `FORMATOS_IMAGEN` de
+`scripts/01_inventario.py`; un archivo de otro formato sale en el inventario como no tratado.
+Para añadir uno (por ejemplo `.pptx`):
+
+1. Añadir la extensión a `FORMATOS_DOC`.
+2. En `convertir()` de `scripts/02_convertir.py`, decir cómo se convierte. Docling ya lee
+   `pptx`, `html` y `xlsx`: suele bastar con dejarlo pasar por la ruta `docling`, como `docx`.
+3. Probar con un archivo y `python pipeline/flujo_prefect.py --doc <doc_id>`.
+
+### Un campo nuevo
+
+Ejemplo: la fecha de publicación de cada documento.
+
+| Dónde tiene que llegar | Qué tocar |
+|---|---|
+| Dataset (`chunks_limpios.json`) | Una columna en el inventario o en un CSV de `config/`, unida en `integrar()` del 04, y añadirla a `columnas` de `finalizar()` |
+| Elasticsearch | `CAMPOS` en `scripts/06_cargar_elastic.py` y el mapping en `elastic/indice_neae_chunks.json` (con un índice nuevo y alias si cambia un tipo) |
+| PostgreSQL | Columna nueva en una migración `postgres/init/0N_*.sql` (idempotente, como la 02), el `INSERT` de `guardar()` en `kafka/consumidor_postgres.py` y, si debe contar como cambio, `META` en `kafka/documentos.py` |
+
+Si el campo entra en `META`, cambia el checksum de todos los documentos: la siguiente ejecución
+los publica todos como `modificado` y PostgreSQL crea una versión nueva de cada uno solo si cambian
+su título, URL o texto.

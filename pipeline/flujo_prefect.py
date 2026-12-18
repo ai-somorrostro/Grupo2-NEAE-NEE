@@ -77,6 +77,7 @@ SCRIPTS = RAIZ / "scripts"
 REPORTS = RAIZ / "data" / "reports"
 INVENTARIO = REPORTS / "inventario.csv"
 CONVERSION = REPORTS / "conversion.csv"
+INTERIM = RAIZ / "data" / "interim"
 IMAGENES = REPORTS / "imagenes.csv"
 IMAGENES_EXTRAIDAS = REPORTS / "imagenes_extraidas.csv"
 EJECUCIONES = REPORTS / "ejecuciones_pipeline.csv"
@@ -210,8 +211,15 @@ def inventario(todo, docs):
         return [d for d in docs if d in incluidos["doc_id"].to_list()]
     hechos = []
     if CONVERSION.exists():
-        hechos = (pl.read_csv(CONVERSION, infer_schema_length=None)
-                  .filter(pl.col("estado") != "error")["doc_id"].to_list())
+        # convertido = sin error Y con su archivo en data/interim. conversion.csv está en git y
+        # el .json puede faltar (otro equipo lo convirtió y no lo subió): entonces se reconvierte.
+        convertidos = pl.read_csv(CONVERSION, infer_schema_length=None).filter(pl.col("estado") != "error")
+        sin_archivo = [f["doc_id"] for f in convertidos.select("doc_id", "archivo_interim").to_dicts()
+                       if not (INTERIM / f"{f['archivo_interim']}.json").exists()]
+        if sin_archivo:
+            log.warning("%d documentos convertidos sin su archivo en data/interim: se vuelven a "
+                        "convertir -> %s", len(sin_archivo), sin_archivo)
+        hechos = [d for d in convertidos["doc_id"].to_list() if d not in sin_archivo]
     nuevos = incluidos.filter(~pl.col("doc_id").is_in(hechos))["doc_id"].to_list()
     log.info("Documentos incluidos: %d · a procesar: %d", incluidos.height, len(nuevos))
     return nuevos
