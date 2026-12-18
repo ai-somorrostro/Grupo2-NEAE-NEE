@@ -1,0 +1,22 @@
+# 18/12/2026 · ~/docker · el dataset nuevo (commit 56c927b) llega al consumidor y se compara con PostgreSQL
+$ docker compose exec consumidor-postgres python kafka/verificar_postgres.py
+Dataset: 128 documentos · PostgreSQL: 128 activos · diferencias: 5
+  5a4542712bc1  anticuado
+  6b73a536699a  anticuado
+  d09f19ae1b28  anticuado
+  de681948a7a7  anticuado
+  e8429bdd2a83  anticuado
+
+$ docker compose exec consumidor-postgres python kafka/verificar_postgres.py --reparar
+Publicados en neae.eventos con la ejecución reparacion-20261218-103752
+
+# El consumidor los guarda; cada evento va a la partición de su doc_id ([partición o offset])
+neae_consumidor_postgres  | Dataset cargado: 128 documentos de chunks_limpios.json
+neae_consumidor_postgres  | [p2 o 52] modificado d09f19ae1b28 -> actualizado
+neae_consumidor_postgres  | [p2 o 53] modificado e8429bdd2a83 -> actualizado
+neae_consumidor_postgres  | [p0 o 38] modificado 6b73a536699a -> actualizado
+neae_consumidor_postgres  | [p1 o 38] modificado 5a4542712bc1 -> actualizado
+neae_consumidor_postgres  | [p1 o 39] modificado de681948a7a7 -> actualizado
+
+$ docker compose exec consumidor-postgres python kafka/verificar_postgres.py
+Dataset: 128 documentos · PostgreSQL: 128 activos · diferencias: 0

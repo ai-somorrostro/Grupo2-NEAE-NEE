@@ -15,7 +15,7 @@ asociaciones). Necesita una respuesta corta, fiable y con la fuente, y necesita 
 menor es peor que ninguna.
 
 **Solución.** Un asistente RAG (*Retrieval-Augmented Generation*) que solo responde con
-fragmentos de **128 guías (2.863 fragmentos)**, cita de dónde sale cada dato y se abstiene
+fragmentos de **128 guías (2.871 fragmentos**; eran 2.863 hasta que el 18/12 se revisaron los chunks en euskera, ver `docs/memoria_sbd.md`), cita de dónde sale cada dato y se abstiene
 cuando no hay fuente fiable. Un **agente** decide cómo buscar en cada pregunta.
 
 | Decisión | Alternativa descartada | Motivo |

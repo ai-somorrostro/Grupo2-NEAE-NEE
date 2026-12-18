@@ -5,10 +5,10 @@ transformers==5.25.0
 sentence-transformers==6.3.0
 numpy
 einops
-fastapi>=0.115
+fastapi==0.165.0
 uvicorn[standard]>=0.30
-elasticsearch>=9,<10
+elasticsearch==9.6.0
 python-dotenv>=1.0
 # /preguntar: el agente y el LLM (cliente de Ollama) y el registro en Logstash
-ollama>=0.4
+ollama==0.6.4
 requests

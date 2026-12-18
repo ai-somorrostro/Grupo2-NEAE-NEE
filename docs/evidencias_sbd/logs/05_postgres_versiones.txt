@@ -1,0 +1,18 @@
+# 18/12/2026 · versiones de los 5 documentos cambiados por el euskera: la 1 se cierra y la 2 queda vigente
+ SELECT left(ruta_origen, 45) AS documento, version, vigente_desde::timestamp(0) AS desde, vigente_hasta::timestamp(0) AS hasta
+ FROM documento_version WHERE ruta_origen IN (SELECT ruta_origen FROM documento_version WHERE version > 1)
+ ORDER BY ruta_origen, version;
+
+                   documento                   | version |        desde        |        hasta        
+-----------------------------------------------+---------+---------------------+---------------------
+ pdfs_revision/Actuaciones_y_estrategias_inclu |       1 | 2026-12-13 17:57:27 | 2026-12-18 10:37:54
+ pdfs_revision/Actuaciones_y_estrategias_inclu |       2 | 2026-12-18 10:37:54 | 
+ pdfs_revision/Discapacidad_auditiva_modificad |       1 | 2026-12-13 17:57:28 | 2026-12-18 10:37:55
+ pdfs_revision/Discapacidad_auditiva_modificad |       2 | 2026-12-18 10:37:55 | 
+ PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_ |       1 | 2026-12-13 17:57:30 | 2026-12-18 10:37:54
+ PROTOCOLOS Y GUIAS INKLUSIOGUNEA/6002024002c_ |       2 | 2026-12-18 10:37:54 | 
+ PROTOCOLOS Y GUIAS INKLUSIOGUNEA/AACC PROTOCO |       1 | 2026-12-13 17:57:29 | 2026-12-18 10:37:55
+ PROTOCOLOS Y GUIAS INKLUSIOGUNEA/AACC PROTOCO |       2 | 2026-12-18 10:37:55 | 
+ PROTOCOLOS Y GUIAS INKLUSIOGUNEA/Orientacione |       1 | 2026-12-13 17:57:27 | 2026-12-18 10:37:54
+ PROTOCOLOS Y GUIAS INKLUSIOGUNEA/Orientacione |       2 | 2026-12-18 10:37:54 | 
+(10 rows)

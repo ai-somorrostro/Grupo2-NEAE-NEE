@@ -218,6 +218,44 @@ detalle en la Prueba S4 de
 La evaluación del chatbot está en
 [`pruebas/resultados/evaluacion.md`](pruebas/resultados/evaluacion.md).
 
+## Comprobar una instalación nueva
+
+Para quien no ha montado el proyecto. Si todo sale como aquí, la instalación es correcta.
+
+| Paso | Comando | Tiene que salir |
+|---|---|---|
+| 1. Clonar y configurar | `git clone …` · `cp .env.example .env` y rellenarlo | `.env` con `API_CLAVE`, `ES_*`, `POSTGRES_*` |
+| 2. Levantar los servicios | `docker compose up -d` y, al minuto, `docker compose ps` | Todo `Up`; `kafka-init` termina con código 0 |
+| 3. Pruebas sin servicios | `python -m pytest pruebas -q` | Todas en verde (las de PostgreSQL se saltan sin `PRUEBAS_POSTGRES`) |
+| 4. Pipeline | `python pipeline/flujo_prefect.py --desde limpieza` | `Completed`; `data/reports/calidad_dataset.md` sin avisos |
+| 5. Totales del dataset | `head -3 data/reports/calidad_dataset.md` | **2.871 chunks de 128 documentos** (18/12/2026) |
+| 6. PostgreSQL al día | `docker compose exec consumidor-postgres python kafka/verificar_postgres.py` | `PostgreSQL: 128 activos · diferencias: 0` |
+| 7. Chatbot | `python -m pruebas.evaluar_chatbot agente` | Decisión correcta ≥ 94 %, citas 100 % |
+
+## Resolución de problemas
+
+Los que nos han pasado de verdad, con cómo reconocerlos.
+
+| Síntoma | Causa | Cómo comprobarlo | Solución |
+|---|---|---|---|
+| El navegador dice `ERR_CONNECTION_REFUSED` en `localhost:8501` | El túnel SSH se ha cerrado | En tu PC, `ss -ltn` no muestra el puerto 8501 | Volver a abrir el túnel (apartado *Entrar al servidor con los túneles*) |
+| Un panel de Kibana sale vacío | Logstash parado en `192.168.136.213` | `curl -s localhost:9600` en esa máquina no responde | Arrancar Logstash; ver [`elastic/logstash/README.md`](elastic/logstash/README.md) |
+| Kafka termina con código 1 al arrancar y no hay topics | Arranca antes de que Zookeeper esté listo (tarda ~40 s) | `docker compose ps` muestra `kafka` en `Exited (1)` | Ya se reinicia solo (`restart: unless-stopped`); si faltan topics, `docker compose up -d kafka-init` |
+| Eventos en `neae.errores` | Mensaje ilegible, datos no válidos o dataset de otra versión | `docker compose exec consumidor-postgres python kafka/reprocesar_errores.py --ver` | Arreglar la causa y lanzarlo sin `--ver` ([`kafka/README.md`](kafka/README.md)) |
+| PostgreSQL no coincide con el dataset | Un evento no se publicó (por ejemplo, flow con `--sin-kafka`) | `verificar_postgres.py` da `diferencias: N` | `verificar_postgres.py --reparar` |
+| El consumidor manda eventos a `neae.errores` con «el dataset tiene otra versión» | El contenedor lee otra copia del dataset (`~/docker/data/clean`) que la que generó el flow | `git log -1` en las dos copias | `git pull` en `~/docker` y reprocesar los errores |
+| `psql: role "neae" does not exist` | El usuario de PostgreSQL es otro en el `.env` | `grep POSTGRES_USER .env` | `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'` |
+| La carga en Elasticsearch da `Connection refused` en un nodo | Ese nodo está caído | `curl` a cada nodo de `ES_URL` | Nada si los demás responden: el cliente los usa. Arrancar el nodo ([`docs/evidencias_stack-elk/demo_caida_nodo.md`](docs/evidencias_stack-elk/demo_caida_nodo.md)) |
+| La carga en Elasticsearch falla con `KeyError('neae-chunks')` | `neae-chunks` es un alias y una versión antigua del 06 no lo esperaba | `GET _cat/aliases` muestra `neae-chunks → neae-chunks-v2` | Usar la versión actual de `scripts/06_cargar_elastic.py` |
+| Aviso «chunks en euskera sin traducir» | Chunks en euskera sin decisión en `config/euskera_chunks.csv` | `data/reports/calidad_dataset.md` | `python scripts/revisar_euskera.py --traducir`, revisar y relanzar el flow ([`scripts/README.md`](scripts/README.md)) |
+| La limpieza falla con un error de tipos de Polars | Polars deduce el tipo de una columna mirando solo las primeras filas | El error nombra la columna (el 2/12 fue `imagen`) | Corregido en `04_limpiar.cargar()` con `infer_schema_length=None`; hacer lo mismo en código nuevo |
+| El flow falla cada noche en `03 trocear` con `FileNotFoundError: data/interim/…json` | `conversion.csv` (en git) dice que el documento está convertido, pero su `.json` no se subió | `ls data/interim/*<doc_id>*` no devuelve nada | Ya corregido: el flow avisa «convertidos sin su archivo» y los vuelve a convertir |
+| El clon del servidor no ve una rama nueva | No se ha hecho `fetch` desde que se creó | `git branch -r` no la muestra | `git fetch` y `git checkout <rama>` |
+| El pipeline se ejecuta dos veces cada noche | Hay dos `flujo_prefect.py --servir` en marcha | `ps -o pid,lstart,args -C python` y buscar `--servir` | Parar uno con `kill <pid>` |
+| Una evaluación del chatbot tarda el doble | Otra evaluación o un juez LLM usa la GPU a la vez | `nvidia-smi` y `ps` buscando `evaluar` | Parar la que sobra |
+
+Más problemas de cada parte en [`docs/GUIA_COMPLETA.md`](docs/GUIA_COMPLETA.md) (apartado 17).
+
 ## Documentación
 
 Cada carpeta tiene su README con la explicación de lo que hay dentro:

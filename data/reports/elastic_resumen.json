@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-10T09:58:23+00:00",
-  "indice": "neae-chunks-v2",
-  "chunks_archivo": 2863,
-  "chunks_indice": 2863,
-  "indexados": 0,
-  "borrados": 0,
+  "fecha": "2026-12-18T10:36:29+00:00",
+  "indice": "neae-chunks",
+  "chunks_archivo": 2871,
+  "chunks_indice": 2871,
+  "indexados": 575,
+  "borrados": 1,
   "errores": 0,
-  "segundos": 1.1
+  "segundos": 5.3
 }

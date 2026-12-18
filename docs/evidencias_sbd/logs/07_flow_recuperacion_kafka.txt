@@ -1,0 +1,14 @@
+# 18/12/2026 · Kafka arrancado de nuevo · python pipeline/flujo_prefect.py (flow run quiet-copperhead)
+# La conversión de la ejecución fallida ya está hecha y no se repite: sigue desde ahí y publica en Kafka
+# lo que quedó pendiente (los 5 documentos del euskera, que se habían cargado con --sin-kafka).
+11:03:38.294 | INFO    | Flow run 'imaginary-gopher' - Finished in state Completed()
+11:03:40.588 | INFO    | Task run '05 embeddings-d08' - Finished in state Completed()
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='192.168.136.232', port=9200): Failed to establish a new connection: [Errno 111] Connection refused
+11:03:44.400 | INFO    | Task run '06 cargar en Elasticsearch-90e' - Finished in state Completed()
+11:03:46.209 | INFO    | Task run '07 publicar en Kafka-96a' - Finished in state Completed()
+11:03:46.280 | INFO    | Flow run 'quiet-copperhead' - Finished in state Completed()
+
+# Otra ejecución justo después (flow run flexible-swan): no hay nada que cambiar
+  a indexar: 0 · sin cambios: 2871 · a borrar: 0
+11:03:55.084 | INFO    | Task run '06 cargar en Elasticsearch-7fc' - Finished in state Completed()
+11:03:55.285 | INFO    | Flow run 'flexible-swan' - Finished in state Completed()
