@@ -1,6 +1,10 @@
 # Preparación de datos NEAE · dependencias del pipeline
 # Instalar:  python -m pip install -r requirements.txt
 # Python 3.11 o superior
+#
+# Aquí van rangos, para poder instalarlo en un PC. Las versiones EXACTAS con las que funciona el
+# servidor g2-gpu (Python 3.12.3, 18/12/2026) están en requirements-servidor.txt:
+#   python -m pip install -r requirements-servidor.txt
 
 # --- Tablas y limpieza (01, 02b, 02c, 03, 04)
 polars>=1.0
