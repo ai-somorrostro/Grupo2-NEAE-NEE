@@ -1,0 +1,73 @@
+# Metricbeat del servidor GPU (g2-gpu) — monitorización de la A800.
+#
+# Copiar a metricbeat-gpu.yml (está en .gitignore, como metricbeat.yml de las VMs)
+# y rellenar las API keys. Documentación completa: docs/monitorizacion_gpu.md
+#
+# Este beat es EL QUE MANDA: en g2-gpu no hay ruta a las VMs ELK en los puertos
+# 9401 (solo funciona la dirección GPU -> Elasticsearch/Kibana), por eso la
+# recogida de GPU es local y el envío va directo al clúster.
+
+metricbeat.modules:
+
+# ------------------------------------------------------------------ system
+# RAM, CPU y disco del propio servidor GPU. La RAM alimenta además la alerta
+# «Alerta RAM > 85%» que ya existe en Kibana (agrupa por host.name y ahora
+# también verá g2-gpu).
+- module: system
+  period: 10s
+  metricsets:
+    - cpu
+    - load
+    - memory
+    - network
+  cpu.metrics: ["percentages"]
+
+- module: system
+  period: 1m
+  metricsets:
+    - filesystem
+    - fsstat
+  filesystem.ignore_types: [nsfs, tmpfs, overlay, proc, sysfs, cgroup2]   # sin errores de /run/docker/netns
+  processors:
+    - drop_event.when.regexp:
+        system.filesystem.mount_point: '^/(sys|cgroup|proc|dev|etc|host|lib|snap|run)($|/)'
+
+# ------------------------------------------------------------------ métricas de la GPU
+# Objeto JSON de scripts/gpu_estado.py, ruta /gpu (nvidia-smi --query-gpu):
+#   http.gpu_metricas.uso_pct         uso %
+#   http.gpu_metricas.vram_usada_mb   VRAM usada (MiB; total = vram_total_mb = 40960)
+#   http.gpu_metricas.vram_pct        VRAM usada sobre el total (%)
+#   http.gpu_metricas.temperatura_c   temperatura (°C)
+#   http.gpu_metricas.consumo_w       consumo (W; tope en limite_w)
+# (dcgm-exporter no sirve aquí: DCGM no arranca dentro del LXC de g2-gpu.)
+- module: http
+  metricsets: ["json"]
+  period: 10s
+  hosts: ["http://127.0.0.1:9401"]
+  path: "/gpu"
+  namespace: "gpu_metricas"
+
+# ------------------------------------------------------------------ procesos de la GPU
+# JSON array de scripts/gpu_estado.py (puerto 9401): un evento por proceso.
+#   http.gpu_estado.pid / usuario / proceso / ruta / memoria_mb / tiempo_activo_s
+- module: http
+  metricsets: ["json"]
+  period: 10s
+  hosts: ["http://127.0.0.1:9401"]
+  path: "/"
+  namespace: "gpu_estado"
+  json.is_array: true
+
+# ------------------------------------------------------------------ salida
+setup.kibana:
+  host: "http://192.168.136.213:5601"
+  api_key: "TU_ID_API_KEY:TU_SECRETO_API_KEY"
+
+output.elasticsearch:
+  hosts: ["https://192.168.136.232:9200", "https://192.168.136.254:9200", "https://192.168.136.247:9200"]
+  api_key: "TU_ID_API_KEY:TU_SECRETO_API_KEY"
+  ssl.verification_mode: none
+
+setup.template.settings:
+  index.number_of_shards: 1
+  index.number_of_replicas: 1

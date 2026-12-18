@@ -83,6 +83,13 @@ la prueba y no salen de los documentos del proyecto.
   tardado), para que se compruebe en la guía citada.
 - El texto del modelo se escapa antes de mostrarlo: si el LLM escribe HTML, se ve como texto y
   no se ejecuta.
+- **Explicabilidad** (mejoras de MIA): encima de cada respuesta, el **nivel de evidencia**
+  (suficiente / limitada / insuficiente / bloqueada, calculado con las notas del reranker); la
+  **sugerencia del asistente** (lo que no sale de las guías) va en un recuadro aparte; cada guía
+  del margen enseña su **fecha** y avisa si tiene más de 6 años, su nota de relevancia y el
+  fragmento entero; y «Ver el contexto completo que ha leído el modelo» enseña el texto exacto
+  que recibió el LLM. Ver `docs/arquitectura.md`.
+- **Límite**: como mucho 6 preguntas por minuto por sesión (la API tiene además el suyo).
 - **Memoria**: cada pregunta se manda a `responder()` con las anteriores. Si es de seguimiento
   («¿y en secundaria?»), el LLM la completa antes de buscar (`pregunta_completa()` en
   `chatbot/generador.py`) y la página enseña «Entendida como: …».
@@ -106,6 +113,10 @@ En móvil se abre con el botón de arriba a la izquierda.
   (fuera de git; las del modo de prueba van a `data/conversaciones_prueba/`). Al pulsar una se
   abre entera. Debajo están **Descargar** (Markdown con las respuestas y las guías de cada una)
   y **Borrar**. Se guardan en el servidor, así que todo el que abre la página ve la misma lista.
+- *Privacidad*: **No guardar mis consultas** (no se registran en Elasticsearch ni se guardan
+  en la lista) y **Aviso de privacidad** (responsable, datos, finalidad, conservación,
+  derechos e identificador de sesión). Las conversaciones se guardan con las preguntas
+  anonimizadas y se borran solas a los 30 días.
 - *Estado*: si la API responde y cuántos fragmentos hay en el índice.
 - **Modo oscuro**.
 

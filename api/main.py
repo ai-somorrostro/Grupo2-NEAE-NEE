@@ -17,6 +17,9 @@ Endpoints:
                       fuentes y traza de las herramientas usadas
   GET  /docs          documentación interactiva (la genera FastAPI)
 
+Límite de peticiones (api/limite.py): /preguntar 10 por usuario y minuto, el resto 120;
+al pasarse, 429 con Retry-After. El usuario se identifica con la cabecera X-Usuario.
+
 Arranque (en el clúster, con el venv activo, desde la raíz del repo):
   uvicorn main:crear_app --factory --app-dir api --host 0.0.0.0 --port 8000
 """
@@ -26,12 +29,13 @@ from contextlib import asynccontextmanager
 from datetime import date
 from typing import Literal, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Security
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 from config import cargar_config
+from limite import LimitePeticiones, identificador
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("api")
@@ -133,6 +137,29 @@ def crear_app(buscador=None, cfg=None):
         if not clave or not secrets.compare_digest(clave, cfg.api_clave):
             raise HTTPException(status_code=401, detail="Falta la cabecera X-API-Key o no es válida")
 
+    # Límite de peticiones (api/limite.py): por usuario (X-Usuario) y, además, global por clave+IP
+    limites = {
+        "preguntar": (LimitePeticiones(cfg.limite_preguntar),
+                      LimitePeticiones(cfg.limite_preguntar * cfg.limite_global_factor)),
+        "buscar": (LimitePeticiones(cfg.limite_buscar),
+                   LimitePeticiones(cfg.limite_buscar * cfg.limite_global_factor)),
+    }
+
+    def limitar(tipo):
+        def dependencia(request: Request, clave: Optional[str] = Security(cabecera)):
+            ip = request.client.host if request.client else ""
+            usuario = request.headers.get("X-Usuario")
+            por_usuario, global_ = limites[tipo]
+            for limite, quien in ((por_usuario, identificador(clave, ip, usuario)),
+                                  (global_, identificador(clave, ip))):
+                ok, espera = limite.permitir(quien)
+                if not ok:
+                    log.warning("Límite de peticiones superado en /%s (espera %s s)", tipo, espera)
+                    raise HTTPException(status_code=429, headers={"Retry-After": str(espera)},
+                                        detail=f"Demasiadas peticiones seguidas. Espera {espera} s "
+                                               "y vuelve a intentarlo.")
+        return dependencia
+
     def elastic_caido(e):
         log.exception("Error de Elasticsearch: %s", e)    # el detalle va al log, no al cliente
         return HTTPException(status_code=503, detail="El buscador no está disponible ahora mismo")
@@ -154,7 +181,8 @@ def crear_app(buscador=None, cfg=None):
         return {"estado": "ok", "indice": cfg.es_indice, "chunks": chunks,
                 "reranker": cfg.reranker_modelo, "umbral": cfg.reranker_umbral}
 
-    @app.post("/buscar", response_model=Resultado, dependencies=[Depends(comprobar_clave)])
+    @app.post("/buscar", response_model=Resultado,
+              dependencies=[Depends(comprobar_clave), Depends(limitar("buscar"))])
     def buscar(p: Pregunta):
         comprobar_rango(p.desde, p.hasta)
         try:
@@ -176,7 +204,7 @@ def crear_app(buscador=None, cfg=None):
         except Exception as e:
             raise elastic_caido(e)
 
-    @app.get("/estadisticas", dependencies=[Depends(comprobar_clave)])
+    @app.get("/estadisticas", dependencies=[Depends(comprobar_clave), Depends(limitar("buscar"))])
     def estadisticas(
             campo: Literal["tipo_necesidad", "tipo_documento", "organismo", "publico",
                            "origen"] = "tipo_necesidad",
@@ -193,7 +221,7 @@ def crear_app(buscador=None, cfg=None):
         except Exception as e:
             raise elastic_caido(e)
 
-    @app.get("/evolucion", dependencies=[Depends(comprobar_clave)])
+    @app.get("/evolucion", dependencies=[Depends(comprobar_clave), Depends(limitar("buscar"))])
     def evolucion(
             intervalo: Literal["day", "week", "month", "year"] = "month",
             campo: Optional[Literal["tipo_necesidad", "tipo_documento", "organismo", "publico",
@@ -214,7 +242,8 @@ def crear_app(buscador=None, cfg=None):
         except Exception as e:
             raise elastic_caido(e)
 
-    @app.post("/preguntar", dependencies=[Depends(comprobar_clave)])
+    @app.post("/preguntar",
+              dependencies=[Depends(comprobar_clave), Depends(limitar("preguntar"))])
     def preguntar(p: PreguntaAsistente):
         """
         El asistente completo. El agente (LLM local en Ollama) decide qué herramientas usar
@@ -232,8 +261,8 @@ def crear_app(buscador=None, cfg=None):
                 log.exception("Error del LLM: %s", e)
                 raise HTTPException(status_code=503, detail="El modelo de lenguaje no responde")
             raise
-        log.info("preguntar · %s pasos · abstencion=%s · %.1f s · %s",
-                 len(r["traza"]), r["abstencion"], r["tiempo_s"],
+        log.info("preguntar · %s pasos · abstencion=%s · bloqueada=%s · %.1f s · %s",
+                 len(r["traza"]), r["abstencion"], r.get("bloqueada"), r["tiempo_s"],
                  [t["herramienta"] for t in r["traza"]])
         return r
 

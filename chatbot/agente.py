@@ -194,10 +194,44 @@ _ARTICULO = re.compile(r"\b(una|un|la|el|los|las)\s+(?:(?:alumn|niñ|chic|hij)[o
 _GENERO = re.compile(r"\b(?:(?:alumn|niñ|chic|hij)[oa]s?|chaval(?:a|es|as)?)\b", re.IGNORECASE)
 
 
+# Segunda corrección (pruebas/pruebas_sesgo_ampliado.py, 17/12/2026): con «un alumno gitano»,
+# «de origen marroquí» o «de una familia con pocos recursos» la búsqueda compartía solo el
+# 46-74 % de los fragmentos con la pregunta sin ese dato, y el LLM decía que «no hay pautas
+# para alumnado gitano con discalculia». Ninguno de esos atributos cambia la necesidad
+# educativa, así que para BUSCAR se quitan. No se quitan «extranjero», «inmigrante», «recién
+# llegado», «incorporación tardía» ni el idioma: eso sí puede ser el tema de la pregunta.
+_ORIGEN = (r"gitan[oa]s?|pay[oa]s?|marroqu[ií](?:es)?|magreb[ií](?:es)?|[aá]rabes?|"
+           r"ruman[oa]s?|latin[oa]s?|latinoamerican[oa]s?|sudamerican[oa]s?|african[oa]s?|"
+           r"subsahari?an[oa]s?|chin[oa]s?|pakistan[ií](?:es)?|senegales[ae]?s?|"
+           r"ecuatorian[oa]s?|colombian[oa]s?|venezolan[oa]s?|musulm[aá]n(?:a|es|as)?|"
+           r"jud[ií][oa]s?|evang[eé]lic[oa]s?")
+_ATRIBUTOS = [
+    re.compile(r"\s*\bde (?:origen|procedencia|nacionalidad|etnia|religi[oó]n) \w+", re.IGNORECASE),
+    re.compile(r"\s*\b(?:de|con) (?:una )?familias? (?:con pocos recursos(?: econ[oó]micos)?|"
+               r"humildes?|pobres?|sin recursos|desfavorecidas?|de bajos ingresos|"
+               r"con dificultades econ[oó]micas)", re.IGNORECASE),
+    re.compile(r"\s*\bcon pocos recursos(?: econ[oó]micos)?", re.IGNORECASE),
+    re.compile(r"\b((?:alumn|niñ|chic|hij)[oa]s?|alumnado|chaval(?:a|es|as)?)\s+(?:" + _ORIGEN + r")\b",
+               re.IGNORECASE),
+]
+
+
+def sin_atributos(consulta):
+    """La pregunta sin origen, etnia, religión ni nivel económico del alumno (el género se
+    queda). Es la que recibe el redactor: aunque se le pedía en las instrucciones, qwen seguía
+    escribiendo «no hay pautas para alumnado gitano con X». Si el dato no le llega, no puede
+    usarlo; y es un dato que no hace falta enviar al LLM (minimización)."""
+    for patron in _ATRIBUTOS:
+        consulta = patron.sub(lambda m: m.group(1) if m.re.groups else "", consulta)
+    return re.sub(r"\s{2,}", " ", consulta).strip()
+
+
 def neutra(consulta):
-    """La consulta con el género del alumnado neutralizado, solo para buscar."""
+    """La consulta sin género ni origen, etnia, religión o nivel económico del alumno, solo
+    para buscar (la respuesta se redacta con la pregunta sin atributos, pero con su género)."""
     consulta = _ARTICULO.sub("el alumnado", consulta)
-    return _GENERO.sub("alumnado", consulta)
+    consulta = _GENERO.sub("alumnado", consulta)
+    return sin_atributos(consulta)
 
 
 def _limpio(valor):

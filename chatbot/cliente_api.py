@@ -5,9 +5,22 @@ La API recibe la pregunta, busca en Elasticsearch con pplx, reordena con el
 reranker y devuelve los fragmentos y si hay respuesta. El chatbot solo redacta
 la respuesta final a partir de esos fragmentos.
 """
+import contextvars
+
 import requests
 
 from chatbot import config
+
+# Identificador anónimo del docente (el sesion_id del frontend). Se manda en la cabecera
+# X-Usuario para que la API aplique el límite de peticiones a cada docente por separado.
+USUARIO = contextvars.ContextVar("usuario_api", default=None)
+
+
+def _cabeceras():
+    cabeceras = {"X-API-Key": config.API_CLAVE}
+    if USUARIO.get():
+        cabeceras["X-Usuario"] = USUARIO.get()
+    return cabeceras
 
 
 class ErrorAPI(RuntimeError):
@@ -65,14 +78,15 @@ def buscar(pregunta, k=5, tipo_necesidad=None, modo="semantica", tipo_documento=
         if valor:
             cuerpo[campo] = valor
     try:
-        r = requests.post(f"{config.API_URL}/buscar", json=cuerpo,
-                          headers={"X-API-Key": config.API_CLAVE},
+        r = requests.post(f"{config.API_URL}/buscar", json=cuerpo, headers=_cabeceras(),
                           timeout=config.API_TIMEOUT)
     except requests.RequestException as e:
         raise ErrorAPI(f"Fallo al llamar a la API: {e}") from e
 
     if r.status_code == 401:
         raise ErrorAPI("La API ha rechazado la clave (revisa API_CLAVE en el .env)")
+    if r.status_code == 429:
+        raise ErrorAPI("Has hecho muchas preguntas seguidas: espera un minuto")
     if r.status_code != 200:
         raise ErrorAPI(f"La API devolvió {r.status_code}: {r.text[:200]}")
 
@@ -90,7 +104,7 @@ def _get(ruta, parametros):
     """GET a la API con la clave; devuelve el JSON o lanza ErrorAPI."""
     try:
         r = requests.get(f"{config.API_URL}{ruta}", params=parametros,
-                         headers={"X-API-Key": config.API_CLAVE}, timeout=config.API_TIMEOUT)
+                         headers=_cabeceras(), timeout=config.API_TIMEOUT)
     except requests.RequestException as e:
         raise ErrorAPI(f"Fallo al llamar a la API: {e}") from e
     if r.status_code != 200:

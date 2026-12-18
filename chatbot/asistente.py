@@ -12,12 +12,102 @@ Modo API sin agente: la búsqueda la hace la API de Elasticsearch
 Modo local (fallback): si la API falla y USAR_FALLBACK_LOCAL está activo,
 busca en data/clean/chunks_limpios.json con BM25 + embeddings + reranker.
 """
+import re
 import time
+import unicodedata
 
-from chatbot import cliente_api, config, registro_elastic
+from chatbot import cliente_api, config, guardia, registro_elastic
+from chatbot.contexto import construir_contexto, construir_prompt
+from chatbot.fuentes import con_fechas
 from chatbot.generador import generar_respuesta, pregunta_completa
 
 NO_ENCONTRADO = "No encuentro esa información en los documentos disponibles."
+MARCA_SUGERENCIA = "Sugerencia del asistente (no sale de las guías):"
+SIN_ESPECIFICAS = "No hay pautas específicas"
+
+
+def separar_partes(respuesta):
+    """Divide la respuesta en lo que sale de las guías y la sugerencia propia del LLM (si la hay).
+    Devuelve {'guias': texto con citas, 'sugerencia': texto o None}."""
+    texto = respuesta or ""
+    i = texto.find(MARCA_SUGERENCIA)
+    if i < 0:
+        return {"guias": texto.strip(), "sugerencia": None}
+    sugerencia = texto[i + len(MARCA_SUGERENCIA):].strip().strip("*_ ").strip()
+    return {"guias": texto[:i].rstrip(" *_\n").strip(), "sugerencia": sugerencia or None}
+
+
+_SIN_ESPECIFICAS = re.compile(r"^[*_ ]*No hay pautas específicas (?:en los documentos )?para (.+?)"
+                              r"(?: en los documentos)?, pero estas pautas generales sirven[^:\n]*:[*_ ]*\s*",
+                              re.IGNORECASE)
+
+
+def _sin(texto):
+    return unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
+
+
+def quitar_falso_aviso(respuesta, fragmentos):
+    """qwen a veces abre con «No hay pautas específicas para TEA…» y a continuación da las
+    pautas de TEA que traen los fragmentos. Si la necesidad que nombra aparece en al menos dos
+    de los fragmentos que ha recibido, el aviso es falso y se quita (el docente vería «evidencia
+    limitada» sin motivo). Si no aparece (p. ej. dispraxia), el aviso se queda."""
+    m = _SIN_ESPECIFICAS.match(respuesta or "")
+    if not m:
+        return respuesta, False
+    nombrada = m.group(1).strip(" \"'«»")
+    candidatos = [c.strip(" \"'«»") for c in re.split(r"[()]", nombrada) if len(c.strip()) >= 3]
+    textos = [_sin(f.get("texto") or "") for f in fragmentos]
+    for c in candidatos:
+        patron = re.compile(r"\b" + re.escape(_sin(c)) + r"\b")
+        if sum(bool(patron.search(t)) for t in textos) >= 2:
+            resto = respuesta[m.end():]
+            return resto[:1].upper() + resto[1:], True
+    return respuesta, False
+
+
+def nivel_evidencia(abstencion, fragmentos, mejor, umbral, respuesta="", datos=False):
+    """¿Basta la información de las guías? Se calcula con las notas del reranker, sin LLM:
+      suficiente    el mejor fragmento supera el umbral y hay al menos otro que también lo supera
+      limitada      solo un fragmento supera el umbral, o el LLM avisa de que no hay pautas
+                    específicas de esa necesidad (usa pautas generales)
+      insuficiente  ningún fragmento llega al umbral: el asistente se abstiene
+    Se enseña al docente encima de la respuesta."""
+    if abstencion:
+        return {"nivel": "insuficiente",
+                "explicacion": "Ningún fragmento de las guías responde con seguridad a la pregunta "
+                               f"(mejor coincidencia {mejor or 0:.2f}; hace falta {umbral or 0:.2f})."}
+    if datos and not fragmentos:
+        return {"nivel": "suficiente", "explicacion": "Respuesta con los conteos del índice."}
+    por_encima = sum((f.get("puntuacion_reranker") or 0) >= (umbral or 0) for f in fragmentos)
+    if (respuesta or "").lstrip("*_ ").startswith("No encuentro"):
+        return {"nivel": "limitada",
+                "explicacion": "Las guías no responden a lo que se pregunta en concreto: la "
+                               "respuesta solo da información relacionada."}
+    if (respuesta or "").lstrip("*_ ").startswith(SIN_ESPECIFICAS):
+        return {"nivel": "limitada",
+                "explicacion": "Las guías no tratan esta necesidad en concreto: la respuesta usa "
+                               "pautas generales para alumnado con NEAE."}
+    if por_encima <= 1:
+        return {"nivel": "limitada",
+                "explicacion": "Solo un fragmento de las guías supera el umbral de fiabilidad: "
+                               "la respuesta puede ser incompleta."}
+    return {"nivel": "suficiente",
+            "explicacion": f"{por_encima} fragmentos de las guías superan el umbral de fiabilidad "
+                           f"({umbral or 0:.2f})."}
+
+
+def bloqueada(pregunta, motivo):
+    """Respuesta fija del filtro de seguridad (chatbot/guardia.py): ni buscador ni LLM."""
+    return {"respuesta": guardia.mensaje_bloqueo(motivo), "abstencion": True, "bloqueada": motivo,
+            "fragmentos": [], "mejor_nota_reranker": None, "umbral": None, "busquedas": [],
+            "estadisticas": [],
+            "traza": [{"paso": 0, "herramienta": "guardia", "argumentos": {},
+                       "resumen": f"petición bloqueada por el filtro de seguridad ({motivo})",
+                       "ms": 0}],
+            "partes": {"guias": "", "sugerencia": None}, "contexto": "",
+            "evidencia": {"nivel": "bloqueada",
+                          "explicacion": "La petición no es una duda educativa y se ha bloqueado."},
+            "tiempos": {}}
 
 
 def _buscar_api(pregunta, tipo_necesidad=None):
@@ -110,26 +200,42 @@ def resolver_con_agente(pregunta, motor, tipo_necesidad=None):
     """
     from chatbot import agente
 
+    motivo = guardia.revisar_entrada(pregunta)
+    if motivo:
+        return bloqueada(pregunta, motivo)
+
     tiempos = {}
     t = time.time()
     hallado = agente.buscar(pregunta, motor, tipo_necesidad)
     tiempos["agente_s"] = round(time.time() - t, 2)
     hay, ordenados, mejor, umbral = agente.decidir(hallado)
+    con_fechas(ordenados)
     datos = agente.texto_estadisticas(hallado)
     filtros = agente.texto_filtros(hallado) if hay else ""
+    salida = None
 
     if hay or datos:
         fragmentos = ordenados[:config.NUM_RESULTADOS] if hay else []
         t = time.time()
-        respuesta = generar_respuesta(pregunta, fragmentos, datos or None, filtros or None)
+        respuesta = generar_respuesta(agente.sin_atributos(pregunta), fragmentos, datos or None,
+                                      filtros or None)
         tiempos["llm_s"] = round(time.time() - t, 2)
+        respuesta, salida = guardia.revisar_salida(respuesta)
+        respuesta, saneado = guardia.sanear(respuesta)
+        respuesta, _ = quitar_falso_aviso(respuesta, fragmentos)
         abstencion = False
+        # lo que ha recibido el LLM, tal cual (se puede consultar desde la interfaz)
+        contexto = construir_prompt(agente.sin_atributos(pregunta), construir_contexto(fragmentos),
+                                    datos or None,
+                                    filtros or None)
     else:
         respuesta = NO_ENCONTRADO
         fragmentos = ordenados[:3]          # se enseñan igual, para ver por qué
         abstencion = True
+        contexto = ""
+        saneado = []
 
-    return {
+    r = {
         "respuesta": respuesta,
         "abstencion": abstencion,
         "fragmentos": fragmentos,
@@ -138,17 +244,34 @@ def resolver_con_agente(pregunta, motor, tipo_necesidad=None):
         "busquedas": [b["consulta"] for b in hallado["busquedas"]],
         "estadisticas": hallado["estadisticas"],
         "traza": hallado["traza"],
+        "partes": separar_partes(respuesta),
+        "contexto": contexto,
+        "evidencia": nivel_evidencia(abstencion, fragmentos, mejor, umbral, respuesta, bool(datos)),
+        "saneado": saneado,           # lo que el filtro de salida ha quitado (dosis, URLs)
         "tiempos": tiempos,
     }
+    if salida:
+        r["bloqueada"] = salida
+        r["evidencia"] = {"nivel": "bloqueada",
+                          "explicacion": "La respuesta del modelo repetía instrucciones internas "
+                                         "y se ha sustituido."}
+    return r
 
 
-def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
+def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None, guardar=True):
     """tipo_necesidad (opcional): busca solo en las guías de esa necesidad. Solo lo
     aplica la API; el buscador local de respaldo no tiene ese dato y lo ignora.
     historial (opcional): [(pregunta, respuesta), ...] de la conversación, para entender
-    preguntas de seguimiento («¿y en secundaria?»)."""
+    preguntas de seguimiento («¿y en secundaria?»).
+    guardar=False: la consulta NO se registra en ELK (opción «No guardar mis consultas»)."""
     inicio = time.time()
     original = pregunta
+    motivo = guardia.revisar_entrada(pregunta)
+    if motivo:                      # ni memoria, ni buscador, ni LLM, ni registro del texto
+        r = bloqueada(pregunta, motivo)
+        r.pop("tiempos")
+        return {"pregunta": original, "pregunta_entendida": None, **r, "tipo_necesidad": None,
+                "tiempos": {}, "tiempo_s": round(time.time() - inicio, 2)}
     if historial:
         t = time.time()
         pregunta = pregunta_completa(pregunta, historial)
@@ -156,6 +279,9 @@ def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
     filtro = tipo_necesidad if config.USAR_API else None
     tiempos = {"memoria_s": tiempos_memoria} if historial else {}
     busquedas = [pregunta]
+
+    if sesion_id:                   # límite de peticiones por docente en la API
+        cliente_api.USUARIO.set(sesion_id)
 
     if config.USAR_API and config.AGENTE:
         try:
@@ -174,7 +300,8 @@ def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
                 "tiempos": tiempos,
                 "tiempo_s": round(time.time() - inicio, 2),
             }
-            registro_elastic.registrar(resultado_final, sesion_id)
+            if guardar:
+                registro_elastic.registrar(resultado_final, sesion_id)
             return resultado_final
 
     if config.USAR_API and not config.AGENTE:
@@ -197,16 +324,22 @@ def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
         tiempos["busqueda_local_s"] = round(time.time() - t, 2)
         busquedas = resultado.get("busquedas", busquedas)
 
-    ordenados = resultado["fragmentos"]
+    ordenados = con_fechas(resultado["fragmentos"])
     abstencion = not resultado["hay_respuesta"]
+    contexto = ""
     if abstencion:
         respuesta = NO_ENCONTRADO
         fragmentos = ordenados[:3]          # se enseñan igual, para ver por qué
     else:
+        from chatbot import agente
         fragmentos = ordenados[:config.NUM_RESULTADOS]
         t = time.time()
-        respuesta = generar_respuesta(pregunta, fragmentos)
+        respuesta = generar_respuesta(agente.sin_atributos(pregunta), fragmentos)
         tiempos["llm_s"] = round(time.time() - t, 2)
+        respuesta, _ = guardia.revisar_salida(respuesta)
+        respuesta, _ = guardia.sanear(respuesta)
+        respuesta, _ = quitar_falso_aviso(respuesta, fragmentos)
+        contexto = construir_prompt(agente.sin_atributos(pregunta), construir_contexto(fragmentos))
 
     for nombre, ms in (resultado.get("ms") or {}).items():
         tiempos[f"api_{nombre}_ms"] = ms
@@ -221,10 +354,15 @@ def responder(pregunta, tipo_necesidad=None, historial=None, sesion_id=None):
         "umbral": resultado.get("umbral"),
         "tipo_necesidad": filtro,         # filtro aplicado de verdad (None = todas)
         "fragmentos": fragmentos,
+        "partes": separar_partes(respuesta),
+        "contexto": contexto,
+        "evidencia": nivel_evidencia(abstencion, fragmentos, resultado.get("puntuacion_max"),
+                                     resultado.get("umbral"), respuesta),
         "tiempos": tiempos,
         "tiempo_s": round(time.time() - inicio, 2),
     }
-    registro_elastic.registrar(resultado_final, sesion_id)
+    if guardar:
+        registro_elastic.registrar(resultado_final, sesion_id)
     return resultado_final
 
 

@@ -10,6 +10,8 @@ el despliegue y para volver a montarlo igual. Los secretos no están aquí.
 | `elasticsearch-nodo3.yml` | g2-es-node-3 · 192.168.136.247 | `~/stack-elk/nodo3/config/elasticsearch.yml` |
 | `kibana.yml.example` | g2-logstash-kibana · 192.168.136.213 | `~/stack-elk/kibana-9.5.7/config/kibana.yml` |
 | `../logstash/pipelines.yml` | g2-logstash-kibana | `~/stack-elk/logstash-9.5.7/config/pipelines.yml` |
+| `../metricbeat/metricbeat.yml.example` | Las 5 máquinas (3 nodos, logstash-kibana y GPU) | `~/metricbeat/metricbeat.yml` |
+| `../metricbeat/modules.d/system.yml` | Las 5 máquinas | `~/metricbeat/modules.d/system.yml` |
 
 `logstash.yml` no está porque se usa el de fábrica (sin ningún cambio).
 
@@ -21,9 +23,20 @@ el despliegue y para volver a montarlo igual. Los secretos no están aquí.
 - Seguridad activada: TLS en HTTP (`certs/http.p12`) y entre nodos (`certs/transport.p12`).
 - `path.repo: /home/g2/snapshots` en cada nodo, para las copias de seguridad (snapshots).
 - **Kibana** y **Logstash 9.5.7** en la misma máquina (192.168.136.213). Kibana se conecta
-  al nodo 1 con un token de servicio. Logstash tiene tres pipelines: `casos_neae` (:8080),
-  `consultas_chatbot` (:8081) y `scraping_logs` (:8082). Su salida va a los tres nodos.
+  a los tres nodos (`elasticsearch.hosts` incluye `.232`, `.254` y `.247`) con un token de
+  servicio; si cae el nodo 1, sigue disponible contra los otros dos. Logstash tiene tres
+  pipelines: `casos_neae` (:8080), `consultas_chatbot` (:8081) y `scraping_logs` (:8082).
+  Su salida va a los tres nodos con CA `~/stack-elk/certs/http_ca.crt` y verificación TLS
+  `full`.
+- **Metricbeat 9.6.0** recoge métricas del sistema (`cpu`, `memory`, `diskio`,
+  `filesystem`) y las envía a `metricbeat-*` por HTTPS con la CA del clúster y una API key
+  restringida. Ver [`../metricbeat/README.md`](../metricbeat/README.md).
 - Réplicas: los índices del proyecto tienen 1 réplica, así que cada dato está en 2 nodos.
+
+## Cómo volver a montarlo
+
+Los pasos completos (instalar Elasticsearch, unir los nodos con el token de unión e instalar
+Kibana, Logstash y Metricbeat) están en [`INSTALACION.md`](INSTALACION.md).
 
 ## Descubrimiento de nodos
 

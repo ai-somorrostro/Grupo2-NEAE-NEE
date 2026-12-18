@@ -24,6 +24,7 @@ benchmark/cache/
 
 # Configuraciones reales ELK con API Keys (subir los .example)
 elastic/metricbeat/metricbeat.yml
+elastic/metricbeat/metricbeat-gpu.yml
 elastic/logstash/**/20-output_*.conf
 
 # Certificado de Elasticsearch (cada máquina pone el suyo)
@@ -35,3 +36,6 @@ data/conversaciones_prueba/
 
 # Registro de los casos enviados por el agente (también está en neae-casos-g2)
 data/casos/traspasos.jsonl
+
+# Log del scraping (se manda a Logstash; no se versiona)
+data/logs/

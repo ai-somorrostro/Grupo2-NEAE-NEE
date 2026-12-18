@@ -28,7 +28,7 @@ Preparación de datos
       │              (trazabilidad y consultas SQL)
       │
       └── Embeddings ──▶ Elasticsearch
-                           (neae-chunks)
+                           (neae-chunks-v2)
 
 Pregunta del docente
       │
@@ -63,7 +63,7 @@ una tarea y se puede ejecutar por separado.
 | 03 | `scripts/03_trocear.py` | Divide los documentos en chunks con sentido usando HybridChunker. |
 | 04 | `scripts/04_limpiar.py` | Limpia y deduplica; traduce los chunks sueltos en euskera (o los quita si ya están en castellano) y escribe el informe de calidad. |
 | 05 | `scripts/05_embeddings.py` | Genera vectores de 1024 dimensiones con `pplx-embed-context-v1-0.6b`. |
-| 06 | `scripts/06_cargar_elastic.py` | Carga los chunks y sus vectores en el índice `neae-chunks`. |
+| 06 | `scripts/06_cargar_elastic.py` | Carga los chunks y sus vectores en el índice `neae-chunks-v2`. |
 | 07 | `kafka/productor_eventos.py` | Publica eventos de documentos nuevos, modificados o borrados. |
 
 ### Qué genera cada fase
@@ -133,7 +133,7 @@ El diseño completo está en `docs/diseno_postgresql.md`.
 
 ## 5. Elasticsearch
 
-### Índice principal: `neae-chunks`
+### Índice principal: `neae-chunks-v2`
 
 Cada documento del corpus se divide en chunks. Cada chunk se guarda con:
 
@@ -175,10 +175,11 @@ Las políticas ILM están versionadas en `elastic/ilm/` y los templates en
 | Política de scraping | `politica-scraping-neae-g2` | Aplicada al alias `scraping-neae`. |
 | Template de consultas | `plantilla-consultas-chatbot-g2` | Vinculado al data stream. |
 | Template de scraping | `plantilla-scraping-neae-g2` | Vinculado a `scraping-neae-*`. |
+| Template de casos | `plantilla-casos-neae-g2` | Vinculado a `neae-casos-g2`; versionado en `elastic/index_templates/plantilla-casos-neae-g2.json`. Cómo aplicar las plantillas: `elastic/index_templates/README.md`. |
 
 Ambas políticas hacen:
 
-- rollover a los 7 días o 10 GB;
+- rollover: consultas a los 7 días o 10 GB y scraping cada día (`max_age: 1d`);
 - warm a los 7 días con force merge y solo lectura;
 - cold a los 30 días;
 - borrado a los 90 días.
@@ -193,12 +194,18 @@ Antes de crear la política, Logstash escribía índices diarios sin ILM ni alia
 - `scraping-neae-2026.12.09`
 - `scraping-neae-2026.12.10`
 - `scraping-neae-2026.12.11`
+- `scraping-neae-2026.12.13` y `scraping-neae-2026.12.15` (0 documentos: Elasticsearch rechazó
+  los eventos porque Logstash aún tenía el filtro antiguo; explicación en `elastic/ilm/README.md`)
+- `scraping-neae-2026.12.17` (histórico de la prueba anterior)
 
 Se conservan como histórico. No están gestionados por la política nueva y no se
 borraron. El data view `scraping-neae-*` los sigue mostrando.
 
-El índice de escritura actual es `scraping-neae-000001`, detrás del alias
-`scraping-neae`. El primer rollover creará `scraping-neae-000002`.
+Los logs nuevos van al alias `scraping-neae`. Su índice inicial se crea con date math
+(`<scraping-neae-{now/d}-000001>`), así que cada rollover diario lleva la fecha del día:
+`scraping-neae-2026.12.18-000001`, `scraping-neae-2026.12.19-000002`... Los antiguos
+`scraping-neae-000001` a `-000003` y `scraping-neae-2026.12.17-000001` quedan en el alias como
+histórico de solo lectura.
 
 La explicación completa está en `elastic/ilm/README.md`.
 
@@ -302,12 +309,22 @@ paneles debajo de los que ya había (los originales no cambian):
 | `NEAE · Casos` | Casos por necesidad (simulados y de docentes), cobertura necesidad × etapa, casos nuevos por día y casos por etapa. |
 | `NEAE - Consultas` | Preguntas más frecuentes, a qué hora se usa el chatbot, tiempo de respuesta por día (media y percentil 95), en qué se va el tiempo, nota del reranker, guías más citadas y herramientas del agente. |
 | `Monitorizacion Infraestructura G2` | Tráfico de red saliente por nodo (junto al entrante, es el ancho de banda) y tabla con el estado de cada nodo. |
-| `Actividad Scraping Inklusiogunea G2` | Lo que acaba en el índice del chatbot (`neae-chunks`): fragmentos, documentos por necesidad, tipo, organismo y público, y tamaño de los fragmentos. |
+| `Actividad Scraping Inklusiogunea G2` | Lo que acaba en el índice del chatbot (`neae-chunks-v2`): fragmentos, documentos por necesidad, tipo, organismo y público, y tamaño de los fragmentos. |
 
-La data view de `neae-consultas-activo` lleva el campo calculado `pregunta_frecuente`,
-porque `pregunta` es de tipo `text` y Kibana no puede agruparlo. Hay una data view
-nueva para `neae-chunks` que oculta el campo `embedding`. Se importan los dos NDJSON
-con **Overwrite** marcado.
+La data view de `neae-consultas-activo` usa el subcampo `pregunta.keyword` para agrupar
+las preguntas más frecuentes; `pregunta` es de tipo `text` y no se puede agrupar
+directamente. No depende de un campo calculado en Kibana. Hay una data view nueva para
+`neae-chunks-v2` que oculta el campo `embedding`. Se importan los dos NDJSON con
+**Overwrite** marcado.
+
+`Dashboards_ELK/monitorizacion-gpu.ndjson` contiene el dashboard **«Monitorización GPU ·
+g2-gpu (A800)»** de la [monitorización de la GPU](monitorizacion_gpu.md): 4 objetos —
+copias de `metricbeat-*` y `neae-consultas-activo`, la data view nueva `alertas-reto1`
+(sin *time field*, con runtime fields que unen los campos en inglés de las reglas
+antiguas y los españoles de las nuevas) y el dashboard con uso, VRAM (semáforo con
+umbral al 90 %), temperatura, consumo, procesos de la GPU, peticiones del chatbot y una
+tabla de alertas recientes. Se importa igual que los demás: si `metricbeat-*` o
+`neae-consultas-activo` ya existen, marcar **Overwrite**.
 
 ### Alertas
 
@@ -323,11 +340,24 @@ python elastic/kibana/crear_alertas.py
 | `Alerta disco > 85%` | Disco más lleno de cada nodo (`system.filesystem.used.pct`). |
 | `Metricbeat sin datos (5 min)` | Que no llegue nada a `metricbeat-*`: se ha caído una VM o el beat. |
 | `Muchas consultas sin respuesta` | Más de 5 abstenciones del chatbot en la última hora. |
+| `Alerta VRAM > 90%` | VRAM de la A800 por encima de 36864 MiB (`http.gpu_metricas.vram_usada_mb`). |
+| `Alerta GPU > 85°C` | Temperatura de la A800 (`http.gpu_metricas.temperatura_c`). |
+
+La monitorización de la GPU (recolección en `g2-gpu`, por qué va hacia ELK y runbook por
+máquina) está explicada en [`monitorizacion_gpu.md`](monitorizacion_gpu.md).
 
 Con la licencia Basic se avisa por dos conectores gratuitos: **Index** (`alertas-reto1`,
 guarda un documento por alerta en el índice `alertas-reto1`) y **Server log**
 (`log-servidor-reto1`, escribe la alerta en el log de Kibana). El script se puede
 lanzar más de una vez: si la regla ya existe, la actualiza.
+
+### Metricbeat e instalación del stack
+
+Metricbeat recoge CPU, memoria, disco (`diskio`) y sistemas de ficheros (`filesystem`) de
+cada máquina y los envía a `metricbeat-*`; las reglas de RAM, CPU y disco dependen de esos
+datos. La configuración de ejemplo y los pasos de instalación/verificación están en
+[`elastic/metricbeat/README.md`](../elastic/metricbeat/README.md) y
+[`elastic/config/README.md`](../elastic/config/README.md).
 
 ## 11. Casos de uso
 
@@ -443,8 +473,8 @@ Comprobar ILM en Kibana:
 
 ```json
 GET _ilm/policy/politica-scraping-neae-g2
-GET _alias/scraping-neae
-GET scraping-neae-000001/_ilm/explain
+GET _cat/aliases/scraping-neae?v
+GET scraping-neae-*/_ilm/explain?only_managed=true
 GET _data_stream/neae-consultas-activo
 ```
 
@@ -458,7 +488,8 @@ GET _data_stream/neae-consultas-activo
 | Kafka no conecta | Contenedor parado | `docker compose up -d`. |
 | PostgreSQL no arranca | Falta `POSTGRES_PASSWORD` | Rellenar `.env`. |
 | Logstash no escribe | Pipeline o alias mal configurado | Revisar `elastic/logstash/` y `elastic/ilm/README.md`. |
-| Faltan dashboards | No se importó el NDJSON | Importar `Dashboards_ELK/neae-casos-consultas.ndjson`. |
+| Faltan dashboards | No se importó el NDJSON | Importar `Dashboards_ELK/neae-casos-consultas.ndjson` (y `monitorizacion-gpu.ndjson` para la GPU). |
+| No llegan métricas de GPU | gpu-estado o metricbeat-gpu parados en `g2-gpu` | Ver troubleshooting de [`monitorizacion_gpu.md`](monitorizacion_gpu.md). |
 
 ## 18. Dónde está cada evidencia
 
