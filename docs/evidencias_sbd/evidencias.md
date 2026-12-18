@@ -33,7 +33,7 @@ Elasticsearch, Kafka y PostgreSQL.
 |---|---|---|
 | Kafka: escalar consumidores | `--scale consumidor-postgres=4`: las particiones 0, 1 y 2 van a tres consumidores distintos y el cuarto queda en espera | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
 | Kafka: sin pérdidas | `LAG 0` en las tres particiones antes, durante y después | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
-| Kafka: fallo encontrado y corregido | Al parar un consumidor su partición tardaba 45 s en pasar a otro: no atendía `SIGTERM` y no hacía `close()`. Corregido | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
+| Kafka: fallo encontrado y corregido | Al parar un consumidor su partición tardaba 45 s en pasar a otro: no atendía `SIGTERM` y no hacía `close()`. Corregido: ahora pasa a otro en ~8 s, con `LAG 0` | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
 
 ## PostgreSQL con volumen
 
