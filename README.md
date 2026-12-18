@@ -239,6 +239,8 @@ Cada carpeta tiene su README con la explicación de lo que hay dentro:
 Y en [`docs/`](docs/README.md), los documentos generales:
 
 - [`docs/GUIA_COMPLETA.md`](docs/GUIA_COMPLETA.md): guía funcional de todo el proyecto.
+- [`docs/monitorizacion_gpu.md`](docs/monitorizacion_gpu.md): monitorización de la GPU
+  con ELK (nvidia-smi + Metricbeat + alertas + dashboard) y runbook por máquina.
 - [`docs/diseno_postgresql.md`](docs/diseno_postgresql.md): diseño de PostgreSQL.
 - [`docs/riesgos_y_ia_responsable.md`](docs/riesgos_y_ia_responsable.md): riesgos,
   privacidad, seguridad, sesgos y AI Act. Los resultados de las pruebas están en

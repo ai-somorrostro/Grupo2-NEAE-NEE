@@ -1,0 +1,19 @@
+# Endpoint JSON de procesos de la GPU (scripts/gpu_estado.py) para Metricbeat.
+# Instalación (en g2-gpu, ver docs/monitorizacion_gpu.md):
+#     sudo cp scripts/gpu-estado.service /etc/systemd/system/
+#     sudo systemctl daemon-reload
+#     sudo systemctl enable --now gpu-estado
+# Comprobación: curl -s http://127.0.0.1:9401/   (o python3 scripts/gpu_estado.py --probar)
+[Unit]
+Description=Endpoint JSON de procesos de la GPU (para Metricbeat)
+After=network.target
+
+[Service]
+Type=simple
+User=g2
+ExecStart=/usr/bin/python3 /home/g2/Grupo2-NEAE-NEE/scripts/gpu_estado.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

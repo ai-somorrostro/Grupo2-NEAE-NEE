@@ -8,6 +8,7 @@ revisar junto al código.
 | Documento | Contenido |
 | --- | --- |
 | [`GUIA_COMPLETA.md`](./GUIA_COMPLETA.md) | Guía funcional de todas las piezas del proyecto, del dato a la respuesta. |
+| [`monitorizacion_gpu.md`](./monitorizacion_gpu.md) | Monitorización de la GPU con ELK: recolección, alertas, dashboard y runbook por máquina. |
 | [`diseno_postgresql.md`](./diseno_postgresql.md) | Modelo relacional, decisiones de diseño, carga desde Kafka y consultas de seguimiento. |
 | [`riesgos_y_ia_responsable.md`](./riesgos_y_ia_responsable.md) | Matriz de riesgos, RGPD, AI Act, seguridad, sesgos y evidencias de cada medida. |
 | [`preguntas_sesgo.json`](./preguntas_sesgo.json) | Batería de 10 parejas contrafactuales para evaluar sesgo de género. |

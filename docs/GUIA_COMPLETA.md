@@ -317,6 +317,15 @@ directamente. No depende de un campo calculado en Kibana. Hay una data view nuev
 `neae-chunks-v2` que oculta el campo `embedding`. Se importan los dos NDJSON con
 **Overwrite** marcado.
 
+`Dashboards_ELK/monitorizacion-gpu.ndjson` contiene el dashboard **«Monitorización GPU ·
+g2-gpu (A800)»** de la [monitorización de la GPU](monitorizacion_gpu.md): 4 objetos —
+copias de `metricbeat-*` y `neae-consultas-activo`, la data view nueva `alertas-reto1`
+(sin *time field*, con runtime fields que unen los campos en inglés de las reglas
+antiguas y los españoles de las nuevas) y el dashboard con uso, VRAM (semáforo con
+umbral al 90 %), temperatura, consumo, procesos de la GPU, peticiones del chatbot y una
+tabla de alertas recientes. Se importa igual que los demás: si `metricbeat-*` o
+`neae-consultas-activo` ya existen, marcar **Overwrite**.
+
 ### Alertas
 
 En Kibana ya estaban las reglas de RAM y CPU por encima del 85 %. Las demás se crean con
@@ -331,6 +340,11 @@ python elastic/kibana/crear_alertas.py
 | `Alerta disco > 85%` | Disco más lleno de cada nodo (`system.filesystem.used.pct`). |
 | `Metricbeat sin datos (5 min)` | Que no llegue nada a `metricbeat-*`: se ha caído una VM o el beat. |
 | `Muchas consultas sin respuesta` | Más de 5 abstenciones del chatbot en la última hora. |
+| `Alerta VRAM > 90%` | VRAM de la A800 por encima de 36864 MiB (`http.gpu_metricas.vram_usada_mb`). |
+| `Alerta GPU > 85°C` | Temperatura de la A800 (`http.gpu_metricas.temperatura_c`). |
+
+La monitorización de la GPU (recolección en `g2-gpu`, por qué va hacia ELK y runbook por
+máquina) está explicada en [`monitorizacion_gpu.md`](monitorizacion_gpu.md).
 
 Con la licencia Basic se avisa por dos conectores gratuitos: **Index** (`alertas-reto1`,
 guarda un documento por alerta en el índice `alertas-reto1`) y **Server log**
@@ -474,7 +488,8 @@ GET _data_stream/neae-consultas-activo
 | Kafka no conecta | Contenedor parado | `docker compose up -d`. |
 | PostgreSQL no arranca | Falta `POSTGRES_PASSWORD` | Rellenar `.env`. |
 | Logstash no escribe | Pipeline o alias mal configurado | Revisar `elastic/logstash/` y `elastic/ilm/README.md`. |
-| Faltan dashboards | No se importó el NDJSON | Importar `Dashboards_ELK/neae-casos-consultas.ndjson`. |
+| Faltan dashboards | No se importó el NDJSON | Importar `Dashboards_ELK/neae-casos-consultas.ndjson` (y `monitorizacion-gpu.ndjson` para la GPU). |
+| No llegan métricas de GPU | gpu-estado o metricbeat-gpu parados en `g2-gpu` | Ver troubleshooting de [`monitorizacion_gpu.md`](monitorizacion_gpu.md). |
 
 ## 18. Dónde está cada evidencia
 
