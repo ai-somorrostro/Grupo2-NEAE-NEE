@@ -30,7 +30,7 @@ Carpetas de guías ───┘                                ├─ 02b/02c im
 | 02c | `02c_extraer_imagenes.py` | Las imágenes útiles pasan por `qwen3.5:9b`: transcripción si tienen texto, descripción si son esquemas | `imagenes.csv`, `config/decision_imagenes.csv` | `data/interim/imagenes_pdf/*.md`, `data/reports/imagenes_extraidas.csv` |
 | 02d | `02d_traducir_euskera.py` | Traduce al castellano los documentos en euskera (con correcciones revisadas a mano) | `data/interim/*.md`, `config/correcciones_traduccion.csv` | El `.md` traducido (el original queda como `.eu.md`) |
 | 03 | `03_trocear.py` | Trocea con el `HybridChunker` de Docling respetando las secciones (máx. 512 tokens) y añade la ruta de títulos | `data/interim/`, `config/titulos.csv` | `data/chunks/chunks.json`, `data/reports/chunks_resumen.csv` |
-| 04 | `04_limpiar.py` | Limpieza con **Polars** en 5 fases: carga, exploración, transformación, integración y dataset final | `chunks.json`, inventario, `config/diccionario_necesidades.csv` | `data/clean/chunks_limpios.json`, `data/reports/chunks_descartados.json`, `limpieza_resumen.csv` |
+| 04 | `04_limpiar.py` | Limpieza con **Polars** en 5 fases: carga, exploración, transformación, integración y dataset final | `chunks.json`, inventario, `config/diccionario_necesidades.csv`, `config/euskera_chunks.csv` | `data/clean/chunks_limpios.json`, `data/reports/chunks_descartados.json`, `limpieza_resumen.csv`, `calidad_dataset.json/.md` |
 | 05 | `05_embeddings.py` | Vectores de 1.024 dimensiones con `pplx-embed-context-v1-0.6b` (por documento, incremental) | `chunks_limpios.json` | `data/vectors/chunks_vectores.jsonl`, `data/reports/embeddings_resumen.json` |
 | 06 | `06_cargar_elastic.py` | Sube los fragmentos con su vector al índice `neae-chunks`. Incremental: indexa lo nuevo o cambiado y borra lo que ya no está | `chunks_vectores.jsonl`, `.env` | Índice `neae-chunks`, `data/reports/elastic_resumen.json` |
 | 07 | `kafka/productor_eventos.py` | Publica un evento por documento nuevo, modificado o borrado; el consumidor lo guarda en PostgreSQL | Estado del pipeline | Topic `neae.eventos` → PostgreSQL |
@@ -53,6 +53,7 @@ lo necesario.
 | `forzar_ruta.csv` | Documentos que deben convertirse por otra ruta (por ejemplo, `vlm` si Docling saca poco texto) |
 | `decision_imagenes.csv` | Correcciones manuales a la decisión de Clef-flash (extraer o descartar) |
 | `correcciones_traduccion.csv` | Errores de la traducción del euskera revisados a mano |
+| `euskera_chunks.csv` | Qué se hace con cada chunk suelto en euskera: traducir, descartar o conservar |
 | `titulos.csv` | Título legible y URL de cada documento (lo que se cita en las respuestas) |
 
 Las credenciales (Elasticsearch, PostgreSQL, Kafka) van en el `.env` de la raíz, nunca en el
@@ -61,6 +62,32 @@ código. Plantilla: [`.env.example`](../.env.example).
 Las etapas y la licencia de cada documento se revisan a mano en `config/catalogo_documentos.csv`.
 `python scripts/preparar_catalogo.py` añade los documentos nuevos con pistas (etapas que se nombran,
 frase sobre la licencia) y conserva lo revisado.
+
+### Euskera e informe de calidad
+
+El 04 pone a cada chunk `idioma` = `es`, `eu` o `mixto` (por la proporción de palabras frecuentes
+de cada idioma, sin contar las direcciones web). Los **mixtos** (formularios y cartas bilingües)
+se quedan como están. Los que están **en euskera** los decide `config/euskera_chunks.csv`:
+
+```bash
+python scripts/revisar_euskera.py --traducir   # traduce con qwen3.5 los que falten y propone
+```
+
+Si la traducción coincide en un 60 % de sus palabras con un chunk en castellano del mismo
+documento, propone `descartar` (la carta ya está en castellano justo al lado); si no, `traducir`,
+y el 04 usa la traducción (`traducido = true`; el original queda en `texto_original`). Revisa
+las propuestas, corrige la traducción si hace falta y pon tu nombre en `revisado_por`: esas filas
+ya no se tocan. El flow hace lo mismo sin ayuda en la tarea `04.1b euskera` cuando Ollama responde.
+Un chunk en euskera sin fila en el CSV se descarta (`euskera_sin_traducir`) y sale como aviso.
+
+Los **documentos enteros** en euskera se siguen traduciendo con el `02d` antes de trocear. El
+informe de calidad avisa si un documento tiene más de la mitad de sus chunks en euskera.
+
+Cada ejecución del 04 escribe `data/reports/calidad_dataset.json` y `.md` (también como artefacto
+`calidad-dataset` en Prefect): tamaño de los chunks, chunks por necesidad, fuente e idioma,
+descartes por motivo y documentos sin chunks. Lo compara con la ejecución anterior y avisa si
+el porcentaje descartado sube más de 3 puntos, si hay un 10 % menos de chunks, o si una necesidad
+o un documento se queda sin chunks.
 
 ## Cómo se ejecuta
 

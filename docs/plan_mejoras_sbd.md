@@ -2,7 +2,7 @@
 
 Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026).
 
-**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 3 programada y medida (fallo 4): tres consumidores guardan el corpus en la mitad de tiempo; pendiente de la demostración en el servidor. Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Falta la guía de dislexia (fallo 5). El resto es propuesta.
+**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 3 programada y medida (fallo 4): tres consumidores guardan el corpus en la mitad de tiempo; pendiente de la demostración en el servidor. Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Fase 4 programada (euskera e informe de calidad); falta traducir en el servidor los 9 chunks en euskera y rehacer vectores, índice y evaluación. Falta la guía de dislexia (fallo 5). El resto es propuesta.
 
 ## Resumen
 
@@ -144,7 +144,17 @@ El profesor tiene razón en el fondo, aunque el efecto es pequeño:
 - Los **16 chunks** descartados están en 5 documentos que siguen en el dataset. Casi todos son formularios y cartas bilingües.
 - **La regla se equivoca con los textos mezclados.** Si hay más euskera que castellano, descarta el chunk entero, también la parte en castellano. Por ejemplo, se pierde «Describe algunos aspectos relevantes de su estilo de aprendizaje: persistencia, esfuer…».
 
-**Propuesta:**
+**Hecho (fase 4):** cada chunk lleva `idioma` (`es`, `eu`, `mixto`), sin contar las direcciones web. De los 16:
+
+| Qué eran | Chunks | Qué pasará (previsto al revisarlos a mano) |
+|---|---|---|
+| Mezcla de euskera y castellano, o una web de `euskadi.eus` | 7 | Se quedan como están (`mixto` o `es`) |
+| Carta o formulario en euskera con la versión en castellano al lado (revisado a mano: c0105↔c0107, c0112↔c0113, c0040↔c0041, c0092↔c0093) | 4 | Se quitan como `ya_en_castellano` |
+| Solo en euskera (contexto familiar, social y escolar del PAP; cabecera del anexo VII; lista de recursos) | 5 | Se traducen con qwen y se marcan `traducido` |
+
+Lo decide `config/euskera_chunks.csv`, que prepara `scripts/revisar_euskera.py --traducir`, y el flow lo hace solo si Ollama responde. Con todo sin traducir todavía, el dataset pasa de 2.863 a 2.869 chunks (los 7 mixtos) y no cambia el texto de ningún otro. Falta lanzar la traducción en el servidor, revisarla y rehacer vectores, índice y evaluación. El informe de calidad (2.3) también está hecho: `data/reports/calidad_dataset.md`.
+
+**Propuesta inicial:**
 
 1. Recuperar la guía de dislexia y añadir el 02d al flow, con detección automática del idioma.
 2. Añadir una columna `idioma` (`es`, `eu`, `mixto`) en lugar de usar el euskera como motivo de descarte.
@@ -253,7 +263,7 @@ La tabla de problemas existe, pero está en el apartado 17 de una guía de 473 l
 | 1 | Fallos 1, 2, 3, 6 y 7, guía de dislexia y reproceso de errores | Las evidencias de después dependen de esto |
 | 2 | Esquema: versiones, etapas, licencias y migración | Un solo cambio de base de datos en vez de tres |
 | 3 | Fallo 4 y varios consumidores (hecho) | Necesita el esquema definitivo |
-| 4 | Euskera e informe de calidad | Obliga a rehacer vectores e índice y a evaluar |
+| 4 | Euskera e informe de calidad (programado) | Obliga a rehacer vectores e índice y a evaluar |
 | 5 | Evidencias de Prefect, Kafka y PostgreSQL | Con el código terminado, para no repetir capturas |
 | 6 | README, documento de diseño y extensibilidad | Se escribe con los resultados reales |
 

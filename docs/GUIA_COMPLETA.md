@@ -61,7 +61,7 @@ una tarea y se puede ejecutar por separado.
 | 02c | `scripts/02c_extraer_imagenes.py` | Extrae texto de imágenes con `qwen3.5` local. |
 | 02d | `scripts/02d_traducir_euskera.py` | Traduce documentos en euskera y aplica correcciones manuales. |
 | 03 | `scripts/03_trocear.py` | Divide los documentos en chunks con sentido usando HybridChunker. |
-| 04 | `scripts/04_limpiar.py` | Limpia, deduplica y descarta chunks vacíos, repetidos o en euskera residual. |
+| 04 | `scripts/04_limpiar.py` | Limpia y deduplica; traduce los chunks sueltos en euskera (o los quita si ya están en castellano) y escribe el informe de calidad. |
 | 05 | `scripts/05_embeddings.py` | Genera vectores de 1024 dimensiones con `pplx-embed-context-v1-0.6b`. |
 | 06 | `scripts/06_cargar_elastic.py` | Carga los chunks y sus vectores en el índice `neae-chunks`. |
 | 07 | `kafka/productor_eventos.py` | Publica eventos de documentos nuevos, modificados o borrados. |
