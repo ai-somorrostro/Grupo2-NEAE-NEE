@@ -1,0 +1,562 @@
+[
+ {
+  "documentos": 1000,
+  "carga_s": 0.8,
+  "tamano": "7352 kB",
+  "consultas": {
+   "1. Cuánto material activo hay de cada dificultad": {
+    "con": [
+     0.673,
+     []
+    ],
+    "sin": [
+     0.681,
+     []
+    ]
+   },
+   "2. Documentos activos por fuente (organismo) y tipo de documento": {
+    "con": [
+     0.818,
+     []
+    ],
+    "sin": [
+     0.474,
+     []
+    ]
+   },
+   "3. Documentos sensibles (para revisar qué se le muestra al profesorado)": {
+    "con": [
+     0.398,
+     []
+    ],
+    "sin": [
+     0.324,
+     []
+    ]
+   },
+   "4. Últimas ejecuciones del pipeline y qué cambiaron": {
+    "con": [
+     0.024,
+     []
+    ],
+    "sin": [
+     0.018,
+     []
+    ]
+   },
+   "5. Documentos borrados (borrado lógico: se conservan para la trazabilidad)": {
+    "con": [
+     0.067,
+     [
+      "idx_documento_estado"
+     ]
+    ],
+    "sin": [
+     0.195,
+     []
+    ]
+   },
+   "6. Documentos nuevos por semana": {
+    "con": [
+     0.519,
+     []
+    ],
+    "sin": [
+     0.45,
+     []
+    ]
+   },
+   "7. Los documentos más largos (dónde se concentra el contenido: ¿corpus desbalanceado?)": {
+    "con": [
+     1.221,
+     []
+    ],
+    "sin": [
+     1.224,
+     []
+    ]
+   },
+   "8. Búsqueda de texto completo en español (respaldo de Elasticsearch)": {
+    "con": [
+     5.16,
+     [
+      "dificultad_pkey",
+      "idx_documento_texto_fts"
+     ]
+    ],
+    "sin": [
+     150.351,
+     [
+      "documento_dificultad_pkey"
+     ]
+    ]
+   },
+   "9. Historia de los documentos que han cambiado: qué versión está vigente y desde cuándo": {
+    "con": [
+     0.569,
+     [
+      "documento_version_ruta_origen_version_key"
+     ]
+    ],
+    "sin": [
+     0.668,
+     [
+      "documento_version_ruta_origen_version_key"
+     ]
+    ]
+   },
+   "10. Documentos activos por etapa educativa (uno puede contar en varias)": {
+    "con": [
+     0.739,
+     []
+    ],
+    "sin": [
+     0.783,
+     []
+    ]
+   },
+   "11. Documentos activos por licencia (cuántos quedan por revisar)": {
+    "con": [
+     0.362,
+     []
+    ],
+    "sin": [
+     0.377,
+     []
+    ]
+   },
+   "C1. Versión vigente de un documento (cada evento)": {
+    "con": [
+     0.021,
+     [
+      "idx_version_documento",
+      "uq_version_vigente"
+     ]
+    ],
+    "sin": [
+     0.133,
+     []
+    ]
+   },
+   "C2. Documento con un checksum (¿ya está?)": {
+    "con": [
+     0.017,
+     [
+      "documento_pkey",
+      "idx_documento_checksum"
+     ]
+    ],
+    "sin": [
+     0.164,
+     [
+      "documento_pkey"
+     ]
+    ]
+   },
+   "C3. Documentos que tocó una ejecución": {
+    "con": [
+     0.015,
+     [
+      "idx_documento_ejecucion"
+     ]
+    ],
+    "sin": [
+     0.112,
+     []
+    ]
+   },
+   "C4. Documentos de una dificultad": {
+    "con": [
+     0.011,
+     [
+      "idx_doc_dificultad_dificultad"
+     ]
+    ],
+    "sin": [
+     0.045,
+     []
+    ]
+   }
+  },
+  "insercion_con_ms": 0.9858021999243647,
+  "insercion_sin_ms": 0.7269182000309229
+ },
+ {
+  "documentos": 10000,
+  "carga_s": 5.7,
+  "tamano": "46 MB",
+  "consultas": {
+   "1. Cuánto material activo hay de cada dificultad": {
+    "con": [
+     7.416,
+     []
+    ],
+    "sin": [
+     8.197,
+     []
+    ]
+   },
+   "2. Documentos activos por fuente (organismo) y tipo de documento": {
+    "con": [
+     5.688,
+     []
+    ],
+    "sin": [
+     5.004,
+     []
+    ]
+   },
+   "3. Documentos sensibles (para revisar qué se le muestra al profesorado)": {
+    "con": [
+     4.509,
+     []
+    ],
+    "sin": [
+     4.832,
+     []
+    ]
+   },
+   "4. Últimas ejecuciones del pipeline y qué cambiaron": {
+    "con": [
+     0.014,
+     [
+      "idx_ejecucion_inicio"
+     ]
+    ],
+    "sin": [
+     0.064,
+     []
+    ]
+   },
+   "5. Documentos borrados (borrado lógico: se conservan para la trazabilidad)": {
+    "con": [
+     0.33,
+     [
+      "idx_documento_estado"
+     ]
+    ],
+    "sin": [
+     2.879,
+     []
+    ]
+   },
+   "6. Documentos nuevos por semana": {
+    "con": [
+     4.705,
+     []
+    ],
+    "sin": [
+     5.31,
+     []
+    ]
+   },
+   "7. Los documentos más largos (dónde se concentra el contenido: ¿corpus desbalanceado?)": {
+    "con": [
+     13.379,
+     []
+    ],
+    "sin": [
+     13.314,
+     []
+    ]
+   },
+   "8. Búsqueda de texto completo en español (respaldo de Elasticsearch)": {
+    "con": [
+     45.882,
+     [
+      "dificultad_pkey",
+      "idx_documento_texto_fts"
+     ]
+    ],
+    "sin": [
+     818.93,
+     [
+      "dificultad_pkey",
+      "documento_dificultad_pkey"
+     ]
+    ]
+   },
+   "9. Historia de los documentos que han cambiado: qué versión está vigente y desde cuándo": {
+    "con": [
+     7.152,
+     [
+      "documento_version_ruta_origen_version_key"
+     ]
+    ],
+    "sin": [
+     7.907,
+     [
+      "documento_version_ruta_origen_version_key"
+     ]
+    ]
+   },
+   "10. Documentos activos por etapa educativa (uno puede contar en varias)": {
+    "con": [
+     9.084,
+     []
+    ],
+    "sin": [
+     8.55,
+     []
+    ]
+   },
+   "11. Documentos activos por licencia (cuántos quedan por revisar)": {
+    "con": [
+     4.927,
+     []
+    ],
+    "sin": [
+     7.864,
+     []
+    ]
+   },
+   "C1. Versión vigente de un documento (cada evento)": {
+    "con": [
+     0.025,
+     [
+      "idx_version_documento",
+      "uq_version_vigente"
+     ]
+    ],
+    "sin": [
+     2.715,
+     []
+    ]
+   },
+   "C2. Documento con un checksum (¿ya está?)": {
+    "con": [
+     0.021,
+     [
+      "documento_pkey",
+      "idx_documento_checksum"
+     ]
+    ],
+    "sin": [
+     2.617,
+     [
+      "documento_pkey"
+     ]
+    ]
+   },
+   "C3. Documentos que tocó una ejecución": {
+    "con": [
+     0.018,
+     [
+      "idx_documento_ejecucion"
+     ]
+    ],
+    "sin": [
+     1.057,
+     []
+    ]
+   },
+   "C4. Documentos de una dificultad": {
+    "con": [
+     0.021,
+     [
+      "idx_doc_dificultad_dificultad"
+     ]
+    ],
+    "sin": [
+     0.341,
+     []
+    ]
+   }
+  },
+  "insercion_con_ms": 1.0311532000778243,
+  "insercion_sin_ms": 0.7606707999948412
+ },
+ {
+  "documentos": 100000,
+  "carga_s": 51.1,
+  "tamano": "419 MB",
+  "consultas": {
+   "1. Cuánto material activo hay de cada dificultad": {
+    "con": [
+     87.607,
+     [
+      "documento_dificultad_pkey"
+     ]
+    ],
+    "sin": [
+     108.756,
+     []
+    ]
+   },
+   "2. Documentos activos por fuente (organismo) y tipo de documento": {
+    "con": [
+     68.378,
+     []
+    ],
+    "sin": [
+     62.657,
+     []
+    ]
+   },
+   "3. Documentos sensibles (para revisar qué se le muestra al profesorado)": {
+    "con": [
+     89.239,
+     []
+    ],
+    "sin": [
+     76.137,
+     []
+    ]
+   },
+   "4. Últimas ejecuciones del pipeline y qué cambiaron": {
+    "con": [
+     0.016,
+     [
+      "idx_ejecucion_inicio"
+     ]
+    ],
+    "sin": [
+     0.518,
+     []
+    ]
+   },
+   "5. Documentos borrados (borrado lógico: se conservan para la trazabilidad)": {
+    "con": [
+     4.959,
+     [
+      "idx_documento_estado"
+     ]
+    ],
+    "sin": [
+     54.019,
+     []
+    ]
+   },
+   "6. Documentos nuevos por semana": {
+    "con": [
+     84.945,
+     []
+    ],
+    "sin": [
+     75.162,
+     []
+    ]
+   },
+   "7. Los documentos más largos (dónde se concentra el contenido: ¿corpus desbalanceado?)": {
+    "con": [
+     237.335,
+     [
+      "dificultad_pkey",
+      "documento_dificultad_pkey"
+     ]
+    ],
+    "sin": [
+     237.761,
+     [
+      "dificultad_pkey",
+      "documento_dificultad_pkey"
+     ]
+    ]
+   },
+   "8. Búsqueda de texto completo en español (respaldo de Elasticsearch)": {
+    "con": [
+     456.387,
+     [
+      "dificultad_pkey",
+      "idx_documento_texto_fts"
+     ]
+    ],
+    "sin": [
+     5936.209,
+     [
+      "dificultad_pkey",
+      "documento_dificultad_pkey"
+     ]
+    ]
+   },
+   "9. Historia de los documentos que han cambiado: qué versión está vigente y desde cuándo": {
+    "con": [
+     160.954,
+     [
+      "documento_version_ruta_origen_version_key"
+     ]
+    ],
+    "sin": [
+     164.956,
+     [
+      "documento_version_ruta_origen_version_key"
+     ]
+    ]
+   },
+   "10. Documentos activos por etapa educativa (uno puede contar en varias)": {
+    "con": [
+     123.223,
+     []
+    ],
+    "sin": [
+     121.565,
+     []
+    ]
+   },
+   "11. Documentos activos por licencia (cuántos quedan por revisar)": {
+    "con": [
+     61.972,
+     []
+    ],
+    "sin": [
+     62.259,
+     []
+    ]
+   },
+   "C1. Versión vigente de un documento (cada evento)": {
+    "con": [
+     0.025,
+     [
+      "idx_version_documento",
+      "uq_version_vigente"
+     ]
+    ],
+    "sin": [
+     95.331,
+     []
+    ]
+   },
+   "C2. Documento con un checksum (¿ya está?)": {
+    "con": [
+     0.02,
+     [
+      "documento_pkey",
+      "idx_documento_checksum"
+     ]
+    ],
+    "sin": [
+     50.656,
+     [
+      "documento_pkey"
+     ]
+    ]
+   },
+   "C3. Documentos que tocó una ejecución": {
+    "con": [
+     0.017,
+     [
+      "idx_documento_ejecucion"
+     ]
+    ],
+    "sin": [
+     41.295,
+     []
+    ]
+   },
+   "C4. Documentos de una dificultad": {
+    "con": [
+     0.074,
+     [
+      "idx_doc_dificultad_dificultad"
+     ]
+    ],
+    "sin": [
+     3.394,
+     []
+    ]
+   }
+  },
+  "insercion_con_ms": 1.0639617999549955,
+  "insercion_sin_ms": 0.8148225999902934
+ }
+]

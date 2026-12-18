@@ -2,7 +2,7 @@
 
 Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026).
 
-**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 3 programada y medida (fallo 4): tres consumidores guardan el corpus en la mitad de tiempo; pendiente de la demostración en el servidor. Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Fase 4 programada (euskera e informe de calidad); falta traducir en el servidor los 9 chunks en euskera y rehacer vectores, índice y evaluación. Falta la guía de dislexia (fallo 5). El resto es propuesta.
+**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 3 programada y medida (fallo 4): tres consumidores guardan el corpus en la mitad de tiempo; pendiente de la demostración en el servidor. Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Fase 4 hecha y aplicada en el servidor el 18/12 (2.871 chunks; 5 documentos con versión 2 en PostgreSQL). Fase 5 empezada: evidencias en `docs/evidencias_sbd/` y medición de PostgreSQL con volumen. Falta la guía de dislexia (fallo 5). El resto es propuesta.
 
 ## Resumen
 
@@ -241,7 +241,7 @@ Con 128 documentos PostgreSQL suele leer la tabla entera, porque es más rápido
 - Medir también cuánto frenan los índices la inserción.
 - Si algún índice no lo usa ninguna consulta, quitarlo y explicarlo.
 
-El resultado sería una tabla con consulta, volumen, tiempo sin índice, tiempo con índice y plan.
+**Hecho:** `pruebas/medir_postgres_volumen.py` y [`pruebas/resultados/postgres_volumen.md`](../pruebas/resultados/postgres_volumen.md). Con 100.000 documentos, la versión vigente de un documento pasa de 95 ms a 0,03 ms y la búsqueda de texto completo de 5,9 s a 0,46 s; los informes que agrupan todo el corpus no mejoran, y los índices cuestan 0,25 ms por documento guardado. Conclusiones en [`docs/evidencias_sbd/evidencias.md`](evidencias_sbd/evidencias.md).
 
 ---
 
@@ -263,7 +263,7 @@ La tabla de problemas existe, pero está en el apartado 17 de una guía de 473 l
 | 1 | Fallos 1, 2, 3, 6 y 7, guía de dislexia y reproceso de errores | Las evidencias de después dependen de esto |
 | 2 | Esquema: versiones, etapas, licencias y migración | Un solo cambio de base de datos en vez de tres |
 | 3 | Fallo 4 y varios consumidores (hecho) | Necesita el esquema definitivo |
-| 4 | Euskera e informe de calidad (programado) | Obliga a rehacer vectores e índice y a evaluar |
+| 4 | Euskera e informe de calidad (hecho) | Obliga a rehacer vectores e índice y a evaluar |
 | 5 | Evidencias de Prefect, Kafka y PostgreSQL | Con el código terminado, para no repetir capturas |
 | 6 | README, documento de diseño y extensibilidad | Se escribe con los resultados reales |
 
