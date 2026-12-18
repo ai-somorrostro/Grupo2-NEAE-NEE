@@ -99,6 +99,44 @@ docker compose exec consumidor-postgres python kafka/verificar_postgres.py      
 docker compose exec consumidor-postgres python kafka/verificar_postgres.py --reparar   # publica lo que falta
 ```
 
+## Varios consumidores en paralelo
+
+Los consumidores del grupo `neae-postgres` se reparten las particiones de `neae.eventos`:
+
+```bash
+docker compose up -d --scale consumidor-postgres=3
+docker compose logs consumidor-postgres | grep "Particiones"
+```
+
+- **Una partición la lee un solo consumidor del grupo**, así que con 3 particiones trabajan
+  como mucho 3. Un cuarto se queda de reserva y entra si se cae otro.
+- **Si se cae uno, sus particiones pasan a los demás** (rebalanceo). Continúan desde el último
+  mensaje confirmado: no se pierde ni se repite nada, y si se repitiera, el upsert lo detecta.
+- **El orden se mantiene por documento**, porque la clave del mensaje es el `doc_id` y todos
+  los eventos de un documento van a la misma partición. Entre documentos distintos no hay orden,
+  y no hace falta: cada uno se guarda por separado. El único caso que relaciona dos `doc_id` (un
+  archivo sustituido por otro) da el mismo resultado llegue antes uno u otro.
+- **Para más paralelismo hay que añadir particiones**, y solo se pueden añadir, no quitar. Al
+  añadirlas cambia la partición de cada `doc_id`, así que conviene hacerlo con la cola vacía.
+  Cuántas hacen falta: eventos por segundo que llegan entre eventos por segundo que guarda un
+  consumidor.
+- **`casos_uso` tiene una sola partición a propósito**: su consumidor escribe en un único archivo
+  JSON y dos a la vez lo estropearían.
+- Con un solo broker y réplica 1, las particiones dan paralelismo, no tolerancia a fallos.
+
+Para que de verdad vayan en paralelo, el consumidor no bloquea filas que comparten todos (la
+ejecución, la fuente `gobierno_vasco`, que tienen 81 documentos): las lee, las crea solo si
+faltan y suma los contadores al final de la transacción. Antes, tres consumidores tardaban más
+que uno. Medición con los 128 documentos (`pruebas/medir_consumidores.py`):
+
+| Consumidores | Antes | Ahora |
+|---|---|---|
+| 1 | 0,82 s | 0,85 s |
+| 2 | 0,89 s | 0,54 s |
+| 3 | 0,93 s | 0,43 s |
+
+Detalle en [`pruebas/resultados/consumidores_paralelo.md`](../pruebas/resultados/consumidores_paralelo.md).
+
 ## Cómo decide cada evento
 
 Compara cada documento del dataset limpio con lo último que se publicó correctamente

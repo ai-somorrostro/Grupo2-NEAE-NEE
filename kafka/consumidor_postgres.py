@@ -116,18 +116,38 @@ def a_booleano(valor):
 
 
 # =================================================================== 3. guardar en PostgreSQL
+# Varios consumidores trabajan a la vez (uno por partición). Una fila que modifican todos (la
+# ejecución, la fuente gobierno_vasco...) queda bloqueada hasta el final de cada transacción y los
+# pone en fila. Por eso las filas compartidas se LEEN, se crean solo si faltan y se modifican solo
+# si de verdad cambian; y los contadores de la ejecución se suman al final, justo antes de
+# confirmar, para que el bloqueo dure lo mínimo.
+def buscar_o_crear(cur, tabla, clave, valor, extra=None):
+    """id de la fila de `tabla` con `clave` = valor. La crea si no existe, sin bloquear las que
+    ya existen. `extra` son columnas que se ponen al crearla."""
+    extra = extra or {}
+    cur.execute(f"SELECT id FROM {tabla} WHERE {clave} = %s", (valor,))
+    fila = cur.fetchone()
+    if fila is None:
+        columnas = [clave, *extra]
+        cur.execute(f"INSERT INTO {tabla} ({', '.join(columnas)}) "
+                    f"VALUES ({', '.join(['%s'] * len(columnas))}) "
+                    f"ON CONFLICT ({clave}) DO NOTHING RETURNING id", (valor, *extra.values()))
+        fila = cur.fetchone()
+        if fila is None:                      # la ha creado otro consumidor justo a la vez
+            cur.execute(f"SELECT id FROM {tabla} WHERE {clave} = %s", (valor,))
+            fila = cur.fetchone()
+    return fila[0]
+
+
 def registrar_ejecucion(cur, evento):
     nombre = evento.get("ejecucion") or "manual"
     fecha = evento.get("fecha") or datetime.now(timezone.utc).isoformat()
-    cur.execute("""
-        INSERT INTO ejecucion (prefect_flow_run, inicio, fin) VALUES (%s, %s, now())
-        ON CONFLICT (prefect_flow_run) DO UPDATE SET fin = now()
-        RETURNING id""", (nombre, fecha))
-    return cur.fetchone()[0]
+    return buscar_o_crear(cur, "ejecucion", "prefect_flow_run", nombre, {"inicio": fecha})
 
 
 def contar(cur, ejecucion_id, columna, detalle=None):
-    cur.execute(f"UPDATE ejecucion SET {columna} = {columna} + 1, "
+    """Suma 1 a un contador de la ejecución. Bloquea su fila: tiene que ser lo último."""
+    cur.execute(f"UPDATE ejecucion SET {columna} = {columna} + 1, fin = now(), "
                 "detalle_error = COALESCE(detalle_error, %s), "
                 "estado = CASE WHEN %s = 'errores' THEN 'parcial' ELSE estado END "
                 "WHERE id = %s", (detalle, columna, ejecucion_id))
@@ -192,16 +212,12 @@ def guardar(conn, dataset, evento):
             contar(cur, ejecucion_id, "docs_borrados")
             return "borrado"
 
-        cur.execute("""
-            INSERT INTO fuente (nombre) VALUES (%s)
-            ON CONFLICT (nombre) DO UPDATE SET nombre = EXCLUDED.nombre RETURNING id""",
-                    (doc.get("organismo") or "sin_determinar",))
-        fuente_id = cur.fetchone()[0]
-        cur.execute("""
-            INSERT INTO licencia (nombre, url) VALUES (%s, %s)
-            ON CONFLICT (nombre) DO UPDATE SET url = COALESCE(EXCLUDED.url, licencia.url)
-            RETURNING id""", (doc["licencia"], doc["licencia_url"]))
-        licencia_id = cur.fetchone()[0]
+        fuente_id = buscar_o_crear(cur, "fuente", "nombre", doc.get("organismo") or "sin_determinar")
+        licencia_id = buscar_o_crear(cur, "licencia", "nombre", doc["licencia"],
+                                     {"url": doc["licencia_url"]})
+        if doc["licencia_url"]:
+            cur.execute("UPDATE licencia SET url = %s WHERE id = %s AND url IS DISTINCT FROM %s",
+                        (doc["licencia_url"], licencia_id, doc["licencia_url"]))
 
         # upsert del documento. El WHERE evita reescribirlo si llega dos veces igual
         cur.execute("""
@@ -241,13 +257,13 @@ def guardar(conn, dataset, evento):
         # dificultad (se crea si es nueva) y relación N:M, que se rehace entera
         cur.execute("DELETE FROM documento_dificultad WHERE documento_id = %s", (documento_id,))
         if doc.get("tipo_necesidad"):
-            cur.execute("""
-                INSERT INTO dificultad (codigo, nombre) VALUES (%s, %s)
-                ON CONFLICT (codigo) DO UPDATE SET nombre = COALESCE(EXCLUDED.nombre, dificultad.nombre)
-                RETURNING id""",
-                        (doc["tipo_necesidad"], doc.get("nombre_necesidad") or doc["tipo_necesidad"]))
+            nombre = doc.get("nombre_necesidad") or doc["tipo_necesidad"]
+            dificultad_id = buscar_o_crear(cur, "dificultad", "codigo", doc["tipo_necesidad"],
+                                           {"nombre": nombre})
+            cur.execute("UPDATE dificultad SET nombre = %s WHERE id = %s AND nombre IS DISTINCT FROM %s",
+                        (nombre, dificultad_id, nombre))
             cur.execute("INSERT INTO documento_dificultad (documento_id, dificultad_id) VALUES (%s, %s)",
-                        (documento_id, cur.fetchone()[0]))
+                        (documento_id, dificultad_id))
 
         # etapas (N:M): el catálogo ya ha comprobado que los nombres son de los que existen
         cur.execute("DELETE FROM documento_etapa WHERE documento_id = %s", (documento_id,))
@@ -370,7 +386,13 @@ def crear_consumidor():
         "log_level": 0,
         "error_cb": avisar,
     })
-    consumidor.subscribe([TOPIC])
+    def repartir(_, particiones):
+        print(f"Particiones asignadas: {sorted(p.partition for p in particiones) or 'ninguna'}")
+
+    def quitar(_, particiones):
+        print(f"Particiones retiradas: {sorted(p.partition for p in particiones)}")
+
+    consumidor.subscribe([TOPIC], on_assign=repartir, on_revoke=quitar)
     return consumidor
 
 

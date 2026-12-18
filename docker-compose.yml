@@ -193,7 +193,8 @@ services:
       args:
         UID: ${API_UID:-1001}
     image: neae-kafka
-    container_name: neae_consumidor_postgres
+    # sin container_name: así se pueden lanzar varios (docker compose up -d --scale
+    # consumidor-postgres=3). Como mucho trabaja uno por partición de neae.eventos (3).
     command: ["python", "kafka/consumidor_postgres.py"]
     depends_on:
       kafka-init:

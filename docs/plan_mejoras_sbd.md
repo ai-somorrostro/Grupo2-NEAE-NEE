@@ -2,7 +2,7 @@
 
 Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026).
 
-**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Falta la guía de dislexia (fallo 5). El resto es propuesta.
+**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 3 programada y medida (fallo 4): tres consumidores guardan el corpus en la mitad de tiempo; pendiente de la demostración en el servidor. Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Falta la guía de dislexia (fallo 5). El resto es propuesta.
 
 ## Resumen
 
@@ -190,13 +190,17 @@ Las capturas y los logs irían en `docs/evidencias_prefect/`, con un `evidencias
 - `casos_uso` tiene 1 partición a propósito: su consumidor escribe en un único archivo JSON.
 - Con un solo broker y réplica 1, las particiones dan paralelismo, no tolerancia a fallos.
 
-**Código necesario**
+**Hecho:** sin `container_name` (ya se puede usar `--scale`), el log dice qué particiones recibe cada consumidor y el fallo 4 está corregido. No solo bloqueaba la fila de `ejecucion`: también las de `fuente`, `licencia` y `dificultad`, que comparten muchos documentos.
 
-1. Quitar `container_name` de `consumidor-postgres`: con un nombre fijo, Docker no permite `--scale`.
-2. Arreglar el fallo 4: guardar el resultado de cada evento y calcular los contadores después, en lugar de bloquear la fila de `ejecucion`.
-3. Mostrar en el log qué particiones recibe cada consumidor.
+| Consumidores | Antes | Ahora |
+|---|---|---|
+| 1 | 0,82 s | 0,85 s |
+| 2 | 0,89 s | 0,54 s |
+| 3 | 0,93 s | 0,43 s |
 
-**Prueba:** `docker compose up -d --scale consumidor-postgres=3`, publicar un lote y medir el tiempo con 1, 2, 3 y 4 consumidores. Después, parar uno y ver cómo los demás heredan su partición.
+Tiempo en guardar los 128 documentos en PostgreSQL 16, mediana de 5 (`pruebas/medir_consumidores.py`).
+
+**Falta en el servidor:** `docker compose up -d --scale consumidor-postgres=4`, ver en los logs qué partición recibe cada uno (el cuarto, ninguna), parar uno y ver cómo los demás heredan la suya.
 
 ---
 
@@ -248,7 +252,7 @@ La tabla de problemas existe, pero está en el apartado 17 de una guía de 473 l
 |---|---|---|
 | 1 | Fallos 1, 2, 3, 6 y 7, guía de dislexia y reproceso de errores | Las evidencias de después dependen de esto |
 | 2 | Esquema: versiones, etapas, licencias y migración | Un solo cambio de base de datos en vez de tres |
-| 3 | Fallo 4 y varios consumidores | Necesita el esquema definitivo |
+| 3 | Fallo 4 y varios consumidores (hecho) | Necesita el esquema definitivo |
 | 4 | Euskera e informe de calidad | Obliga a rehacer vectores e índice y a evaluar |
 | 5 | Evidencias de Prefect, Kafka y PostgreSQL | Con el código terminado, para no repetir capturas |
 | 6 | README, documento de diseño y extensibilidad | Se escribe con los resultados reales |

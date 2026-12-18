@@ -433,3 +433,37 @@ def test_el_dataset_real_entero(bd, monkeypatch):
     assert verificacion.verificar(bd) == []
     assert bd.execute("SELECT count(*) FROM documento_version WHERE vigente_hasta IS NULL"
                       ).fetchone() == (len(sumas),)
+
+
+# =================================================================== varios consumidores a la vez
+@con_postgres
+def test_tres_consumidores_a_la_vez_guardan_todo_sin_duplicar(bd, monkeypatch):
+    """Como con docker compose --scale: cada uno con su conexión y su parte de los documentos."""
+    import threading
+    docs = consumo.Dataset()._cargar()
+    esquema = bd.execute("SELECT current_schema()").fetchone()[0]
+    conexiones = [psycopg.connect(URI, autocommit=True, options=f"-c search_path={esquema}")
+                  for _ in range(3)]
+    partes = [list(docs)[i::3] for i in range(3)]
+    fallos = []
+
+    def consumidor(i):
+        try:
+            dataset = consumo.Dataset()                # cada consumidor carga el suyo
+            for doc_id in partes[i]:
+                consumo.guardar(conexiones[i], dataset, evento(doc_id, docs[doc_id]["checksum"]))
+        except Exception as e:  # noqa: BLE001
+            fallos.append(e)
+
+    hilos = [threading.Thread(target=consumidor, args=(i,)) for i in range(3)]
+    for h in hilos:
+        h.start()
+    for h in hilos:
+        h.join()
+    for c in conexiones:
+        c.close()
+    assert fallos == []
+    assert bd.execute("SELECT count(*), docs_nuevos FROM ejecucion GROUP BY docs_nuevos").fetchall() == [(1, len(docs))]
+    assert bd.execute("SELECT count(*) FROM documento_version WHERE vigente_hasta IS NULL").fetchone() == (len(docs),)
+    for tabla, clave in (("fuente", "nombre"), ("licencia", "nombre"), ("dificultad", "codigo")):
+        assert bd.execute(f"SELECT count(*) = count(DISTINCT {clave}) FROM {tabla}").fetchone() == (True,)
