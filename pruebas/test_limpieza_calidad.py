@@ -157,3 +157,10 @@ def test_informe_avisa_de_euskera_pendiente_y_de_documentos_enteros_en_euskera()
     assert any("6 chunks en euskera sin traducir" in a for a in i["avisos"])
     assert any("d9 está casi entero en euskera" in a for a in i["avisos"])
     assert not any("d1 está" in a for a in i["avisos"])
+
+
+def test_si_la_traduccion_sale_en_euskera_no_propone_nada(tmp_path):
+    filas = R.actualizar(tmp_path / "e.csv", lambda texto: texto, chunks(CASTELLANO, SOLO_EUSKERA))
+    assert filas[0]["decision"] == "" and "decide a mano" in filas[0]["nota"]
+    d = L.marcar_descartes(chunks(CASTELLANO, SOLO_EUSKERA), euskera=L.leer_euskera(tmp_path / "e.csv"))
+    assert d["motivo_descarte"].to_list() == [None, "euskera_sin_traducir"]

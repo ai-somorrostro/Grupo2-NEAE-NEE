@@ -73,9 +73,10 @@ se quedan como están. Los que están **en euskera** los decide `config/euskera_
 python scripts/revisar_euskera.py --traducir   # traduce con qwen3.5 los que falten y propone
 ```
 
-Si la traducción coincide en un 60 % de sus palabras con un chunk en castellano del mismo
+Si la traducción coincide en un 50 % de sus palabras con un chunk en castellano del mismo
 documento, propone `descartar` (la carta ya está en castellano justo al lado); si no, `traducir`,
-y el 04 usa la traducción (`traducido = true`; el original queda en `texto_original`). Revisa
+y el 04 usa la traducción (`traducido = true`; el original queda en `texto_original`). Si qwen
+devuelve el texto en euskera, no propone nada y hay que decidirlo a mano. Revisa
 las propuestas, corrige la traducción si hace falta y pon tu nombre en `revisado_por`: esas filas
 ya no se tocan. El flow hace lo mismo sin ayuda en la tarea `04.1b euskera` cuando Ollama responde.
 Un chunk en euskera sin fila en el CSV se descarta (`euskera_sin_traducir`) y sale como aviso.

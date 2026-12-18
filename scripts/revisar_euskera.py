@@ -11,7 +11,8 @@ Prepara config/euskera_chunks.csv, que dice al paso 04 qué hacer con cada chunk
 
 Con --traducir, traduce los que no tienen traducción y propone la decisión: si la traducción
 se parece mucho a un chunk en castellano del mismo documento (MIN_PARECIDO de sus palabras),
-propone descartar y dice cuál; si no, traducir. Las filas con revisado_por no se tocan, y
+propone descartar y dice cuál; si no, traducir. Si la traducción ha salido en euskera (qwen a
+veces devuelve el texto casi igual), no propone nada: hay que decidirlo a mano. Las filas con revisado_por no se tocan, y
 tampoco las traducciones ya hechas: se puede corregir una a mano y volver a lanzarlo.
 
 Los chunks se identifican por la huella de su texto, no por el chunk_id, que cambia si se
@@ -28,7 +29,7 @@ import re
 
 RAIZ = Path(__file__).resolve().parent.parent
 COLUMNAS = ["huella", "chunk_id", "decision", "nota", "texto_euskera", "traduccion", "revisado_por"]
-MIN_PARECIDO = 0.6
+MIN_PARECIDO = 0.5          # los repetidos de verdad salen al 52-65 %; los demás, al 36 % o menos
 
 
 def modulo(nombre):
@@ -53,6 +54,13 @@ def parecido(traduccion, castellanos, L):
     return mejor
 
 
+def sigue_en_euskera(texto, L):
+    """La traducción tiene tanto euskera como un chunk en euskera."""
+    t = texto.lower()
+    eu, es = len(re.findall(L.EUSKERA, t)), len(re.findall(L.CASTELLANO, t))
+    return eu >= L.MIN_PALABRAS_EUSKERA and eu / (eu + es) >= L.MIN_PROPORCION_EU
+
+
 def actualizar(ruta=None, traducir=None, chunks=None):
     """
     Rehace el CSV con los chunks en euskera actuales. traducir: función texto -> traducción
@@ -69,7 +77,9 @@ def actualizar(ruta=None, traducir=None, chunks=None):
         f.update(huella=h, chunk_id=c["chunk_id"], texto_euskera=c["texto_original"])
         if traducir and not f["revisado_por"] and not f["traduccion"].strip():
             f["traduccion"] = traducir(c["texto"]).strip()
-        if f["traduccion"].strip() and not f["revisado_por"] and f["decision"] in ("", "traducir", "descartar"):
+        if f["traduccion"].strip() and not f["revisado_por"] and sigue_en_euskera(f["traduccion"], L):
+            f.update(decision="", nota="la traducción ha salido en euskera: decide a mano")
+        elif f["traduccion"].strip() and not f["revisado_por"] and f["decision"] in ("", "traducir", "descartar"):
             castellanos = [(o["chunk_id"], o["texto"]) for o in df.filter(
                 (df["doc_id"] == c["doc_id"]) & (df["idioma"] != "eu")).to_dicts()]
             cid, p = parecido(f["traduccion"], castellanos, L)
