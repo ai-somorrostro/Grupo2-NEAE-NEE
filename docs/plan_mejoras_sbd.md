@@ -1,8 +1,19 @@
 # Planteamiento: mejoras de SBD
 
-Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026).
+Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026). Actualizado el 18/12/2026 con lo hecho.
 
-**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 3 programada y medida (fallo 4): tres consumidores guardan el corpus en la mitad de tiempo; pendiente de la demostración en el servidor. Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Fase 4 hecha y aplicada en el servidor el 18/12 (2.871 chunks; 5 documentos con versión 2 en PostgreSQL). Fase 5 empezada: evidencias en `docs/evidencias_sbd/` y medición de PostgreSQL con volumen. Falta la guía de dislexia (fallo 5). El resto es propuesta.
+**Estado a 18/12/2026:** las 6 fases están hechas y en `develop` (pull request #99). Las pruebas se han hecho en el servidor con los servicios reales, y las evidencias están en [`docs/evidencias_sbd/evidencias.md`](evidencias_sbd/evidencias.md), con los logs en `docs/evidencias_sbd/logs/`.
+
+| Criterio | Hecho | Evidencia | Queda |
+|---|---|---|---|
+| 1. Diseño | Versiones de cada documento en PostgreSQL, reproceso de `neae.errores`, verificación y reparación (`verificar_postgres.py --reparar`); fallos 1, 2, 3, 6, 7, 8 y 9 corregidos con pruebas | `logs/04_postgres_reparar.txt`, `logs/05_postgres_versiones.txt`, `pruebas/test_kafka_postgres.py` | El registro de fuentes con interfaz común no se programa (1.3, explicado) |
+| 2. Polars | Idioma por chunk, euskera traducido o descartado con revisión humana, informe de calidad con avisos, descartes con `doc_id` | `logs/01_euskera_revision.txt`, `data/reports/calidad_dataset.md` | Guía de dislexia (fallo 5): falta el PDF original |
+| 3. Prefect | Reintentos, recuperación sin repetir trabajo y «nada que hacer» con fallos reales: Elasticsearch, archivos perdidos (58 páginas reconvertidas) y GPU sin memoria | `logs/02`, `03`, `06` y `07` | Pruebas provocadas de Kafka caído durante la publicación y de PDF roto |
+| 4. Kafka | 4 consumidores con 3 particiones (el cuarto en reserva), rebalanceo en ~8 s al parar uno, `LAG 0`; fallo de `SIGTERM` encontrado y corregido | `logs/08_kafka_varios_consumidores.txt`, `pruebas/resultados/consumidores_paralelo.md` | — |
+| 5. PostgreSQL | Etapas N:M, licencias, versiones; 100.000 documentos medidos con y sin índices | `pruebas/resultados/postgres_volumen.md` | Revisar a mano las etapas y licencias del catálogo |
+| 6. Documentación | Resolución de problemas (15 casos reales) y comprobación de una instalación en el README; cómo añadir fuente, formato o campo; versiones fijadas | `README.md`, `scripts/README.md`, `requirements-servidor.txt` | — |
+
+El resto del documento es el planteamiento del 17/12; cada apartado indica lo hecho.
 
 ## Resumen
 
@@ -104,7 +115,7 @@ Hoy el scraping de Inklusiogunea está escrito dentro del flow, y los formatos a
 
 | Característica | Dato real | Decisión |
 |---|---|---|
-| Volumen | 131 documentos incluidos, 3.452 chunks | Troceo y limpieza completos en cada ejecución; conversión y vectores, incrementales |
+| Volumen | 131 documentos incluidos (128 con texto en el dataset), 3.191 chunks troceados y 2.871 tras limpiar (18/12) | Troceo y limpieza completos en cada ejecución; conversión y vectores, incrementales |
 | Frecuencia de cambio | La web cambia poco | Scraping cada 7 días y pipeline cada noche |
 | Formato | 69 PDF, 58 páginas web, 24 imágenes, 8 Word | Docling, con OCR o modelo de visión cuando hace falta |
 | Idioma | Castellano, con documentos y formularios en euskera | Traducción local de documentos enteros |
@@ -184,6 +195,8 @@ El comportamiento ya está programado; faltan las pruebas. En `data/reports/ejec
 | Elasticsearch caído | `ES_URL` a un puerto cerrado, solo en esa ejecución | Kafka se publica igualmente y el flow termina en `Failed` |
 | Nada que hacer | Dos ejecuciones seguidas | La segunda termina con «sin cambios» |
 
+**Hecho (18/12):** las evidencias salieron de fallos reales, que valen más que uno provocado, y están en [`docs/evidencias_sbd/`](evidencias_sbd/evidencias.md). Elasticsearch: `Failed` por el alias `neae-chunks` y recuperación en la ejecución siguiente (logs 02 y 03). Archivos perdidos: el flow fallaba cada noche porque `conversion.csv` daba por convertidos documentos sin archivo; ahora reconvierte las 58 páginas (log 06). GPU sin memoria: un reintento a los 60 s y `Failed` (log 06). Recuperación: la ejecución siguiente no repite la conversión, publica en Kafka lo pendiente y termina en `Completed`; la de después no tiene nada que hacer (log 07). **Queda:** Kafka caído justo durante la publicación (la prueba se paró antes, por la GPU) y el PDF roto.
+
 Las capturas y los logs irían en `docs/evidencias_prefect/`, con un `evidencias.md` como el de ELK. Hay que usar una copia de prueba de los datos, no los del servidor, y avisar al grupo antes de parar Kafka, porque lo comparten los casos de aula.
 
 ---
@@ -210,7 +223,7 @@ Las capturas y los logs irían en `docs/evidencias_prefect/`, con un `evidencias
 
 Tiempo en guardar los 128 documentos en PostgreSQL 16, mediana de 5 (`pruebas/medir_consumidores.py`).
 
-**Falta en el servidor:** `docker compose up -d --scale consumidor-postgres=4`, ver en los logs qué partición recibe cada uno (el cuarto, ninguna), parar uno y ver cómo los demás heredan la suya.
+**Hecho en el servidor (18/12):** con `--scale consumidor-postgres=4`, las particiones 0, 1 y 2 van a tres consumidores y el cuarto queda en reserva. Al parar uno, su partición tardaba 45 s en pasar a otro porque el consumidor no atendía `SIGTERM` ni hacía `close()`. Corregido: ahora pasa en ~8 s, con `LAG 0`. Ver [`logs/08_kafka_varios_consumidores.txt`](evidencias_sbd/logs/08_kafka_varios_consumidores.txt).
 
 ---
 
@@ -275,8 +288,8 @@ Ningún archivo de `kafka/`, `postgres/` o `pipeline/` se toca en `feature/agent
 
 ## Decisiones pendientes
 
-1. **Fecha límite** para entregar las mejoras.
-2. **Euskera**: ¿traducir los chunks, como se propone, o conservarlos en euskera con su etiqueta?
+1. ~~**Fecha límite** para entregar las mejoras.~~ Entregadas el 18/12 (pull request #99).
+2. ~~**Euskera**~~: se traducen o descartan con revisión humana (`config/euskera_chunks.csv`).
 3. **Etapas y licencias**: ¿quién las revisa a mano?
 4. **Guía de dislexia**: ¿quién tiene el PDF original?
-5. **Servidor**: ¿cuándo se pueden hacer las pruebas que paran Kafka y PostgreSQL?
+5. ~~**Servidor**~~: pruebas hechas el 18/12.
