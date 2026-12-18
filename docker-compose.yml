@@ -110,7 +110,7 @@ services:
       retries: 10
 
   kafka-ui:
-    image: ghcr.io/kafbat/kafka-ui:latest
+    image: ghcr.io/kafbat/kafka-ui@sha256:c0585fdfed6a9b8adedc3b0965113d4a84f292d61e58a2c7dcc603394defb7d1   # fijada por huella (era latest, 20/11/2026)
     container_name: neae_kafka_ui
     depends_on:
       kafka:
@@ -122,7 +122,7 @@ services:
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
 
   adminer:
-    image: adminer:latest
+    image: adminer@sha256:ca19a3992ca910769482874ddea3420da330232d29b36586ee3a78e0766dbfa5   # fijada por huella (era latest, 08/12/2026)
     container_name: neae_adminer
     depends_on:
       - postgres

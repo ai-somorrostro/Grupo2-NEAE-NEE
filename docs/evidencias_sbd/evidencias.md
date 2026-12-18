@@ -27,6 +27,14 @@ Elasticsearch, Kafka y PostgreSQL.
 | Prefect: reintento ante un fallo de recursos | La GPU sin memoria libre (chatbot, API y Ollama en marcha): un reintento a los 60 s y `Failed` | [06_flow_archivos_perdidos_y_gpu.txt](logs/06_flow_archivos_perdidos_y_gpu.txt) |
 | Prefect y Kafka: recuperación sin repetir trabajo | La ejecución siguiente no vuelve a convertir, publica en Kafka lo pendiente y termina en `Completed`; la de después no tiene nada que hacer | [07_flow_recuperacion_kafka.txt](logs/07_flow_recuperacion_kafka.txt) |
 
+## 18/12/2026 · Kafka con varios consumidores en el servidor
+
+| Criterio | Evidencia | Archivo |
+|---|---|---|
+| Kafka: escalar consumidores | `--scale consumidor-postgres=4`: las particiones 0, 1 y 2 van a tres consumidores distintos y el cuarto queda en espera | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
+| Kafka: sin pérdidas | `LAG 0` en las tres particiones antes, durante y después | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
+| Kafka: fallo encontrado y corregido | Al parar un consumidor su partición tardaba 45 s en pasar a otro: no atendía `SIGTERM` y no hacía `close()`. Corregido | [08_kafka_varios_consumidores.txt](logs/08_kafka_varios_consumidores.txt) |
+
 ## PostgreSQL con volumen
 
 Con 128 documentos PostgreSQL lee las tablas enteras y los índices no se notan. Con datos

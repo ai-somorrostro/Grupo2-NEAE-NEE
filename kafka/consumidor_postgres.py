@@ -37,6 +37,7 @@ from pathlib import Path
 import argparse
 import json
 import os
+import signal
 import sys
 import time
 
@@ -401,6 +402,14 @@ if __name__ == "__main__":
     parser.add_argument("--hasta-vaciar", action="store_true",
                         help="procesar lo pendiente y terminar (si no llega nada en 10 s)")
     a = parser.parse_args()
+
+    def parar(*_):
+        raise KeyboardInterrupt
+
+    # docker stop manda SIGTERM. Sin esto el proceso (PID 1 en el contenedor) no lo atiende: Docker lo
+    # mata a los 10 s sin close() y Kafka tarda 45 s (session.timeout) en dar su partición a otro.
+    # Con close() el consumidor deja el grupo al momento y el rebalanceo es inmediato.
+    signal.signal(signal.SIGTERM, parar)
     consumidor = crear_consumidor()
     try:
         ejecutar(consumidor, Producer({"bootstrap.servers": BOOTSTRAP, "acks": "all",
