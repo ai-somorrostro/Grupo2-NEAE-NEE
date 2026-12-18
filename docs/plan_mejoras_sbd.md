@@ -2,7 +2,7 @@
 
 Qué falta para responder a cada comentario del profesor, comprobado sobre el código y los datos del repositorio (rama `develop`, 17/12/2026).
 
-**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 2 programada y ensayada con los 128 documentos (fallos 8 y 9), pendiente de migrar el servidor. Falta la guía de dislexia (fallo 5). El resto es propuesta.
+**Estado:** fase 1 hecha y comprobada en el servidor con Kafka real (fallos 1, 2, 3, 6 y 7). Fase 2 hecha y migrada en el servidor el 18/12 (fallos 8 y 9): 128 documentos actualizados, 0 diferencias, y los 128 mensajes de Kafka siguen ahí después de recrear Kafka y Zookeeper. Falta la guía de dislexia (fallo 5). El resto es propuesta.
 
 ## Resumen
 
