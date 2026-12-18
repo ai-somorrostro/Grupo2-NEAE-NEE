@@ -12,9 +12,17 @@ Limpieza e integración de los chunks con Polars, en las 5 fases del enunciado:
 Entrada:  data/chunks/chunks.json                 (paso 03)
           data/reports/inventario.csv             (paso 01)
           config/diccionario_necesidades.csv
+          config/euskera_chunks.csv               (qué hacer con cada chunk en euskera, ver abajo)
 Salida:   data/clean/chunks_limpios.json          (dataset final para embeddings / Elasticsearch)
           data/reports/chunks_descartados.json    (los eliminados, con su motivo)
           data/reports/limpieza_resumen.csv       (cuántos se quitan por cada motivo)
+          data/reports/calidad_dataset.json/.md   (informe de calidad, comparado con el anterior)
+
+Idioma: cada chunk lleva idioma = es, eu o mixto. Los mixtos (formularios bilingües) se quedan
+tal cual. Los que están en euskera se traducen, o se quitan si su contenido ya está en castellano
+en el mismo documento: lo decide config/euskera_chunks.csv, que prepara (y traduce con qwen)
+scripts/revisar_euskera.py. Uno en euskera que no esté en ese archivo se descarta con el motivo
+euskera_sin_traducir y el informe de calidad lo avisa.
 
 Uso:      python scripts/04_limpiar.py
           python scripts/04_limpiar.py --sin-tokenizador   (cuenta tokens aproximados, sin descargar nada)
@@ -36,6 +44,8 @@ DICCIONARIO = RAIZ / "config" / "diccionario_necesidades.csv"
 SALIDA = RAIZ / "data" / "clean" / "chunks_limpios.json"
 DESCARTADOS = RAIZ / "data" / "reports" / "chunks_descartados.json"
 RESUMEN = RAIZ / "data" / "reports" / "limpieza_resumen.csv"
+CALIDAD = RAIZ / "data" / "reports" / "calidad_dataset.json"
+EUSKERA_CSV = RAIZ / "config" / "euskera_chunks.csv"
 
 MODELO_EMB = "google/embeddinggemma-2"   # el mismo que en el 03 y el 05
 MAX_TOKENS = 512
@@ -54,6 +64,12 @@ MIN_DOCS_MEMBRETE = 3          # el mismo texto corto en 3+ documentos = membret
 MAX_PALABRAS_MEMBRETE = 25
 MIN_COBERTURA_IMAGEN = 0.8     # % de palabras de un chunk de imagen que ya están en el texto
 MIN_SOLAPE_IMAGENES = 0.7      # parecido entre dos chunks de imagen del mismo documento
+MIN_PALABRAS_EUSKERA = 2       # menos palabras vascas frecuentes = castellano
+MIN_PROPORCION_EU = 0.8        # 80 %+ de las palabras frecuentes en euskera = chunk en euskera
+MIN_PROPORCION_MIXTO = 0.3     # 30-80 % = mixto (formularios y cartas bilingües): se queda
+# Avisos del informe de calidad, respecto a la ejecución anterior
+MAX_SUBIDA_DESCARTE = 3        # puntos de % de chunks descartados
+MAX_BAJADA_CHUNKS = 0.10       # 10 % menos de chunks
 
 # Relleno de puntos: 4 o más puntos seguidos (con o sin espacios) o puntos suspensivos "……"
 RELLENO = r"(?:\.[ \t]*){4,}|…{2,}"
@@ -71,7 +87,8 @@ CASTELLANO = (r"\b(el|la|los|las|de|del|que|y|en|por|con|para|una|un|se|al|es|so
               r"su|sus|como|más|o|no)\b")
 
 # Orden de prioridad: si un chunk cumple varios motivos, se anota el primero
-MOTIVOS = ["vacio", "sin_texto", "indice", "creditos", "bibliografia", "membrete", "euskera",
+MOTIVOS = ["vacio", "sin_texto", "indice", "creditos", "bibliografia", "membrete",
+           "ya_en_castellano", "euskera_sin_traducir",
            "muy_corto", "duplicado", "imagen_ya_en_texto", "imagen_solapada"]
 
 
@@ -98,6 +115,35 @@ def normalizar(texto):
     t = unicodedata.normalize("NFKD", texto.lower())
     t = "".join(c for c in t if not unicodedata.combining(c))
     return " ".join(re.findall(r"[a-z0-9ñ]+", t))
+
+
+def huella(texto):
+    """Identifica un texto aunque cambie su chunk_id (si se vuelve a trocear el documento)."""
+    import hashlib
+    return hashlib.sha256(normalizar(texto).encode("utf-8")).hexdigest()[:16]
+
+
+def idioma():
+    """es / eu / mixto, contando palabras frecuentes de cada idioma (columnas n_euskera y n_castellano)."""
+    eu, es = pl.col("n_euskera"), pl.col("n_castellano")
+    proporcion = eu / (eu + es).clip(lower_bound=1)
+    return (pl.when((eu >= MIN_PALABRAS_EUSKERA) & (proporcion >= MIN_PROPORCION_EU)).then(pl.lit("eu"))
+              .when((eu >= MIN_PALABRAS_EUSKERA) & (proporcion >= MIN_PROPORCION_MIXTO)).then(pl.lit("mixto"))
+              .otherwise(pl.lit("es")))
+
+
+def leer_euskera(ruta=None):
+    """config/euskera_chunks.csv -> {huella: fila}. Comprueba que las decisiones son válidas."""
+    ruta = ruta or EUSKERA_CSV
+    if not ruta.exists():
+        return {}
+    filas = pl.read_csv(ruta, infer_schema_length=0).fill_null("").to_dicts()
+    malas = [f["chunk_id"] for f in filas
+             if f["decision"] not in ("", "traducir", "descartar", "conservar")
+             or (f["decision"] == "traducir" and not f["traduccion"].strip())]
+    if malas:
+        raise ValueError(f"{ruta.name}: decisión no válida o traducción vacía en {malas}")
+    return {f["huella"]: f for f in filas}
 
 
 def quitar_repeticiones(texto):
@@ -133,12 +179,17 @@ def con_indicadores(df):
         # % de letras y números entre los caracteres visibles (los huecos ___ no cuentan)
         (pl.col("texto").str.count_matches(r"[\p{L}\p{N}]")
          / pl.col("texto").str.count_matches(r"[^\s_]").clip(lower_bound=1)).alias("pct_alfanumerico"),
-        pl.col("texto").str.to_lowercase().str.count_matches(EUSKERA).alias("n_euskera"),
-        pl.col("texto").str.to_lowercase().str.count_matches(CASTELLANO).alias("n_castellano"),
-    )
+        # sin las direcciones web: hezkuntza.ejgv.euskadi.eus no hace vasco un chunk
+        _sin_urls().str.count_matches(EUSKERA).alias("n_euskera"),
+        _sin_urls().str.count_matches(CASTELLANO).alias("n_castellano"),
+    ).with_columns(idioma().alias("idioma"))
     # Membrete: mismo texto corto en varios documentos distintos
     docs_por_texto = df.group_by("texto_norm").agg(pl.col("doc_id").n_unique().alias("n_docs_mismo_texto"))
     return df.join(docs_por_texto, on="texto_norm", how="left")
+
+
+def _sin_urls():
+    return pl.col("texto").str.to_lowercase().str.replace_all(r"(?:https?://|www\.)\S+", " ")
 
 
 def _es_indice():
@@ -161,7 +212,8 @@ def explorar(df):
         f"menos de {MIN_ALFANUMERICO:.0%} alfanumérico": d.filter(pl.col("pct_alfanumerico") < MIN_ALFANUMERICO).height,
         "sección de bibliografía": d.filter(pl.col("secciones").str.contains(r"(?i)bibliograf|referencias|webgraf")).height,
         "con ISBN / depósito legal": d.filter(pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal")).height,
-        "más euskera que castellano": d.filter(pl.col("n_euskera") > pl.col("n_castellano")).height,
+        "en euskera": d.filter(pl.col("idioma") == "eu").height,
+        "mezcla de euskera y castellano": d.filter(pl.col("idioma") == "mixto").height,
         f"texto repetido en {MIN_DOCS_MEMBRETE}+ documentos": d.filter(pl.col("n_docs_mismo_texto") >= MIN_DOCS_MEMBRETE).height,
         "texto duplicado exacto": d.filter(pl.col("texto_norm").is_duplicated()).height,
         "con repeticiones de Canva": d.filter(pl.col("texto").map_elements(
@@ -234,16 +286,23 @@ def _imagenes_redundantes(df):
     return motivos
 
 
-def marcar_descartes(df):
-    """Añade la columna motivo_descarte (null = el chunk se queda)."""
+def marcar_descartes(df, euskera=None):
+    """Añade la columna motivo_descarte (null = el chunk se queda) y traduce los chunks en
+    euskera que tienen traducción en config/euskera_chunks.csv (columna traducido)."""
+    euskera = leer_euskera() if euskera is None else euskera
     d = con_indicadores(df)
+    d = d.with_columns(pl.col("texto_original").map_elements(huella, return_dtype=pl.String).alias("huella"))
+    decision = (pl.col("huella").replace_strict({h: f["decision"] for h, f in euskera.items()},
+                                                default="", return_dtype=pl.String))
+    en_euskera = pl.col("idioma") == "eu"
     d = d.with_columns(
         (pl.col("texto_norm") == "").alias("_vacio"),
         (pl.col("pct_alfanumerico") < MIN_ALFANUMERICO).alias("_sin_texto"),
         _es_indice().alias("_indice"),
         pl.col("texto").str.contains(r"(?i)isbn|dep[oó]sito legal|d\.\s?l\.\s|©").alias("_creditos"),
         pl.col("secciones").str.contains(r"(?i)bibliograf|referencias bibl|webgraf").alias("_bibliografia"),
-        ((pl.col("n_euskera") > pl.col("n_castellano")) & (pl.col("n_euskera") >= 2)).alias("_euskera"),
+        (en_euskera & (decision == "descartar")).alias("_ya_en_castellano"),
+        (en_euskera & ~decision.is_in(["traducir", "conservar", "descartar"])).alias("_euskera_sin_traducir"),
         ((pl.col("n_docs_mismo_texto") >= MIN_DOCS_MEMBRETE)
          & (pl.col("palabras") <= MAX_PALABRAS_MEMBRETE)).alias("_membrete"),
         ((pl.col("palabras") < MIN_PALABRAS)
@@ -259,7 +318,15 @@ def marcar_descartes(df):
     motivo = pl.lit(None, dtype=pl.String)
     for m in reversed(MOTIVOS):                       # el primero de la lista gana
         motivo = pl.when(pl.col(f"_{m}")).then(pl.lit(m)).otherwise(motivo)
-    return d.with_columns(motivo.alias("motivo_descarte")).drop([f"_{m}" for m in MOTIVOS])
+    traducciones = {h: f["traduccion"] for h, f in euskera.items() if f["decision"] == "traducir"}
+    traducir = en_euskera & (decision == "traducir")
+    return d.with_columns(
+        motivo.alias("motivo_descarte"),
+        pl.when(traducir).then(pl.col("huella").replace_strict(traducciones, default=None,
+                                                                return_dtype=pl.String))
+          .otherwise(pl.col("texto")).alias("texto"),
+        traducir.alias("traducido"),
+    ).drop([f"_{m}" for m in MOTIVOS])
 
 
 def separar(df):
@@ -358,7 +425,9 @@ def unir_pequenos(df, contar_tokens):
                         else (actual["texto"], actual["texto_original"], None)
                     t2, o2, ultimo = con_titulo(f, secciones, ultimo)
                 junto = dict(actual, secciones=secciones, _ultimo_titulo=ultimo,
-                             texto=t1 + "\n" + t2, texto_original=o1 + "\n" + o2)
+                             texto=t1 + "\n" + t2, texto_original=o1 + "\n" + o2,
+                             idioma=actual["idioma"] if actual["idioma"] == f["idioma"] else "mixto",
+                             traducido=actual["traducido"] or f["traducido"])
                 junto["_tok"] = tokens(junto)
                 if junto["_tok"] <= MAX_TOKENS_UNION:
                     junto["paginas"] = sorted(set((actual["paginas"] or []) + (f["paginas"] or [])))
@@ -387,9 +456,11 @@ def deshacer_si_se_pasa(df, contar_tokens, max_tokens=MAX_TOKENS):
     def contexto(sec, txt):
         return (sec.replace(" > ", "\n") + "\n" + txt) if sec else txt
 
-    filas = df.select("chunk_id", "secciones", "texto", "texto_original", "chunks_unidos").to_dicts()
-    deshacer = {f["chunk_id"] for f in filas
+    filas = df.select("chunk_id", "secciones", "texto", "texto_original", "chunks_unidos",
+                      "traducido").to_dicts()
+    deshacer = {f["chunk_id"] for f in filas      # una traducción no se cambia por el euskera
                 if f["texto"] != f["texto_original"] and len(f["chunks_unidos"] or []) == 1
+                and not f["traducido"]
                 and contar_tokens(contexto(f["secciones"], f["texto"])) > max_tokens}
     if deshacer:
         print(f"   corrección deshecha en {len(deshacer)} chunks que se pasaban de {max_tokens} tokens")
@@ -423,7 +494,7 @@ def finalizar(df, contar_tokens):
                 "tipo_necesidad", "nombre_necesidad", "subtipo", "tipo_documento", "organismo",
                 "publico", "sensible", "secciones", "paginas", "texto", "texto_contexto", "n_tokens",
                 "imagen", "modo_imagen", "grupo", "parte", "partes_total", "anterior", "siguiente",
-                "texto_modificado", "chunks_unidos"]
+                "texto_modificado", "chunks_unidos", "idioma", "traducido"]
     return df.select(columnas)
 
 
@@ -444,11 +515,107 @@ def validar(df, max_tokens=MAX_TOKENS):
     return problemas
 
 
+def informe_calidad(final, descartados, inventario=None, anterior=None):
+    """
+    Cómo ha quedado el dataset: tamaño de los chunks, cobertura por necesidad y fuente, documentos
+    sin chunks, descartes por motivo e idioma. Compara con la ejecución anterior y añade avisos
+    si algo cambia de golpe (no para el flow: los cambios pueden ser buscados).
+    """
+    total = final.height + descartados.height
+    tokens = final["n_tokens"]
+    incluidos = set()
+    if inventario is not None:
+        inv = inventario.filter(pl.col("decision") == "incluir") if "decision" in inventario.columns else inventario
+        incluidos = set(inv["doc_id"].to_list())
+    con_chunks = set(final["doc_id"].to_list())
+
+    def por(columna):
+        return {k or "sin_dato": n for k, n in final.group_by(columna).len().sort("len", descending=True).rows()}
+
+    informe = {
+        "fecha": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+        "chunks": final.height,
+        "documentos": len(con_chunks),
+        "descartados": descartados.height,
+        "pct_descartado": round(100 * descartados.height / max(total, 1), 2),
+        "descartes_por_motivo": {k: n for k, n in descartados.group_by("motivo_descarte").len()
+                                 .sort("len", descending=True).rows()},
+        "tokens": {"min": tokens.min(), "p5": int(tokens.quantile(0.05)), "mediana": int(tokens.median()),
+                   "p95": int(tokens.quantile(0.95)), "max": tokens.max(),
+                   "menos_de_50": final.filter(pl.col("n_tokens") < 50).height},
+        "por_necesidad": por("tipo_necesidad"),
+        "por_fuente": por("organismo"),
+        "idioma": por("idioma"),
+        "traducidos": final.filter(pl.col("traducido")).height,
+        "documentos_sin_chunks": sorted(incluidos - con_chunks),
+    }
+    avisos = []
+    if informe["descartes_por_motivo"].get("euskera_sin_traducir"):
+        avisos.append(f"{informe['descartes_por_motivo']['euskera_sin_traducir']} chunks en euskera sin "
+                      "traducir: python scripts/revisar_euskera.py --traducir")
+    todos = pl.concat([final.select("doc_id", "idioma"), descartados.select("doc_id", "idioma")])
+    for doc_id, n, eu in (todos.group_by("doc_id").agg(pl.len(), (pl.col("idioma") == "eu").sum())
+                          .filter(pl.col("idioma") * 2 > pl.col("len")).sort("doc_id").rows()):
+        avisos.append(f"el documento {doc_id} está casi entero en euskera ({eu} de {n} chunks): "
+                      "tradúcelo entero con scripts/02d_traducir_euskera.py")
+    if anterior:
+        if informe["pct_descartado"] - anterior.get("pct_descartado", 0) > MAX_SUBIDA_DESCARTE:
+            avisos.append(f"se descarta el {informe['pct_descartado']} % de los chunks; "
+                          f"la vez anterior, el {anterior['pct_descartado']} %")
+        if informe["chunks"] < anterior.get("chunks", 0) * (1 - MAX_BAJADA_CHUNKS):
+            avisos.append(f"hay {informe['chunks']} chunks; la vez anterior, {anterior['chunks']}")
+        perdidas = [k for k in anterior.get("por_necesidad", {}) if k not in informe["por_necesidad"]]
+        if perdidas:
+            avisos.append(f"necesidades que se han quedado sin chunks: {', '.join(perdidas)}")
+        nuevos = sorted(set(informe["documentos_sin_chunks"]) - set(anterior.get("documentos_sin_chunks", [])))
+        if nuevos:
+            avisos.append(f"documentos que se han quedado sin chunks: {', '.join(nuevos)}")
+    informe["avisos"] = avisos
+    return informe
+
+
+def informe_markdown(informe):
+    def tabla(titulo, datos):
+        return f"| {titulo} | Chunks |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in datos.items())
+    t = informe["tokens"]
+    avisos = "\n".join(f"- ⚠ {a}" for a in informe["avisos"]) or "- Ninguno"
+    return f"""# Calidad del dataset ({informe['fecha']})
+
+**{informe['chunks']} chunks** de {informe['documentos']} documentos. Descartados {informe['descartados']} \
+({informe['pct_descartado']} %). Traducidos del euskera: {informe['traducidos']}.
+
+## Avisos
+{avisos}
+
+## Tamaño (tokens)
+Mínimo {t['min']} · p5 {t['p5']} · mediana {t['mediana']} · p95 {t['p95']} · máximo {t['max']} · \
+menos de 50: {t['menos_de_50']}
+
+{tabla("Descartados por motivo", informe["descartes_por_motivo"])}
+
+{tabla("Necesidad", informe["por_necesidad"])}
+
+{tabla("Fuente", informe["por_fuente"])}
+
+{tabla("Idioma", informe["idioma"])}
+
+Documentos incluidos sin ningún chunk: {', '.join(informe['documentos_sin_chunks']) or 'ninguno'}
+"""
+
+
 def guardar(limpios, descartados):
     for ruta in (SALIDA, DESCARTADOS, RESUMEN):
         ruta.parent.mkdir(parents=True, exist_ok=True)
+    anterior = json.loads(CALIDAD.read_text(encoding="utf-8")) if CALIDAD.exists() else None
+    informe = informe_calidad(limpios, descartados,
+                              pl.read_csv(INVENTARIO) if INVENTARIO.exists() else None, anterior)
+    CALIDAD.write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding="utf-8")
+    CALIDAD.with_suffix(".md").write_text(informe_markdown(informe), encoding="utf-8")
+    for aviso in informe["avisos"]:
+        print("   AVISO:", aviso)
     SALIDA.write_text(json.dumps(limpios.to_dicts(), ensure_ascii=False, indent=1), encoding="utf-8")
-    cols = ["chunk_id", "documento", "origen", "secciones", "motivo_descarte", "texto_original"]
+    cols = ["chunk_id", "doc_id", "documento", "origen", "secciones", "idioma", "motivo_descarte",
+            "texto_original"]
     DESCARTADOS.write_text(json.dumps(descartados.select(cols).to_dicts(), ensure_ascii=False, indent=1),
                            encoding="utf-8")
     resumen = (descartados.group_by("motivo_descarte").len()

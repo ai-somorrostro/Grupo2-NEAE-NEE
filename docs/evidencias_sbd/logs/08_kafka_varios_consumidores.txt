@@ -1,0 +1,41 @@
+# 18/12/2026 · ~/docker · consumidor-postgres reconstruido con el código de la fase 3
+# docker compose -p grupo2-neae-nee up -d --no-deps --scale consumidor-postgres=4 consumidor-postgres
+
+# 4 consumidores en el grupo neae-postgres, 3 particiones: cada partición la lleva uno y el cuarto espera
+consumidor-postgres-4  | 2026-12-18T11:40:15.598489912Z Particiones asignadas: [2]
+consumidor-postgres-1  | 2026-12-18T11:40:15.598499166Z Particiones asignadas: [1]
+consumidor-postgres-2  | 2026-12-18T11:40:15.599110682Z Particiones asignadas: [0]
+consumidor-postgres-3  | 2026-12-18T11:40:15.598494169Z Particiones asignadas: ninguna
+
+# kafka-consumer-groups --describe --group neae-postgres: tres consumidores distintos y nada pendiente
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG   CONSUMER-ID                                  HOST
+neae-postgres   neae.eventos    1          78              78              0     rdkafka-1aa37292-a380-4260-89c3-9fee6addd24a /172.19.0.6
+neae-postgres   neae.eventos    2          106             106             0     rdkafka-48f5cf64-3560-48d0-b82a-5e2f5f71a69e /172.19.0.10
+neae-postgres   neae.eventos    0          77              77              0     rdkafka-08108ef4-5cba-4dc0-b541-5d7713d89ef1 /172.19.0.9
+
+# docker stop grupo2-neae-nee-consumidor-postgres-1 (tenía la partición 1) y 30 s después:
+# la partición 1 SIGUE asignada al consumidor parado (1aa37292). Hallazgo: el consumidor no atendía
+# SIGTERM, así que no hacía close() y Kafka esperaba los 45 s de session.timeout para repartir.
+# Corregido en kafka/consumidor_postgres.py (SIGTERM -> close(): deja el grupo al momento).
+neae-postgres   neae.eventos    1          78              78              0     rdkafka-1aa37292-a380-4260-89c3-9fee6addd24a /172.19.0.6
+
+# Vuelta a 1 consumidor (--scale consumidor-postgres=1): LAG 0 en las 3 particiones, ningún mensaje perdido
+neae-postgres   neae.eventos    0          77              77              0
+neae-postgres   neae.eventos    1          78              78              0
+neae-postgres   neae.eventos    2          106             106             0
+
+# ------------------------------------------------------------------------------------------------
+# Después del arreglo (commit 80f32f4), con 3 consumidores: docker stop grupo2-neae-nee-consumidor-postgres-2 a las 11:45:50
+# El consumidor parado hace close() al momento (su "Resumen") y su partición (1) pasa a otro en ~8 s, no en 45 s.
+consumidor-postgres-2  | 2026-12-18T11:45:50.288333761Z Resumen: {}
+consumidor-postgres-1  | 2026-12-18T11:45:54.713112873Z Particiones asignadas: [2]
+consumidor-postgres-3  | 2026-12-18T11:45:54.713162187Z Particiones asignadas: [0]
+consumidor-postgres-1  | 2026-12-18T11:45:57.714957947Z Particiones retiradas: [2]
+consumidor-postgres-1  | 2026-12-18T11:45:57.717821545Z Particiones asignadas: [2]
+consumidor-postgres-3  | 2026-12-18T11:45:57.714861603Z Particiones retiradas: [0]
+consumidor-postgres-3  | 2026-12-18T11:45:57.717799352Z Particiones asignadas: [0, 1]
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG   CONSUMER-ID                                  HOST
+neae-postgres   neae.eventos    0          77              77              0     rdkafka-045715b1-1c21-4b28-beab-08018bd11032 /172.19.0.9
+neae-postgres   neae.eventos    1          78              78              0     rdkafka-045715b1-1c21-4b28-beab-08018bd11032 /172.19.0.9
+neae-postgres   neae.eventos    2          106             106             0     rdkafka-c34bb2db-e727-4995-8167-ec4fc5aa027e /172.19.0.6

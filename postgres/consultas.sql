@@ -70,3 +70,26 @@ WHERE doc.estado = 'procesado'
   AND to_tsvector('spanish', doc.texto) @@ q
 ORDER BY relevancia DESC
 LIMIT 10;
+
+-- 9. Historia de los documentos que han cambiado: qué versión está vigente y desde cuándo
+SELECT ruta_origen, version, vigente_desde, vigente_hasta, length(texto) AS caracteres
+FROM documento_version
+WHERE ruta_origen IN (SELECT ruta_origen FROM documento_version WHERE version > 1)
+ORDER BY ruta_origen, version;
+
+-- 10. Documentos activos por etapa educativa (uno puede contar en varias)
+SELECT COALESCE(e.nombre, 'Sin determinar') AS etapa, count(*) AS documentos
+FROM documento doc
+LEFT JOIN documento_etapa de ON de.documento_id = doc.id
+LEFT JOIN etapa_educativa e  ON e.id = de.etapa_id
+WHERE doc.estado = 'procesado'
+GROUP BY e.nombre
+ORDER BY documentos DESC;
+
+-- 11. Documentos activos por licencia (cuántos quedan por revisar)
+SELECT l.nombre AS licencia, l.url, count(*) AS documentos
+FROM documento doc
+JOIN licencia l ON l.id = doc.licencia_id
+WHERE doc.estado = 'procesado'
+GROUP BY l.nombre, l.url
+ORDER BY documentos DESC;

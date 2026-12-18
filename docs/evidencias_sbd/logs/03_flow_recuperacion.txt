@@ -1,0 +1,11 @@
+# 18/12/2026 · arreglo del alias (commit bf91e92) y python pipeline/flujo_prefect.py --desde embeddings --sin-kafka
+# (flow run valiant-lobster). No recalcula ningún vector: sube los guardados en la ejecución fallida.
+# node-1 sigue caído: el cliente lo salta y usa node-2 y node-3.
+10:36:26.954 | INFO    | Task run '05 embeddings-e4c' -   documentos reutilizados: 128 · a calcular: 0 (0 chunks)
+10:36:28.300 | INFO    | Task run '05 embeddings-e4c' - Finished in state Completed()
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='192.168.136.232', port=9200): Failed to establish a new connection: [Errno 111] Connection refused
+10:36:28.622 | INFO    | Task run '06 cargar en Elasticsearch-fb6' - neae-chunks es un alias de neae-chunks-v2
+10:36:28.623 | INFO    | Task run '06 cargar en Elasticsearch-fb6' - Índice neae-chunks encontrado (1024 dimensiones)
+10:36:33.878 | INFO    | Task run '06 cargar en Elasticsearch-fb6' - Finished in state Completed()
+10:36:33.905 | INFO    | Flow run 'valiant-lobster' - Running hook 'registrar' in response to entering state 'Completed'
+10:36:33.918 | INFO    | Flow run 'valiant-lobster' - Finished in state Completed()

@@ -1,17 +1,17 @@
 {
-  "fecha": "2026-12-10T09:45:59+00:00",
+  "fecha": "2026-12-18T10:36:28+00:00",
   "modelo": "perplexity-ai/pplx-embed-context-v1-0.6b",
   "dimensiones": 1024,
   "tipo": "contextual (chunks de un mismo documento codificados juntos)",
   "plantilla_documento": "{texto}",
   "max_tokens_ventana": 6000,
   "formato_consulta": "documento de un solo chunk, sin prefijo",
-  "chunks": 2863,
+  "chunks": 2871,
   "documentos": 128,
-  "ventanas": 228,
-  "documentos_calculados": 128,
-  "calculados": 2863,
-  "reutilizados": 0,
+  "ventanas": 0,
+  "documentos_calculados": 0,
+  "calculados": 0,
+  "reutilizados": 2871,
   "eliminados": 0,
-  "segundos": 87.7
+  "segundos": 2.3
 }

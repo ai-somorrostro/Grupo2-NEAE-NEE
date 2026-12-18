@@ -1,0 +1,13 @@
+# 18/12/2026 · python pipeline/flujo_prefect.py (flow run orthodox-angelfish), con Kafka parado
+# Antes del arreglo (commit 3d5d8ea) el flow fallaba cada noche en 03 trocear:
+#   FileNotFoundError: data/interim/2_1_las_altas_capacidades_en_la_escuela_incluiva__4e028b0c1b21.json
+# conversion.csv (en git) daba esos documentos por convertidos, pero su .json no estaba. Ahora el flow
+# los detecta y los reconvierte: eran 58 páginas web.
+10:59:55.181 | INFO    | Task run '02 convertir-cbd' -  58/58 [normal] web/inklusiogunea/unidad-terap_utico-educativa-ute-.md
+10:59:55.218 | INFO    | Task run '02 convertir-cbd' - Finished in state Completed()
+
+# Después falla otra tarea por un motivo real: la GPU está ocupada por el chatbot, la API y Ollama, y el
+# clasificador de imágenes necesita 17,5 GB. Prefect reintenta una vez y el flow termina en Failed.
+11:00:03.244 | INFO    | Task run '02b clasificar imágenes-b45' - Task run failed with exception: OutOfMemoryError('CUDA out of memory. Tried to allocate 17.53 GiB. GPU 0 has a total capacity of 39.49 GiB of which 15.38 GiB is free. ...') - Retry 1/1 will start 60 second(s) from now
+11:01:03.544 | ERROR   | Task run '02b clasificar imágenes-b45' - Task run failed with exception: OutOfMemoryError('CUDA out of memory. Tried to allocate 17.53 GiB. ...') - Retries are exhausted
+11:01:03.655 | INFO    | Flow run 'orthodox-angelfish' - Finished in state Failed('Flow run encountered an exception: OutOfMemoryError: CUDA out of memory. ...')

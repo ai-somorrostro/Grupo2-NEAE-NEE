@@ -1,0 +1,24 @@
+# 18/12/2026 · servidor g2-gpu · ~/docker
+# OLLAMA_HOST=http://localhost:11434 python scripts/revisar_euskera.py --traducir   (umbral 60 %, primera versión)
+6b73a536699a-c0105     traducir   (sin revisar)  lo más parecido en castellano: 6b73a536699a-c0107 (27%)
+6b73a536699a-c0109     traducir   (sin revisar)  lo más parecido en castellano: 6b73a536699a-c0110 (36%)
+6b73a536699a-c0112     traducir   (sin revisar)  lo más parecido en castellano: 6b73a536699a-c0113 (56%)
+de681948a7a7-c0040     descartar  (sin revisar)  ya en castellano en de681948a7a7-c0041 (65% de sus palabras)
+de681948a7a7-c0092     descartar  (sin revisar)  ya en castellano en de681948a7a7-c0093 (61% de sus palabras)
+de681948a7a7-c0118     descartar  (sin revisar)  ya en castellano en de681948a7a7-c0121 (65% de sus palabras)
+de681948a7a7-c0119     traducir   (sin revisar)  lo más parecido en castellano: de681948a7a7-c0121 (56%)
+de681948a7a7-c0120     traducir   (sin revisar)  lo más parecido en castellano: de681948a7a7-c0121 (52%)
+e8429bdd2a83-c0032     traducir   (sin revisar)  lo más parecido en castellano: e8429bdd2a83-c0020 (15%)
+
+# Revisión a mano: c0112, c0119 y c0120 sí tienen su castellano (c0113 y c0121) -> el umbral baja al 50 %.
+# c0105: qwen dejó el principio en euskera; su castellano está en c0107 -> descartar a mano.
+# python scripts/revisar_euskera.py   (umbral 50 %) + revisión, commit 0951ca6
+6b73a536699a-c0105 descartar Aimar
+6b73a536699a-c0109 traducir Aimar
+6b73a536699a-c0112 descartar Aimar
+de681948a7a7-c0040 descartar Aimar
+de681948a7a7-c0092 descartar Aimar
+de681948a7a7-c0118 descartar Aimar
+de681948a7a7-c0119 descartar Aimar
+de681948a7a7-c0120 descartar Aimar
+e8429bdd2a83-c0032 traducir Aimar

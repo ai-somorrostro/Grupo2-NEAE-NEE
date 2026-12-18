@@ -1,0 +1,68 @@
+{
+ "fecha": "2026-12-18T10:30:54",
+ "chunks": 2871,
+ "documentos": 128,
+ "descartados": 320,
+ "pct_descartado": 10.03,
+ "descartes_por_motivo": {
+  "vacio": 81,
+  "duplicado": 77,
+  "bibliografia": 73,
+  "indice": 49,
+  "imagen_ya_en_texto": 16,
+  "creditos": 11,
+  "ya_en_castellano": 7,
+  "muy_corto": 6
+ },
+ "tokens": {
+  "min": 6,
+  "p5": 53,
+  "mediana": 211,
+  "p95": 509,
+  "max": 512,
+  "menos_de_50": 107
+ },
+ "por_necesidad": {
+  "general": 1158,
+  "altas_capacidades": 694,
+  "salud_mental": 288,
+  "discapacidad_auditiva": 221,
+  "enfermedad": 145,
+  "discapacidad_visual": 90,
+  "tea": 72,
+  "dea": 37,
+  "tdah": 37,
+  "tourette": 28,
+  "regulacion_emocional": 25,
+  "tel": 24,
+  "dislexia": 10,
+  "conducta": 9,
+  "disortografia": 8,
+  "discalculia": 8,
+  "dga": 6,
+  "cil": 2,
+  "dispraxia": 2,
+  "sordoceguera": 2,
+  "discapacidad_motora": 2,
+  "discapacidad_intelectual": 2,
+  "pas": 1
+ },
+ "por_fuente": {
+  "gobierno_vasco": 1715,
+  "otros": 1013,
+  "orientacion": 126,
+  "terceros_redes": 17
+ },
+ "idioma": {
+  "es": 2850,
+  "mixto": 19,
+  "eu": 2
+ },
+ "traducidos": 2,
+ "documentos_sin_chunks": [
+  "3d963973b51d",
+  "c382e4c503e1",
+  "ea6f195d6fcf"
+ ],
+ "avisos": []
+}

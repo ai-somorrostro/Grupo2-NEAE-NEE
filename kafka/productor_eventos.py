@@ -10,12 +10,12 @@ varios días): el consumidor lee el documento de data/clean/chunks_limpios.json.
 
 Topic:  neae.eventos          (clave de cada mensaje = doc_id)
 Valor:  {"version": 1, "evento": "nuevo" | "modificado" | "borrado", "doc_id": "...",
-         "checksum": "<sha256 del texto limpio>" | null, "ejecucion": "...", "fecha": "..."}
+         "checksum": "<sha256 del documento y sus etiquetas>" | null, "ejecucion": "...", "fecha": "..."}
 
 Cómo decide cada evento: compara cada documento del dataset con lo último que se publicó
 correctamente (data/reports/estado_kafka.json, doc_id -> checksum):
   nuevo       está ahora y no estaba
-  modificado  estaba, pero su texto limpio ha cambiado (otro checksum)
+  modificado  estaba, pero ha cambiado su texto, su título, sus etiquetas, etapas o licencia
   borrado     estaba y ya no está
 Si Kafka falla, el estado no se actualiza y la siguiente ejecución vuelve a publicar.
 
@@ -27,15 +27,18 @@ Uso:
 from datetime import datetime
 from pathlib import Path
 import argparse
-import hashlib
 import json
 import os
+import sys
 
 from confluent_kafka import KafkaException, Producer
 from confluent_kafka.admin import AdminClient, NewTopic
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from documentos import CATALOGO, LIMPIOS, cargar_documentos  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
-LIMPIOS = RAIZ / "data" / "clean" / "chunks_limpios.json"
 ESTADO_KAFKA = RAIZ / "data" / "reports" / "estado_kafka.json"
 
 BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "localhost:9092")
@@ -71,19 +74,9 @@ def crear_productor(bootstrap=BOOTSTRAP):
 
 
 # =================================================================== qué ha cambiado
-def checksums_dataset(ruta=LIMPIOS):
-    """{doc_id: sha256 del documento: título, url y texto limpio de sus chunks en orden}.
-    El título y la url entran para que un cambio solo de título (config/titulos.csv) también
-    llegue a PostgreSQL. Tiene que coincidir con el que calcula consumidor_postgres.py."""
-    with open(ruta, encoding="utf-8") as f:
-        chunks = json.load(f)
-    textos = {}
-    for c in chunks:
-        textos.setdefault(c["doc_id"], []).append(
-            c["chunk_id"] + "\n" + (c.get("titulo_documento") or "") + "\n"
-            + (c.get("url") or "") + "\n" + c["texto"])
-    return {d: hashlib.sha256("\n\n".join(t).encode("utf-8")).hexdigest()
-            for d, t in textos.items()}
+def checksums_dataset(ruta=LIMPIOS, catalogo=CATALOGO):
+    """{doc_id: checksum de todo lo que se guarda del documento} (ver documentos.py)."""
+    return {d: doc["checksum"] for d, doc in cargar_documentos(ruta, catalogo).items()}
 
 
 def leer_estado():
@@ -120,6 +113,29 @@ def hay_pendiente():
 
 
 # =================================================================== publicar
+def enviar_eventos(productor, eventos, ejecucion):
+    """Envía [(doc_id, evento, checksum)] y espera a que Kafka los confirme todos. Si falta
+    alguno lanza RuntimeError. Lo usa también reprocesar_errores.py."""
+    errores = []
+
+    def informe_entrega(err, msg):
+        if err is not None:
+            errores.append(f"{msg.key().decode()}: {err}")
+
+    ahora = datetime.now().astimezone().isoformat(timespec="seconds")
+    for doc_id, evento, suma in eventos:
+        mensaje = {"version": VERSION_FORMATO, "evento": evento, "doc_id": doc_id,
+                   "checksum": suma, "ejecucion": ejecucion, "fecha": ahora}
+        productor.produce(TOPIC, key=doc_id.encode("utf-8"),
+                          value=json.dumps(mensaje).encode("utf-8"), callback=informe_entrega)
+        productor.poll(0)
+
+    pendientes = productor.flush(30)          # esperar a que Kafka confirme TODOS los mensajes
+    if pendientes or errores:
+        raise RuntimeError(f"Kafka no ha confirmado {pendientes} mensajes y {len(errores)} "
+                           f"han fallado. Primeros errores: {errores[:3]}")
+
+
 def publicar(todo=False, ejecucion=None, bootstrap=BOOTSTRAP, productor=None):
     """
     Publica un evento por cada documento nuevo, modificado o borrado. Devuelve un resumen.
@@ -140,25 +156,7 @@ def publicar(todo=False, ejecucion=None, bootstrap=BOOTSTRAP, productor=None):
         comprobar_kafka(bootstrap)
         productor = crear_productor(bootstrap)
 
-    errores = []
-
-    def informe_entrega(err, msg):
-        if err is not None:
-            errores.append(f"{msg.key().decode()}: {err}")
-
-    ahora = datetime.now().astimezone().isoformat(timespec="seconds")
-    for doc_id, evento, suma in eventos:
-        mensaje = {"version": VERSION_FORMATO, "evento": evento, "doc_id": doc_id,
-                   "checksum": suma, "ejecucion": ejecucion, "fecha": ahora}
-        productor.produce(TOPIC, key=doc_id.encode("utf-8"),
-                          value=json.dumps(mensaje).encode("utf-8"), callback=informe_entrega)
-        productor.poll(0)
-
-    pendientes = productor.flush(30)          # esperar a que Kafka confirme TODOS los mensajes
-    if pendientes or errores:
-        raise RuntimeError(f"Kafka no ha confirmado {pendientes} mensajes y {len(errores)} "
-                           f"han fallado. Primeros errores: {errores[:3]}")
-
+    enviar_eventos(productor, eventos, ejecucion)
     guardar_estado(actuales, bootstrap)
     print(f"Publicados en {TOPIC}: {cuenta['nuevo']} nuevos, {cuenta['modificado']} "
           f"modificados, {cuenta['borrado']} borrados")

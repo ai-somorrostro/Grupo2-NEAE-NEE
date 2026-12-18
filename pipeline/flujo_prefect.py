@@ -12,10 +12,11 @@ Convierte los scripts 01-06 en un flow de Prefect. Cada fase es una task:
   ├── trocear             (03)  HybridChunker
   ├── subflow limpieza    (04)  las 5 fases del enunciado
       ├── carga
+      ├── euskera               traduce con qwen los chunks nuevos en euskera (si Ollama responde)
       ├── exploracion
       ├── transformacion
       ├── integracion
-      └── dataset_final         si la validación falla, el flow falla
+      └── dataset_final         si la validación falla, el flow falla · informe de calidad
   ├── embeddings          (05)  pplx-embed-context, incremental    · reintentos
   ├── cargar_elastic      (06)  índice neae-chunks, incremental    · reintentos
   └── publicar_kafka      (07)  productor: eventos nuevo/modificado/borrado -> topic neae.eventos · reintentos
@@ -76,6 +77,7 @@ SCRIPTS = RAIZ / "scripts"
 REPORTS = RAIZ / "data" / "reports"
 INVENTARIO = REPORTS / "inventario.csv"
 CONVERSION = REPORTS / "conversion.csv"
+INTERIM = RAIZ / "data" / "interim"
 IMAGENES = REPORTS / "imagenes.csv"
 IMAGENES_EXTRAIDAS = REPORTS / "imagenes_extraidas.csv"
 EJECUCIONES = REPORTS / "ejecuciones_pipeline.csv"
@@ -209,8 +211,15 @@ def inventario(todo, docs):
         return [d for d in docs if d in incluidos["doc_id"].to_list()]
     hechos = []
     if CONVERSION.exists():
-        hechos = (pl.read_csv(CONVERSION, infer_schema_length=None)
-                  .filter(pl.col("estado") != "error")["doc_id"].to_list())
+        # convertido = sin error Y con su archivo en data/interim. conversion.csv está en git y
+        # el .json puede faltar (otro equipo lo convirtió y no lo subió): entonces se reconvierte.
+        convertidos = pl.read_csv(CONVERSION, infer_schema_length=None).filter(pl.col("estado") != "error")
+        sin_archivo = [f["doc_id"] for f in convertidos.select("doc_id", "archivo_interim").to_dicts()
+                       if not (INTERIM / f"{f['archivo_interim']}.json").exists()]
+        if sin_archivo:
+            log.warning("%d documentos convertidos sin su archivo en data/interim: se vuelven a "
+                        "convertir -> %s", len(sin_archivo), sin_archivo)
+        hechos = [d for d in convertidos["doc_id"].to_list() if d not in sin_archivo]
     nuevos = incluidos.filter(~pl.col("doc_id").is_in(hechos))["doc_id"].to_list()
     log.info("Documentos incluidos: %d · a procesar: %d", incluidos.height, len(nuevos))
     return nuevos
@@ -326,6 +335,26 @@ def carga():
     return limpieza_modulo().cargar()
 
 
+@task(name="04.1b euskera", cache_policy=NO_CACHE)
+def euskera(df):
+    """Añade a config/euskera_chunks.csv los chunks nuevos en euskera y los traduce con qwen.
+    Si Ollama no responde, solo los añade: el 04 los descarta y el informe de calidad lo avisa."""
+    logger = get_run_logger()
+    revisar = script("revisar_euskera")
+    traducir = None
+    try:
+        import ollama
+        ollama.list()
+        traducir = script("02d_traducir_euskera").traducir
+    except Exception as e:                                        # noqa: BLE001
+        logger.warning(f"Ollama no responde ({e}): los chunks en euskera nuevos se quedan sin traducir")
+    filas = revisar.actualizar(traducir=traducir, chunks=df)
+    sin_revisar = [f["chunk_id"] for f in filas if not f["revisado_por"]]
+    if sin_revisar:
+        logger.info(f"{len(sin_revisar)} chunks en euskera sin revisar a mano en config/euskera_chunks.csv")
+    return len(filas)
+
+
 @task(name="04.2 exploración", cache_policy=NO_CACHE)
 def exploracion(df):
     tabla = limpieza_modulo().explorar(df)
@@ -361,12 +390,17 @@ def dataset_final(limpios, descartados, sin_tokenizador):
     resumen = L.guardar(final, descartados)
     create_table_artifact(key="limpieza", description="Chunks descartados por motivo",
                           table=resumen.to_dicts())
+    create_markdown_artifact(key="calidad-dataset", description="Informe de calidad del dataset",
+                             markdown=L.CALIDAD.with_suffix(".md").read_text(encoding="utf-8"))
+    for aviso in json.loads(L.CALIDAD.read_text(encoding="utf-8"))["avisos"]:
+        get_run_logger().warning(aviso)
     return final.height
 
 
 @flow(name="04 limpieza", log_prints=True)
 def limpieza(sin_tokenizador=False):
     df = carga()
+    euskera(df)
     exploracion(df)
     limpios, descartados = transformacion(df)
     limpios = integracion(limpios)

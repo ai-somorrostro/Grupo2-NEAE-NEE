@@ -22,7 +22,10 @@ PostgreSQL responde preguntas que Elasticsearch no está pensado para responder:
 erDiagram
     fuente ||--o{ documento : "fuente_id"
     licencia |o--o{ documento : "licencia_id"
-    etapa_educativa |o--o{ documento : "etapa_id"
+    documento ||--o{ documento_etapa : "documento_id"
+    etapa_educativa ||--o{ documento_etapa : "etapa_id"
+    documento ||--o{ documento_version : "documento_id"
+    ejecucion |o--o{ documento_version : "ejecucion_id"
     ejecucion |o--o{ documento : "ejecucion_id"
     documento ||--o{ documento_dificultad : "documento_id"
     dificultad ||--o{ documento_dificultad : "dificultad_id"
@@ -63,7 +66,6 @@ erDiagram
         int fuente_id FK
         int ejecucion_id FK
         int licencia_id FK
-        int etapa_id FK
         text titulo
         text url
         text texto
@@ -76,9 +78,24 @@ erDiagram
         int documento_id PK, FK
         int dificultad_id PK, FK
     }
+    documento_etapa {
+        int documento_id PK, FK
+        int etapa_id PK, FK
+    }
+    documento_version {
+        int id PK
+        text ruta_origen UK
+        int version UK
+        int documento_id FK
+        int ejecucion_id FK
+        text titulo
+        text texto
+        timestamptz vigente_desde
+        timestamptz vigente_hasta "NULL = vigente"
+    }
 ```
 
-Siete tablas. `documento` es la central: guarda una fila por documento del corpus, identificada por `doc_id` (los 12 primeros caracteres del hash SHA-256 del archivo), con su texto limpio, título, URL y `checksum` para detectar cambios. Las tablas de catálogo (`fuente`, `licencia`, `etapa_educativa`, `dificultad`) evitan repetir texto y fijan los valores válidos. `ejecucion` registra cada pasada del flujo de Prefect, así se sabe qué ejecución creó o actualizó cada documento. Como un documento puede tratar varias necesidades (TDAH y altas capacidades, por ejemplo), la relación con `dificultad` es N:M y se resuelve con `documento_dificultad`, cuya clave primaria es el par de ids y que se borra en cascada con el documento.
+Nueve tablas. `documento` es la central: guarda una fila por documento del corpus, identificada por `doc_id` (los 12 primeros caracteres del hash SHA-256 del archivo), con su texto limpio, título, URL y `checksum` para detectar cambios. Las tablas de catálogo (`fuente`, `licencia`, `etapa_educativa`, `dificultad`) evitan repetir texto y fijan los valores válidos. `ejecucion` registra cada pasada del flujo de Prefect, así se sabe qué ejecución creó o actualizó cada documento. Como un documento puede tratar varias necesidades (TDAH y altas capacidades, por ejemplo), la relación con `dificultad` es N:M y se resuelve con `documento_dificultad`, cuya clave primaria es el par de ids y que se borra en cascada con el documento. Con las etapas pasa lo mismo (`documento_etapa`). `documento_version` guarda la historia de cada documento.
 
 ## Decisiones de diseño
 
@@ -87,7 +104,13 @@ Siete tablas. `documento` es la central: guarda una fila por documento del corpu
 | Dos identificadores por documento | `id` interno (IDENTITY) para las claves foráneas; `doc_id` único de 12 caracteres para hablar con el pipeline | `doc_id` es el hash del archivo: une PostgreSQL con los chunks, Elasticsearch y Kafka sin depender del orden de inserción |
 | Integridad en la base, no solo en el código | Claves foráneas, `NOT NULL`, `UNIQUE` y `CHECK` en estados, tipos y contadores (`n_chunks >= 0`) | Un error del consumidor no puede dejar filas huérfanas ni estados inventados |
 | Escritura idempotente | `INSERT … ON CONFLICT (doc_id) DO UPDATE … WHERE checksum IS DISTINCT FROM EXCLUDED.checksum` | Procesar dos veces el mismo evento no cambia nada; solo se reescribe un documento si su contenido ha cambiado |
-| `checksum` SHA-256 | Calculado sobre el título, la URL y el texto de los chunks, igual en el productor y en el consumidor | Detecta cambios reales, también cuando solo cambia el título |
+| `checksum` SHA-256 | Calculado sobre todo lo que se guarda (texto, título, URL, ruta, etiquetas, etapas y licencia) con el mismo código en el productor y el consumidor (`kafka/documentos.py`) | Cualquier cambio llega a la base, también corregir una etiqueta o marcar un documento como sensible |
+| Versiones unidas por la ruta | `documento_version`, con un índice único parcial sobre `ruta_origen` donde `vigente_hasta IS NULL` | El `doc_id` cambia con el archivo; la ruta no. La base garantiza una sola versión vigente aunque falle el código |
+| Solo el contenido crea versión | Se comparan título, URL y texto con la versión vigente | Corregir una etiqueta no es una versión nueva del documento |
+| Histórico solo en PostgreSQL | Elasticsearch contiene únicamente los chunks del dataset actual | El RAG no puede recuperar una versión obsoleta, porque no está en el índice |
+| Varios consumidores sin esperas | Las filas compartidas (ejecución, fuente, licencia, dificultad) se leen y solo se crean o modifican si hace falta; los contadores de la ejecución se suman al final | Una fila que modifican todos queda bloqueada hasta el final de cada transacción y pone a los consumidores en fila. Con el cambio, tres consumidores guardan el corpus en la mitad de tiempo (`pruebas/resultados/consumidores_paralelo.md`) |
+| Etapas N:M | `documento_etapa`, sin filas si no se ha determinado | Muchas guías sirven para varias etapas |
+| Etapas y licencias revisadas por una persona | `config/catalogo_documentos.csv`, con `revisado_por` obligatorio | Que un texto nombre Primaria no significa que sea para Primaria, y una licencia no se puede suponer |
 | Borrado lógico | Un documento retirado pasa a `estado = 'borrado'`; la fila se conserva | Se puede auditar qué se retiró y en qué ejecución |
 | Relación N:M con las necesidades | Tabla `documento_dificultad` con clave compuesta y `ON DELETE CASCADE` | Un documento puede tratar varias necesidades y cada necesidad aparece en muchos documentos |
 | Fechas con zona horaria | `timestamptz` en todas las marcas de tiempo | El clúster y los PC trabajan en zonas distintas; el orden de los eventos no se descuadra |
@@ -99,15 +122,30 @@ Solo escribe en la base `kafka/consumidor_postgres.py`; el pipeline no toca Post
 
 1. Al final de cada ejecución de Prefect, el productor compara el dataset limpio con la última publicación (`estado_kafka.json`) y publica en el topic `neae.eventos` un evento por documento: `nuevo`, `modificado` o `borrado`.
 2. Cada evento lleva solo identificadores: `doc_id`, `checksum`, el nombre de la ejecución y la fecha. La clave del mensaje es el `doc_id`, de modo que los eventos de un mismo documento llegan en orden.
-3. El consumidor (grupo `neae-postgres`) lee el evento, toma el documento de `chunks_limpios.json` y lo guarda en una sola transacción: fuente, documento, necesidades y contadores de la ejecución.
+3. El consumidor (grupo `neae-postgres`) lee el evento, toma el documento de `chunks_limpios.json` y lo guarda en una sola transacción: fuente, licencia, documento, necesidades, etapas, versión y contadores de la ejecución.
 4. Solo después confirma el mensaje a Kafka (commit manual del offset). Si el consumidor se cae a mitad, el evento se vuelve a leer, y la escritura idempotente evita duplicados.
-5. Un evento que no se puede procesar nunca (JSON inválido, documento que no está en el dataset) va al topic `neae.errores` con el motivo, la ejecución pasa a estado `parcial` y el consumidor sigue con el siguiente.
+5. Un evento que no se puede procesar (JSON inválido, documento que no está en el dataset o con otra versión, dato que PostgreSQL rechaza) va al topic `neae.errores` con el motivo, la ejecución pasa a estado `parcial` y el consumidor sigue con el siguiente. Corregida la causa, `kafka/reprocesar_errores.py` lo vuelve a publicar.
 
 Si PostgreSQL no responde, el consumidor reintenta la conexión con espera exponencial antes de rendirse, sin perder mensajes.
 
+Kafka guarda los mensajes en un volumen, así que sobreviven a un reinicio. Si aun así se perdiera un evento ya publicado, `kafka/verificar_postgres.py` compara el dataset con la base y publica lo que falte.
+
+### Versiones
+
+| Qué cambia | Qué pasa en `documento` | Qué pasa en `documento_version` |
+| --- | --- | --- |
+| El archivo (otro `doc_id`, misma ruta) | La fila antigua queda `borrado` y entra una nueva | Se cierra la versión vigente y se abre la siguiente |
+| Solo el texto limpio, el título o la URL | Se actualiza la fila | Igual: se conserva el texto anterior |
+| Etiquetas, etapas o licencia | Se actualiza la fila | Nada |
+| Se retira el documento | `estado = 'borrado'` | Se cierra la versión vigente |
+
+El borrado del archivo antiguo y la llegada del nuevo son dos eventos de particiones distintas y pueden llegar en cualquier orden; el resultado es el mismo.
+
+Limitación: si se cambia el nombre o la carpeta de un archivo, su historia empieza de nuevo en la ruta nueva.
+
 ## Consultas de seguimiento
 
-El archivo `postgres/consultas.sql` reúne ocho consultas; estas son las que justifican el diseño.
+El archivo `postgres/consultas.sql` reúne once consultas; estas son las que justifican el diseño.
 
 | Pregunta | Tablas e índice que usa |
 | --- | --- |
@@ -116,6 +154,8 @@ El archivo `postgres/consultas.sql` reúne ocho consultas; estas son las que jus
 | Qué documentos se retiraron y cuándo | `documento` con `estado = 'borrado'` + `ejecucion` |
 | Qué documentos sensibles se muestran al profesorado | `documento.sensible` + necesidad |
 | Dónde se concentra el contenido (corpus desbalanceado) | `n_chunks` con una función de ventana sobre el total |
+| Cómo ha cambiado un documento | `documento_version` por `ruta_origen` |
+| Qué etapas están cubiertas y qué licencias faltan por revisar | `documento_etapa` y `licencia` |
 | Buscar por palabras si Elasticsearch no responde | Índice GIN `to_tsvector('spanish', texto)` |
 
 Ejemplo, documentos retirados con la ejecución que los retiró:
@@ -131,8 +171,8 @@ ORDER BY doc.actualizado_en DESC;
 ## Despliegue, seguridad y operación
 
 - **Despliegue:** PostgreSQL 16 en Docker, en el mismo `docker-compose.yml` que Kafka. Adminer (puerto 8081) sirve para consultar la base desde el navegador.
-- **Inicialización:** `postgres/init/01_esquema.sql` se monta en `/docker-entrypoint-initdb.d` y crea las tablas, los índices y los datos iniciales (5 etapas educativas y la licencia «Sin determinar»). Solo se ejecuta cuando el volumen está vacío.
-- **Persistencia:** los datos viven en el volumen `pgdata`; `docker compose down` los conserva y solo `down -v` los borra.
+- **Inicialización:** los `.sql` de `postgres/init/` se montan en `/docker-entrypoint-initdb.d` y crean las tablas, los índices y los datos iniciales (5 etapas educativas y la licencia «Sin determinar»). Solo se ejecutan cuando el volumen está vacío; una base existente se migra lanzando a mano `02_versiones_y_catalogos.sql`, que conserva los datos (ver `postgres/README.md`).
+- **Persistencia:** los datos viven en el volumen `pgdata`, y los mensajes de Kafka en el suyo; `docker compose down` los conserva y solo `down -v` los borra.
 - **Credenciales:** usuario, contraseña y base de datos se leen del `.env`, que no se sube al repositorio. El `.env.example` versionado lleva la contraseña vacía.
 - **Datos personales:** la base guarda documentos públicos de orientación, no datos de alumnos. El campo `sensible` marca los temas delicados (suicidio, autolesiones) para revisar qué se le muestra al profesorado.
 

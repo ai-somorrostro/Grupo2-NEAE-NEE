@@ -86,7 +86,15 @@ def comprobar_indice(es, indice):
     if not es.indices.exists(index=indice):
         raise SystemExit(f"El índice {indice} no existe. Créalo en Kibana > Dev Tools con\n"
                          f"  PUT {indice}\n  + el contenido de elastic/indice_neae_chunks.json")
-    props = es.indices.get_mapping(index=indice)[indice]["mappings"].get("properties", {})
+    # si indice es un alias (neae-chunks -> neae-chunks-v2), la respuesta viene con el nombre real
+    mapeos = es.indices.get_mapping(index=indice)
+    if len(mapeos) != 1:
+        raise SystemExit(f"{indice} apunta a {len(mapeos)} índices ({', '.join(mapeos)}): "
+                         "tiene que ser uno solo para poder escribir en él")
+    real, mapeo = next(iter(mapeos.items()))
+    if real != indice:
+        print(f"{indice} es un alias de {real}")
+    props = mapeo["mappings"].get("properties", {})
     if props.get("embedding", {}).get("type") != "dense_vector":
         raise SystemExit(f"El índice {indice} no tiene el campo embedding como dense_vector: "
                          f"revisa que se creó con elastic/indice_neae_chunks.json")
