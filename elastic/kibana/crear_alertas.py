@@ -4,7 +4,11 @@ Reglas:
   - Disco > 85 % por nodo (Metricbeat, máximo de 5 min)
   - Metricbeat sin datos en 5 min (se ha caído una VM o el beat)
   - Más de 5 consultas sin respuesta en la última hora (chatbot)
+  - VRAM de la GPU > 90 % (36864 MiB de 40960, servidor g2-gpu, máx. 5 min)
+  - Temperatura de la GPU > 85 °C (servidor g2-gpu, máx. 5 min)
 Las de RAM > 85 % y CPU > 85 % ya existen en Kibana y este script no las toca.
+Las de GPU leen metricbeat-* con los campos http.gpu_metricas.* (scripts/gpu_estado.py,
+ruta /gpu); para que existan, Metricbeat debe correr en g2-gpu (docs/monitorizacion_gpu.md).
 
 Cada regla escribe un documento en el índice `alertas-reto1` (conector Index que ya
 existe) y una línea en el log de Kibana (conector Server log).
@@ -100,6 +104,15 @@ REGLAS = {
         ">", 5, 1, "h",
         "Más de 5 consultas sin respuesta en la última hora: revisar el corpus o el umbral",
         "chatbot"),
+    # --- GPU (g2-gpu): leen http.gpu_metricas.* (scripts/gpu_estado.py, ruta /gpu) ---
+    # 36864 MiB = 90 % de los 40960 MiB de la A800; umbral_metricbeat usa el máximo
+    # de 5 min, así que no salta por un pico de milisegundos.
+    "reto1-vram-alta": umbral_metricbeat(
+        "Alerta VRAM > 90%", "max", "http.gpu_metricas.vram_usada_mb", 36864,
+        "VRAM de la GPU por encima del 90 % (36864 MiB) en {{context.group}}"),
+    "reto1-gpu-caliente": umbral_metricbeat(
+        "Alerta GPU > 85°C", "max", "http.gpu_metricas.temperatura_c", 85,
+        "Temperatura de la GPU por encima de 85 °C en {{context.group}}"),
 }
 
 
