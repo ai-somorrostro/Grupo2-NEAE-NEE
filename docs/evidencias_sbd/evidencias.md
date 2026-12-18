@@ -19,6 +19,14 @@ Elasticsearch, Kafka y PostgreSQL.
 | PostgreSQL: versiones del documento | Los 5 documentos tienen la versión 1 cerrada a las 10:37 y la versión 2 vigente | [05_postgres_versiones.txt](logs/05_postgres_versiones.txt) |
 | Chatbot después del cambio | 48 preguntas: decisión correcta 94 % (ayer 98 %), hechos clave 85 %, documento correcto 93 %, citas 100 %. Los 3 fallos son preguntas que debía dejar sin responder (tricotilomanía, acondroplasia…), con notas del reranker de 0,99. Ninguno de los 9 chunks nuevos o cambiados trata esos temas: es la variación del agente en las preguntas límite, y la evaluación ya incluye los cambios del chatbot que trajo `develop` | [`pruebas/resultados/evaluacion_agente.md`](../../pruebas/resultados/evaluacion_agente.md) (en el servidor) |
 
+## 18/12/2026 · Fallos reales del flow y recuperación
+
+| Criterio | Evidencia | Archivo |
+|---|---|---|
+| Prefect: un fallo que se repetía cada noche, corregido | El flow fallaba en `03 trocear` porque `conversion.csv` daba por convertidos documentos cuyo archivo no existía. Ahora los detecta y los reconvierte: eran 58 páginas web | [06_flow_archivos_perdidos_y_gpu.txt](logs/06_flow_archivos_perdidos_y_gpu.txt) |
+| Prefect: reintento ante un fallo de recursos | La GPU sin memoria libre (chatbot, API y Ollama en marcha): un reintento a los 60 s y `Failed` | [06_flow_archivos_perdidos_y_gpu.txt](logs/06_flow_archivos_perdidos_y_gpu.txt) |
+| Prefect y Kafka: recuperación sin repetir trabajo | La ejecución siguiente no vuelve a convertir, publica en Kafka lo pendiente y termina en `Completed`; la de después no tiene nada que hacer | [07_flow_recuperacion_kafka.txt](logs/07_flow_recuperacion_kafka.txt) |
+
 ## PostgreSQL con volumen
 
 Con 128 documentos PostgreSQL lee las tablas enteras y los índices no se notan. Con datos
